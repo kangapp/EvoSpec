@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="#设计哲学">设计哲学</a>　·　<a href="#五个-skill-如何协作">五个 Skill</a>　·　<a href="#快速开始">快速开始</a>　·　<a href="#用到自己的项目">安装与接入</a>　·　<a href="docs/management.md">管理指南</a>
+  <a href="#设计哲学">设计哲学</a>　·　<a href="#五个-skill-如何协作">五个 Skill</a>　·　<a href="#快速开始">快速开始</a>　·　<a href="#用到自己的项目">安装与接入</a>　·　<a href="docs/management.md">管理指南</a>　·　<a href="#开源与品牌">开源与品牌</a>
 </p>
 
 > **0.1.0 · 源码预览**　首版核心设计已冻结。当前可从源码构建，尚未发布正式安装包。目标宿主为 Codex 桌面与 CLI、Claude Code CLI 和 Cursor 编辑器内的 Agent。查看[各平台验证进展](docs/management.md#获取和核对)。
@@ -180,6 +180,12 @@ project="/path/to/your-project"
 以上仅预览指定项目的影响。确认涉及的宿主和共享入口后，再选择需要的操作去掉 `--dry-run`。个人资源、PATH 和冲突处理见[安装与管理指南](docs/management.md)。
 
 </details>
+
+## 开源与品牌
+
+EvoSpec 采用 [Apache License 2.0](LICENSE)。除另有说明外，许可覆盖本项目的 CLI 源码、五个 Skill、轻量引导、共享规范、文档、模板和示例。欢迎个人与组织自由使用、修改、分发并集成到商业或闭源产品中。无需公开自己的源码。再分发时请随附许可证，在修改过的文件中显著标明修改，并保留适用的声明。第三方组件沿用各自的许可证。
+
+**技术名称可以沿用，产品来源要清楚。** 第三方修改版可保留 `evospec-*` 和 `evospec/` 等兼容性标识，请说明来源、维护者及主要改动。可如实标注「基于 EvoSpec」或「兼容 EvoSpec」。将 EvoSpec 用作产品主品牌、用 Logo 作为应用图标或宣称官方认证，须先获得授权。详见[品牌使用规范](TRADEMARKS.md)。
 
 ## 深入了解
 
