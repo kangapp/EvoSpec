@@ -6,6 +6,8 @@
 
 ## 现在到哪里了
 
+**探索共创引导更新 · `5339ced0`。** [探索共创](../../../resources/skills/evospec-explore/SKILL.md)和[轻量引导](../../../resources/guidance/project.md)明确主动挖掘增量信息，按潜在价值与探索成本决定是否深入。已同步相关规格，并在[共创验收标准](specs/collaboration/acceptance.md)中补充下单确认的对照场景。Go 测试与静态检查通过。macOS ARM64 隔离项目中，五个 Skill 格式校验通过，项目引导、五份正文及随附资料与源码一致，重复启用无改动。尚未实测新增对照场景，旧候选包不含本次更新。
+
 **核心设计已冻结，正在讨论发布准备。** 用户已确认[首版设计基线 D-0001](../../decision.md)，授权将源码和[项目首页](../../../README.md)推送到 [kangapp/EvoSpec](https://github.com/kangapp/EvoSpec)。本次不加许可证、不创建正式 Release。正式发布前还需讨论授权方式、复核平台与宿主验证范围、完成实际下载与安装验证，并由用户明确确认交付和发布。
 
 **首版协作设计完成最后一轮轻量调整。** 已同步[使用者视角的验证和验收时机](specs/workflow/spec.md)、[体验与证据来源](specs/acceptance/spec.md)，复核五个 Skill 和六份共享规范。首版核心设计在此收束，后续依据实际使用反馈演化。本地候选 `0.1.0` 的内容标识为 `83714ca1`，见[验证与限制](verification/report.md)。独立体验入口为 `dist/skills-candidate-83714ca1/playground/`，同目录有压缩包。未覆盖已有项目或旧包，未对外发布，首版整体交付仍待用户确认。
