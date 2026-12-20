@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="340" viewBox="0 0 1080 340" role="img" aria-labelledby="title desc">
+  <title id="title">一致性审查</title>
+  <desc id="desc">交叉核对产品规格中的预期、技术架构中的设计与实现的实际表现，依据证据判断差异。</desc>
+  <defs>
+    <radialGradient id="sea" r=".7">
+      <stop stop-color="#0b3944"/><stop offset="1" stop-color="#061a29"/>
+    </radialGradient>
+    <linearGradient id="mint" x2="0" y2="1">
+      <stop stop-color="#a0f5d9"/><stop offset="1" stop-color="#379f9c"/>
+    </linearGradient>
+    <g id="fold">
+      <path d="M-18 0 0-14 18 0 0 14Z" fill="url(#mint)"/>
+      <path d="M-18 0 0 4 18 0 0 14Z" fill="#1b9689"/>
+      <path d="M-18 0 0-14 0 4Z" fill="#cffff1"/>
+    </g>
+  </defs>
+  <rect width="1080" height="340" rx="20" fill="url(#sea)"/>
+  <g stroke="url(#mint)" stroke-width="2" fill="none">
+    <path d="M540 108C403 108 385 258 248 258M540 108C677 108 695 258 832 258"/>
+    <path d="M248 258Q540 335 832 258"/>
+  </g>
+  <g fill="#092c36" stroke="#74dec6" stroke-width="2.5">
+    <circle cx="394" cy="183" r="6"/><circle cx="686" cy="183" r="6"/><circle cx="540" cy="296.5" r="6"/>
+  </g>
+  <use href="#fold" x="540" y="108"/><use href="#fold" x="248" y="258"/><use href="#fold" x="832" y="258"/>
+  <g text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-weight="600" font-size="29" fill="#f1fbfa">
+    <text x="540" y="45">产品规格</text><text x="138" y="253">技术架构</text><text x="942" y="253">实际实现</text>
+    <text x="540" y="214" font-size="31" fill="#86efd3">一致性审查</text>
+    <g font-weight="400" font-size="22" fill="#b3d9e3">
+      <text x="540" y="77">期望如何表现</text><text x="138" y="290">如何设计</text><text x="942" y="290">实际表现如何</text>
+    </g>
+  </g>
+</svg>

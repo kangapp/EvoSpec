@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="300" viewBox="0 0 1080 300" role="img" aria-labelledby="title desc">
+  <title id="title">规格持续演化</title>
+  <desc id="desc">从真实场景到规格草稿，确认目标和验收标准后实施，验收交付后才更新长期规格。后续迭代沿用有效约定。</desc>
+  <defs>
+    <linearGradient id="sea" x2="1" y2=".4">
+      <stop stop-color="#061a29"/><stop offset="1" stop-color="#0b3541"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".9" y2=".8">
+      <stop stop-color="#e3fff6"/><stop offset="1" stop-color="#47d9b3"/>
+    </linearGradient>
+    <g id="page">
+      <path d="M-42 0 -8-19Q0-23 8-19L42 0Q45 2 41 5L6 23Q0 26-6 23L-41 5Q-45 2-42 0" fill="url(#paper)"/>
+      <path d="M-8-19Q0-23 8-19L21-12 6-8Z" fill="#fcfff8"/>
+    </g>
+    <path id="arrow" d="m-8-6 8 6-8 6" fill="none" stroke="#89ddcd" stroke-width="2.5" stroke-linejoin="round"/>
+  </defs>
+  <rect width="1080" height="300" rx="20" fill="url(#sea)"/>
+  <g fill="none" stroke="#6edaca" stroke-width="2">
+    <path d="M58 55C96 55 90 95 136 95M58 135C96 135 90 95 136 95M58 95H295M418 95H630M758 95H932"/>
+    <path d="M972 186V220Q972 246 946 246H650M430 246H379Q350 246 350 217V189" stroke-dasharray="5 6"/>
+  </g>
+  <use href="#arrow" x="295" y="95"/><use href="#arrow" x="630" y="95"/><use href="#arrow" x="932" y="95"/>
+  <use href="#arrow" transform="translate(350 189) rotate(-90)"/>
+  <g fill="#082631" stroke="#80e0ca" stroke-width="3">
+    <circle cx="136" cy="95" r="7"/>
+  </g>
+  <circle cx="523" cy="95" r="6" fill="#ffcb75"/><circle cx="845" cy="95" r="6" fill="#ffcb75"/>
+  <use href="#page" x="350" y="92"/>
+  <use href="#page" x="695" y="102" opacity=".5"/><use href="#page" x="695" y="87"/>
+  <use href="#page" x="982" y="108" opacity=".3"/><use href="#page" x="982" y="92" opacity=".65"/><use href="#page" x="982" y="76"/>
+  <g text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="26" font-weight="600" fill="#f1fbfa">
+    <text x="111" y="168">真实场景</text><text x="350" y="168">规格草稿</text>
+    <text x="695" y="168">目标规格与验收标准</text><text x="982" y="168">长期规格</text>
+    <g fill="#ffcd83" font-size="23" font-weight="500">
+      <text x="523" y="72">共同确认</text><text x="845" y="72">验收与交付</text>
+    </g>
+    <text x="540" y="254" font-size="23" font-weight="400" fill="#97e7d6">下一次迭代</text>
+  </g>
+</svg>

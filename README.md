@@ -1,198 +1,284 @@
 <p align="center">
-  <img src="docs/assets/evospec.svg" width="100%" alt="EvoSpec · Agent Skills for Spec-Driven Development">
+  <img src="docs/assets/banner.png" width="100%" alt="EvoSpec · Agent Skills for Spec-Driven Development">
 </p>
 
 <h1 align="center">让 AI 自主探索，让人决定关键取舍</h1>
 
 <p align="center">
-  EvoSpec 是一套用于规格驱动开发（SDD）的 Agent Skills。<br>
-  和 AI 一起把想法变成可体验的产品，把重要决定留在项目里，让下一次迭代接得上。
+  EvoSpec 是一套面向 AI Agent 的规格驱动开发（SDD）体系，让 AI 成为你的产品共创伙伴。<br>
+  从一个尚未成形的想法开始，一起探索真正值得解决的问题，将共识转化为可以体验的产品，<br>
+  让每一次迭代都建立在已有成果之上。
 </p>
+
+<p align="center"><strong>充分探索　·　渐进共创　·　自主执行　·　持续演化</strong></p>
 
 <p align="center">
-  <a href="#设计哲学">设计哲学</a>　·　<a href="#五个-skill-如何协作">五个 Skill</a>　·　<a href="#快速开始">快速开始</a>　·　<a href="#用到自己的项目">安装与接入</a>　·　<a href="docs/management.md">管理指南</a>　·　<a href="#开源与品牌">开源与品牌</a>
+  <a href="#快速开始">快速开始</a>　·　<a href="#设计哲学">设计哲学</a>　·　<a href="#五个核心-skill">核心能力</a>　·　<a href="#skill-如何协作">协作机制</a>　·　<a href="#让项目拥有持续演化的记忆">项目知识</a>
 </p>
-
-> **0.1.0 · 源码预览**　首版核心设计已冻结。当前可从源码构建，尚未发布正式安装包。目标宿主为 Codex 桌面与 CLI、Claude Code CLI 和 Cursor 编辑器内的 Agent。查看[各平台验证进展](docs/management.md#获取和核对)。
-
-## 从一句「别让人重复报名」开始
-
-你正在给图书馆做一个读书会报名工具。
-
-> **你**　总有人重复报名。要不一张卡只能报一次？先聊聊，别改文件。
->
-> **AI**　我看了样例，林青和林雨共用家庭卡 032。按卡限制，林青报完，林雨就不能参加了。你们想限制每个家庭的名额，还是担心同一个人重复占座？
->
-> **你**　两个人都能来。别让林青重复占座就好，提示也别让人以为原来的报名被取消了。
-
-这段示例对话里，一个反例改变了产品规则。等你决定推进，AI 就能把这份共识整理成开发和验收都看得懂的依据。
-
-| 你想试的事 | 这次应该看到什么 |
-| --- | --- |
-| 先给林青报名，再给林雨报名 | 两人共用一张卡，各占一个座位 |
-| 再给林青报一次 | 仍是两个座位。提示说清林青已报名，原记录保留 |
-
-下一次加候补功能时，AI 可以从项目里的规格和决定接着做。你们只需要讨论新问题，比如满员后，同一个人能否同时出现在正式名单和候补队列。
-
-**[亲手试试这个例子 ↓](#快速开始)**
-
-## 设计哲学
-
-**充分探索，渐进共创。** AI 可以查资料、读代码、推演完整方案，也可以挑战原先的设想。对话聚焦眼下最值得一起弄清的问题。能用一条真实记录讲清的，就从那条记录讲起。复杂交互可以先试原型。
-
-**给 AI 执行空间，把重要决定留给人。** 目标明确后，AI 自主安排开发、测试、自检和修复。遇到影响产品范围、核心体验、隐私或成本的取舍，先让你看清后果。你可以提前试用、改变想法，也可以让 AI 继续推进不受影响的工作。
-
-**让规格跟着产品走。** 共创时逐步形成草稿，确认后成为本次目标。交付后只把已验证、已认可的变化合入长期规格。换一个会话，依然能找回依据、限制和未解决的问题。
-
-## 五个 Skill 如何协作
-
-日常直接说你想做什么。需要时也可以说「用 EvoSpec 帮我……」，或点名其中一个 Skill。
-
-| 能力 | 可以这样开始 | AI 负责什么 |
-| --- | --- | --- |
-| [探索共创](resources/skills/evospec-explore/SKILL.md) · `evospec-explore` | “我还没想好，先看看大家为什么重复报名。” | 探索真实场景，用反例或原型澄清重要假设 |
-| [规格演化](resources/skills/evospec-evolve/SKILL.md) · `evospec-evolve` | “把刚才确认的规则和例外整理下来。” | 维护完整目标、变更差异和可验证的验收标准 |
-| [变更管理](resources/skills/evospec-change/SKILL.md) · `evospec-change` | “接着上次的候补需求，先说说还差什么。” | 恢复进展与授权，协调依赖、并行变化和归档 |
-| [成果验收](resources/skills/evospec-acceptance/SKILL.md) · `evospec-acceptance` | “陪我试一下，看看家长能不能读懂提示。” | 围绕任务组织体验，跟踪反馈、验证与复验 |
-| [一致性审查](resources/skills/evospec-audit/SKILL.md) · `evospec-audit` | “查一下实际行为和约定哪里不同，先别改。” | 核对规格、架构与代码，先报告，获准再修正 |
-
-### 一次正式需求怎样推进
-
-**探索共创 → 技术方案设计（按需） → 开发实施 → 成果验收**
-
-阶段决定当前要达成什么，Skill 可以独立使用，也可以按需组合。比如验收时发现家长看不懂提示，AI 可以就地澄清、更新预期、修复并复验。只改一个错别字，直接修正、验证并简记即可。
-
-阶段内由 AI 自主推进，跨阶段默认先说明计划和原因，等你确认。也可以提前说清授权终点。
-
-> 按确认的规则实现并自测，完成后给我体验入口。遇到需要额外收集个人信息的设计，先和我讨论。
-
-收到体验入口后，你可以自由试用，或请 AI 带你走一遍。是否接受最终交付，由你决定。
 
 ## 快速开始
 
-用仓库里的[读书会样例](examples/reading-club/index.html)体验一次。样例故意保留了重复占座的问题，数据均为虚构，刷新页面即可重来。
+**Codex 桌面应用与 CLI　·　Claude Code CLI　·　Cursor 编辑器内的 Agent**
 
-### 1. 构建本地程序
+> **0.1.0 · 源码预览**　尚未发布正式安装包。当前安装需要 Git 和 Go 1.26 或更新的兼容版本，首次构建需要下载依赖。[查看各平台验证进展](docs/management.md#获取和核对)
 
-准备 Git 和 Go 1.26 或更新的兼容版本。首次构建需要下载依赖。以下命令适用于 macOS 和 Linux。
+### 一句话安装
+
+在 AI 编程工具中打开希望使用 EvoSpec 的项目，将下面这句话发送给 AI。
+
+```text
+请按以下指南从官方源码安装 EvoSpec，启用当前项目，允许按需配置用户级 PATH。
+https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md
+```
+
+AI 会检查环境、构建安装程序并验证项目接入。默认安装到个人环境，可在多个项目中复用。仅在指定项目中启用，保留已有配置。
+
+### 开始共创
+
+安装完成后，在当前项目中新建会话，直接说出你的想法。
+
+> 我有一个产品设想，还没有完全想清楚。我们一起探索一下。
+
+无需记忆特定命令，也无需提前准备完整的需求文档。
+
+<details>
+<summary><strong>其他安装方式</strong> · 项目级部署、多宿主与手动安装</summary>
+
+#### 仅在当前项目中安装
+
+适合独立部署或团队共享。
+
+```text
+请按以下指南从官方源码构建 EvoSpec，仅在当前项目中安装并启用，不修改个人配置。
+https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md
+```
+
+#### 同时使用多个 AI 编程工具
+
+```text
+请按以下指南从官方源码为 Codex、Claude Code 和 Cursor 安装 EvoSpec，
+在当前项目中启用，允许按需配置用户级 PATH。
+https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md
+```
+
+#### 手动安装
+
+在独立目录构建 CLI。以下示例适用于 macOS 和 Linux。
 
 ```sh
 git clone https://github.com/kangapp/EvoSpec.git
 cd EvoSpec
-go build -trimpath -o ./dist/evospec ./cmd/evospec
+go build -mod=readonly -trimpath -buildvcs=false -o ./dist/evospec ./cmd/evospec
 ./dist/evospec --version
 ```
 
-CLI 内嵌五个 Skill、项目引导和共享资料。构建后可以离线管理，无需把 Go 安装到每个使用项目的环境里。请使用 CLI 组装资源，单独复制源码中的 Skill 目录会缺少共享资料。
+用构建出的程序完整路径在目标项目中运行，按交互菜单选择操作。Windows 可将输出文件改为 `./dist/evospec.exe`。CLI 已内嵌五个 Skill、共享规范和项目引导。
 
-### 2. 用独立目录试用
-
-在仓库根目录执行。以下示例选用 Codex，所有接入文件都放在临时样例目录里。
-
-```sh
-demo=$(mktemp -d)
-cp examples/reading-club/index.html "$demo/"
-./dist/evospec enable --project "$demo" --scope project --host codex
-./dist/evospec check --project "$demo" --host codex
-printf '%s\n' "$demo"
-```
-
-<details>
-<summary><strong>Windows PowerShell 构建与试用</strong> · 尚待 Windows 真机验证</summary>
-
-同样需要 Git 和 Go 1.26 或更新的兼容版本。
-
-```powershell
-git clone https://github.com/kangapp/EvoSpec.git
-Set-Location EvoSpec
-go build -trimpath -o .\dist\evospec.exe .\cmd\evospec
-.\dist\evospec.exe --version
-$demo = Join-Path ([System.IO.Path]::GetTempPath()) ([guid]::NewGuid().ToString())
-New-Item -ItemType Directory -Path $demo | Out-Null
-Copy-Item .\examples\reading-club\index.html $demo
-.\dist\evospec.exe enable --project $demo --scope project --host codex
-.\dist\evospec.exe check --project $demo --host codex
-Write-Output $demo
-```
+[AI 安装指南](INSTALL.md) · [手动接入、检查、更新与卸载](docs/management.md)
 
 </details>
 
-| 你使用的宿主 | 替换示例中的宿主参数 |
+## 设计哲学
+
+当 AI 能够独立完成越来越多的工作，人应该如何参与产品的创造？
+
+### 充分信任 AI 的能力
+
+尊重不同 AI 的独立判断、专业能力和表达风格。AI 可以自主探索、查证、质疑和创新。目标与授权明确后，给它充分的空间选择实现方式，完成工作。
+
+### 让共创成为一种自然的交流
+
+AI 可以广泛探索、深入思考，每次交流聚焦当下值得共同思考的问题。需要灵感时，AI 主动提出新的可能。你有自己的思路时，AI 为你留下充分的表达空间。看清全貌更有帮助时，再一起回顾整体设计。
+
+### 让人始终参与重要的决定
+
+你可以深入参与每一个设计，也可以授权 AI 持续推进。当产品方向、核心体验、重大技术选择或重要风险需要权衡时，AI 会主动说明影响，邀请你参与。最终交付始终由你决定。
+
+### 让共识与产品一起演化
+
+今天的决定会影响明天的设计。EvoSpec 将值得保留的目标、约束、决策和验收依据沉淀为持续演化的项目知识，让它们跨越会话、工具和团队成员，继续发挥价值。
+
+> **AI 可以充分思考，人可以从容参与。**
+
+## 五个核心 Skill
+
+五种专业能力可以独立使用，也可以按需组合。
+
+| Skill | 关注的核心问题 |
 | --- | --- |
-| Codex 桌面应用或 CLI | `--host codex` |
-| Claude Code CLI | `--host claude-code` |
-| Cursor 编辑器内的 Agent | `--host cursor` |
+| [探索共创](#探索共创) · `evospec-explore` | 我们真正想要实现什么？ |
+| [规格演化](#规格演化) · `evospec-evolve` | 如何让共识准确地延续？ |
+| [变更管理](#变更管理) · `evospec-change` | 如何让工作持续推进？ |
+| [成果验收](#成果验收) · `evospec-acceptance` | 产品是否真正实现了我们的期待？ |
+| [一致性审查](#一致性审查) · `evospec-audit` | 产品预期与实际实现是否依然一致？ |
 
-### 3. 开始共创
+### 探索共创
 
-用浏览器打开**输出目录里的 `index.html`**，连续给林青报名两次。再把这个目录作为独立项目在宿主中打开，新建会话，用下面这句话开始讨论。
+**好的设计，往往始于一个尚未想清楚的问题。**
 
-> 这个读书会总有人重复报名，我想改成一张卡只能报一次。结合项目里的例子陪我想想，先别改文件。
+你可以带着一个模糊的想法、一段实际经历，甚至一个尚未明确的愿望开始。AI 会结合真实场景理解你的目的，发现隐藏的限制，探索尚未被表达出来的可能性。
 
-看看 AI 是否发现共用家庭卡的情况，给你留出决定规则的空间。`check` 核对的是部署情况。实际加载还取决于宿主、项目权限和会话环境。
+- **从困难出发**，了解实际使用中发生了什么，寻找问题背后的原因。
+- **从愿景出发**，想象理想的产品体验，探索实现它的不同途径。
+- **从初步构想出发**，挑战已有假设，发现被忽略的机会和代价。
 
-## 用到自己的项目
+一段对话、一个反例、一张流程图，或是一个可以直接操作的交互原型，都能帮助你作出判断。
 
-在上面的源码目录运行，将路径换成**已有项目的根目录**。首行只预览影响，确认范围合适后再启用。
+随着共创深入，AI 会在后台持续完善设计，在合适的时候沿着真实用户旅程，与你一起回顾产品全貌。你可以改变最初的想法，也可以在探索之后决定暂时不做。
 
-```sh
-project="/path/to/your-project"
-./dist/evospec enable --project "$project" --host codex --dry-run
-./dist/evospec enable --project "$project" --host codex
-./dist/evospec check --project "$project" --host codex
+[查看 evospec-explore 的设计 →](resources/skills/evospec-explore/SKILL.md)
+
+---
+
+### 规格演化
+
+**让每一次有价值的共识，都能成为下一次创造的起点。**
+
+一份好的规格，应该让没有参加过讨论的人，也能理解产品为什么这样设计、应该如何表现，以及怎样判断结果符合预期。
+
+![从真实场景形成规格草稿，共同确认目标与验收标准，交付后更新长期规格，作为下一次迭代的基础](docs/assets/evolution.svg)
+
+**准确保留设计原意**　区分用户已经确认的决定、AI 提出的建议和尚待验证的假设，保留影响产品行为的重要条件和例外。
+
+**统一质量，自由表达**　根据产品特点组织规格。行为规则、用户旅程、状态变化和交互原型，都可以成为理解产品的方式。
+
+**完整规格与变更摘要并存**　每次迭代都能看清产品变化后的完整行为，也能快速了解这一次具体改变了什么。
+
+[查看 evospec-evolve 的设计 →](resources/skills/evospec-evolve/SKILL.md)
+
+---
+
+### 变更管理
+
+**让一项工作跨越会话、时间和参与者，依然能够自然接续。**
+
+> 继续上次的需求，看看目前进展到了哪里。
+
+一项需求可能经历多次讨论、暂停、调整和迭代。在这期间，其他需求也可能正在改变同一个产品。恢复工作时，AI 会重新核实项目现状。
+
+| 它关注什么 | 为什么重要 |
+| --- | --- |
+| 当前目标与范围 | 知道这次工作要达成什么 |
+| 已有共识与重大决定 | 避免重复讨论和偏离原意 |
+| 实际进展与已有成果 | 从已经完成的工作继续 |
+| 当前授权与待决事项 | 知道哪些可以自主推进 |
+| 相关依赖与并行变化 | 及时发现需要重新判断的地方 |
+
+AI 可以自主制定和调整执行计划。EvoSpec 只维护值得长期保留的状态与依据。
+
+需求可以暂时搁置、恢复、回退或终止，也可以与其他需求并行推进。一次会话的结束，不意味着一项工作的结束。
+
+[查看 evospec-change 的设计 →](resources/skills/evospec-change/SKILL.md)
+
+---
+
+### 成果验收
+
+**产品完成之后，回到最初想要解决的问题。**
+
+功能已经实现，测试也已经通过。但用户真的能够顺利完成自己的任务吗？原来的困难是否已经解决？期待中的体验是否真正出现了？
+
+**你专注于体验产品。** 你可以按照自己的习惯自由探索，也可以让 AI 带你走过核心使用场景。遇到困难时，AI 提供必要的帮助，并结合你的反馈理解实际感受。
+
+**AI 负责维护验收依据。** AI 在后台将实际体验与最初的目标、验收标准和验证结果关联起来，主动发现遗漏，处理问题，并根据影响安排复验。
+
+**共同判断是否值得交付。** AI 会帮助你回顾已经实现的价值、仍然存在的限制和未验证项。你可以接受交付、继续调整，也可以在体验中发现下一次迭代的方向。
+
+[查看 evospec-acceptance 的设计 →](resources/skills/evospec-acceptance/SKILL.md)
+
+---
+
+### 一致性审查
+
+**当产品不断变化，我们如何知道它依然符合预期？**
+
+![交叉核对产品规格、技术架构和实际实现，判断差异的来源与影响](docs/assets/audit.svg)
+
+一处差异可能意味着代码存在缺陷，也可能意味着产品设计已经发生变化，或者文档尚未跟上实际进展。AI 会结合历史决定、代码、测试和实际行为，判断差异的来源、影响及可信程度。
+
+- **日常开发中**，根据任务范围和风险主动核对相关内容。
+- **交付之前**，整体检查实现是否符合已确认的规格。
+- **独立审查时**，可以聚焦一个具体问题，也可以审视整个项目。
+
+独立审查默认只读。AI 先呈现发现、依据和修正建议，由你决定接下来如何处理。
+
+[查看 evospec-audit 的设计 →](resources/skills/evospec-audit/SKILL.md)
+
+## Skill 如何协作
+
+宿主 AI 根据当前目标、已有信息和实际需要，自主选择、组合和复用这些能力。
+
+<img src="docs/assets/skills.png" width="100%" alt="人与 AI 共创居于中心，探索共创、规格演化、变更管理、成果验收、一致性审查五个 Skill 平等连接，按需组合，没有固定调用顺序。">
+
+### 一次正式需求如何推进
+
+| 阶段 | 人与 AI 如何协作 |
+| --- | --- |
+| **共创** | 探索真实需求，共同形成产品设计、规格与验收依据 |
+| **技术方案设计** | 按需研究实现路径、验证关键假设，共同决定重大技术取舍 |
+| **开发实施** | AI 自主完成开发、测试、自检和修复，邀请你体验有价值的阶段成果 |
+| **成果验收** | 回到真实使用场景，处理反馈，共同判断是否交付 |
+
+**共创贯穿整个生命周期。** 验收时发现体验与预期存在差距，AI 可以就地澄清目标、调整规格，在授权内修复并复验。引入另一项能力时，沿用已有共识和成果，当前阶段与授权范围保持不变。
+
+### 你可以决定参与的深度
+
+默认情况下，AI 在当前阶段内自主推进。进入下一阶段之前，说明当前成果、下一步计划及原因，等待你的确认。
+
+你也可以提前授权 AI 持续工作。
+
+> 按照我们确认的方案自主完成开发、测试和修复，完成后邀请我体验。遇到需要我参与的重大决策时再和我讨论，其他工作继续推进。
+
+### 每一项工作都有适合自己的节奏
+
+| 当你需要 | EvoSpec 可以如何参与 |
+| --- | --- |
+| 讨论一个初步想法 | 自由探索，暂时不建立正式记录 |
+| 修复一个简单问题 | 直接实现、验证，保留必要的开发记录 |
+| 开发一项完整功能 | 按需组织共创、设计、开发与验收 |
+| 继续之前的需求 | 恢复已有上下文，核实变化后继续 |
+| 了解项目当前状况 | 独立审查相关规格、架构和实现 |
+
+日常使用时，直接表达你的目标即可。你也可以说「用 EvoSpec 帮我……」，或者明确指定需要的 Skill。
+
+## 让项目拥有持续演化的记忆
+
+AI 的会话会结束，产品的演化仍在继续。
+
+EvoSpec 将值得长期保留的知识组织在项目自己的 `evospec/` 目录中，使用可阅读、可编辑、可版本控制的 Markdown 文件维护。
+
+```text
+evospec/
+├── specs/             已交付的产品规格与验收标准
+├── architecture/      持续演化的技术架构
+├── changes/           正在推进或暂时搁置的变更
+├── archive/           已完成或终止的变更记录
+├── decision.md        重大决策与设计依据
+├── devlog.md          项目开发时间线
+└── backlog.md         后续想法与遗留事项
 ```
 
-| 你的用法 | 如何选择 |
-| --- | --- |
-| 个人在多个项目使用 | 默认复用适用的 Skill，缺少时补装到个人目录。分别启用想接入的项目 |
-| 团队希望克隆后就能使用 | 在 `enable` 后加 `--scope project`，检查并提交生成的项目引导和 Skill 目录 |
-| 同一个项目使用多种宿主 | 重复传入 `--host`，例如 `--host codex --host claude-code --host cursor`。可共用的入口会复用 |
-| 希望长期使用命令行 | 运行 `./dist/evospec install cli --path skip --dry-run` 预览安装位置。用 `./dist/evospec install cli` 安装，按提示选择是否配置 PATH |
+项目知识根据实际需要逐步产生。
 
-直接运行 `./dist/evospec` 可以打开交互菜单。日常共创不需要反复调用 CLI。未启用的项目默认沿用原工作方式，已安装且宿主能发现的 Skill 仍可显式使用。
+- **新项目**可以从第一次共创开始积累设计依据。
+- **已有项目**可以从正在解决的问题开始，逐步补充和完善规格。
+- **后续迭代**可以沿用已经确认的设计与决策，聚焦真正发生变化的部分。
 
-<details>
-<summary><strong>换会话后，从哪里接着做？</strong></summary>
-
-正式需求从 `evospec/changes/<编号>-<英文短名>/change.md` 接续。项目知识按需产生，无需提前建好目录。
-
-| 位置 | 保留的内容 |
-| --- | --- |
-| `evospec/specs/` | 已确认交付的产品行为和验收标准 |
-| `evospec/changes/` | 进行中或暂时搁置的需求、目标规格和验证结果 |
-| `evospec/architecture/` | 当前技术架构 |
-| `evospec/decision.md` | 值得长期追溯的重大决定与依据 |
-| `evospec/devlog.md` · `evospec/backlog.md` | 开发时间线与获准留存的后续想法 |
-| `evospec/archive/` | 已完成或终止的变更快照 |
-
-</details>
-
-<details>
-<summary><strong>如何更新、停用或卸载？</strong></summary>
-
-当前通过已核实的新版程序执行本地更新，不提供在线自更新。停用项目引导和移除 Skill 是两项独立操作，都保留项目知识。
-
-```sh
-./dist/evospec disable --project "$project" --dry-run
-./dist/evospec uninstall skills --scope project --project "$project" --dry-run
-```
-
-以上仅预览指定项目的影响。确认涉及的宿主和共享入口后，再选择需要的操作去掉 `--dry-run`。个人资源、PATH 和冲突处理见[安装与管理指南](docs/management.md)。
-
-</details>
+这些知识属于你的项目，可以随代码一起管理，也可以被不同的 AI 和团队成员理解与接续。
 
 ## 开源与品牌
 
-EvoSpec 采用 [Apache License 2.0](LICENSE)。除另有说明外，许可覆盖本项目的 CLI 源码、五个 Skill、轻量引导、共享规范、文档、模板和示例。欢迎个人与组织自由使用、修改、分发并集成到商业或闭源产品中。无需公开自己的源码。再分发时请随附许可证，在修改过的文件中显著标明修改，并保留适用的声明。第三方组件沿用各自的许可证。
+EvoSpec 采用 [Apache License 2.0](LICENSE)。欢迎个人与组织使用、修改、分发并集成到商业或闭源产品中。再分发时请随附许可证，在修改过的文件中显著标明修改，并保留适用的声明。第三方组件沿用各自的许可证。
 
-**技术名称可以沿用，产品来源要清楚。** 第三方修改版可保留 `evospec-*` 和 `evospec/` 等兼容性标识，请说明来源、维护者及主要改动。可如实标注「基于 EvoSpec」或「兼容 EvoSpec」。将 EvoSpec 用作产品主品牌、用 Logo 作为应用图标或宣称官方认证，须先获得授权。详见[品牌使用规范](TRADEMARKS.md)。
+第三方修改版可沿用 `evospec-*` 和 `evospec/` 等兼容性标识，请说明来源、维护者和主要改动。品牌名称、Logo 与官方身份的使用请参阅[品牌使用规范](TRADEMARKS.md)。
 
-## 深入了解
-
-- **看一次真实的开发过程**　[三组 AI 代演记录与实测画面](evospec/changes/v0.1/verification/three-journeys.md) · [最新验证与限制](evospec/changes/v0.1/verification/report.md)
-- **了解 EvoSpec 自己如何使用规格**　[产品总览](evospec/changes/v0.1/specs/product.md) · [实际架构](evospec/architecture/overview.md) · [重大决定](evospec/decision.md)
-- **参与开发**　在仓库根运行 `go test ./...`。macOS 或 Linux 可在干净工作副本运行 [`./scripts/build.sh`](scripts/build.sh)，生成五个目标程序与 `dist/SHA256SUMS`。
+---
 
 <p align="center">
-  <a href="#快速开始">试用 EvoSpec</a>　·　<a href="docs/management.md">管理指南</a>　·　<a href="https://github.com/kangapp/EvoSpec/issues">反馈使用体验</a>
+  <img src="docs/assets/logo.png" width="64" alt="EvoSpec 折纸 E"><br>
+  <strong>让 AI 充分发挥创造力，让人始终参与创造。</strong>
+</p>
+
+<p align="center">
+  <a href="#快速开始">开始使用 EvoSpec</a>　·　<a href="docs/management.md">安装管理</a>　·　<a href="https://github.com/kangapp/EvoSpec/issues">反馈与建议</a>
 </p>
