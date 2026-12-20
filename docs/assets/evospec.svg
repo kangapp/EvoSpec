@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="348" viewBox="0 0 1280 348" role="img" aria-labelledby="title desc">
+  <title id="title">EvoSpec · Agent Skills for Spec-Driven Development</title>
+  <desc id="desc">从几条不同的探索路径，到层层演化的产品规格。</desc>
+  <defs>
+    <linearGradient id="ink" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#0a1825"/><stop offset=".63" stop-color="#102c3c"/><stop offset="1" stop-color="#113d48"/>
+    </linearGradient>
+    <linearGradient id="paper" x1="0" y1="0" x2=".92" y2="1">
+      <stop stop-color="#fcfff7"/><stop offset="1" stop-color="#adf7dc"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#245661"/><stop offset=".52" stop-color="#2f827d"/><stop offset="1" stop-color="#204454"/>
+    </linearGradient>
+    <pattern id="grid" patternUnits="userSpaceOnUse" width="32" height="32">
+      <circle cx="2" cy="2" r="1.3" fill="#8edcd2" opacity=".29"/>
+    </pattern>
+    <path id="page" d="M-134 -90 H88 L156 -22 V68 Q156 90 134 90 H-134 Q-156 90 -156 68 V-68 Q-156 -90 -134 -90Z"/>
+    <g id="spark" fill="#ffca76"><path d="M0 -15 Q1 -1 14 0 Q1 1 0 15 Q-1 1 -14 0 Q-1 -1 0 -15"/></g>
+  </defs>
+  <rect width="1280" height="348" rx="24" fill="url(#ink)"/>
+  <path d="M550 0H1256Q1280 0 1280 24V324Q1280 348 1256 348H550Z" fill="url(#grid)"/>
+  <g fill="none" stroke-width="2.5">
+    <path d="M592 192H666C748 192 732 71 814 71H901M1083 194C1196 194 1143 69 1252 69" stroke="#51c8b5"/>
+    <path d="M650 281H708C781 281 770 192 851 192H1086C1155 192 1151 275 1210 275H1260" stroke="#a9d9f4" stroke-opacity=".7"/>
+    <path d="M666 192H1214" stroke="#ffca76" stroke-dasharray="5 8"/>
+  </g>
+  <g fill="#102c3c" stroke-width="3.5">
+    <circle cx="666" cy="192" r="7" stroke="#79e8cc"/><circle cx="814" cy="71" r="7" stroke="#79e8cc"/>
+    <circle cx="708" cy="281" r="7" stroke="#a9d9f4"/><circle cx="1210" cy="275" r="7" stroke="#a9d9f4"/>
+    <circle cx="1196" cy="93" r="6" stroke="#79e8cc"/>
+  </g>
+  <g transform="translate(965 125)">
+    <g transform="matrix(.84 .39 -.89 .43 0 100)">
+      <use href="#page" fill="#071824" stroke="#56b6b5" stroke-width="3"/>
+      <path d="M-130 62H126" stroke="#90cfc7" stroke-width="3" stroke-dasharray="10 7"/>
+    </g>
+    <use href="#page" transform="matrix(.84 .39 -.89 .43 0 56)" fill="url(#edge)" stroke="#66e1c9" stroke-width="3"/>
+    <use href="#page" transform="matrix(.84 .39 -.89 .43 0 10)" fill="#409f97"/>
+    <g transform="matrix(.84 .39 -.89 .43 0 0)">
+      <use href="#page" fill="url(#paper)"/>
+      <path d="M88 -90V-38Q88 -22 104 -22H156Z" fill="#72d7bc"/>
+      <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M-112 -49H-8" stroke="#164652" stroke-width="15"/>
+        <path d="M-112 -9H35M-112 21H5M-112 51H60" stroke="#64afa3" stroke-width="8"/>
+      </g>
+    </g>
+    <circle cx="114" cy="38" r="34" fill="#102b3a" stroke="#ffcb75" stroke-width="4"/>
+    <path d="M99 38L110 49L130 27" fill="none" stroke="#ffcb75" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <use href="#spark" x="1122" y="53"/><use href="#spark" x="807" y="271"/>
+  <g font-family="Arial, Helvetica, sans-serif">
+    <g fill="#89e8cf" font-size="17" font-weight="bold" letter-spacing="3.8">
+      <path d="M78 78L97 68L116 78L97 88ZM78 87L97 97L116 87" fill="none" stroke="#89e8cf" stroke-width="3" stroke-linejoin="round"/>
+      <text x="137" y="89">AGENT SKILLS</text>
+    </g>
+    <text x="70" y="214" font-size="116" letter-spacing="-6" font-weight="bold" fill="#f5fbfa">Evo<tspan fill="#7ee7c9">Spec</tspan></text>
+    <text x="79" y="280" fill="#c4dce4" font-size="29" letter-spacing=".5">Spec-Driven Development</text>
+  </g>
+</svg>

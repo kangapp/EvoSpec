@@ -1,0 +1,94 @@
+package manage
+
+import (
+	"bytes"
+	"encoding/json"
+	"os"
+	"path/filepath"
+	"testing"
+
+	"evospec/internal/hosts"
+	"evospec/resources"
+)
+
+// Simulate a different release with identical rules, not an arbitrary
+// user-edited manifest. No historical binary is required to run this test.
+func seedRelease(t *testing.T, base, version string) {
+	t.Helper()
+	kit, err := resources.Build()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for name, files := range kit {
+		m, err := resources.Inspect(name, files)
+		if err != nil {
+			t.Fatal(err)
+		}
+		m.Version = version
+		body := bytes.Replace(resources.LF(files["SKILL.md"]), []byte("EvoSpec "+resources.Version+"\n"), []byte("EvoSpec "+version+"\n"), 1)
+		files["SKILL.md"] = body
+		m.Files["SKILL.md"] = resources.Hash(body)
+		raw, err := json.MarshalIndent(m, "", "  ")
+		if err != nil {
+			t.Fatal(err)
+		}
+		files[resources.ManifestFile] = append(raw, '\n')
+		for rel, data := range files {
+			save(t, filepath.Join(base, ".agents", "skills", name, filepath.FromSlash(rel)), data)
+		}
+	}
+}
+
+func TestIndependentUpdates(t *testing.T) {
+	home, root := fixture(t)
+	const old = "0.0.9"
+	seedRelease(t, home, old)
+	seedRelease(t, root, old)
+	ag := filepath.Join(root, "AGENTS.md")
+	body := bytes.Replace(resources.Guide, []byte("EvoSpec "+resources.Version+"\n"), []byte("EvoSpec "+old+"\n"), 1)
+	original := block{origin: "created", nl: "\n"}.render(old, body)
+	save(t, ag, original)
+	o := codex("update", root)
+	r := expect(t, Prepare(o).Execute(), "success", true)
+	if len(r.Warnings) < 2 || !bytes.Equal(read(t, ag), original) {
+		t.Fatal("not an independent upgrade", r)
+	}
+	check := expect(t, Prepare(codex("check", root)).Execute(), "success", false)
+	if check.Results[0].Version != resources.Version || check.Results[1].Version != old {
+		t.Fatal(check)
+	}
+	other := Options{Operation: "enable", Object: "guidance", Hosts: []string{hosts.Claude}, Project: root}
+	expect(t, Prepare(other).Execute(), "success", true)
+	rule := filepath.Join(root, ".claude", "rules", "evospec.md")
+	if !bytes.Equal(read(t, rule), original) {
+		t.Fatal("adding host upgraded guide")
+	}
+	o.Hosts = nil
+	o.Scopes = []string{hosts.Project}
+	expect(t, Prepare(o).Execute(), "success", true)
+	expect(t, Prepare(o).Execute(), "success", false)
+	for _, p := range []string{ag, rule} {
+		if !bytes.Contains(resources.LF(read(t, p)), resources.Guide) {
+			t.Fatal("outdated", p)
+		}
+	}
+}
+
+func TestBlockedProjectAndNewerRelease(t *testing.T) {
+	home, root := fixture(t)
+	seedRelease(t, home, "0.0.9")
+	o := codex("update", filepath.Join(root, "missing"))
+	o.Scopes = []string{hosts.User, hosts.Project}
+	expect(t, Prepare(o).Execute(), "partial", true, "TARGET_REQUIRED")
+	if entries, err := os.ReadDir(root); err != nil || len(entries) != 0 {
+		t.Fatal(entries, err)
+	}
+	seedRelease(t, root, "99.0.0")
+	o.Project = root
+	o.Scopes = []string{hosts.Project}
+	expect(t, Prepare(o).Execute(), "action_required", false, "VERSION_NEWER")
+	manifest := filepath.Join(root, ".agents", "skills", resources.Names[0], resources.ManifestFile)
+	save(t, manifest, bytes.Replace(read(t, manifest), []byte(`"format": 1`), []byte(`"format": 2`), 1))
+	o.Operation = "uninstall"
+	expect(t, Prepare(o).Execute(), "action_required", false, "FORMAT_UNSUPPORTED")
+}

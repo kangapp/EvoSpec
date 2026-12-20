@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>周末读书会 · 馆员登记</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --paper: #f7f5ed; --ink: #192e26; --muted: #53635a; --line: #b6bdb1;
+    --green: #174d3c; --copy: #fffdf4; --tint: #e3ecdf; --seal: #a2391c;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #16231e; --ink: #f9f4e8; --muted: #c0ccbc; --line: #54695e;
+      --green: #addcc0; --copy: #122b20; --tint: #284237; --seal: #ffa57e;
+    }
+  }
+  * {box-sizing: border-box}
+  body {margin: auto; padding: 0 6vw; max-width: 1180px; background: var(--paper);
+        color: var(--ink); font: 16px/1.6 system-ui, sans-serif}
+  header, footer, .ledger {display: flex; align-items: baseline; justify-content: space-between; gap: 12px}
+  header {padding: 26px 0 18px; border-bottom: 1px solid var(--ink)}
+  small, footer, .detail {color: var(--muted); font-size: 14px}
+  main {margin: clamp(36px,8vh,96px) 0; display: grid; gap: 9%; grid-template-columns: 40% 1fr}
+  h1, h2, header b {font-family: "Songti SC","Noto Serif CJK SC",serif; line-height: 1.18}
+  header b {font-size: 20px; letter-spacing: .13em}
+  h1 {font-size: clamp(40px,5.1vw,68px); margin: .26em 0 .32em; letter-spacing: -.04em}
+  h2 {font-size: 26px; margin: 0}
+  p {margin: 0}
+  .label {color: var(--seal); font-weight: 650; font-size: 14px; letter-spacing: .16em}
+  fieldset {margin: 32px 0 20px; padding: 0; border: 0}
+  legend {font-weight: 600; margin-bottom: 8px; padding: 0}
+  label {display: flex; gap: 12px; align-items: center; padding: 10px 12px; min-height: 48px;
+         cursor: pointer; border-radius: 5px}
+  label small {margin-left: auto}
+  input {accent-color: var(--green); width: 18px; height: 18px; margin: 0}
+  label:has(:checked) {background: var(--tint)}
+  button {background: transparent; border: 0; padding: 10px 0; font: inherit; color: var(--green);
+          text-decoration: underline; text-underline-offset: 4px; cursor: pointer}
+  button:focus-visible, label:has(:focus-visible) {outline: 3px solid var(--seal); outline-offset: 3px}
+  button[type=submit] {background: var(--green); color: var(--copy); width: 100%; min-height: 52px;
+                       text-decoration: none; border-radius: 5px; font-weight: 600}
+  button:enabled:hover {opacity: .85}
+  button:disabled {opacity: .6; cursor: auto}
+  .ledger {align-items: center; padding-bottom: 18px}
+  #count {font: 26px Georgia,serif; font-variant-numeric: tabular-nums}
+  ol {display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; counter-reset: seat;
+      list-style: none; padding: 0; margin: 0 0 18px}
+  li {counter-increment: seat; display: grid; place-items: center; align-content: center;
+      border: 1px solid var(--line); border-radius: 5px; min-height: clamp(70px,10vh,98px); color: var(--muted)}
+  li::before {content: counter(seat,decimal-leading-zero); font: 15px Georgia,serif}
+  li:empty::after {content: "空位"; font-size: 14px}
+  li:not(:empty) {background: var(--green); color: var(--copy); border-color: var(--green)}
+  output {display: block; color: var(--green); min-height: 2em}
+  footer {border-top: 1px solid var(--line); padding: 12px 0 24px; align-items: center}
+  @media (max-width: 760px) {
+    body {padding: 0 5vw}
+    header {padding: 18px 0 12px}
+    main {display: block; margin: 24px 0}
+    fieldset {margin: 20px 0 12px}
+    section {margin-top: 24px}
+    li {min-height: 58px}
+    ol {grid-template-columns: repeat(4,1fr); gap: 6px}
+    .ledger {padding-bottom: 12px}
+    header b {font-size: 17px}
+    footer {flex-wrap: wrap}
+  }
+</style>
+<header><b>南枝图书馆</b><small>馆员登记 · 离线样例</small></header>
+<main>
+  <form>
+    <p class="label">本周六 · 下午两点</p>
+    <h1>周末读书会</h1>
+    <p class="detail">二楼阅览室　共读《山居笔记》</p>
+    <fieldset>
+      <legend>这次为谁报名？</legend>
+      <label><input type="radio" name="member" value="M21" checked>林青<small>家庭卡 032</small></label>
+      <label><input type="radio" name="member" value="M22">林雨<small>家庭卡 032</small></label>
+      <label><input type="radio" name="member" value="M43">周玥<small>个人卡 117</small></label>
+    </fieldset>
+    <button type="submit">为林青报名</button>
+  </form>
+  <section aria-labelledby="seat-heading">
+    <div class="ledger"><h2 id="seat-heading">座位登记</h2><p><span id="count">0</span> / 12 席</p></div>
+    <ol aria-label="本场座位"></ol>
+    <output aria-live="polite">还没有人报名。</output>
+  </section>
+</main>
+<footer><span>仅使用虚构读者，刷新页面后清空。</span><button type="button">重置登记</button></footer>
+<script>
+  const form = document.querySelector("form");
+  const submit = form.querySelector("button");
+  const seats = document.querySelector("ol");
+  const statusLine = document.querySelector("output");
+  const readers = {M21: "林青", M22: "林雨", M43: "周玥"};
+  const entries = [];
+  const capacity = 12;
+
+  function render(message) {
+    const places = Array.from({length: capacity}, (_, i) => {
+      const item = document.createElement("li");
+      item.textContent = readers[entries[i]] || "";
+      item.setAttribute("aria-label", (i + 1) + " 号 " + (item.textContent || "空位"));
+      return item;
+    });
+    seats.replaceChildren(...places);
+    document.querySelector("#count").textContent = entries.length;
+    submit.disabled = entries.length >= capacity;
+    submit.textContent = submit.disabled ? "本场已满" : "为" + readers[form.elements.member.value] + "报名";
+    statusLine.textContent = message;
+  }
+  form.addEventListener("change", () => render(statusLine.textContent));
+  form.addEventListener("submit", event => {
+    event.preventDefault();
+    if (entries.length >= capacity) return;
+    const id = form.elements.member.value;
+    entries.push(id);
+    render(readers[id] + "报名成功，已登记第 " + entries.length + " 席。");
+  });
+  document.querySelector("footer button").addEventListener("click", () => {
+    entries.length = 0;
+    form.reset();
+    render("登记已重置。");
+  });
+  render("还没有人报名。");
+</script>
+</html>
