@@ -136,6 +136,8 @@ func (c *console) menu() int {
 			prompt := "资源范围  1 个人   2 项目"
 			if o.Operation == "enable" {
 				prompt += "   ↵ 自动复用   3 仅引导"
+			} else if o.Operation == "update" && o.Object == "" {
+				prompt += "   3 个人和项目   ↵ 默认个人"
 			} else {
 				prompt += "   ↵ 默认个人"
 			}
@@ -145,10 +147,13 @@ func (c *console) menu() int {
 			case "2":
 				o.Scopes = []string{hosts.Project}
 			case "3":
-				if o.Operation != "enable" {
+				if o.Operation == "update" && o.Object == "" {
+					o.Scopes = []string{hosts.User, hosts.Project}
+				} else if o.Operation == "enable" {
+					o.Object = "guidance"
+				} else {
 					continue
 				}
-				o.Object = "guidance"
 			case "":
 			case "q":
 				return c.cancel(o)
@@ -211,7 +216,8 @@ func (c *console) execute(o manage.Options, menu bool) int {
 							}
 						}
 					}
-					answer := c.ask("这会移除上面的人工改动。输入 yes 确认此项，或按回车保留，q 取消")
+					fmt.Fprintln(c.out, clean(issue.Path), clean(issue.Impact))
+					answer := c.ask("输入 yes 确认此项，或按回车保留，q 取消")
 					if answer == "q" {
 						return c.cancel(o)
 					}

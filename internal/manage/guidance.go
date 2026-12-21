@@ -24,7 +24,18 @@ type block struct {
 }
 
 func checksum(version, origin string, sep int, body []byte) string {
-	return resources.Hash(append([]byte(fmt.Sprintf("1|%s|%s|%d\n", version, origin, sep)), resources.LF(body)...))
+	return resources.BlockHash(version, origin, sep, body)
+}
+
+func (b block) expectedGuide() []byte {
+	return bytes.Replace(resources.Guide, []byte("EvoSpec "+resources.Version+"\n"), []byte("EvoSpec "+b.version+"\n"), 1)
+}
+
+func (b block) originalHash() string {
+	if prev := resources.Previous; prev != nil && b.version == prev.Version {
+		return prev.Blocks[fmt.Sprint(b.origin, b.sep)]
+	}
+	return checksum(b.version, b.origin, b.sep, b.expectedGuide())
 }
 
 func (b block) render(version string, body []byte) []byte {
@@ -167,7 +178,7 @@ func parseBlock(src []byte, exists bool) (block, string) {
 	if checksum(b.version, b.origin, b.sep, b.body) != m[4] {
 		// Explicit replacement is only offered if the original boundary
 		// fields can be recovered from our own known release.
-		if b.version != resources.Version || checksum(b.version, b.origin, b.sep, resources.Guide) != m[4] {
+		if b.originalHash() != m[4] {
 			return b, bad
 		}
 		b.edited = true
@@ -176,7 +187,7 @@ func parseBlock(src []byte, exists bool) (block, string) {
 			return b, bad
 		}
 		if b.version == resources.Version && !bytes.Equal(resources.LF(b.body), resources.Guide) {
-			return b, bad
+			return b, "VERSION_CONFLICT"
 		}
 	}
 	return b, ""

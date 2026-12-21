@@ -4,7 +4,7 @@
 
 EvoSpec 包含五个核心 Skill、共享规范、项目引导和用于安装管理的 CLI。你的目标是让用户在期望的项目中顺畅地使用 EvoSpec。根据用户意图和实际环境自主完成检查、获取、安装与验证，只在需要用户参与的地方停下来。
 
-> **0.1.0 · 源码预览**　目前尚未发布正式安装包。用户要求从源码安装时，请使用下方的[源码构建方式](#从官方源码构建)。已有可用程序时可直接复用。
+> **[EvoSpec 0.1.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.0)**　优先复用来源可信、版本兼容的程序。需要下载时按[使用正式发布程序](#使用正式发布程序)核验。首版未提供发布者签名，平台实测范围见[安装与管理](docs/management.md#获取和核对)。
 
 ## 理解安装需求
 
@@ -56,7 +56,7 @@ go build -mod=readonly -trimpath -buildvcs=false -o ./dist/evospec ./cmd/evospec
 
 ### 使用正式发布程序
 
-有正式安装包时，默认从 [kangapp/EvoSpec 的 GitHub Releases](https://github.com/kangapp/EvoSpec/releases) 选择最新稳定版，或遵循用户指定的版本。
+默认从 [kangapp/EvoSpec 的 GitHub Releases](https://github.com/kangapp/EvoSpec/releases) 选择最新稳定版，或遵循用户指定的版本。
 
 | 运行环境 | 文件名称 |
 | --- | --- |

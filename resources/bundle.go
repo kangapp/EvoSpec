@@ -102,6 +102,9 @@ func assemble(dir string, files map[string][]byte, dest string) error {
 
 // Build only copies bytes. References in source use their final installed paths.
 func Build() (map[string]map[string][]byte, error) {
+	if baselineError != nil {
+		return nil, baselineError
+	}
 	if !ValidVersion(Version) || !strings.HasPrefix(string(Guide), "## 本项目已启用 EvoSpec "+Version+"\n") {
 		return nil, fmt.Errorf("项目引导与程序版本不一致")
 	}

@@ -31,6 +31,15 @@ func (set *skillSet) state() string {
 		return "missing"
 	}
 }
+func (set *skillSet) missing() []string {
+	var names []string
+	for i, d := range set.dirs {
+		if !d.Exists() {
+			names = append(names, resources.Names[i])
+		}
+	}
+	return names
+}
 func (set *skillSet) describe() string {
 	if set.problem != "" {
 		return set.reason
@@ -39,14 +48,13 @@ func (set *skillSet) describe() string {
 		return "未安装 Skill"
 	}
 	if !set.ready() {
-		return fmt.Sprintf("已部署 %d/%d 个 Skill，请核实缺项", set.count, len(resources.Names))
+		return fmt.Sprintf("已部署 %d/%d 个 Skill，缺少 %s", set.count, len(resources.Names), strings.Join(set.missing(), "、"))
 	}
 	return "五个 Skill 及共享资料完整"
 }
 
-// The initial release has no predecessor catalogue. A readable older
-// manifest by itself does not establish ownership: only accept identical
-// payloads with a different release heading. Extend with verified releases.
+// After Inspect, the canonical manifest binds the exact set of files and
+// normalized content. A listed release must match its own baseline.
 func equivalent(version string, files, kit map[string][]byte) bool {
 	if len(files) != len(kit) {
 		return false
@@ -85,6 +93,9 @@ func (p *Plan) scanSkills(dir string) *skillSet {
 		set.count++
 		m, err := resources.Inspect(name, s.Files)
 		if err != nil {
+			if resources.ValidVersion(m.Version) {
+				set.version = m.Version
+			}
 			set.problem = "OWNERSHIP_UNKNOWN"
 			if m.Format != 0 && m.Format != 1 {
 				set.problem = "FORMAT_UNSUPPORTED"
@@ -92,9 +103,24 @@ func (p *Plan) scanSkills(dir string) *skillSet {
 			set.reason = err.Error()
 			return set
 		}
-		if !equivalent(m.Version, s.Files, p.kit[name]) {
+		known := equivalent(m.Version, s.Files, p.kit[name])
+		if prev := resources.Previous; prev != nil && prev.Version == m.Version {
+			known = resources.Hash(resources.LF(s.Files[resources.ManifestFile])) == prev.Skills[name]
+		}
+		if !known {
+			set.version = m.Version
+			if resources.Compare(m.Version, resources.Version) > 0 {
+				set.problem = "VERSION_NEWER"
+				set.reason = name + " 声明了较新版本 " + m.Version + "，请用对应程序核实"
+				return set
+			}
+			if m.Version == resources.Version {
+				set.problem = "VERSION_CONFLICT"
+				set.reason = name + " 与本程序同号但内容不同，请核实原候选或发行来源"
+				return set
+			}
 			set.problem = "CONTENT_UNKNOWN"
-			set.reason = name + " 内容与已知发行物不同，需用对应版本复核"
+			set.reason = name + " 的 " + m.Version + " 内容与已知发行物不同，请用已验证的原程序检查或取得支持此版本的程序"
 			return set
 		}
 		if set.version != "" && set.version != m.Version {
@@ -125,6 +151,7 @@ func (p *Plan) cursorFound(project, user bool) bool {
 func (p *Plan) skillStep(h, scope string, set *skillSet) *step {
 	s := p.add("skills", scope, h, set.path)
 	s.Version = set.version
+	s.installed = set.version
 	s.State = set.state()
 	s.Summary = set.describe()
 	if set.ready() && p.o.TargetVersion != "" && set.version != p.o.TargetVersion && p.o.Operation != "update" {
@@ -152,7 +179,7 @@ func (p *Plan) noteCandidates(h string) {
 			if first == "" {
 				first = version
 			} else if first != version {
-				p.warn(h + " 的 Skill 候选版本不同，已知内容相容，实际选择待宿主确认")
+				p.warn(h + " 的 Skill 候选版本不同，实际选择待宿主确认")
 			}
 		}
 	}
@@ -343,6 +370,25 @@ func (p *Plan) changeSkills(s *step, set *skillSet, op string) {
 		return
 	}
 	p.managed[set.path] = s
+	if op != "uninstall" && set.count > 0 && !set.ready() {
+		var payload []string
+		for i, name := range resources.Names {
+			payload = append(payload, resources.Hash(set.dirs[i].Files[resources.ManifestFile]), resources.Hash(p.kit[name][resources.ManifestFile]))
+		}
+		p.requireChoice(s, "restore-skills", "SKILLS_INCOMPLETE", set.describe()+"。补齐会恢复可能已主动移除的能力，并将整组统一到 "+resources.Version,
+			[]any{users, set.version, set.missing(), payload})
+		if s.issue != nil {
+			return
+		}
+		s.before = func() error {
+			for _, d := range set.dirs {
+				if err := d.Recheck(); err != nil {
+					return err
+				}
+			}
+			return nil
+		}
+	}
 	var names []string
 	for i, d := range set.dirs {
 		name := resources.Names[i]

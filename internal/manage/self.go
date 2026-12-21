@@ -298,6 +298,7 @@ func (p *Plan) self() {
 		}
 		s.Path = r.Target
 		s.Version = r.Version
+		s.installed = r.Version
 		s.State = "installed"
 		s.Summary += fmt.Sprintf("，自安装 %s %s", r.Version, r.Target)
 	} else if !install {
@@ -422,6 +423,12 @@ func (p *Plan) self() {
 		s.done = "created"
 		s.Summary = "安装个人程序并记录归属"
 	}
+	if o.Operation == "update" && r.Digest != digest {
+		p.guardCLI(s, r, digest)
+		if s.issue != nil {
+			return
+		}
+	}
 	r.Digest = digest
 	r.Version = resources.Version
 	s.Version = r.Version
@@ -460,6 +467,10 @@ func (p *Plan) self() {
 	s.verify = func() error {
 		if err := verifyStart(target, digest); err != nil {
 			return err
+		}
+		saved, err := platform.Capture(recordPath, false)
+		if err != nil || !bytes.Equal(saved.Bytes(), r.encode()) {
+			return platform.ErrChanged
 		}
 		if verifyPath != nil {
 			return verifyPath()

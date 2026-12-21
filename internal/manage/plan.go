@@ -149,8 +149,12 @@ func (o Options) Validate() error {
 	}
 	for _, a := range o.Approvals {
 		action, digest, ok := strings.Cut(a, "=")
+		guide := o.Object == "" || o.Object == "guidance"
+		valid := guide && (action == "replace-guidance" && o.Operation == "update" || action == "remove-guidance" && o.Operation == "disable") ||
+			action == "restore-skills" && (o.Object == "" || o.Object == "skills") && slices.Contains([]string{"install", "enable", "update"}, o.Operation) ||
+			action == "update-cli" && o.Operation == "update" && o.Object == "cli"
 		if !ok || len(digest) != 64 || strings.Trim(digest, "0123456789abcdef") != "" ||
-			!((action == "replace-guidance" && o.Operation == "update") || (action == "remove-guidance" && o.Operation == "disable")) || o.Object == "skills" || o.Object == "cli" {
+			!valid {
 			return fmt.Errorf("请只传入相同操作预览中给出的具体 --approve 值")
 		}
 	}
@@ -159,14 +163,16 @@ func (o Options) Validate() error {
 
 type step struct {
 	Result
-	issue    *Issue
-	writes   []platform.Change
-	done     string
-	verify   func() error
-	before   func() error
-	rollback func() error
-	after    func() []string
-	deps     []*step
+	issue     *Issue
+	writes    []platform.Change
+	done      string
+	verify    func() error
+	before    func() error
+	rollback  func() error
+	after     func() []string
+	deps      []*step
+	group     *updateGroup
+	installed string // Version observed before planning an update.
 	// A missing, out-of-scope candidate is not an independent success.
 	goal bool
 }
@@ -244,6 +250,9 @@ func Prepare(o Options) *Plan {
 				}
 			}
 		}
+	}
+	if slices.Contains([]string{"update", "check", "enable", "install"}, o.Operation) {
+		p.coordinateUpdates()
 	}
 	return p
 }
@@ -376,6 +385,11 @@ func (p *Plan) run(apply bool) Report {
 	}
 	complete, failed := false, false
 	blocked := map[*step]bool{}
+	type outcome struct {
+		changed bool
+		err     error
+	}
+	applied := map[*updateGroup]outcome{}
 	for _, s := range p.steps {
 		res := s.Result
 		issue := s.issue
@@ -396,11 +410,20 @@ func (p *Plan) run(apply bool) Report {
 			res.Outcome = "planned"
 		default:
 			var err error
-			if s.before != nil {
-				err = s.before()
-			}
-			if err == nil {
-				res.Changed, err = platform.Apply(s.writes, s.verify)
+			if s.group != nil {
+				result, ok := applied[s.group]
+				if !ok {
+					result.changed, result.err = s.group.apply()
+					applied[s.group] = result
+				}
+				res.Changed, err = result.changed, result.err
+			} else {
+				if s.before != nil {
+					err = s.before()
+				}
+				if err == nil {
+					res.Changed, err = platform.Apply(s.writes, s.verify)
+				}
 				if err != nil && s.rollback != nil {
 					if e := s.rollback(); e != nil {
 						res.Changed = true
@@ -424,6 +447,9 @@ func (p *Plan) run(apply bool) Report {
 					res.Outcome = "restored"
 				}
 				issue = &Issue{Code: code, Path: s.Path, Impact: err.Error(), Options: []string{"核实当前文件与可用入口，保留恢复材料后重试"}}
+				if s.Object == "cli" && p.o.Operation == "update" {
+					issue.Options = append(issue.Options, "已更新的资源可用本次核实的目标便携程序继续管理，先运行 check")
+				}
 			} else {
 				res.Outcome = s.done
 				if res.Outcome == "removed" {
@@ -439,6 +465,15 @@ func (p *Plan) run(apply bool) Report {
 			}
 		}
 		if issue != nil {
+			if p.o.Operation == "update" && s.installed != "" {
+				if res.Outcome == "unverified" {
+					res.Version = ""
+					res.Summary = "更新结果待核实，请先检查现场"
+				} else {
+					res.Version = s.installed
+					res.Summary = "未更新，保留原版本 " + s.installed
+				}
+			}
 			blocked[s] = true
 			r.Issues = append(r.Issues, *issue)
 		} else if s.goal && (apply || r.Mode == "check") {

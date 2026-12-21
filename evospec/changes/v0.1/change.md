@@ -1,10 +1,18 @@
 # EvoSpec 首个可用版本 · v0.1
 
-**开发阶段：成果验收　｜　执行状态：等待用户确认　｜　更新于 2026-12-20**
+**开发阶段：成果验收　｜　执行状态：等待用户确认　｜　更新于 2026-12-21**
 
 首版要让早期用户能独立接入，从一个想法走到确认交付，在同一项目继续第二次迭代，并能安全更新或退出。用户保留重大决定权，AI 在授权内自主推进，切换会话或宿主后仍能接续。
 
 ## 现在到哪里了
+
+**发布 0.1.0。** 用户已授权提交并在 [GitHub Releases](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.0) 发布本轮源码、五个平台的程序、校验清单和资源基线。分发范围与验证范围分别见[安装指南](../../../docs/management.md)和[升级复验](verification/upgrade.md)。保留尚未完成的实机、签名和宿主验证记录。
+
+**离线升级机制已按用户确认的三项选择实施。** [更新计划](../../../internal/manage/update.go)核实可信前序、保留管理入口、协调配套资源并按缺项取得补齐决定。已同步[安装规范](specs/installation/cli.md)、[验收标准](specs/installation/acceptance.md)、[跨模块旅程](specs/acceptance.md)、[设计](design/release.md)与[重大决策](../../decision.md)。[复验与审查](verification/upgrade.md)覆盖 17 组隔离场景和同组失败恢复。首发无正式前序，模拟发行依据仅用于验证。尚未替换个人环境、原候选或发布文件，首版仍待用户确认。
+
+**整体精修与审查后的四处调整已落地。** [探索共创](../../../resources/skills/evospec-explore/SKILL.md)、[规格演化](../../../resources/skills/evospec-evolve/SKILL.md)、[变更管理](../../../resources/skills/evospec-change/SKILL.md)、[成果验收](../../../resources/skills/evospec-acceptance/SKILL.md)、[一致性审查](../../../resources/skills/evospec-audit/SKILL.md)、[轻量共享引导](../../../resources/guidance/project.md)和[六份共享资料](../../../resources/references/)共十二份正文先按精修确认稿落地。随后按用户决定补足交付确认后受影响部分的复验与再确认、未建档时独立留稿、重大决定的替代关系与生效范围，澄清独立审查默认只读、留存报告与修正分别授权。同步了[验收](specs/acceptance/spec.md)、[共创](specs/collaboration/spec.md)及相关验收场景。补强交付缺证、记录授权、宿主诊断、技术取舍、收尾恢复与开发验证，收拢重复细则。macOS ARM64 通过 Go 全套测试与静态检查。隔离项目联合指定 Codex、Claude Code 和 Cursor，启用、检查、重复启用与退出后接续通过。两套五个 Skill 的格式、正文、随附资料及引用已核实。
+
+**升级机制调整前的复验。** 同为 `0.1.0` 的上一轮正文在本次构建中预览项目更新时被保留并要求核实来源。模拟旧版本时，仅版本号不同可更新，正文也不同时仍需核实。已在未人工修改的隔离样例中验证由原程序退出再用新程序接入，项目约定与知识保留。未替换个人安装或旧候选包，未验证三宿主实际对话。隔离个人环境还复现了 CLI 已替换、旧 Skill 仍保留且新程序无法直接管理的情形。该发现促成本次离线升级调整。
 
 **探索共创引导更新 · `5339ced0`。** [探索共创](../../../resources/skills/evospec-explore/SKILL.md)和[轻量引导](../../../resources/guidance/project.md)明确主动挖掘增量信息，按潜在价值与探索成本决定是否深入。已同步相关规格，并在[共创验收标准](specs/collaboration/acceptance.md)中补充下单确认的对照场景。Go 测试与静态检查通过。macOS ARM64 隔离项目中，五个 Skill 格式校验通过，项目引导、五份正文及随附资料与源码一致，重复启用无改动。尚未实测新增对照场景，旧候选包不含本次更新。
 

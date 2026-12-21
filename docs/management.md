@@ -4,17 +4,17 @@
 
 ## 获取和核对
 
-当前提供源码和本地候选。尚未发布官方安装包。维护者在仓库根运行 `./scripts/build.sh` 后可在 `dist/` 找到以下文件。选择与运行程序的系统和处理器相符的一份即可。它包含全部资源，取得后可离线操作。
+从 [EvoSpec 0.1.0 发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.0)取得对应平台的单文件程序和 `SHA256SUMS`，核实来源与摘要后可离线使用。程序包含全部资源。下表区分本次发布构建与早期候选的验证记录。
 
-| 本地候选文件 | 已取得的证据 | 仍需验证 |
+| 发布文件 | 已取得的证据 | 仍需验证 |
 | --- | --- | --- |
-| `evospec-0.1.0-darwin-arm64` | Apple 芯片 Mac 本地运行与自安装，只有临时签名，公证检查未通过 | 正式签名、公证、下载后首次启动 |
-| `evospec-0.1.0-darwin-amd64` | 在 Apple 芯片 Mac 经转译运行，文件未签名 | Intel Mac 真机、签名、公证与下载分发 |
-| `evospec-0.1.0-linux-amd64` | 隔离 Linux 容器、跨架构运行 | 原生 AMD64 发行版、实际 Shell 和宿主 |
-| `evospec-0.1.0-linux-arm64` | 隔离 Linux 容器运行 | 用户发行版和宿主 |
+| `evospec-0.1.0-darwin-arm64` | Apple 芯片 Mac 本地运行与自安装，只有临时签名 | 正式签名、公证、下载后首次启动 |
+| `evospec-0.1.0-darwin-amd64` | 交叉构建与静态检查，早期候选曾在 Apple 芯片 Mac 经转译运行 | Intel Mac 真机、签名、公证与下载分发 |
+| `evospec-0.1.0-linux-amd64` | 交叉构建与静态检查，早期候选曾在 Linux 容器跨架构运行 | 原生 AMD64 发行版、实际 Shell 和宿主 |
+| `evospec-0.1.0-linux-arm64` | 交叉构建与静态检查，早期候选曾在 Linux 容器运行 | 用户发行版和宿主 |
 | `evospec-0.1.0-windows-amd64.exe` | 编译与静态检查 | Windows 真机、下载信誉、Path、占用和退出 |
 
-从可信来源取得程序后，先比对该版本及平台的发布记录、签名情况和 SHA-256。命令示例在构建输出目录使用。
+从可信来源取得程序后，先比对该版本及平台的发布记录、签名情况和 SHA-256。在下载目录运行下面的命令，将结果与同一发布页的 `SHA256SUMS` 中对应文件逐字核对。
 
 ```sh
 # macOS
@@ -28,7 +28,7 @@ Get-FileHash .\evospec-0.1.0-windows-amd64.exe -Algorithm SHA256
 Get-AuthenticodeSignature .\evospec-0.1.0-windows-amd64.exe
 ```
 
-本地的 `SHA256SUMS` 便于检查构建后文件是否变化，不能单独证明发布者身份。当前构建没有正式发布者签名。macOS 本地运行与下载后首次启动应分开验证，见 [Apple 的测试说明](https://developer.apple.com/forums/thread/130560)。遇到系统阻止或无法核实来源时先停止，不关闭系统防护。来源及内容确认后，macOS 或 Linux 上缺执行权限时才对**选中的文件**使用 `chmod u+x`。
+`SHA256SUMS` 便于检查构建后文件是否变化，不能单独证明发布者身份。当前构建没有正式发布者签名。macOS 本地运行与下载后首次启动应分开验证，见 [Apple 的测试说明](https://developer.apple.com/forums/thread/130560)。遇到系统阻止或无法核实来源时先停止，不关闭系统防护。来源及内容确认后，macOS 或 Linux 上缺执行权限时才对**选中的文件**使用 `chmod u+x`。
 
 以下命令中，`evospec` 可替换为已核实的文件完整路径，例如 `./evospec-0.1.0-darwin-arm64`。先用 `--version` 核对版本、系统和架构。便携运行不自动自安装。
 
@@ -92,10 +92,17 @@ zsh 使用适用的 `.zshrc`，交互式 Bash 使用 `.bashrc`。自定义启动
 
 **没有在线自更新。** 先在已有安装目录之外取得并核实目标版本。用目标文件的完整路径执行 `update --dry-run`，确认影响后执行 `update`。`--target-version 0.1.0` 可限制所用的本地程序版本。安装不会隐式替换不同版本的程序。首版只自动处理能核实原始内容和归属的版本，不能只靠清单上的版本号认定安全。个人更新不替团队升级。
 
+**可直接升级的来源。** 0.1.0 是首个发行版本，没有已验证的正式前序版本。不同日期构建的同号候选可能不相同，不能直接互换。正式版本的支持范围以发布说明为准。维护者留存的 `evospec-<版本>-resources.json` 已纳入构建清单，普通用户只需运行核实过的目标程序。
+
+**举例。** 个人安装先运行 `update --dry-run`。若只看到团队项目可选更新，保留项目即可。团队决定一起更新项目资源与引导时，再运行 `update --scope project --dry-run --diff`。两个范围都明确授权且需共同生效时，可选 `update --scope user --scope project`，也可在菜单选默认组合与个人和项目。先核对预览，再用相同选择执行。
+
 ### 根据结果处理问题
 
 | 情况 | 建议 |
 | --- | --- |
+| `CONTENT_UNKNOWN`、`VERSION_CONFLICT`、`VERSION_NEWER` | 保留原件，用已验证的原程序检查，核对发布来源和版本。不要手改版本、清单或标记来绕过检查 |
+| `SKILLS_INCOMPLETE` | 查看缺少的名称。若是主动移除可保留。其余内容完整时，确认具体缺项后可将整组统一到目标版本 |
+| `DEPENDENCY_BLOCKED` | 先核对关联的引导、Skill 或管理入口。保留原程序，优先取得支持旧内容的版本。已保留可信原版便携程序且确实只需换 CLI 时，可单独预览 `update cli --dry-run` 并按提示决定 |
 | `GUIDANCE_BUDGET` 或 `GUIDANCE_SHADOWED` | 核实实际入口、配置、工作目录和预算。用户决定是否精简原文或调整宿主配置。保留原文，不另建覆盖文件 |
 | `GUIDANCE_MODIFIED` | 用相同操作加 `--dry-run --diff` 核实受管区块。可保留定制，也可由用户选择替换或移除这一处。建议长期约定放在区块外 |
 | `GUIDANCE_AMBIGUOUS`、`OWNERSHIP_UNKNOWN`、`FORMAT_UNSUPPORTED` | 核对原件、清单、配置或可信发行物。边界损坏、链接、来源不明或额外文件不能强制覆盖 |

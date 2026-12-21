@@ -20,6 +20,7 @@ stage=$(mktemp -d "$out/.build-XXXXXXXX")
 trap 'rm -rf "$stage"' EXIT
 trap 'exit 1' HUP INT TERM
 
+go run -mod=readonly ./scripts/baseline > "$stage/evospec-$version-resources.json"
 for pair in darwin-arm64 darwin-amd64 linux-amd64 linux-arm64 windows-amd64; do
     os=$(printf '%s' "$pair" | cut -d- -f1)
     arch=$(printf '%s' "$pair" | cut -d- -f2)

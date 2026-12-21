@@ -20,18 +20,18 @@
 
 **Codex 桌面应用与 CLI　·　Claude Code CLI　·　Cursor 编辑器内的 Agent**
 
-> **0.1.0 · 源码预览**　尚未发布正式安装包。当前安装需要 Git 和 Go 1.26 或更新的兼容版本，首次构建需要下载依赖。[查看各平台验证进展](docs/management.md#获取和核对)
+> **[下载 EvoSpec 0.1.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.0)**　选择与你的系统和处理器匹配的单文件程序，核对 SHA-256 后即可离线使用。首版未提供发布者签名。[查看各平台验证进展](docs/management.md#获取和核对)
 
 ### 一句话安装
 
 在 AI 编程工具中打开希望使用 EvoSpec 的项目，将下面这句话发送给 AI。
 
 ```text
-请按以下指南从官方源码安装 EvoSpec，启用当前项目，允许按需配置用户级 PATH。
+请按以下指南从官方发布页获取并核验 EvoSpec，完成安装，启用当前项目，允许按需配置用户级 PATH。
 https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md
 ```
 
-AI 会检查环境、构建安装程序并验证项目接入。默认安装到个人环境，可在多个项目中复用。仅在指定项目中启用，保留已有配置。
+AI 会检查环境、核验程序并验证项目接入。默认安装到个人环境，可在多个项目中复用。仅在指定项目中启用，保留已有配置。
 
 ### 开始共创
 
@@ -49,24 +49,26 @@ AI 会检查环境、构建安装程序并验证项目接入。默认安装到�
 适合独立部署或团队共享。
 
 ```text
-请按以下指南从官方源码构建 EvoSpec，仅在当前项目中安装并启用，不修改个人配置。
+请按以下指南从官方发布页获取并核验 EvoSpec，仅在当前项目中安装并启用，不修改个人配置。
 https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md
 ```
 
 #### 同时使用多个 AI 编程工具
 
 ```text
-请按以下指南从官方源码为 Codex、Claude Code 和 Cursor 安装 EvoSpec，
+请按以下指南使用官方发布程序为 Codex、Claude Code 和 Cursor 安装 EvoSpec，
 在当前项目中启用，允许按需配置用户级 PATH。
 https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md
 ```
 
 #### 手动安装
 
-在独立目录构建 CLI。以下示例适用于 macOS 和 Linux。
+从[发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.0)下载对应程序和 `SHA256SUMS`，按[安装指南](docs/management.md#获取和核对)核验。在目标项目中用程序完整路径打开交互菜单。
+
+也可从源码构建。以下示例适用于 macOS 和 Linux，需要 Git 和 Go 1.26 或更新的兼容版本。
 
 ```sh
-git clone https://github.com/kangapp/EvoSpec.git
+git clone --branch v0.1.0 --depth 1 https://github.com/kangapp/EvoSpec.git
 cd EvoSpec
 go build -mod=readonly -trimpath -buildvcs=false -o ./dist/evospec ./cmd/evospec
 ./dist/evospec --version

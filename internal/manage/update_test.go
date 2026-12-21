@@ -1,0 +1,219 @@
+package manage
+
+import (
+	"bytes"
+	"encoding/json"
+	"errors"
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+
+	"evospec/internal/hosts"
+	"evospec/resources"
+)
+
+// Install a synthetic release whose entry points, shared contents and guide
+// actually differ. Only the in-memory test baseline recognizes its payload.
+func priorRelease(t *testing.T, root string, compatible bool) string {
+	t.Helper()
+	const v = "0.0.8"
+	seedRelease(t, root, v)
+	old := resources.Previous
+	t.Cleanup(func() { resources.Previous = old })
+	b := &resources.Baseline{Version: v, Skills: map[string]string{}, Blocks: map[string]string{}, Compatible: compatible}
+	for _, name := range resources.Names {
+		dir := filepath.Join(root, ".agents", "skills", name)
+		path := filepath.Join(dir, resources.ManifestFile)
+		var m resources.Manifest
+		if err := json.Unmarshal(read(t, path), &m); err != nil {
+			t.Fatal(err)
+		}
+		for _, rel := range []string{"SKILL.md", "references/shared/knowledge.md"} {
+			file := filepath.Join(dir, rel)
+			data := append(read(t, file), []byte("old text\n")...)
+			save(t, file, data)
+			m.Files[rel] = resources.Hash(resources.LF(data))
+		}
+		raw, _ := json.MarshalIndent(m, "", "  ")
+		raw = append(raw, '\n')
+		b.Skills[name] = resources.Hash(raw)
+		save(t, path, bytes.ReplaceAll(raw, []byte("\n"), []byte("\r\n")))
+	}
+	body := []byte("## 本项目已启用 EvoSpec " + v + "\n\n旧规则\n")
+	b.Guide = resources.Hash(body)
+	b.Blocks["created0"] = checksum(v, "created", 0, body)
+	b.Blocks["existing1"] = checksum(v, "existing", 1, body)
+	resources.Previous = b
+	file := filepath.Join(root, "AGENTS.md")
+	guide := block{origin: "existing", sep: 1, nl: "\r\n"}.render(v, body)
+	save(t, file, append([]byte("team\r\n"), guide...))
+	return file
+}
+
+func TestDifferentPayloadUpgrade(t *testing.T) {
+	_, root := fixture(t)
+	file := priorRelease(t, root, true)
+	other := Options{Operation: "enable", Object: "guidance", Hosts: []string{hosts.Claude}, Project: root}
+	expect(t, Prepare(other).Execute(), "success", true)
+	rule := filepath.Join(root, ".claude", "rules", "evospec.md")
+	if !bytes.Contains(read(t, rule), []byte("旧规则")) {
+		t.Fatal("adoption changed version")
+	}
+	o := Options{Operation: "update", Scopes: []string{hosts.Project}, Project: root}
+	expect(t, Prepare(o).Preview(), "success", false)
+	expect(t, Prepare(o).Execute(), "success", true)
+	expect(t, Prepare(o).Execute(), "success", false)
+	if !bytes.HasPrefix(read(t, file), []byte("team\r\n")) || !bytes.Contains(resources.LF(read(t, file)), resources.Guide) {
+		t.Fatal("bad rebase")
+	}
+	for _, name := range resources.Names {
+		data := read(t, filepath.Join(root, ".agents", "skills", name, "references", "shared", "knowledge.md"))
+		if bytes.Contains(data, []byte("old text")) {
+			t.Fatal(name)
+		}
+	}
+}
+
+func TestPriorGuideModificationAndCoupling(t *testing.T) {
+	for _, compatible := range []bool{true, false} {
+		_, root := fixture(t)
+		file := priorRelease(t, root, compatible)
+		orig := read(t, file)
+		edit := editGuideBody(t, orig, "local")
+		save(t, file, edit)
+		o := Options{Operation: "update", Project: root, Scopes: []string{hosts.Project}, Diff: true}
+		r := expect(t, Prepare(o).Preview(), "action_required", false, "GUIDANCE_MODIFIED")
+		for _, res := range r.Results {
+			if res.Outcome == "blocked" && res.Version != "0.0.8" {
+				t.Fatalf("reported target for preserved object: %+v", res)
+			}
+		}
+		for _, issue := range r.Issues {
+			if issue.Code == "GUIDANCE_MODIFIED" {
+				o.Approvals = []string{issue.Approval}
+			}
+		}
+		if len(o.Approvals) != 1 || !strings.HasPrefix(o.Approvals[0], "replace-guidance=") {
+			t.Fatal(r)
+		}
+		no := o
+		no.Approvals = nil
+		if compatible {
+			expect(t, Prepare(no).Execute(), "partial", true)
+		} else {
+			expect(t, Prepare(no).Execute(), "action_required", false, "DEPENDENCY_BLOCKED")
+		}
+		save(t, file, editGuideBody(t, orig, "later"))
+		expect(t, Prepare(o).Preview(), "action_required", false, "APPROVAL_STALE")
+		save(t, file, append(edit, []byte("outside\n")...))
+		expect(t, Prepare(o).Execute(), "success", true)
+		if !bytes.HasSuffix(read(t, file), []byte("outside\n")) {
+			t.Fatal("lost external content")
+		}
+	}
+}
+
+func TestPairedFailureRestoresBoth(t *testing.T) {
+	_, root := fixture(t)
+	file := priorRelease(t, root, false)
+	orig := read(t, file)
+	o := Options{Operation: "update", Object: "skills", Scopes: []string{hosts.Project}, Project: root}
+	expect(t, Prepare(o).Execute(), "action_required", false, "DEPENDENCY_BLOCKED")
+	o.Object = ""
+	p := Prepare(o)
+	s := p.managed[file]
+	if s.group == nil {
+		t.Fatal("missing dependency")
+	}
+	s.verify = func() error { return errors.New("injected verification failure") }
+	expect(t, p.Execute(), "failed", false, "VERIFY_FAILED")
+	if !bytes.Equal(orig, read(t, file)) {
+		t.Fatal("partial guide update")
+	}
+	expect(t, Prepare(o).Execute(), "success", true)
+}
+
+func TestMissingSkillNeedsSpecificConsent(t *testing.T) {
+	home, root := fixture(t)
+	seedRelease(t, home, "0.0.9")
+	dir := filepath.Join(home, ".agents", "skills")
+	remove := func(i int) {
+		if err := os.RemoveAll(filepath.Join(dir, resources.Names[i])); err != nil {
+			t.Fatal(err)
+		}
+	}
+	remove(0)
+	o := codex("update", root)
+	r := expect(t, Prepare(o).Execute(), "action_required", false, "SKILLS_INCOMPLETE")
+	if !strings.Contains(r.Issues[0].Impact, resources.Names[0]) {
+		t.Fatal(r)
+	}
+	o.Approvals = []string{r.Issues[0].Approval}
+	remove(1)
+	r = expect(t, Prepare(o).Execute(), "action_required", false, "APPROVAL_STALE")
+	o.Approvals = []string{r.Issues[0].Approval}
+	expect(t, Prepare(o).Execute(), "success", true)
+	expect(t, Prepare(o).Execute(), "success", false)
+}
+
+func TestUnknownReleaseAndManagementGuard(t *testing.T) {
+	home, root := fixture(t)
+	priorRelease(t, home, true)
+	resources.Previous = nil
+	o := Options{Operation: "update", Project: root}
+	p := Prepare(o)
+	expect(t, p.Execute(), "action_required", false, "CONTENT_UNKNOWN")
+	old := installRecord{Version: "0.0.8"}
+	s := &step{Result: Result{Path: home}}
+	p.guardCLI(s, old, "target")
+	if s.issue == nil || s.issue.Approval != "" {
+		t.Fatal("default replaced CLI")
+	}
+	p.o.Object = "cli"
+	p.guardCLI(s, old, "target")
+	if !strings.HasPrefix(s.issue.Approval, "update-cli=") {
+		t.Fatal(s.issue)
+	}
+	p.o.Approvals = []string{s.issue.Approval}
+	s = &step{Result: s.Result}
+	p.guardCLI(s, old, "target")
+	if s.issue != nil {
+		t.Fatal(s.issue)
+	}
+	save(t, filepath.Join(home, ".agents", "skills", resources.Names[4], "extra"), []byte("do not delete"))
+	if s.before() == nil {
+		t.Fatal("lost concurrent change")
+	}
+}
+
+func TestOldProjectCannotSilentlyMixNewSkills(t *testing.T) {
+	home, root := fixture(t)
+	file := priorRelease(t, root, false)
+	original := read(t, file)
+	o := Options{Operation: "enable", Hosts: []string{hosts.Codex}, Scopes: []string{hosts.User}, Project: root}
+	expect(t, Prepare(o).Execute(), "partial", false, "DEPENDENCY_BLOCKED")
+	if hosts.Exists(filepath.Join(home, ".agents")) || !bytes.Equal(original, read(t, file)) {
+		t.Fatal("mixed releases")
+	}
+}
+
+func TestLocalManifestCannotBlessChangedPayload(t *testing.T) {
+	_, root := fixture(t)
+	priorRelease(t, root, true)
+	dir := filepath.Join(root, ".agents", "skills", resources.Names[0])
+	path := filepath.Join(dir, resources.ManifestFile)
+	var m resources.Manifest
+	if err := json.Unmarshal(read(t, path), &m); err != nil {
+		t.Fatal(err)
+	}
+	data := append(read(t, filepath.Join(dir, "SKILL.md")), []byte("local rewrite\n")...)
+	save(t, filepath.Join(dir, "SKILL.md"), data)
+	m.Files["SKILL.md"] = resources.Hash(resources.LF(data))
+	raw, _ := json.MarshalIndent(m, "", "  ")
+	save(t, path, append(raw, '\n'))
+	o := Options{Operation: "update", Object: "skills", Project: root, Scopes: []string{hosts.Project}}
+	expect(t, Prepare(o).Execute(), "action_required", false, "CONTENT_UNKNOWN")
+	o.Operation = "uninstall"
+	expect(t, Prepare(o).Execute(), "action_required", false, "CONTENT_UNKNOWN")
+}

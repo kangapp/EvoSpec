@@ -201,3 +201,30 @@ func TestKeepAndReplaceSeparateEdits(t *testing.T) {
 		}
 	}
 }
+
+func TestRestoreConsentInMenuAndJSON(t *testing.T) {
+	home, root := env(t)
+	request(t, 0, "install", "--host", "codex")
+	request(t, 0, "install", "--host", "codex", "--scope", "project")
+	missing := []string{}
+	for _, base := range []string{home, root} {
+		path := filepath.Join(base, ".agents", "skills", "evospec-audit")
+		missing = append(missing, path)
+		if err := os.RemoveAll(path); err != nil {
+			t.Fatal(err)
+		}
+	}
+	r := request(t, 2, "update", "--host", "codex", "--scope", "user", "--scope", "project", "--dry-run")
+	if len(r.Issues) != 2 || r.Issues[0].Approval == r.Issues[1].Approval {
+		t.Fatal(r)
+	}
+	var out bytes.Buffer
+	if code := run(nil, strings.NewReader("5\n1\n1\n3\nyes\n\ny\n"), &out, true); code != 3 ||
+		!hosts.Exists(missing[0]) || hosts.Exists(missing[1]) || !strings.Contains(out.String(), "缺少 evospec-audit") {
+		t.Fatal(code, out.String())
+	}
+	request(t, 0, "update", "--host", "codex", "--scope", "project", "--approve", r.Issues[1].Approval)
+	if !hosts.Exists(missing[1]) {
+		t.Fatal("not restored")
+	}
+}

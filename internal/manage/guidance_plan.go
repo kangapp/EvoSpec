@@ -2,7 +2,6 @@ package manage
 
 import (
 	"bytes"
-	"encoding/json"
 	"fmt"
 	"path/filepath"
 	"slices"
@@ -51,6 +50,9 @@ func (p *Plan) guide(path string) *guideFile {
 	f.block, f.problem = p.parseGuide(path, s.Bytes(), s.Exists())
 	if f.problem != "" {
 		f.reason = "指引编码、边界或正文不明确，未改动原文"
+		if f.problem == "VERSION_CONFLICT" {
+			f.reason = "引导与本程序同号但内容不同，请核实原候选或发行来源"
+		}
 		if f.problem == "FORMAT_UNSUPPORTED" {
 			f.reason = "本程序不认识该引导格式，请使用匹配的程序"
 		}
@@ -62,8 +64,10 @@ func (f *guideFile) known() bool {
 	if f.version == "" || f.problem != "" || f.edited {
 		return false
 	}
-	expected := bytes.Replace(resources.Guide, []byte("EvoSpec "+resources.Version+"\n"), []byte("EvoSpec "+f.version+"\n"), 1)
-	return bytes.Equal(resources.LF(f.body), expected)
+	if prev := resources.Previous; prev != nil && f.version == prev.Version {
+		return resources.Hash(resources.LF(f.body)) == prev.Guide && checksum(f.version, f.origin, f.sep, f.body) == f.originalHash()
+	}
+	return bytes.Equal(resources.LF(f.body), f.expectedGuide())
 }
 
 // Only use the accepted project's existing, unmodified content when adding
@@ -245,6 +249,7 @@ func (p *Plan) writeGuide(h string, entry hosts.Entry, path string) {
 	op := p.o.Operation
 	remove := op == "disable"
 	s.Version = f.version
+	s.installed = f.version
 	if f.problem != "" {
 		s.block(f.problem, f.reason)
 		return
@@ -257,8 +262,8 @@ func (p *Plan) writeGuide(h string, entry hosts.Entry, path string) {
 		s.block("OWNERSHIP_UNKNOWN", "独立规则同名或导入关系不明，未接管用户文件")
 		return
 	}
-	if f.version != "" && !f.edited && !f.known() {
-		s.block("CONTENT_UNKNOWN", "原有引导并非已核实的正文，需匹配版本复核")
+	if f.version != "" && !f.edited && !f.known() && (op == "enable" || resources.Compare(f.version, resources.Version) <= 0) {
+		s.block("CONTENT_UNKNOWN", "无法核实 "+f.version+" 引导，保留原文", "用已验证的原版程序检查，或取得支持此版本的程序")
 		return
 	}
 	if f.version != "" && resources.Compare(f.version, resources.Version) > 0 && op != "enable" {
@@ -350,16 +355,9 @@ func (p *Plan) writeGuide(h string, entry hosts.Entry, path string) {
 		if remove {
 			action = "remove-guidance"
 		}
-		binding, _ := json.Marshal([]any{op, action, users, hosts.Project, p.env.Project, path, f.origin, f.version,
-			resources.Hash(f.Bytes()[f.start:f.end]), resources.Hash(body), version, "GUIDANCE_MODIFIED", shared, entry.Path})
-		approval := action + "=" + resources.Hash(binding)
-		if !slices.Contains(p.o.Approvals, approval) {
-			code := "GUIDANCE_MODIFIED"
-			if len(p.o.Approvals) > 0 {
-				code = "APPROVAL_STALE"
-			}
-			s.block(code, "受管正文经过人工修改，操作会移除这些改动", "保留现状", "先用 --dry-run --diff 核实，仅确认本次差异")
-			s.issue.Approval = approval
+		p.requireChoice(s, action, "GUIDANCE_MODIFIED", "受管正文经过人工修改，操作会移除这些改动。用 --dry-run --diff 比较现场与目标内容",
+			[]any{users, p.env.Project, f.origin, f.version, resources.Hash(f.Bytes()[f.start:f.end]), resources.Hash(body), version, shared, entry.Path})
+		if s.issue != nil {
 			return
 		}
 	}
