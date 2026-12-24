@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="318" viewBox="0 0 960 318" role="img" aria-labelledby="title desc">
+  <title id="title">从支付调查到下一次迭代的协作示例</title>
+  <desc id="desc">你提出疑问、选择方案、授权实施、体验并决定是否交付。AI 核对订单、比较方案、开发验证并按反馈复验。以后研究退款时，再核实哪些经验可以沿用。</desc>
+  <defs>
+    <linearGradient id="sea" x2="1" y2=".4">
+      <stop stop-color="#061a29"/><stop offset="1" stop-color="#0b3541"/>
+    </linearGradient>
+    <g id="pair">
+      <path d="M0 127V191" stroke="#a0d5d7" stroke-width="2" stroke-dasharray="3 5"/>
+      <circle cy="127" r="8" stroke="#ffcb75" stroke-width="3" fill="#0a2735"/>
+      <circle cy="191" r="8" stroke="#80e0ca" stroke-width="3" fill="#0a2735"/>
+    </g>
+  </defs>
+  <rect width="960" height="318" rx="20" fill="url(#sea)"/>
+  <g fill="none" stroke-width="3">
+    <path d="M176 127H344C428 127 423 159 512 159S596 127 680 127H848" stroke="#ffcb75"/>
+    <path d="M176 191H344C428 191 423 159 512 159S596 191 680 191H848" stroke="#80e0ca"/>
+  </g>
+  <use href="#pair" x="176"/><use href="#pair" x="344"/><use href="#pair" x="680"/><use href="#pair" x="848"/>
+  <path d="M484 159 512 138 540 159 512 180Z" fill="#ffda99"/>
+  <path d="M484 159 512 165 540 159 512 180Z" fill="#47d9b3"/>
+  <g text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" fill="#f1fbfa" font-size="25">
+    <g font-weight="600" font-size="28">
+      <text x="56" y="91" fill="#ffcb75">你</text>
+      <text x="56" y="247" fill="#80e0ca">AI</text>
+    </g>
+    <text x="176" y="90">质疑跌幅</text><text x="344" y="90">选择方案</text>
+    <text x="512" y="90">授权实施</text><text x="680" y="90">亲自验收</text><text x="848" y="90">再看退款</text>
+    <text x="176" y="246">逐单核对</text><text x="344" y="246">比较取舍</text>
+    <text x="512" y="246">开发验证</text><text x="680" y="246">调整复验</text><text x="848" y="246">核实适用性</text>
+  </g>
+</svg>

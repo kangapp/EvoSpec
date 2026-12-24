@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="414" viewBox="0 0 960 414" role="img" aria-labelledby="title desc">
+  <title id="title">围绕同一个问题，按需组合两组能力</title>
+  <desc id="desc">人决定方向和取舍，AI 按需结合八项专业探索和五个核心 Skill。两组都能独立使用，获准保留的发现和约定可供后续工作复用。</desc>
+  <defs>
+    <radialGradient id="sea" r=".69">
+      <stop stop-color="#114451"/><stop offset="1" stop-color="#061a29"/>
+    </radialGradient>
+    <linearGradient id="fold" x2=".7" y2="1">
+      <stop stop-color="#e3fff6"/><stop offset="1" stop-color="#47d9b3"/>
+    </linearGradient>
+    <g id="node" fill="#092835" stroke="#7ce6cf" stroke-width="3">
+      <circle r="6"/>
+    </g>
+  </defs>
+  <rect width="960" height="414" rx="20" fill="url(#sea)"/>
+  <g fill="none" stroke="#70d8c6" stroke-width="2">
+    <path d="M283 119C348 119 318 180 388 180H408M283 180H408M283 241C348 241 318 180 388 180"/>
+    <path d="M677 119C612 119 642 180 572 180H552M677 180H552M677 241C612 241 642 180 572 180"/>
+    <path d="M164 298V320Q164 337 181 337H779Q796 337 796 320V298M480 279V337" stroke-dasharray="5 6"/>
+  </g>
+  <use href="#node" x="283" y="119"/><use href="#node" x="283" y="180"/><use href="#node" x="283" y="241"/>
+  <use href="#node" x="677" y="119"/><use href="#node" x="677" y="180"/><use href="#node" x="677" y="241"/>
+  <use href="#node" x="480" y="337"/>
+  <g transform="translate(480 154)">
+    <path d="M-67 1 0-36 67 1 0 40Z" fill="#237e7f" stroke="#91e6cd" stroke-width="2"/>
+    <path d="M-67 1 0-36 22-9 0 40Z" fill="url(#fold)"/>
+    <path d="M-67 1 22-9 0 40Z" fill="#44c5ae"/>
+    <path d="M0-36 67 1 22-9Z" fill="#fff0cc"/>
+    <path d="M-67 18 0 57 67 18" stroke="#78dbc8" stroke-width="2.5" fill="none"/>
+  </g>
+  <g text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" fill="#effbf9" font-size="26">
+    <g font-weight="600" font-size="30" fill="#8cefd4">
+      <text x="164" y="62">八项专业探索</text>
+      <text x="796" y="62">五个核心 Skill</text>
+      <text x="480" y="85" fill="#ffcd83">人与 AI</text>
+    </g>
+    <text x="108" y="125">业务</text><text x="220" y="125">领域</text>
+    <text x="108" y="171">产品</text><text x="220" y="171">架构</text>
+    <text x="108" y="217">数据</text><text x="220" y="217">指标</text>
+    <text x="108" y="263">链路</text><text x="220" y="263">历史</text>
+    <text x="796" y="115">探索共创</text><text x="796" y="155">规格演化</text>
+    <text x="796" y="195">变更管理</text><text x="796" y="235">成果验收</text>
+    <text x="796" y="275">一致性审查</text>
+    <text x="480" y="263" font-weight="600">围绕问题，按需组合</text>
+    <text x="480" y="386" fill="#a3e5da">按需留存的项目知识，下一次可以接着用</text>
+  </g>
+</svg>
