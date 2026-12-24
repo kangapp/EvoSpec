@@ -41,3 +41,11 @@
 ## 2026-12-24 · 协作故事与第一次使用
 
 [首页](../README.md)用支付调查、共创对话和退款接续展示关键取舍如何成为验收依据，恢复能力全景。[首次使用](../docs/getting-started.md)新增无需准备材料的外卖练习，专题指南补充独立调查、共创与接续示例，区分离线试算和实际 AI 使用。核对七页文档的本地引用、命令和数据，Chromium 四档宽度预览、演示操作及离线回归通过。用 0.2.0 正式版在临时个人目录和空项目验证 Codex 默认接入、单项试用和组合启用。CLI 验证限安装与引导，未验证新会话自动选用或外部用户体验。
+
+## 2026-12-24 · 真实开发案例与在线体验
+
+[首页](../README.md)加入调查与原型的浏览器截图、验收反例和接续示例。[开发案例](../docs/building-evospec.md)沿真实反馈追到决策、规格、验收和复验，区分实际开发过程与合成材料。[首次使用](../docs/getting-started.md#换个会话试试)增加可选的单条记录与跨会话练习。
+
+[GitHub Pages](https://kangapp.github.io/EvoSpec/) 从独立的 [gh-pages 分支](https://github.com/kangapp/EvoSpec/tree/gh-pages)根目录发布。该分支只含空的 `.nojekyll`、[调查页](../examples/exploration/index.html)和[看板原型](../examples/exploration/prototype.html)。后续修改演示时需将对应 HTML 同步到该分支，主分支更新不会自动部署。
+
+核对文档链接、案例计算、四档宽度排版和折叠内容。Chromium 与 WebKit 实测在线调查、原型、离线下载和回归，线上两页及下载文件与源码一致。在 macOS ARM64 临时个人目录和空项目中用 0.2.0 验证 Codex 安装、启用与十三项检查。未在新的真实 AI 会话中验证练习回答。

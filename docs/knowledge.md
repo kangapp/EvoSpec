@@ -17,6 +17,8 @@
 
 留下一份报告不会自动启用长期维护。允许更新选定知识，也不会额外授权查询其他系统、保存原始交易明细或对外发送报告。
 
+如果只是想明天从同一个问题聊起，可以先试[外卖练习里的三行记录](getting-started.md#换个会话试试)。
+
 ## 一次发现怎样影响产品
 
 以[支付案例](payment.md)为例。下面几句话都关系到同一张看板，用途却不同。
@@ -59,6 +61,9 @@
 
 按需建立，先维护能帮助下一次判断的部分。已有可靠资料可以直接引用。例如只想维护指标口径和数据来源，可以从 `metrics/overview.md`、`data/overview.md` 开始。系统结构继续写在已有的 `architecture/`，不必复制一份。
 
+<details>
+<summary><strong>查看 evospec/ 目录和各类记录的用途</strong></summary>
+
 ```text
 evospec/
 ├── specs/             已交付的产品规格与验收标准
@@ -77,5 +82,7 @@ evospec/
 ├── devlog.md          项目开发时间线
 └── backlog.md         后续想法与遗留事项
 ```
+
+</details>
 
 想看一个真实例子，可以从 EvoSpec 自己的[开发时间线](../evospec/devlog.md)找到一次交付，对照[用户体验后的复验记录](../evospec/archive/2026-12-24-0009-integrated-exploration/verification/review.md#从反馈到复验)和[当前的产品约定](../evospec/specs/exploration/spec.md#同一份认知按需要重组)，看看“切换视图后要重新找位置”的反馈如何影响后续设计。

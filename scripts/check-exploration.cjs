@@ -9,14 +9,14 @@ const url = pathToFileURL(file).href;
 
 async function check(browser) {
   const errors = [];
-  const open = async (javaScriptEnabled, fragment = '') => {
+  const open = async (javaScriptEnabled, fragment = '', source = url) => {
     // WebKit 的离线模拟还会阻断 file: 导航。加载时禁用所有外部请求，交互期间再打开离线模拟。
     const page = await browser.newPage({javaScriptEnabled, offline:engine !== 'webkit', viewport:{width:1280,height:840}});
     page.setDefaultTimeout(3500);
     page.on('pageerror', error => errors.push(error.message));
-    page.on('request', request => { if (request.url() !== url) errors.push(request.url()); });
+    page.on('request', request => { if (request.url() !== source) errors.push(request.url()); });
     await page.route(/^https?:/, route => route.abort());
-    await page.goto(url + fragment);
+    await page.goto(source + fragment);
     await page.context().setOffline(true);
     return page;
   };
@@ -38,6 +38,22 @@ async function check(browser) {
   await start.click('#reset');
   assert.equal(await start.locator('[data-topic]:visible').count(), 2);
   await start.close();
+
+  const trial = await open(true, '#trial');
+  assert.ok(await trial.isVisible('#lab'));
+  assert.ok(await trial.isHidden('#online'));
+  await trial.press('#restore', 'ArrowRight');
+  assert.match(await trial.innerText('#whatif'), /95%.*200 笔不一致/);
+  await trial.close();
+
+  const prototype = await open(false, '', new URL('prototype.html', url).href);
+  assert.equal(await prototype.locator('.item:visible').count(), 0);
+  await prototype.press('summary', 'Enter');
+  assert.equal(await prototype.locator('.item:visible').count(), 2);
+  assert.match(await prototype.innerText('details'), /仅结算成功\s*100 笔[\s\S]*仅看板成功\s*100 笔/);
+  await prototype.setViewportSize({width:320,height:720});
+  assert.ok(await prototype.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+  await prototype.close();
 
   const p = await open(true);
   const click = selector => p.locator(selector).click();
@@ -171,7 +187,7 @@ async function check(browser) {
   }
   assert.equal(p.url(),url);
   assert.deepEqual(errors,[]);
-  console.log(engine, browser.version(), '断网、静态阅读、分组、反证、视角、推演 64 组、宽度 6 档通过');
+  console.log(engine, browser.version(), '断网、静态阅读、看板原型、分组、反证、视角、推演 64 组、宽度 6 档通过');
 }
 
 (async () => {
