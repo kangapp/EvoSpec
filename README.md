@@ -25,9 +25,13 @@
 
 ## 快速开始
 
-**先试一下。** [打开免安装演示](https://kangapp.github.io/EvoSpec/#start)，从运营周报开始，逐步加入结算和回执。演示使用合成数据，可离线下载，不连接 AI。
+[首次安装](#首次安装) · [更新版本](#更新版本) · [停用与卸载](#停用与卸载)
 
-**安装到自己的工具。** 在 Codex、Claude Code 或 Cursor 中打开空文件夹或现有项目，把下面的请求发给 AI。默认在个人环境安装管理程序和 13 项 Skill，仅在当前项目写入协作引导。[0.2.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.2.0) 未提供发布者签名，请先查看[核验方法与平台限制](docs/management.md#获取和核对)。已有旧版或只想装几项，见[其他安装方式](docs/getting-started.md#其他安装方式)。
+在 Codex、Claude Code 或 Cursor 中打开目标文件夹，选下面一段请求发给 AI。只想先看效果，可以[打开免安装演示](https://kangapp.github.io/EvoSpec/#start)。演示使用合成数据，可离线下载，不连接 AI。
+
+### 首次安装
+
+默认在个人环境安装管理程序和 13 项 Skill，仅在当前项目写入协作引导。[0.2.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.2.0) 未提供发布者签名，请先查看[核验方法与平台限制](docs/management.md#获取和核对)。只想装几项，见[其他安装方式](docs/getting-started.md#其他安装方式)。
 
 ```text
 请按以下指南从官方发布页获取并核验 EvoSpec，完成安装，启用当前项目，允许按需配置用户级 PATH。
@@ -43,6 +47,43 @@ https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md
 ```
 
 你应该能看清四方分工，以及为什么顾客的餐费仍为 25 元，商家实际到账却还要看佣金等条件。[继续练习，换个会话再问部分退款 →](docs/getting-started.md#换个会话试试)
+
+### 更新版本
+
+EvoSpec 0.2.0 需要用新版程序执行更新。下面的请求只更新个人安装，保留已选的 Skill。
+
+```text
+请按以下指南检查已安装的 EvoSpec 版本和官方最新正式版。
+如有新版，从官方发布页下载并核验，用新版程序先预览再更新个人环境。
+保留自定义配置，遇到冲突先停下说明。完成后核对版本和已安装的 Skill。
+https://github.com/kangapp/EvoSpec/blob/master/docs/management.md
+```
+
+- **也要更新当前项目**　可追加“同时预览并更新当前项目已有的 Skill 和协作引导”。[查看手动更新方法](docs/management.md#长期安装path-与更新)
+- **从 0.1.0 升级**　原五项会保留。想用全部 13 项，可追加“升级后为当前工具的个人环境增装八项专业探索”。[查看按需增装方法](docs/management.md#020-按需接入)
+
+更新后在同一项目新开会话。
+
+### 停用与卸载
+
+**只停用当前项目**，保留已安装的 Skill，其他项目仍可使用。
+
+```text
+请按以下指南预览并停用当前项目的 EvoSpec 协作引导。
+保留已安装的 Skill、管理程序、项目知识和其他配置。完成后检查停用结果。
+https://github.com/kangapp/EvoSpec/blob/master/docs/management.md
+```
+
+**卸载个人安装**会影响共用这些 Skill 的工具和项目。下面的请求会先列出影响范围，等你确认后再移除。
+
+```text
+请按以下指南预览卸载个人环境中的 EvoSpec Skill 和管理程序。
+列出受影响的工具和共享位置，等我确认范围后再卸载并核对结果。
+保留各项目的引导、项目级 Skill、evospec/ 目录和自定义内容。
+https://github.com/kangapp/EvoSpec/blob/master/docs/management.md
+```
+
+如需一并移除项目级 Skill，见[停用、卸载和恢复](docs/management.md#停用卸载和恢复)。
 
 ## 如何使用 EvoSpec
 
