@@ -2,9 +2,24 @@
 
 本文面向协助用户安装 EvoSpec 的 AI Agent。
 
-EvoSpec 包含五个核心 Skill、共享规范、项目引导和用于安装管理的 CLI。你的目标是让用户在期望的项目中顺畅地使用 EvoSpec。根据用户意图和实际环境自主完成检查、获取、安装与验证，只在需要用户参与的地方停下来。
+EvoSpec 包含五个核心 Skill、八个专业探索 Skill、共享规范、项目引导和用于安装管理的 CLI。你的目标是让用户在期望的项目中顺畅地使用 EvoSpec。根据用户意图和实际环境自主完成检查、获取、安装与验证，只在需要用户参与的地方停下来。
 
-> **[EvoSpec 0.1.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.0)**　优先复用来源可信、版本兼容的程序。需要下载时按[使用正式发布程序](#使用正式发布程序)核验。首版未提供发布者签名，平台实测范围见[安装与管理](docs/management.md#获取和核对)。
+> **[EvoSpec 0.2.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.2.0)**　优先复用来源可信、版本兼容的程序。需要下载时按[使用正式发布程序](#使用正式发布程序)核验。本版未提供发布者签名，平台实测范围见[安装与管理](docs/management.md#获取和核对)。
+
+**版本选择。** 以下以 0.2.0 为准。新安装默认提供十三项，也可以[只装一项或组合](docs/exploration.md)。先核对程序版本与目标目录。保留原有选择，按用户意愿增装，单独确认是否放开未启用项目中的自然使用。`--skills` 和 `--auto-explore` 需要使用 0.2.0 程序。
+
+### 使用 0.2.0 的单项或组合
+
+用户只要一项时，直接指定名称。假设 `EV` 是已核实的 0.2.0 程序完整路径，`PROJECT` 是用户选定的项目根目录。以下只在该目录准备 Domain 和 Metrics，不启用项目或更改个人配置。
+
+```sh
+"$EV" --version
+"$EV" install skills --host codex --scope project --project "$PROJECT" --skills domain,metrics --dry-run --json
+```
+
+按实际需求替换宿主和名称。检查目标路径、原选择、目标选择和共享影响，授权范围内去掉 `--dry-run` 执行，再用同一宿主、范围和目录运行 `check skills --json`。用户还要在该项目启用 EvoSpec 时，改用 `enable` 并保留所选范围和名称。项目级部署应随受管目录保留 `.evospec-selection.json`。
+
+已有 0.1.0 安装时先核对[升级与按需接入](docs/management.md#020-按需接入)。更新保持原五项。临时体验时优先用独立目录，遇到同号异内容的程序或资源保留原件。项目外自然使用需要主动选择，默认关闭。
 
 ## 理解安装需求
 
@@ -14,7 +29,7 @@ EvoSpec 默认采用个人级安装、项目级启用。个人级 Skill 可以�
 | --- | --- |
 | 安装 EvoSpec | 长期安装个人 CLI 和当前宿主的个人级 Skill |
 | 安装并在当前项目中使用 | 完整个人安装，并启用当前项目 |
-| 在已有项目中启用 | 复用已有资源，必要时告知并补齐缺少的 Skill |
+| 在已有项目中启用 | 复用已有选择。缺少已选项或需增装时核对意图和目标范围 |
 | 仅在当前项目中使用 | 便携 CLI，项目级安装和启用，保留个人配置 |
 | 为团队部署 | 项目级安装和启用，确保必要资源可随仓库共享 |
 | 临时体验 | 优先采用便携程序和独立目录 |
@@ -44,7 +59,7 @@ EvoSpec 默认采用个人级安装、项目级启用。个人级 Skill 可以�
 在独立临时目录中获取[官方仓库](https://github.com/kangapp/EvoSpec)的源码，核实来源与实际提交。用户指定版本时固定到对应版本。首次构建需要下载依赖，保留模块校验。以下命令适用于 macOS 和 Linux，Windows 将输出文件改为 `./dist/evospec.exe`。
 
 ```sh
-git clone https://github.com/kangapp/EvoSpec.git
+git clone --branch v0.2.0 --depth 1 https://github.com/kangapp/EvoSpec.git
 cd EvoSpec
 git remote get-url origin
 git rev-parse HEAD
@@ -81,11 +96,11 @@ evospec install cli
 # 仅安装个人级 Skill
 evospec install skills --host <host>
 
-# 启用项目，必要时自动补齐个人级 Skill
+# 启用项目，复用已有选择或准备个人级 Skill
 evospec enable --host <host> --project <project>
 
-# 为项目部署完整资源并启用
-evospec enable --host <host> --project <project> --scope project
+# 为项目部署全部十三项并启用
+evospec enable --host <host> --project <project> --scope project --skills all
 
 # 按实际目标检查
 evospec check cli
@@ -105,7 +120,7 @@ evospec check --host <host> --project <project>
 
 ### 预检与执行
 
-优先使用 `--json` 获取结构化结果，使用 `--dry-run` 预览实际影响。假设用户希望完整安装、允许配置 PATH 并启用当前 Codex 项目，在目标项目根目录预检：
+优先使用 `--json` 获取结构化结果，使用 `--dry-run` 预览实际影响。假设用户首次安装并希望启用全部能力，允许配置 PATH 并启用当前 Codex 项目，在目标项目根目录预检：
 
 ```sh
 evospec install cli --path add --dry-run --json

@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>支付成功率真的跌了 7 个百分点吗？ | EvoSpec 综合探索</title>
+<style>
+:root{
+  --paper:#f5f8f7;--panel:#fff;--ink:#142e33;--muted:#4e6668;--rule:#cedbd7;
+  --accent:#006d60;--soft:#e0f3ed;--inverse:#fff;--hover:#eaf1ef;--warn:#8d490b;--wash:#fff1de;
+  --digits:"SF Pro Display","Helvetica Neue",Arial,sans-serif
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --paper:#0d1c20;--panel:#14282b;--ink:#e8f4f2;--muted:#aec5c3;--rule:#395256;
+    --accent:#7ee6cb;--soft:#1a403d;--inverse:#0b2626;--hover:#20383b;--warn:#ffcd93;--wash:#423224
+  }
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,.wrap,footer{width:min(1180px,91%);margin:auto}
+p,h1,h2,h3,figure{margin:0}
+h1,h2,h3{line-height:1.35;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(28px,3vw,42px);text-wrap:pretty}
+h1 span{white-space:nowrap}
+h2{font-size:clamp(22px,2vw,28px)}
+h3{font-size:17px}
+p{max-width:62ch}
+strong{font-weight:650}
+button,input,select,summary{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+button,select,summary{border:1px solid transparent;background:transparent;border-radius:8px;font-size:14px;font-weight:550;line-height:1.4;padding:10px 14px;min-height:44px}
+button:hover,summary:hover{background:var(--hover)}
+button:active{transform:scale(.98)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+[tabindex="-1"]{outline:none}
+:where(button,summary,select,input,[tabindex],article,details){scroll-margin-block:90px 20px}
+small,.sub,footer,figcaption{font-size:14px;color:var(--muted)}
+.wrap,.brand,.tools,footer,.row,.choices,.actions{display:flex;align-items:center;gap:12px}
+.wrap,footer,.row{justify-content:space-between}
+.row,.actions,footer{flex-wrap:wrap}
+header{position:sticky;top:0;background:var(--paper);z-index:3;border-bottom:1px solid var(--rule)}
+header button{scroll-margin:0}
+.wrap{min-height:72px}
+.brand{gap:9px;font:700 23px/1 var(--digits);letter-spacing:-.8px}
+.brand svg{width:31px;height:25px;color:var(--accent)}
+.brand b{color:var(--accent)}
+.brand small{font:500 14px/1.1 -apple-system,"PingFang SC",sans-serif;letter-spacing:.03em;border-left:1px solid var(--rule);padding-left:16px;margin-left:6px}
+.choices{gap:3px;padding:3px;background:var(--hover);border-radius:10px}
+.choices button[aria-pressed="true"]{background:var(--panel);color:var(--accent);box-shadow:0 1px 4px #142e3317}
+.choices button:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+#views{border:1px solid var(--rule)}
+#views button{min-width:104px}
+#views button[aria-pressed="true"]{background:var(--accent);color:var(--inverse)}
+#reset{color:var(--muted)}
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:4%;padding-block:clamp(25px,3vw,43px)}
+.kicker{display:flex;align-items:center;gap:10px;font-weight:600;font-size:14px;color:var(--accent);margin-bottom:12px}
+.kicker:before{content:'';width:24px;height:2px;background:currentColor}
+#answer{font-size:clamp(18px,1.65vw,22px);line-height:1.55;letter-spacing:-.01em;margin:14px 0 8px;font-weight:600}
+#answer strong{color:var(--accent)}
+#decision{color:var(--muted);max-width:38em}
+.plot{display:block;width:100%;max-width:490px;margin:auto}
+.plot text{fill:var(--muted);font:500 15px -apple-system,"PingFang SC",sans-serif}
+.plot .point{fill:var(--ink);font:650 21px var(--digits)}
+.plot .settled{fill:var(--accent)}
+.plot .grid{stroke:var(--rule);stroke-dasharray:3 4}
+.plot .draw{stroke-width:3;stroke-linecap:round;fill:none}
+figcaption{text-align:center}
+.toolbar{padding:12px 0;border-top:1px solid var(--rule)}
+.replay,.reader,.assumption{display:flex;align-items:center;gap:12px}
+.replay span,.reader label,.assumption>span{font-size:14px;font-weight:600;color:var(--muted)}
+.replay button{padding-inline:14px}
+.replay b{font:550 13px var(--digits);margin-right:7px}
+select{appearance:none;background:var(--panel);border-color:var(--rule);padding-right:34px}
+.reader{position:relative}
+.reader:after{content:'';pointer-events:none;position:absolute;right:14px;top:17px;width:7px;height:7px;border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+#note{color:var(--warn);background:var(--wash);padding:10px 16px;border-radius:7px;margin:0 0 12px;font-size:14px;max-width:none}
+.work{display:grid;grid-template-columns:minmax(235px,27%) 1fr;background:var(--panel);border-radius:16px;border:1px solid var(--rule)}
+.map{padding:26px 18px;border-right:1px solid var(--rule)}
+.map h2{margin:0 10px 14px;font-size:17px}
+.map button{text-align:left;display:flex;width:100%;justify-content:space-between;align-items:center;gap:4px;padding:11px 12px;font-size:15px}
+.map button+button{margin-top:4px}
+.map button span{color:var(--muted);font-size:13px;font-weight:450}
+.map button[aria-pressed="true"]{background:var(--soft);color:var(--accent);font-weight:650}
+.map button[aria-pressed="true"] span{color:inherit}
+.branches{padding-left:14px;border-left:1px solid var(--rule);margin:5px 0 10px 16px}
+.branches button{position:relative}
+.branches button:before{content:'';position:absolute;left:-15px;width:14px;height:1px;background:var(--rule)}
+.map .sub{margin:16px 10px 0;border-top:1px solid var(--rule);padding-top:16px}
+.pane{min-width:0;padding:clamp(20px,2.8vw,36px)}
+@media(min-width:761px){.conditions:has(#env[hidden]):has(#back[hidden]){display:none}}
+.conditions{padding-bottom:16px;gap:10px;border-bottom:1px solid var(--rule);margin-bottom:18px}
+.conditions .choices{background:var(--paper)}
+#sandbox[aria-pressed="true"]{color:var(--warn);background:var(--wash)}
+.link{padding:8px 2px;color:var(--accent);text-underline-offset:4px}
+.link:hover{background:none;text-decoration:underline}
+#crumb{font-size:14px;margin-bottom:6px;color:var(--accent);font-weight:600}
+#explain{margin-top:8px}
+.matrix{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:18px}
+.matrix button{border:1px solid var(--rule);text-align:left;padding:13px;white-space:normal}
+.matrix b{display:block;font:600 clamp(24px,2.4vw,33px)/1.25 var(--digits);letter-spacing:-.03em;margin-top:5px}
+.matrix button[aria-pressed="true"]{color:var(--accent);background:var(--soft);border-color:var(--accent)}
+.detail{margin-top:20px;padding-left:16px;border-left:3px solid var(--accent)}
+.detail p{margin-top:4px}
+.formula{font:550 clamp(17px,1.8vw,22px)/1.45 var(--digits);color:var(--accent);margin-top:10px}
+.actions{margin-top:16px;gap:8px}
+.actions button{color:var(--accent);border-color:var(--rule)}
+.actions .primary{background:var(--accent);color:var(--inverse);border-color:var(--accent)}
+.actions .primary:hover{filter:brightness(1.12)}
+#lab{margin-top:18px}
+#lab label{font-size:15px;font-weight:600}
+output{color:var(--accent);font:600 28px/1.2 var(--digits)}
+input[type=range]{width:100%;margin:0;min-height:40px;accent-color:var(--accent)}
+#whatif{background:var(--soft);color:var(--accent);padding:16px 18px;border-radius:10px;margin:14px 0 8px;font-weight:600}
+#lab .sub,.lineage{font-size:14px;color:var(--muted)}
+#sources,.take{border-top:1px solid var(--rule);padding-top:14px;margin-top:18px}
+summary{width:fit-content;margin-left:-10px;padding-inline:10px;color:var(--accent)}
+#sources p{margin-top:8px;font-size:15px}
+#sources strong{display:block}
+.take label{font-size:14px;font-weight:600}
+#carry{width:100%;font:inherit;font-size:15px;line-height:1.6;padding:10px 12px;resize:vertical;border:1px solid var(--rule);border-radius:8px;background:var(--paper);color:var(--ink);display:block;margin-top:6px}
+#toMap{display:none}
+footer{padding-block:20px 36px;gap:4px}
+noscript p{margin:1em 0}
+
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+@media(max-width:960px){
+  main,.wrap,footer{width:94%}.hero{grid-template-columns:1.1fr 1fr;gap:16px}
+  .map{padding-inline:10px}.map button{padding-inline:8px}.branches{margin-left:12px}
+  .matrix{grid-template-columns:1fr 1fr}
+  .matrix button{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px}
+  .matrix b{margin:0}.replay button{padding-inline:10px}
+}
+@media(max-width:760px){
+  main,.wrap,footer{width:calc(100% - 32px)}
+  .brand small{display:none}.brand{font-size:20px;gap:4px}.brand svg{width:25px}
+  .wrap{min-height:64px;gap:4px}.tools{gap:4px}
+  #views button{padding-inline:10px;min-width:0}
+  #reset{padding-inline:6px}
+  .hero,.work{grid-template-columns:1fr}
+  .hero{gap:14px;padding-block:22px 14px}
+  #answer{margin-block:8px}.kicker{margin-bottom:8px}
+  .plot{max-width:400px}.plot text{font-size:17px}
+  .replay,.reader{width:100%;justify-content:space-between;gap:6px}
+  .toolbar{gap:6px}
+  .map{padding:14px;border:0;border-bottom:1px solid var(--rule)}
+  .map h2{margin:0 6px 9px}
+  .map .sub{margin:8px 6px 0;padding:0;border:none}
+  #topics,.branches{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .branches{display:contents}
+  .branches button:before{display:none}
+  .map button{margin:0!important;background:var(--paper);flex-wrap:wrap;font-size:14px}
+  .map button span{font-size:13px}
+  #toMap{display:inline-block}
+  .work{border-radius:12px}.pane{padding:18px}
+  .matrix b{display:block;font-size:24px}
+}
+@media(max-width:540px){
+  .replay .choices{display:grid;grid-template-columns:repeat(3,1fr);width:100%}
+  .replay>span,.replay b{display:none}
+  .replay button{padding-inline:3px;font-size:14px}
+  .matrix button{display:block;padding:10px}
+  .assumption{flex-wrap:wrap;gap:6px}.assumption button{padding-inline:9px}
+  .take .row{gap:0}#carry{min-height:124px}
+  .conditions{gap:4px;padding-bottom:10px}
+  .map button span{display:block;width:100%}.map button{padding:8px 10px;gap:2px}
+  .plot text{font-size:18px}.plot .point{font-size:23px}
+  footer,figcaption{font-size:13px}
+}
+@media(max-width:375px){
+  main,.wrap,footer{width:calc(100% - 24px)}
+  #views button{padding-inline:6px;font-size:13px}.brand{font-size:18px}.brand svg{width:20px}
+  .pane,.map{padding:12px}#carry{min-height:148px}#reset{font-size:13px;padding-inline:4px}
+  h1{font-size:25px}
+}
+@media(max-height:480px){header{position:static}}
+@media print{
+  :root{color-scheme:light;--panel:white;--paper:white;--ink:#142e33;--muted:#40585d;--accent:#00685b;--rule:#a7b8b6;--soft:#eff7f5}
+  header{position:static}.tools,.toolbar,.actions,.take,#lab input,.link,.conditions,.map{display:none!important}
+  .work{display:block;border:none}.pane{padding:0}.hero{grid-template-columns:1.1fr 1fr}
+  .matrix{grid-template-columns:repeat(4,1fr)}
+  .matrix button[aria-pressed="true"]{border:2px solid var(--accent)}
+  .detail,#lab,#sources{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><svg viewBox="74 64 46 37" aria-hidden="true"><path d="M78 78L97 68L116 78L97 88ZM78 87L97 97L116 87" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg><span>Evo<b>Spec</b></span><small>综合探索 · 合成案例</small></div>
+    <div class="tools" hidden>
+      <div class="choices" id="views" role="group" aria-label="阅读方式">
+        <button data-view="explore">探索中</button>
+        <button data-view="result">综合成果</button>
+      </div>
+      <button id="reset" title="恢复全部材料和初始条件">复位</button>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="hero" aria-label="核心发现">
+    <div>
+      <div class="kicker" id="focus">运营判断 · 合成数据</div>
+      <h1>实际支付成功率下降 1 个百分点</h1>
+      <p id="answer">看板从 96% 降至 89%，按最终结算只下降了 <strong>1 个百分点</strong>。</p>
+      <p id="decision">暂不回退收银台。9 月 8 日只有改版计划，没有上线范围和实际触达证据，实际下降原因仍待查。</p>
+    </div>
+    <figure>
+      <svg class="plot" role="img" viewBox="0 0 472 188" aria-labelledby="plotTitle">
+        <title id="plotTitle">上期看板与结算均为 96%，本期结算 95%，看板 89%</title>
+        <g class="grid"><path d="M54 39H453M54 96H453M54 153H453"/></g>
+        <g text-anchor="end"><text x="44" y="44">96%</text><text x="44" y="101">92%</text><text x="44" y="158">88%</text></g>
+        <path d="M94 39L320 139" class="draw" stroke="var(--ink)" stroke-dasharray="5 7"/>
+        <circle cx="320" cy="139" r="6" fill="var(--ink)"/>
+        <text x="338" y="146" class="point">89%</text><text x="402" y="145">看板</text>
+        <g id="settledPlot">
+          <path d="M94 39L320 53" class="draw" stroke="var(--accent)"/>
+          <circle cx="320" cy="53" r="6" fill="var(--accent)"/>
+          <text x="338" y="60" class="point settled">95%</text><text x="402" y="59" class="settled">结算</text>
+          <path d="M320 65v62" stroke="var(--muted)" fill="none"/>
+          <text x="338" y="102">差 6 个百分点</text>
+        </g>
+        <circle cx="94" cy="39" r="6" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"/>
+        <text x="94" y="24" class="point" text-anchor="middle">96%</text>
+        <text text-anchor="middle" x="94" y="181">9 月 1 至 7 日</text>
+        <text text-anchor="middle" x="320" y="181">9 月 8 至 14 日</text>
+      </svg>
+      <figcaption id="caption">两期原始读数 · 每期 10,000 笔提交过支付的订单</figcaption>
+    </figure>
+  </section>
+  <div class="toolbar row" hidden>
+    <div class="replay"><span>证据回放</span>
+      <div class="choices" role="group" aria-label="证据回放，选择截至哪一步">
+        <button data-step="1"><b>01</b>运营周报</button>
+        <button data-step="2"><b>02</b>结算对账</button>
+        <button data-step="3"><b>03</b>投递回执</button>
+      </div>
+    </div>
+    <div class="reader">
+      <label for="reader">阅读视角</label>
+      <select id="reader">
+        <option value="ops">运营判断</option>
+        <option value="tech">技术核验</option>
+      </select>
+    </div>
+  </div>
+  <p id="note" hidden></p>
+  <div class="work" hidden>
+    <nav class="map" aria-labelledby="mapTitle">
+      <h2 id="mapTitle" tabindex="-1">探索地图</h2>
+      <div id="topics">
+        <button data-topic="board">看板变化<span>降 7 个百分点</span></button>
+        <button data-topic="orders">订单对账<span>800 笔不一致</span></button>
+        <div class="branches">
+          <button data-topic="delivery">漏记去向<span id="waiting"></span></button>
+          <button data-topic="fulfil">履约风险<span>多记 100 笔</span></button>
+          <button data-topic="trial">补记推演<span id="scenario"></span></button>
+        </div>
+        <button data-topic="release">收银台改版<span>归因待证</span></button>
+      </div>
+      <p class="sub" id="path"></p>
+    </nav>
+    <article class="pane" aria-labelledby="title">
+      <div id="controls" class="row conditions">
+        <div class="assumption" id="env">
+          <span>回执来源</span>
+          <div class="choices" role="group" aria-label="L7 回执来源">
+            <button id="live">按生产记录</button>
+            <button id="sandbox">假设来自测试</button>
+          </div>
+        </div>
+        <button class="link" id="back" hidden></button>
+        <button class="link" id="toMap">返回全貌 ↑</button>
+      </div>
+      <p id="crumb"></p>
+      <h2 id="title" tabindex="-1"></h2>
+      <p id="explain"></p>
+      <div id="ledger">
+        <div class="matrix" role="group" aria-label="本期原始名单，选择一组看去向">
+          <button data-cell="both">双方成功<b>8,800</b></button>
+          <button data-cell="miss">仅结算成功<b>700</b></button>
+          <button data-cell="extra">仅看板成功<b>100</b></button>
+          <button data-cell="neither">均未成功<b>400</b></button>
+        </div>
+      </div>
+      <div class="detail" id="detail">
+        <h3 id="cellTitle"></h3>
+        <p id="cellText"></p>
+        <div class="formula" id="formula"></div>
+        <p class="lineage" id="unit"></p>
+      </div>
+      <div id="lab" hidden>
+        <div class="row"><label for="restore">模拟补回的漏记笔数</label><output for="restore" id="amount">500</output></div>
+        <input id="restore" type="range" min="0" max="700" step="100" value="500" aria-describedby="whatif">
+        <div class="row sub"><span>0 笔 · 原始看板</span><span>700 笔 · 全部补回</span></div>
+        <p id="whatif"></p>
+        <p class="sub" id="limits"></p>
+        <button class="link" id="original">回到原始读数</button>
+      </div>
+      <div class="actions">
+        <button class="primary" id="next"></button>
+        <button id="related"></button>
+      </div>
+      <details id="sources">
+        <summary>查看依据与限制</summary>
+        <p id="sourceBoard"><strong>运营周报 · 北京时间归日</strong>每期 10,000 笔不同订单。截止前收到成功事件才计入。上期 9,600 笔，本期 8,900 笔。9 月 8 日发布单只写了计划调整收银台配色。</p>
+        <p id="sourceLedger"><strong>结算对账 · 同期逐单匹配</strong>团队按最终结算成功判断支付成功。上期成功名单完全一致。本期看板成功 8,800 + 100 = 8,900 笔，结算成功 8,800 + 700 = 9,500 笔。双方均未成功 400 笔。</p>
+        <p id="sourceQueue"><strong>事件处理记录 · L7</strong><span id="log"></span></p>
+        <p class="lineage" id="sourceNote"></p>
+      </details>
+      <div class="take">
+        <div class="row"><label for="carry">带回对话继续问</label><small>离线页不传递选择，可手动复制</small></div>
+        <textarea id="carry" readonly rows="3"></textarea>
+      </div>
+    </article>
+  </div>
+  <p id="announce" role="status" class="sr"></p>
+  <noscript>
+    <h2>原始对账与证据</h2>
+    <p>每期按北京时间归日，提交过支付的订单去重后各 10,000 笔。上期看板和结算均为 9,600 笔。本期双方成功 8,800 笔、仅结算成功 700 笔、仅看板成功 100 笔、均未成功 400 笔。共 800 笔不一致，看板净少计 600 笔。</p>
+    <p>500 笔已在截止前结算的订单因生产队列 L7 等待，唯一成功回执在截止后才送达，快照不自动重算。另外 200 笔漏记及 100 笔多记原因待查，未获履约凭据。若 L7 是测试记录，撤回延迟归因，全部 700 笔漏记须重查，原始对账仍成立。</p>
+    <p>假设只补回 500 笔漏记，看板为 94%，仍有 300 笔不一致，净少 100 笔。补回 600 笔后两边均为 95%，仍有 200 笔对不上。</p>
+  </noscript>
+</main>
+<footer><span>合成案例 · 2026 年 10 月 1 日复核</span><span>单文件离线快照 · 不修改数据</span></footer>
+<script>
+'use strict';
+const get = id => document.getElementById(id);
+const set = (id, value) => { get(id).textContent = value; };
+const pressed = (node, on) => node.setAttribute('aria-pressed', String(on));
+const buttons = name => [...document.querySelectorAll('[data-' + name + ']')];
+const labels = {board:'看板变化', orders:'订单对账', delivery:'漏记去向', fulfil:'履约风险', trial:'补记推演', release:'收银台改版'};
+const stages = ['', '运营周报', '结算对账', '投递回执'];
+const group = {both:'双方成功的 8,800 笔', miss:'仅结算成功的 700 笔', extra:'仅看板成功的 100 笔', neither:'均未成功的 400 笔'};
+const starting = location.hash === '#start';
+const initial = () => ({
+  stage: starting ? 1 : 3, view: starting ? 'explore' : 'result',
+  topic: starting ? 'board' : 'orders', cell:'miss', test:false
+});
+let state = initial();
+const route = [];
+const settledPlot = get('settledPlot');
+
+function comparison(n) {
+  const missing = 700 - n;
+  const gap = missing - 100;
+  const rate = (8900 + n) / 100;
+  const net = gap === 0 ? '两边总数相同，净差为 0 笔' : '看板净' + (gap > 0 ? '少 ' : '多 ') + Math.abs(gap) + ' 笔';
+  return {
+    rate, total:missing + 100,
+    text:'模拟看板 ' + rate + '%，结算仍为 95%。漏记 ' + missing + ' 笔，多记 100 笔，共 ' + (missing + 100) + ' 笔不一致。' + net + '。'
+  };
+}
+
+function summary(first, linked, exploring, tech) {
+  const context = tech ? '技术核验' : '运营判断';
+  set('focus', context + ' · ' + (exploring ? '正在查证' : '截至' + stages[state.stage]) + (state.stage === 3 && state.test ? ' · 测试环境假设' : ''));
+  // 仅隐藏 SVG 分组时，整页提取的文本仍可能带出后来才知道的数字。
+  if (first) settledPlot.remove();
+  else if (!settledPlot.isConnected) document.querySelector('.plot').append(settledPlot);
+  set('plotTitle', first ? '看板从上期 96% 降至本期 89%' : '上期看板与结算均为 96%，本期结算 95%，看板 89%');
+  const headline = document.querySelector('h1');
+  const tail = document.createElement('span');
+  tail.textContent = exploring ? '7 个百分点吗？' : first ? '实际待核' : '1 个百分点';
+  headline.replaceChildren(exploring ? '支付成功率跌了 ' : first ? '看板下降 7 个百分点，' : '实际支付成功率下降 ', tail);
+  set('answer', first ? '看板从 96% 降至 89%，比上期少 700 笔成功订单。'
+    : exploring ? '看板从 96% 降至 89%，但结算从 96% 降至 95%。'
+    : '本期结算 95%，看板 89%。看板净少计 600 笔。');
+
+  const pending = linked ? 200 : 700;
+  let action;
+  if (first) {
+    action = tech ? '对齐两周的去重键和截止点，再按订单核对事件与最终结算。'
+      : '先对照最终结算，区分实际支付变化和看板偏差。周报只看截止前收到的成功事件。';
+  } else if (tech) {
+    action = linked ? '核验 L7 的截止点与重算规则。另追 200 笔漏记和 100 笔多记，再按实际版本比较结算。'
+      : '逐单补齐生产端投递证据。核对 700 笔漏记、100 笔多记与放行记录，按实际版本比较结算。';
+  } else {
+    action = '先查 100 笔多记是否触发履约，再追 ' + pending + ' 笔漏记原因，核实哪些订单真正用过新版。';
+  }
+  set('decision', (exploring ? '下一步，' : '改版触达未证实，暂不回退。') + action);
+  set('mapTitle', exploring ? '探索地图' : '关键发现');
+  set('waiting', pending + ' 笔待查');
+  set('path', first ? '只看到周报。切到结算对账，核实实际变化。'
+    : linked ? '700 笔漏记中，500 笔可归因于回执晚到。仍有 200 笔漏记和 100 笔多记待查。'
+    : state.stage === 3 ? '假设 L7 属于测试环境，撤回延迟归因。700 笔漏记和 100 笔多记都要查。'
+    : '已对齐两份名单，尚无投递凭据。800 笔差异的原因待查。');
+}
+
+function article(topic, first, linked, exploring, tech, n, calc) {
+  const last = state.stage === 3;
+  const missing = linked ? '生产回执解释了 500 笔晚到，另外 200 笔缺少可核实的投递明细。'
+    : last ? '在测试环境假设下，撤回对 500 笔的延迟归因。700 笔漏记全部待查。'
+    : '截止时没有成功事件。还无法确定事件是否发出、何时投递。';
+  const cells = {
+    both:['8,800 笔双方都认成功','这些订单既有成功事件，也有最终结算。只看交集会漏掉两个方向的偏差。','8,800 ÷ 10,000 = 88%','两份成功名单的交集占全部订单的比例。'],
+    miss:['700 笔结算成功，未进看板',missing,'8,800 + 700 = 9,500','本期结算成功笔数，占全部订单的 95%。'],
+    extra:['100 笔有成功事件，结算未成功','先查这些订单是否放行出库。现有记录无法证实已经发货、受损或退款。','8,800 + 100 = 8,900','本期看板成功笔数，占全部订单的 89%。'],
+    neither:['400 笔两边均未成功','两边都没有计入成功。再加上仅看板显示成功的 100 笔，才得到全部未结算成功的订单。','400 + 100 = 500','本期结算未成功笔数，占全部订单的 5%。']
+  };
+  let title, text, detail, ask, next, related;
+  switch (topic) {
+    case 'board':
+      title = exploring ? '周报的下降代表什么？' : '看板下降 7 个百分点';
+      text = '两期各有 10,000 笔提交过支付的订单。按截止时收到的成功事件计数，本期比上期少 700 笔。';
+      detail = ['先分清比较对象', first ? '跨期变化还不能当作漏记。先查同一批订单的最终结算。' : '跨期少 700 笔与本期漏记 700 笔恰巧同数。前者来自两周看板，后者要逐单对账。',
+        '9,600 − 8,900 = 700',tech ? '按订单去重后比较两周快照。重复投递次数没有进入分母。' : '没有提交支付的用户未进入这次统计。'];
+      ask = '怎样区分读数变化和真实支付变化？';
+      next = first ? 'step' : 'orders'; related = 'release';
+      break;
+    case 'orders':
+      title = exploring ? '800 笔对不上，为什么只差 600 笔？' : '800 笔不一致，看板净少 600 笔';
+      text = tech ? '按同一批订单去重匹配。两侧独有数相加是 700 + 100，相减是 700 − 100。选择原始分组复核。'
+        : '漏记 700 笔，多记 100 笔。两种差异相抵了一部分。选一组看去向。';
+      detail = cells[state.cell];
+      ask = {miss:'能定位到哪一步？',extra:'怎么核实是否误发货？',both:'只看这批会漏掉什么？',neither:'还有哪些未结算成功的订单？'}[state.cell];
+      next = {miss:'delivery',extra:'fulfil',both:'board',neither:'release'}[state.cell];
+      related = 'trial';
+      break;
+    case 'delivery':
+      title = exploring ? '成功回执走到了哪里？' : linked ? '500 笔回执晚到，200 笔待查' : '700 笔漏记原因待查';
+      text = missing;
+      detail = linked
+        ? ['结算成功 → 排队 → 截止 → 看板收到',tech ? '逐单对齐入队、等待和唯一回执的到达时间。需核实重算窗口和重复处理风险，尚无容量瓶颈的证据。'
+          : '这 500 笔在截止前已结算成功。回执晚到，快照不会自动补记。先核实能否安全重算。','700 − 500 = 200','晚到只解释看板偏差，无法解释实际支付为什么变差。']
+        : ['结算成功 → 中间环节待核 → 截止时未计入',last ? '测试回执不能说明生产队列慢。暂缓基于它的重算建议，先核实生产端事件与订单的对应关系。'
+          : '先核对事件是否产生，再找入队、投递和看板接收记录。','700 笔漏记 · 100 笔多记',tech ? '按同一订单标识核对环境、接收时间、去重与快照截止点。' : '缺少对应记录，不能推断全部都延迟或全部丢失。'];
+      ask = '哪些环节有独立证据，还缺什么？';
+      next = last ? 'trial' : 'step'; related = 'fulfil';
+      break;
+    case 'fulfil':
+      title = exploring ? '多记的 100 笔，发货了吗？' : '100 笔多记，实际履约待核';
+      text = '看板收到了成功事件，最终结算未成功。没有发货记录，不能断言已误发或发生损失。';
+      detail = ['从事件追到放行',tech ? '先核对事件语义、订单关联、时序和消费方，再逐单查放行依据、出库与拦截状态。'
+        : '先查仓库是否依据这类事件放行，再核实出库、揽收、例外和拦截结果。','100 ÷ 10,000 = 1%','这组订单占本期的比重，不能当作误发率或真实下降的原因。'];
+      ask = '哪些证据能判断是否误发货？';
+      next = 'orders'; related = 'trial';
+      break;
+    case 'release':
+      title = exploring ? '9 月 8 日的计划能解释下降吗？' : '没有足够依据回退收银台';
+      text = '发布单只写了计划调整配色。缺少实际部署、订单触达和可比对照，时间相近不能证明因果。';
+      detail = ['从具体版本核对',tech ? '先查生效时间和范围，再按用户实际命中的版本对齐渠道、支付方式和失败原因，核对未改版组。'
+        : '先看谁真的用了新版，再比较相似群体的失败情况。提交前就离开的用户需要单独调查。',
+        first ? '已知看板 96% → 89%' : '结算成功 9,600 → 9,500',
+        first ? '真实支付变化仍要核对结算。' : '两期各 10,000 笔。实际少成功 100 笔，不能认定就是本期多记的 100 笔。'];
+      ask = '要判断改版的真实影响，先找哪些证据？';
+      next = first ? 'step' : 'fulfil'; related = first ? 'board' : 'orders';
+      break;
+    case 'trial':
+      title = exploring ? '只补漏记，两边能对齐吗？' : '补记 ' + n + ' 笔后，仍有 ' + calc.total + ' 笔不一致';
+      text = tech ? '原始看板 8,900 笔。只把漏记中的不同订单移到双方成功组，保持分母 10,000 和多记 100 笔不变。'
+        : '只补回漏记的成功订单。原始看板仍为 89%，下方是独立试算。';
+      ask = '为什么还差这么多？';
+      next = 'delivery'; related = 'fulfil';
+      break;
+  }
+  set('title', title);
+  set('explain', text);
+  get('ledger').hidden = topic !== 'orders';
+  get('detail').hidden = !detail;
+  if (detail) ['cellTitle','cellText','formula','unit'].forEach((key,i) => set(key,detail[i]));
+  get('lab').hidden = topic !== 'trial';
+  set('amount', n + ' 笔');
+  set('whatif', calc.text);
+  set('limits', linked ? '证据仅能解释 500 笔延迟。模拟数量可独立变化，不代表实际补记。'
+    : '模拟数量不代表已查明原因的笔数。此时没有能解释生产漏记的投递证据。');
+
+  for (const [key, target] of [['next',next],['related',related]]) {
+    get(key).dataset.target = target;
+    set(key, target === 'step' ? '加入' + stages[state.stage + 1] + ' →' : labels[target] + ' →');
+  }
+  const subject = topic === 'orders' ? group[state.cell] : labels[topic];
+  const origin = !last ? '' : state.test ? '，假设 L7 来自测试环境' : '，按 L7 生产记录';
+  const trial = topic === 'trial' ? '，假设补回 ' + n + ' 笔漏记' : '';
+  set('crumb', (exploring ? '正在查' : '当前发现') + ' · ' + (topic === 'orders' ? '订单对账' : subject) + origin);
+  get('carry').value = '用 EvoSpec 看支付复盘（本期 9 月 8 至 14 日），截至' + stages[state.stage] + origin + '。请从' +
+    (tech ? '技术核验' : '运营判断') + '的角度看' + subject + trial + '。' + ask;
+  return title + '。' + (topic === 'trial' ? calc.text : topic === 'orders' ? detail[0] + '。' + detail[1] : text);
+}
+
+const available = topic => state.stage > 1 || topic === 'board' || topic === 'release';
+function render() {
+  const first = state.stage === 1, last = state.stage === 3, linked = last && !state.test;
+  const exploring = state.view === 'explore', tech = get('reader').value === 'tech';
+  const topic = available(state.topic) ? state.topic : 'board';
+  const n = Number(get('restore').value), calc = comparison(n);
+  const notice = [];
+  if (topic !== state.topic) notice.push('只到周报，原分支暂不可用。回到结算对账可继续。');
+  if (!last && state.test) notice.push('回执来源假设已暂停，回到投递回执再沿用。');
+  get('note').hidden = notice.length === 0;
+  set('note', notice.join(''));
+  buttons('view').forEach(btn => pressed(btn, btn.dataset.view === state.view));
+  buttons('step').forEach(btn => pressed(btn, Number(btn.dataset.step) === state.stage));
+  buttons('topic').forEach(btn => {
+    btn.hidden = !available(btn.dataset.topic);
+    pressed(btn, btn.dataset.topic === topic);
+  });
+  buttons('cell').forEach(btn => pressed(btn, btn.dataset.cell === state.cell));
+  document.querySelector('.branches').hidden = first;
+  get('env').hidden = !last;
+  pressed(get('live'), !state.test);
+  pressed(get('sandbox'), state.test);
+  get('back').hidden = !route.length || !available(state.topic) || !available(route.at(-1));
+  if (!get('back').hidden) set('back', '← 返回' + labels[route.at(-1)]);
+  set('scenario', topic === 'trial' ? '模拟 ' + calc.rate + '%' : '调整笔数');
+  summary(first, linked, exploring, tech);
+
+  get('sourceLedger').hidden = first;
+  get('sourceQueue').hidden = !last;
+  set('log', linked ? '生产记录逐单对应到 500 笔。截止前结算成功，唯一的成功回执因排队在截止后才被看板收到。快照不自动重算。其余订单无可核实的投递明细。'
+    : '反证演练。假设记录来自测试环境，不能映射生产订单。原先 500 笔的延迟归因及基于它的重算建议撤回，周报和结算名单独立成立。');
+  set('sourceNote', '截至' + stages[state.stage] + '。' + (tech ? '缺少实际触达、放行与出库记录。' : '尚无依据认定改版造成损失。'));
+  const detail = article(topic, first, linked, exploring, tech, n, calc);
+  set('announce', get('focus').textContent + '。' + notice.join('') + detail);
+}
+
+function focusOn(id) {
+  get(id).focus({preventScroll:true});
+  const section = id === 'title' ? document.querySelector('.pane') : get(id);
+  section.scrollIntoView({block:'start'});
+}
+
+// 同一分支切换读法时，保持正在看的段落位置。
+function refresh() {
+  const anchor = ['carry','sources','restore','detail','title','mapTitle']
+    .map(get).find(node => {
+      const box = node.getBoundingClientRect();
+      return box.height && box.top < 154 && box.bottom > 72;
+    });
+  const top = anchor?.getBoundingClientRect().top;
+  render();
+  if (anchor) window.scrollBy(0, anchor.getBoundingClientRect().top - top);
+}
+
+function visit(topic) {
+  if (topic === 'step') {
+    state.stage++;
+    if (state.topic === 'board') state.topic = 'orders';
+  } else {
+    if (!available(state.topic)) route.length = 0;
+    const prior = route.indexOf(topic);
+    if (prior >= 0) route.length = prior;
+    else if (available(state.topic) && state.topic !== topic) route.push(state.topic);
+    state.topic = topic;
+  }
+  render();
+  focusOn('title');
+}
+
+buttons('step').forEach(btn => btn.onclick = () => { state.stage = Number(btn.dataset.step); render(); });
+buttons('view').forEach(btn => btn.onclick = () => { state.view = btn.dataset.view; refresh(); });
+buttons('topic').forEach(btn => btn.onclick = () => visit(btn.dataset.topic));
+buttons('cell').forEach(btn => btn.onclick = () => { state.cell = btn.dataset.cell; render(); });
+get('next').onclick = get('related').onclick = event => {
+  const target = event.currentTarget.dataset.target;
+  if (target === 'orders' && state.topic === 'fulfil') state.cell = 'extra';
+  visit(target);
+};
+get('back').onclick = () => visit(route.at(-1));
+get('toMap').onclick = () => focusOn('mapTitle');
+get('reader').onchange = refresh;
+get('live').onclick = () => { state.test = false; refresh(); };
+get('sandbox').onclick = () => { state.test = true; refresh(); };
+get('restore').oninput = render;
+get('original').onclick = () => { get('restore').value = 0; render(); get('restore').focus(); };
+get('carry').onclick = event => event.currentTarget.select();
+get('reset').onclick = () => {
+  state = initial();
+  route.length = 0;
+  get('reader').value = 'ops';
+  get('restore').value = 500;
+  get('sources').open = false;
+  render();
+  window.scrollTo(0,0);
+};
+render();
+document.querySelectorAll('.tools,.toolbar,.work').forEach(node => node.hidden = false);
+</script>
+</body>
+</html>

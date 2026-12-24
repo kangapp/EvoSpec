@@ -1,0 +1,27 @@
+# EvoSpec 开发时间线
+
+## 2026-12-24 · 0.2.0 交付与正式发布
+
+用户确认接受 0.2.0，0001–0009 已完成并归档。随后用户另行确认[正式发布 v0.2.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.2.0)。现行约定见[产品规格](specs/product.md)、[综合验收标准](specs/acceptance.md)、[实际架构](architecture/overview.md)与[重大决策](decision.md)。
+
+保留五项核心能力。八项专业探索可单独使用，也可围绕同一问题按证据缺口组合。用户可从探索地图接到综合成果，查看依据、修改条件、撤回证据或继续追问。十三项能力按需接入，首版更新保留原五项。专业能力在未启用环境的自然使用由用户选择，留存、执行和交付分别授权。
+
+| 已完成的变更 | 交付内容 | 验收标准 |
+| --- | --- | --- |
+| [0001 · 业务全景探索](archive/2026-12-24-0001-business/change.md) | 还原业务如何运转，区分影响推演和已发生结果的归因 | [19 项](specs/business/acceptance.md) |
+| [0002 · 领域认知](archive/2026-12-24-0002-domain/change.md) | 从术语、语境和实例辨析概念，按需逐步深入专业知识 | [24 项](specs/domain/acceptance.md) |
+| [0003 · 产品全景探索](archive/2026-12-24-0003-product/change.md) | 还原用户旅程和产品行为，评价设计、意图及使用影响 | [33 项](specs/product/acceptance.md) |
+| [0004 · 技术架构探索](archive/2026-12-24-0004-architecture/change.md) | 解释系统结构、运行机制、约束和技术演进取舍 | [34 项](specs/architecture/acceptance.md) |
+| [0005 · 数据全景探索](archive/2026-12-24-0005-data/change.md) | 查清记录粒度、来源、血缘和质量，复算差异与探索数据 | [37 项](specs/data/acceptance.md) |
+| [0006 · 指标全景探索](archive/2026-12-24-0006-metrics/change.md) | 核对度量目标、口径、分母与可比性，分解变化及未知 | [42 项](specs/metrics/acceptance.md) |
+| [0007 · 执行链路探索](archive/2026-12-24-0007-trace/change.md) | 追踪一次执行、重试和分支，分清局部完成与最终结果 | [44 项](specs/trace/acceptance.md) |
+| [0008 · 历史演进探索](archive/2026-12-24-0008-history/change.md) | 用时序和版本证据还原演进，区分公告、试点与实际生效 | [50 项](specs/history/acceptance.md) |
+| [0009 · 综合探索与独立接入](archive/2026-12-24-0009-integrated-exploration/change.md) | 组合探索、证据与视图衔接、知识留存、按需接入及升级退出 | [28 项](specs/acceptance.md) |
+
+用户亲自体验了支付成功率调查和星帆巡演复验。按反馈改进地图与成果的连续查阅、反证和条件推演。收尾复核补足未知结果、排班覆盖、分批上线归因和局部接入提示。283 条专业标准与 28 条综合标准均有[对应依据](archive/2026-12-24-0009-integrated-exploration/verification/coverage.md)。规则核对、样例实测和用户体验分别记录，详见[就绪检查与验证限制](archive/2026-12-24-0009-integrated-exploration/verification/readiness.md)。
+
+[安装与管理](../docs/management.md)列出五个平台文件及验证范围。发布附件另含资源基线和 `SHA256SUMS`。本版没有发布者签名或 macOS 公证，Windows x64 未做运行验证。
+
+发布前以 Go 1.27.5 隔离重建，七个附件与验收版本逐字节一致。常规测试、竞态测试、Chromium 与 WebKit 离线演练通过。在 Apple 芯片 Mac 上用正式 0.1.0 安装验证个人和项目分别升级，均保留原五项，可按需[增装专业探索](../docs/management.md#020-按需接入)。
+
+本次交付没有改变[首版变更](changes/v0.1/change.md)的独立验收状态。[Hook 增强](changes/hook-enhancement/change.md)与[CLI 在线更新](changes/cli-online-update/change.md)继续搁置。

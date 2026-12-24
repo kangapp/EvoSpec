@@ -13,14 +13,18 @@
 <p align="center"><strong>充分探索　·　渐进共创　·　自主执行　·　持续演化</strong></p>
 
 <p align="center">
-  <a href="#快速开始">快速开始</a>　·　<a href="#设计哲学">设计哲学</a>　·　<a href="#五个核心-skill">核心能力</a>　·　<a href="#skill-如何协作">协作机制</a>　·　<a href="#让项目拥有持续演化的记忆">项目知识</a>
+  <a href="#快速开始">快速开始</a>　·　<a href="#八项专业探索">专业探索</a>　·　<a href="#设计哲学">设计哲学</a>　·　<a href="#五个核心-skill">核心能力</a>　·　<a href="#skill-如何协作">协作机制</a>　·　<a href="#让项目拥有持续演化的记忆">项目知识</a>
 </p>
 
 ## 快速开始
 
 **Codex 桌面应用与 CLI　·　Claude Code CLI　·　Cursor 编辑器内的 Agent**
 
-> **[下载 EvoSpec 0.1.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.0)**　选择与你的系统和处理器匹配的单文件程序，核对 SHA-256 后即可离线使用。首版未提供发布者签名。[查看各平台验证进展](docs/management.md#获取和核对)
+> **[下载 EvoSpec 0.2.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.2.0)**　选择与你的系统和处理器匹配的单文件程序，核对 SHA-256 后即可离线使用。本版未提供发布者签名。[查看各平台验证进展](docs/management.md#获取和核对)
+
+**想先弄清项目是怎样运作的？** 0.2.0 新增业务、领域、产品、架构、数据、指标、执行链路和历史八项独立 Skill。可以只问一个术语，也可以从“看板跌了七个百分点，到底发生了什么”开始，让 AI 按证据组合探索。新装默认提供十三项。升级保留原选择，可单独增装。
+
+[试用八项探索](docs/exploration.md) · [支付调查材料](examples/exploration/materials.md) · [字幕排班案例](examples/exploration/captions/README.md) · [从探索地图到综合成果](examples/exploration/index.html#start)（保存后用浏览器打开）
 
 ### 一句话安装
 
@@ -63,18 +67,18 @@ https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md
 
 #### 手动安装
 
-从[发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.0)下载对应程序和 `SHA256SUMS`，按[安装指南](docs/management.md#获取和核对)核验。在目标项目中用程序完整路径打开交互菜单。
+从[发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.2.0)下载对应程序和 `SHA256SUMS`，按[安装指南](docs/management.md#获取和核对)核验。在目标项目中用程序完整路径打开交互菜单。
 
 也可从源码构建。以下示例适用于 macOS 和 Linux，需要 Git 和 Go 1.26 或更新的兼容版本。
 
 ```sh
-git clone --branch v0.1.0 --depth 1 https://github.com/kangapp/EvoSpec.git
+git clone --branch v0.2.0 --depth 1 https://github.com/kangapp/EvoSpec.git
 cd EvoSpec
 go build -mod=readonly -trimpath -buildvcs=false -o ./dist/evospec ./cmd/evospec
 ./dist/evospec --version
 ```
 
-用构建出的程序完整路径在目标项目中运行，按交互菜单选择操作。Windows 可将输出文件改为 `./dist/evospec.exe`。CLI 已内嵌五个 Skill、共享规范和项目引导。
+用构建出的程序完整路径在目标项目中运行，按交互菜单选择操作。Windows 可将输出文件改为 `./dist/evospec.exe`。CLI 已内嵌五个核心 Skill、八个专业探索 Skill、共享规范和项目引导。
 
 [AI 安装指南](INSTALL.md) · [手动接入、检查、更新与卸载](docs/management.md)
 
@@ -205,6 +209,20 @@ AI 可以自主制定和调整执行计划。EvoSpec 只维护值得长期保留
 独立审查默认只读。AI 先呈现发现、依据和修正建议，由你决定接下来如何处理。
 
 [查看 evospec-audit 的设计 →](resources/skills/evospec-audit/SKILL.md)
+
+## 八项专业探索
+
+支持从一句话、一份表格或一组获准查阅的材料开始。没有代码仓库也能用。
+
+> 客户说没收到发票，系统却显示成功。我们该重开吗？
+
+- **先弄清“成功”指什么。** [Domain](resources/skills/evospec-domain/SKILL.md) 区分申请受理、开具和送达。[Product](resources/skills/evospec-product/SKILL.md) 对照客户看到的提示和下一步操作。[Business](resources/skills/evospec-business/SKILL.md) 核实什么时候能重发、重开会影响谁。
+- **需要查这一单时，再沿证据深入。** [Trace](resources/skills/evospec-trace/SKILL.md) 追这一次实际走到了哪里，[Architecture](resources/skills/evospec-architecture/SKILL.md) 解释各系统责任及失败后的处理，[History](resources/skills/evospec-history/SKILL.md) 核实新规则何时真正生效。
+- **还想知道有多少客户受影响。** [Data](resources/skills/evospec-data/SKILL.md) 查清一张发票对应哪些记录，[Metrics](resources/skills/evospec-metrics/SKILL.md) 区分开具率和送达率，说明哪些结果仍无法确认。
+
+只想问术语，点名 `evospec-domain` 就能单独使用。需要综合判断时，直接说出目标，AI 会按缺口组合，证据足够就收束。默认在对话中回答。实际重开、对外发送、生成独立报告和长期维护知识，各按你的授权处理。
+
+[对照八种提问方式](docs/exploration.md#只需要一种能力时) · [只装一项，再尝试组合](docs/exploration.md#建一个隔离试用目录) · [升级、使用范围与退出](docs/management.md#020-按需接入)
 
 ## Skill 如何协作
 

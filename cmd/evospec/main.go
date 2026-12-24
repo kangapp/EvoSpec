@@ -22,11 +22,13 @@ const usage = `EvoSpec  ·  本地安装与项目接入
   evospec                                    交互管理
   evospec enable --host codex                接入当前项目，按需补装个人 Skill
   evospec enable --host codex --host claude-code --scope project
+  evospec install skills --host codex --skills business,domain
+  evospec install skills --host codex --skills domain --auto-explore on
   evospec check --project ./demo             检查部署和加载风险
   evospec update --dry-run --json            预览个人更新，无网络请求
 
 用法   evospec <操作> [对象] [选项]
-  install    [skills|cli]           安装五个 Skill，或单独长期安装 CLI
+  install    [skills|cli]           新装推荐全部 13 项，复用已有选择，或单独安装 CLI
   enable     [guidance]             启用项目，可仅接入引导
   check      [skills|guidance|cli]  只读检查
   update     [skills|guidance|cli]  用当前程序更新已有安装，默认只更新个人环境
@@ -38,6 +40,14 @@ const usage = `EvoSpec  ·  本地安装与项目接入
        --project <目录>                  指定项目根，不扩大写入范围
        --target-version <x.y.z>          只使用指定的本地发布版本
        --dir <目录> --path add|skip      仅用于 install cli
+
+选择   --skills all|core|exploration|名称列表
+       安装、启用时增装，卸载时只移除指定项。更新保留原选择，检查显示现状
+       核心五项 explore,evolve,change,acceptance,audit
+       专业八项 business,domain,product,architecture,data,metrics,trace,history
+       支持 evospec- 全名及逗号组合
+       --auto-explore on|off  安装、启用或更新时允许或关闭所选专业项在
+       未启用项目或无项目时按意图使用。新增默认关闭，不影响核心与项目授权
 
 控制   --dry-run           只预检，不写入
        --diff              查看受影响的局部内容
@@ -66,7 +76,7 @@ func parse(args []string) (manage.Options, error) {
 	}
 	fs := flag.NewFlagSet("evospec", flag.ContinueOnError)
 	fs.SetOutput(io.Discard)
-	for key, ptr := range map[string]*string{"project": &o.Project, "dir": &o.Dir, "path": &o.Path, "target-version": &o.TargetVersion} {
+	for key, ptr := range map[string]*string{"project": &o.Project, "dir": &o.Dir, "path": &o.Path, "target-version": &o.TargetVersion, "skills": &o.Skills, "auto-explore": &o.AutoExplore} {
 		fs.Func(key, "", func(v string) error {
 			if strings.TrimSpace(v) == "" || strings.HasPrefix(v, "--") {
 				return fmt.Errorf("--%s 缺少值", key)
