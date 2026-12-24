@@ -25,3 +25,7 @@
 发布前以 Go 1.27.5 隔离重建，七个附件与验收版本逐字节一致。常规测试、竞态测试、Chromium 与 WebKit 离线演练通过。在 Apple 芯片 Mac 上用正式 0.1.0 安装验证个人和项目分别升级，均保留原五项，可按需[增装专业探索](../docs/management.md#020-按需接入)。
 
 本次交付没有改变[首版变更](changes/v0.1/change.md)的独立验收状态。[Hook 增强](changes/hook-enhancement/change.md)与[CLI 在线更新](changes/cli-online-update/change.md)继续搁置。
+
+## 2026-12-24 · 八项专业探索使用示例
+
+更新 [README 的八项专业探索](../README.md#八项专业探索)，为每项 Skill 配上独立提问和预期收获，用支付案例展示按需组合、反证与从地图继续追问。已核对案例数字、链接和锚点，在 Chromium 中检查不同宽度下的排版、折叠答案和离线演示操作，演示回归通过。
