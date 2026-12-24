@@ -5,145 +5,144 @@
 <h1 align="center">让 AI 自主探索，让人决定关键取舍</h1>
 
 <p align="center">
-  EvoSpec 是一套可以装进 Codex、Claude Code 和 Cursor 的 Agent Skills。<br>
-  和 AI 一起看懂问题、做出产品，让下一次迭代接得上今天的决定。
+  EvoSpec 是一套用于规格驱动开发（SDD）的 Agent Skills，适用于 Codex、Claude Code 和 Cursor。<br>
+  用八项专业探索看懂现状，用五个核心 Skill 和 AI 一起定义需求、推进开发、验收成果。
 </p>
 
 <p align="center">
-  <strong><a href="#深入理解">深入理解</a>　·　<a href="#共同创造">共同创造</a>　·　<a href="#持续演化">持续演化</a></strong>
+  <a href="#快速开始">快速开始</a> · <a href="#八项专业探索">八项专业探索</a> · <a href="#五个核心-skill">五个核心 Skill</a> · <a href="#组合使用">组合使用</a> · <a href="https://kangapp.github.io/EvoSpec/#start">在线体验</a>
 </p>
 
-<p align="center">
-  <a href="https://kangapp.github.io/EvoSpec/#start">免安装体验</a> · <a href="#快速开始">快速开始</a> · <a href="docs/building-evospec.md">真实开发案例</a> · <a href="#能力全景">能力全景</a>
-</p>
+<a name="能力全景"></a>
 
-“先查清楚再改。重要的决定先问我。别忘了上次那个例外。”
-
-EvoSpec 把协作方式和已经确认的产品决定留在项目里。下次开新会话，你可以从上次那个例外接着聊。
-
-AI 主动查证，遇到关键取舍时邀请你参与。你们一起把决定写成具体的产品规则，让开发和验收有同一份依据。这就是**规格驱动开发（SDD）**。
-
-<a name="从一个问题到一次产品迭代"></a>
-
-## 深入理解
-
-周一早上，运营同事发来一张看板截图。
-
-> **你**　支付成功率从 96% 跌到了 89%。是不是收银台改版出了问题？要不要回退？
-
-在这次[模拟调查](examples/exploration/materials.md)中，AI 先核对“成功”是怎么算的。看板要收到消息才计数，团队判断顾客有没有付款则看最终结算。
-
-> **AI**　按最终结算，成功率从 96% 降到了 95%，实际下降了一个百分点。发布单只写了改版计划，还查不到哪些顾客用过新版。现有证据不足以建议回退。
->
-> 本期一万笔订单里，看板净少记了 600 笔。即使假设补回 600 笔，两边都显示 95%，账也没对上。
-
-[![支付调查演示截图。看板下降七个百分点，结算只下降一个百分点。订单对账显示 800 笔不一致](docs/assets/payment-investigation.png)](https://kangapp.github.io/EvoSpec/)
-
-> **你**　先停一下。两边都是 95%，怎么还会对不上？
-
-> **AI**　看板漏记了 700 笔，又多记了 100 笔。假设补回 600 笔，还剩 100 笔漏记和 100 笔多记。**总数相同，名单里仍有 200 笔差异。**
->
-> 目前只有 500 笔漏记能查到消息晚到的证据。补回 600 笔只是推演。
-
-**[自己试算一次](https://kangapp.github.io/EvoSpec/#trial)**，把 500 调到 600。再想一想，下次怎样让运营同事自己看出来？
-
-## 共同创造
-
-假设你决定改进看板。接下来是一段共创示例。
-
-> **你**　给看板加个更新时间，能避免大家误判吗？
-
-> **AI**　更新时间能告诉运营数据有多新。可就算两边刚刚刷新，那 200 笔差异还是藏在两个 95% 里。要不要把两组差异直接列在首页？
-
-> **你**　首页别铺满明细。平时扫一眼就够了，有问题再点进去。
-
-> **AI**　那就保留原来的成功率。名单有差异时，旁边多一行提示。点开后，把需要查消息投递和需要核实履约的订单分开。
-
-**[点开看板原型](https://kangapp.github.io/EvoSpec/prototype.html)**，试试能不能一眼看出该查哪两组订单。下面是这个设计示例展开后的样子。
-
-[![共创原型。两边都是 95%，展开 200 笔待核对，分别看到仅结算成功和仅看板成功各 100 笔](docs/assets/payment-prototype.png)](https://kangapp.github.io/EvoSpec/prototype.html)
-
-你确认方案后，AI 把刚才的反例写进验收标准。
-
-> 当两边都是 95%，但名单里有 200 笔差异时，首页应提示「200 笔待核对」。展开后，能分别看到仅结算成功和仅看板成功各 100 笔。
-
-> **你**　按这个方案完成设计、开发和测试。重大取舍再和我讨论，做好后带我体验。
-
-> **AI**　我查到运营只能看汇总，订单明细只有财务能看。展开分组时，运营需要看到订单号吗？这会改变现有权限。
-
-> **你**　保留现有权限。运营看到分组和核查方向就够了。
-
-AI 补上两种角色的验收标准，继续开发和测试。验收时，你可以先用运营身份展开提示，再让财务核对具体订单。**是否接受交付，由你确认。**
-
-<a name="让项目拥有持续演化的记忆"></a>
-
-## 持续演化
-
-几个月后，你在另一个已接入 EvoSpec 的 AI 工具里打开同一项目。
-
-> **你**　上次做的支付对账，能用来核对退款吗？
-
-> **AI**　我找到了上次的验收标准。两边总数一样，也要比对名单。你们还决定了首页只提示差异，按需展开。可以从这两个做法开始。
->
-> 不过，得先查清一笔支付能不能分多次退款。如果可以，按支付单号去重就会把两次退款算成一次。
-
-AI 能接着做，是因为上次交付后，项目里的 Markdown 文件留下了这样的[记录](docs/knowledge.md#换一个会话继续工作)。
-
-| 上次留下的内容 | 这次核对退款时 |
+| 你想做什么 | 从这里开始 |
 | --- | --- |
-| 甲只在看板成功，乙只在结算成功，应提示两笔差异 | 换成两笔退款，仍能检验总数相同的例外 |
-| 两份支付名单按支付单号核对 | 先查能否分次退款，再决定用哪个编号 |
-
-探索中哪些发现值得[长期保留](docs/knowledge.md)，由你选择。新证据可以改变对现状的理解，已有的产品约定要不要改，仍然一起决定。
-
-## EvoSpec 自己也在使用 EvoSpec
-
-上面的支付订单是合成的。用它验收 EvoSpec 0.2.0 时，我们发现了一个真实问题。刚追到一组订单，切到总结就得重新找位置。
-
-这次反馈改变了产品。现在你可以在[调查演示](https://kangapp.github.io/EvoSpec/)里选「仅看板成功」，展开依据，再切到「探索中」。那 100 笔订单和刚才展开的依据都还在。
-
-[我们如何使用 EvoSpec 开发 EvoSpec](docs/building-evospec.md) · [当时的复验记录](evospec/archive/2026-12-24-0009-integrated-exploration/verification/review.md#从反馈到复验) · [交付后留下的规格](evospec/specs/exploration/spec.md#同一份认知按需要重组)
-
-<a name="八项专业探索"></a>
-<a name="五个核心-skill"></a>
-<a name="skill-如何协作"></a>
-
-## 能力全景
-
-![八项专业探索和五个核心 Skill 围绕同一个问题按需组合，复用获准保留的项目知识](docs/assets/collaboration.svg)
-
-**[八项专业探索](docs/exploration.md)** 帮你看懂业务、领域、产品、架构、数据、指标、执行链路和历史。可以单独用一项，也可以交给 AI 顺着线索组合，无需代码仓库。
-
-**[五个核心 Skill](docs/collaboration.md)** 支持探索共创、规格演化、变更管理、成果验收和一致性审查。就像验收看板时还能追查一笔订单，专业探索随时可以参与。
-
-日常改个错字可以直接做。遇到值得一起想清楚的事，说出你关心的问题就好。
-
-- “刚接手这个仓库，带我从一次用户操作看懂系统是怎么搭起来的。”
-- “我想帮小剧场排班。先聊聊演出当天最容易出错的地方。”
-- “系统迭代了三年，帮我看看哪些地方已经偏离了当初的约定。”
-
-## 亲手试一次
-
-**只用浏览器。** [从一张运营周报开始](https://kangapp.github.io/EvoSpec/#start)，逐步加入结算和回执，试试把回执来源换成测试环境。演示使用合成材料，不连接 AI。页底可下载单文件离线版。
-
-**和自己的 AI 一起试。** [从原始材料开始调查](docs/payment.md#先问一个需要做决定的问题)，也可以直接[练习共创看板](docs/payment.md#把发现带回产品设计)。
+| **深入理解**一个行业、产品或代码仓库 | [提炼专业术语](docs/exploration.md#领域认知) · [接手项目](docs/combinations.md#接手陌生项目) · [排查异常](docs/combinations.md#调查指标异常) |
+| **共同创造**一个功能，从取舍到交付 | [比较方案](docs/collaboration.md#探索共创) · [制定验收标准](docs/collaboration.md#规格演化) · [推进完整需求](docs/combinations.md#从需求到交付) |
+| 让项目知识随迭代**持续演化** | [接续上次的工作](#持续演化) · [核对实现偏差](docs/combinations.md#审查现有实现) · [查看真实开发记录](docs/building-evospec.md) |
 
 ## 快速开始
 
-在 Codex、Claude Code 或 Cursor 中打开一个空文件夹或现有项目。下面的请求会在个人环境安装管理程序和 Skill，按需配置 PATH，并只在当前项目写入协作引导。[0.2.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.2.0) 未提供发布者签名，请先查看[核验方法与平台限制](docs/management.md#获取和核对)。已有旧版请看[升级与增装](docs/getting-started.md#其他安装方式)。
+**先试一下。** [打开免安装演示](https://kangapp.github.io/EvoSpec/#start)，从运营周报开始，逐步加入结算和回执。演示使用合成数据，可离线下载，不连接 AI。
+
+**安装到自己的工具。** 在 Codex、Claude Code 或 Cursor 中打开空文件夹或现有项目，把下面的请求发给 AI。默认在个人环境安装管理程序和 13 项 Skill，仅在当前项目写入协作引导。[0.2.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.2.0) 未提供发布者签名，请先查看[核验方法与平台限制](docs/management.md#获取和核对)。已有旧版或只想装几项，见[其他安装方式](docs/getting-started.md#其他安装方式)。
 
 ```text
 请按以下指南从官方发布页获取并核验 EvoSpec，完成安装，启用当前项目，允许按需配置用户级 PATH。
 https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md
 ```
 
-安装后在这个项目里新开会话。没有现成资料也可以直接试。
+**第一次提问。** 在同一文件夹新开会话。下面的练习无需代码或业务资料。
 
-> 用 EvoSpec 带我了解一家外卖平台。假设我点了一份 30 元的午餐，用了 5 元优惠券。从下单到送达，顾客、商家、骑手和平台分别做了什么？先讲全貌，再挑一个容易误解的地方讲给我听。只讨论，不写文件。
+```text
+用 evospec-business 解释一笔外卖订单。午餐 30 元，用了 5 元券。
+从下单到送达，顾客、商家、骑手和平台分别做了什么？
+如果平台出 3 元、商家出 2 元，顾客要多付吗？只讨论，不写文件。
+```
 
-接着问“如果平台出 3 元、商家出 2 元，顾客要多付吗？”想看 AI 换个会话还能不能接上，可以[只留一条记录，再问部分退款](docs/getting-started.md#换个会话试试)。
+你应该能看清四方分工，以及为什么顾客的餐费仍为 25 元，商家实际到账却还要看佣金等条件。[继续练习，换个会话再问部分退款 →](docs/getting-started.md#换个会话试试)
 
-[第一次使用](docs/getting-started.md) · [完整支付案例](docs/payment.md) · [项目知识与接续](docs/knowledge.md) · [安装、更新与卸载](docs/management.md)
+## 如何使用 EvoSpec
+
+在已启用的项目里直接描述任务即可。在项目外，默认请点名 EvoSpec 或已安装、当前工具可见的 Skill。下面都是可以发给 AI 的自然语言。
+
+| 用法 | 示例 |
+| --- | --- |
+| 交给 AI 选择 | 用 EvoSpec 查查这笔退款为什么还没到账。 |
+| 指定一项 | 用 evospec-domain 解释退款、撤销和冲正，分别举例。 |
+| 指定组合 | 结合 evospec-data 和 evospec-metrics，核对退款报表的分母和去重方式。 |
+| 调整范围 | 先只看本周的数据，找出最值得核实的一处差异就停。 |
+| 授权连续推进 | 按已确认的方案完成设计、开发和测试。权限变化先问我，做到我能验收为止，暂不发布。 |
+
+日常小修改可以直接做。想了解现状时可以只读，想留下成果时再说明保存什么。指定 Skill 本身不授权改动项目或发布。[如何确认工具实际用了哪些 Skill](docs/getting-started.md#如何确认用上了-evospec)
+
+<a name="深入理解"></a>
+
+## 八项专业探索
+
+每项都能独立使用。下面的例句适用于已启用的项目，点击名称查看可复制的完整请求、所需材料和结果示例。
+
+| Skill | 试着这样问 | 你能得到什么 |
+| --- | --- | --- |
+| [业务全景](docs/exploration.md#业务全景)  `evospec-business` | 订单取消后商家仍收到钱，谁承担这笔费用？ | 角色、资金流与补偿条件 |
+| [领域认知](docs/exploration.md#领域认知)  `evospec-domain` | 从这份手册里提炼行业术语，标出团队自己的叫法。 | 附原文和辨析的术语表 |
+| [产品全景](docs/exploration.md#产品全景)  `evospec-product` | 根据页面截图，用户离开后怎样找到导出的文件？ | 操作路径、断点和体验风险 |
+| [技术架构](docs/exploration.md#技术架构)  `evospec-architecture` | 从仓库找出订单服务依赖谁，哪些调用要同步等待？ | 模块关系、运行方式与设计取舍 |
+| [数据全景](docs/exploration.md#数据全景)  `evospec-data` | 订单和商品明细合并后，为什么销售额翻倍了？ | 数据来源、每行含义与重复计数位置 |
+| [指标全景](docs/exploration.md#指标全景)  `evospec-metrics` | 两个地区续费率都降了，整体为什么还会涨？ | 计算口径与变化分解 |
+| [执行链路](docs/exploration.md#执行链路)  `evospec-trace` | 沿这笔退款的记录查，最后能确认到哪一步？ | 事件时间线、关键耗时与证据缺口 |
+| [历史演进](docs/exploration.md#历史演进)  `evospec-history` | 导出上限当初为什么加？哪些理由今天还成立？ | 版本变化、决策依据与适用范围 |
+
+<a name="共同创造"></a>
+
+## 五个核心 Skill
+
+按当前任务挑一项就能开始。已有可用成果时可以直接验收，有待讨论的想法也可以只做共创。
+
+| Skill | 试着这样说 | 你能得到什么 |
+| --- | --- | --- |
+| [探索共创](docs/collaboration.md#探索共创)  `evospec-explore` | 帮我比较显示导出进度和保留下载记录两种方案，先讨论。 | 方案取舍、推荐与待决问题 |
+| [规格演化](docs/collaboration.md#规格演化)  `evospec-evolve` | 把已确认的下载权限写成规格草稿，补上越权用例。 | 产品规则与可验证的验收标准 |
+| [变更管理](docs/collaboration.md#变更管理)  `evospec-change` | 找到上次搁置的导出需求，核对进展和恢复条件。 | 当前状态、授权范围与下一步 |
+| [成果验收](docs/collaboration.md#成果验收)  `evospec-acceptance` | 带我试一次隔天下载，说明哪些情况还没验证。 | 实际体验、反馈和复验结果 |
+| [一致性审查](docs/collaboration.md#一致性审查)  `evospec-audit` | 只读核对各端下载权限是否符合已交付规格。 | 偏差、证据、影响与修正建议 |
+
+<a name="skill-如何协作"></a>
+<a name="从一个问题到一次产品迭代"></a>
+
+## 组合使用
+
+**先提任务，再按需要增加视角。** 下表列出常用搭配。只想查清一个问题时，证据够用就可以停。
+
+| 场景 | 可以这样组合 |
+| --- | --- |
+| [接手陌生项目](docs/combinations.md#接手陌生项目) | 业务全景理清分工，产品全景还原用户操作，技术架构定位实现 |
+| [追查线上问题](docs/combinations.md#追查一次故障) | 执行链路定位中断点，技术架构解释依赖，历史演进核实近期变化 |
+| [评估功能改造](docs/combinations.md#评估改造影响) | 产品全景找受影响的入口，业务全景核对规则，技术架构检查依赖 |
+| [把共识写成规格](docs/combinations.md#把共识写成规格) | 探索共创解决分歧，规格演化把已确认的决定写成验收用例 |
+| [从需求到交付](docs/combinations.md#从需求到交付) | 变更管理接续进展，按需共创和修订规格，成果验收组织体验与复验 |
+
+例如，把调查发现带回产品设计，可以这样提问。
+
+```text
+用 EvoSpec 帮我改进对账看板。看板和结算各有 9,500 笔成功订单，
+但双方各有 100 笔只出现在自己的名单里。
+先算清有多少笔待核对，再和我比较两种提示方式。
+我选定方案后，在对话里整理验收标准。先不写文件或代码。
+```
+
+数据全景能核实两组差异合计 200 笔。探索共创帮你决定首页展示什么，规格演化把“总数相同但名单不同”保留为验收用例。[查看 12 种场景的组合用法 →](docs/combinations.md)
+
+<a name="让项目拥有持续演化的记忆"></a>
+
+## 持续演化
+
+独立探索默认留在对话里。要让团队或下次会话复用，可以明确选择留存范围。正式变更会记录进展，确认交付后同步长期规格并归档。
+
+| 什么时候 | 可以这样说 |
+| --- | --- |
+| 只想下次接着查 | 把这次对账的依据、未解问题和下一步留在 `evospec/explorations/`，不保存订单明细。 |
+| 需要长期复用 | 在 `evospec/metrics/` 维护支付成功率的口径和来源。试算结果单独标明。 |
+| 换会话或工具 | 读取已有支付对账规格和决定，评估哪些能用于退款。先核实一笔支付能否分次退款。 |
+
+新会话需要能读取这些资料。[查看项目知识目录与接续示例](docs/knowledge.md)
+
+<a name="亲手试一次"></a>
+<a name="evospec-自己也在使用-evospec"></a>
+
+## 实际成果与完整案例
+
+| [综合探索成果](https://kangapp.github.io/EvoSpec/) | [共创看板原型](https://kangapp.github.io/EvoSpec/prototype.html) |
+| --- | --- |
+| [![调查演示截图，结算下降一个百分点，看板下降七个百分点](docs/assets/payment-investigation.png)](https://kangapp.github.io/EvoSpec/) | [![原型截图，展开两个 95% 背后的 200 笔差异](docs/assets/payment-prototype.png)](https://kangapp.github.io/EvoSpec/prototype.html) |
+| [试算补记 600 笔](https://kangapp.github.io/EvoSpec/#trial)，检查总数和名单是否都一致。 | 展开「200 笔待核对」，查看两组订单各查什么。 |
+
+- **真实开发记录** · [我们如何使用 EvoSpec 开发 EvoSpec](docs/building-evospec.md)，从用户反馈追到产品决定、规格和复验。
+- **合成练习** · [支付调查与产品设计](docs/payment.md) · [星帆巡演与排班推演](docs/exploration.md#换一个陌生项目)。
+
+## 更多文档
+
+[首次使用](docs/getting-started.md) · [专业探索手册](docs/exploration.md) · [核心 Skill 手册](docs/collaboration.md) · [组合使用指南](docs/combinations.md) · [项目知识](docs/knowledge.md) · [安装、更新与卸载](docs/management.md)
 
 ## 开源与品牌
 
@@ -159,5 +158,5 @@ EvoSpec 采用 [Apache License 2.0](LICENSE)。欢迎个人与组织使用、修
 </p>
 
 <p align="center">
-  <a href="#快速开始">开始使用 EvoSpec</a>　·　<a href="docs/collaboration.md">协作指南</a>　·　<a href="docs/management.md">安装管理</a>　·　<a href="https://github.com/kangapp/EvoSpec/issues">反馈与建议</a>
+  <a href="#快速开始">开始使用 EvoSpec</a>　·　<a href="docs/combinations.md">组合使用</a>　·　<a href="docs/management.md">安装管理</a>　·　<a href="https://github.com/kangapp/EvoSpec/issues">反馈与建议</a>
 </p>

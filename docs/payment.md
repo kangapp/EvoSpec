@@ -1,6 +1,6 @@
 # 支付成功率调查与推演
 
-[返回首页](../README.md) · [原始材料](../examples/exploration/materials.md) · [专业探索指南](exploration.md)
+[返回首页](../README.md) · [原始材料](../examples/exploration/materials.md) · [专业探索手册](exploration.md) · [查看调查分工](combinations.md#调查指标异常)
 
 这是一次模拟演练，不含真实交易。选一个入口就可以开始。
 
@@ -12,7 +12,7 @@
 
 **[打开在线调查](https://kangapp.github.io/EvoSpec/)**。这是用合成数据制作的交互演示，不连接 AI 或交易系统。想留一份，点页底「下载离线版」，也可从仓库下载[原始 HTML](../examples/exploration/index.html)。单文件含调查与试算，看板原型单独提供。
 
-想直接重现首页的两个 95%，进入[补记推演](https://kangapp.github.io/EvoSpec/#trial)，把笔数从 500 调到 600，比较成功率、净差和不一致笔数。试算不会改动原始名单。
+想重现看板原型的两个 95%，进入[补记推演](https://kangapp.github.io/EvoSpec/#trial)，把笔数从 500 调到 600，比较成功率、净差和不一致笔数。试算不会改动原始名单。
 
 想重走调查过程，可以[从周报开始](https://kangapp.github.io/EvoSpec/#start)。离线版先切到「探索中」并选「运营周报」。
 
@@ -65,6 +65,8 @@
 </details>
 
 ## 把发现带回产品设计
+
+用[探索共创](collaboration.md#探索共创)比较提示方式，决定后再用[规格演化](collaboration.md#规格演化)整理验收标准。[复制组合请求](combinations.md#把共识写成规格)
 
 ![支付案例的后续设想。你选择方案、授权实施并亲自验收，AI 开发验证，再为下一次迭代核实前提](assets/payment-journey.svg)
 

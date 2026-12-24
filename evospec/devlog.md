@@ -49,3 +49,9 @@
 [GitHub Pages](https://kangapp.github.io/EvoSpec/) 从独立的 [gh-pages 分支](https://github.com/kangapp/EvoSpec/tree/gh-pages)根目录发布。该分支只含空的 `.nojekyll`、[调查页](../examples/exploration/index.html)和[看板原型](../examples/exploration/prototype.html)。后续修改演示时需将对应 HTML 同步到该分支，主分支更新不会自动部署。
 
 核对文档链接、案例计算、四档宽度排版和折叠内容。Chromium 与 WebKit 实测在线调查、原型、离线下载和回归，线上两页及下载文件与源码一致。在 macOS ARM64 临时个人目录和空项目中用 0.2.0 验证 Codex 安装、启用与十三项检查。未在新的真实 AI 会话中验证练习回答。
+
+## 2026-12-24 · 按场景查阅的 Skill 使用手册
+
+[首页](../README.md)按任务提供十三项能力的使用示例与预期成果。[专业探索](../docs/exploration.md)和[核心 Skill](../docs/collaboration.md)两篇手册为每项能力提供两个可单独使用的请求。[组合指南](../docs/combinations.md)按十二个场景说明分工、追问方式和结果检查方法。首次使用、支付案例与项目知识指南同步调整，保留在线演示和真实开发记录。
+
+核对九页文档的本地链接、标题锚点、Skill 名称与示例覆盖、案例计算及安装示例。Chromium 本地预览检查四档宽度、图片和折叠内容。未逐条在真实 AI 会话中执行示例。
