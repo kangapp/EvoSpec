@@ -1,6 +1,6 @@
 # 项目知识与跨会话接续
 
-[返回首页](../README.md#持续演化) · [专业探索](exploration.md) · [核心 Skill](collaboration.md) · [组合使用](combinations.md)
+[返回首页](../README.md#持续演化) · [专业探索](exploration.md) · [核心 Skill](collaboration.md) · [组合使用](combinations.md) · [开发与迭代](development.md)
 
 接手一个项目时，最有帮助的往往是知道当时为什么这样做，以及哪些条件后来变了。EvoSpec 用项目里的 Markdown 文件保存值得复用的内容。你可以直接阅读、修订这些文件，也可以把它们纳入版本控制，让后来的 AI 和团队成员核实依据。
 

@@ -6,20 +6,22 @@
 
 <p align="center">
   EvoSpec 是一套用于规格驱动开发（SDD）的 Agent Skills，适用于 Codex、Claude Code 和 Cursor。<br>
-  用八项专业探索看懂现状，用五个核心 Skill 和 AI 一起定义需求、推进开发、验收成果。
+  你和 AI 一起把关键决定写成产品规则，让开发、验收和下一次迭代都有据可查。
 </p>
 
 <p align="center">
-  <a href="#快速开始">快速开始</a> · <a href="#八项专业探索">八项专业探索</a> · <a href="#五个核心-skill">五个核心 Skill</a> · <a href="#组合使用">组合使用</a> · <a href="https://kangapp.github.io/EvoSpec/#start">在线体验</a>
+  <a href="https://kangapp.github.io/EvoSpec/#start">在线体验</a> · <a href="#快速开始">快速开始</a> · <a href="#八项专业探索">专业探索</a> · <a href="#五个核心-skill">核心 Skill</a> · <a href="#组合使用">组合使用</a> · <a href="docs/development.md">开发与迭代</a> · <a href="docs/faq.md">日常速查</a>
 </p>
 
 <a name="能力全景"></a>
 
+从一句描述、一份资料或一个仓库开始。13 项 Skill 都可以独立使用，也可以让 AI 根据任务选择组合。只想弄懂一个问题，随时可以停在讨论阶段。
+
 | 你想做什么 | 从这里开始 |
 | --- | --- |
-| **深入理解**一个行业、产品或代码仓库 | [提炼专业术语](docs/exploration.md#领域认知) · [接手项目](docs/combinations.md#接手陌生项目) · [排查异常](docs/combinations.md#调查指标异常) |
-| **共同创造**一个功能，从取舍到交付 | [比较方案](docs/collaboration.md#探索共创) · [制定验收标准](docs/collaboration.md#规格演化) · [推进完整需求](docs/combinations.md#从需求到交付) |
-| 让项目知识随迭代**持续演化** | [接续上次的工作](#持续演化) · [核对实现偏差](docs/combinations.md#审查现有实现) · [查看真实开发记录](docs/building-evospec.md) |
+| **深入理解**，沿线索查证，分清事实、推测和未知 | [提炼术语](docs/exploration.md#领域认知) · [读懂仓库](docs/combinations.md#接手陌生项目) · [排查异常](docs/combinations.md#调查指标异常) |
+| **共同创造**，你决定关键取舍，AI 在授权内实现和验证 | [从零开始](docs/development.md#新项目) · [给现有项目加功能](docs/development.md#存量项目) · [验收成果](docs/development.md#验收与复验) |
+| **持续演化**，把决定和验收依据留在项目里，换会话也能接着用 | [恢复工作](docs/development.md#暂停与恢复) · [复用项目知识](#持续演化) · [开始下一轮迭代](docs/development.md#下一轮迭代) |
 
 ## 快速开始
 
@@ -32,7 +34,7 @@
 https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md
 ```
 
-**第一次提问。** 在同一文件夹新开会话。下面的练习无需代码或业务资料。
+**第一次提问。** 安装后确认项目路径和启用结果，在同一文件夹新开会话。可以[按手头的任务选择练习](docs/getting-started.md#选择第一次体验)，也可以直接试这道无需材料的题。
 
 ```text
 用 evospec-business 解释一笔外卖订单。午餐 30 元，用了 5 元券。
@@ -54,13 +56,13 @@ https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md
 | 调整范围 | 先只看本周的数据，找出最值得核实的一处差异就停。 |
 | 授权连续推进 | 按已确认的方案完成设计、开发和测试。权限变化先问我，做到我能验收为止，暂不发布。 |
 
-日常小修改可以直接做。想了解现状时可以只读，想留下成果时再说明保存什么。指定 Skill 本身不授权改动项目或发布。[如何确认工具实际用了哪些 Skill](docs/getting-started.md#如何确认用上了-evospec)
+日常小修改可以直接做。指定 Skill 本身不授权改动项目或发布。[如何确认工具实际用了哪些 Skill](docs/getting-started.md#如何确认用上了-evospec) · [调整深度、只读、导出报告等常用说法](docs/faq.md#常用说法)
 
 <a name="深入理解"></a>
 
 ## 八项专业探索
 
-每项都能独立使用。下面的例句适用于已启用的项目，点击名称查看可复制的完整请求、所需材料和结果示例。
+下面的例句适用于已启用的项目。点击名称查看完整请求、可展开的成果示例和常用搭配。
 
 | Skill | 试着这样问 | 你能得到什么 |
 | --- | --- | --- |
@@ -77,7 +79,7 @@ https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md
 
 ## 五个核心 Skill
 
-按当前任务挑一项就能开始。已有可用成果时可以直接验收，有待讨论的想法也可以只做共创。
+按当前任务挑一项就能开始。已有可用成果时可以直接验收，有待讨论的想法也可以只做共创。[跟着一个功能走完 SDD 开发与迭代 →](docs/development.md)
 
 | Skill | 试着这样说 | 你能得到什么 |
 | --- | --- | --- |
@@ -142,7 +144,9 @@ https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md
 
 ## 更多文档
 
-[首次使用](docs/getting-started.md) · [专业探索手册](docs/exploration.md) · [核心 Skill 手册](docs/collaboration.md) · [组合使用指南](docs/combinations.md) · [项目知识](docs/knowledge.md) · [安装、更新与卸载](docs/management.md)
+- **开始与维护** · [首次使用](docs/getting-started.md) · [日常速查与常见问题](docs/faq.md) · [安装、更新与卸载](docs/management.md)
+- **查找用法** · [专业探索](docs/exploration.md) · [核心 Skill](docs/collaboration.md) · [组合使用](docs/combinations.md)
+- **推进项目** · [SDD 开发与持续迭代](docs/development.md) · [项目知识与接续](docs/knowledge.md)
 
 ## 开源与品牌
 

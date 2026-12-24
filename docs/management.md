@@ -1,6 +1,6 @@
 # EvoSpec 安装与管理
 
-[首次使用](getting-started.md) · [返回首页](../README.md) · [实际架构](../evospec/architecture/overview.md) · [交付与验证记录](../evospec/devlog.md)
+[首次使用](getting-started.md) · [返回首页](../README.md) · [常见问题](faq.md) · [实际架构](../evospec/architecture/overview.md) · [交付与验证记录](../evospec/devlog.md)
 
 本页适用于 0.2.0。新装默认提供五个核心 Skill 与八个专业探索 Skill。升级保留原选择，旧版参数和验证记录见 [0.1.0 管理指南](https://github.com/kangapp/EvoSpec/blob/v0.1.0/docs/management.md)。
 
