@@ -10,7 +10,6 @@ import (
 	"fmt"
 	"io/fs"
 	"path"
-	"slices"
 	"strconv"
 	"strings"
 )
@@ -28,19 +27,9 @@ var content embed.FS
 
 var Version = strings.TrimSpace(release)
 
-var Core = []string{
+var Names = []string{
 	"evospec-explore", "evospec-evolve", "evospec-change", "evospec-acceptance", "evospec-audit",
 }
-
-var Exploration = []string{
-	"evospec-business", "evospec-domain", "evospec-product", "evospec-architecture",
-	"evospec-data", "evospec-metrics", "evospec-trace", "evospec-history",
-}
-
-var Names = slices.Concat(Core, Exploration)
-
-const restricted = "在已启用 EvoSpec 的项目中按需使用，或在用户明确要求使用 EvoSpec 或本 Skill 时使用。"
-const natural = "用户已允许本项专业探索在未启用 EvoSpec 或没有项目时也按实际意图使用。"
 
 const ManifestFile = "evospec.json"
 
@@ -111,17 +100,8 @@ func assemble(dir string, files map[string][]byte, dest string) error {
 	})
 }
 
-// References in source use their final installed paths.
+// Build only copies bytes. References in source use their final installed paths.
 func Build() (map[string]map[string][]byte, error) {
-	return build(Names, false)
-}
-
-// Natural builds the second trusted variant for the eight opt-in skills only.
-func Natural() (map[string]map[string][]byte, error) {
-	return build(Exploration, true)
-}
-
-func build(names []string, allowNatural bool) (map[string]map[string][]byte, error) {
 	if baselineError != nil {
 		return nil, baselineError
 	}
@@ -129,20 +109,13 @@ func build(names []string, allowNatural bool) (map[string]map[string][]byte, err
 		return nil, fmt.Errorf("项目引导与程序版本不一致")
 	}
 	result := make(map[string]map[string][]byte)
-	for _, name := range names {
+	for _, name := range Names {
 		files := map[string][]byte{}
 		if err := assemble("skills/"+name, files, ""); err != nil {
 			return nil, err
 		}
 		if err := assemble("references", files, "references/shared"); err != nil {
 			return nil, err
-		}
-		if allowNatural {
-			body := files["SKILL.md"]
-			if bytes.Count(body, []byte(restricted)) != 2 {
-				return nil, fmt.Errorf("%s 的适用条件缺失或重复", name)
-			}
-			files["SKILL.md"] = bytes.ReplaceAll(body, []byte(restricted), []byte(natural))
 		}
 		m := Manifest{Format: 1, Name: name, Version: Version, Files: map[string]string{}}
 		for rel, b := range files {

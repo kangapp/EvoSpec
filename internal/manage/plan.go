@@ -17,7 +17,6 @@ type Options struct {
 	Operation, Object                  string
 	Hosts, Scopes, Approvals           []string
 	Project, Dir, Path, TargetVersion  string
-	Skills, AutoExplore                string
 	DryRun, JSON, NonInteractive, Diff bool
 }
 
@@ -30,18 +29,16 @@ type Issue struct {
 }
 
 type Result struct {
-	Object          string     `json:"object"`
-	Scope           string     `json:"scope"`
-	Host            string     `json:"host,omitempty"`
-	Path            string     `json:"path,omitempty"`
-	Version         string     `json:"version,omitempty"`
-	State           string     `json:"state,omitempty"`
-	Summary         string     `json:"summary"`
-	Diff            string     `json:"diff,omitempty"`
-	Outcome         string     `json:"outcome"`
-	Changed         bool       `json:"changed"`
-	Selection       *Selection `json:"selection,omitempty"`
-	TargetSelection *Selection `json:"target_selection,omitempty"`
+	Object  string `json:"object"`
+	Scope   string `json:"scope"`
+	Host    string `json:"host,omitempty"`
+	Path    string `json:"path,omitempty"`
+	Version string `json:"version,omitempty"`
+	State   string `json:"state,omitempty"`
+	Summary string `json:"summary"`
+	Diff    string `json:"diff,omitempty"`
+	Outcome string `json:"outcome"`
+	Changed bool   `json:"changed"`
 }
 
 type Observations struct {
@@ -124,26 +121,6 @@ func (o Options) Validate() error {
 	if err := hosts.Validate(o.Hosts); err != nil {
 		return err
 	}
-	if o.Skills != "" || o.AutoExplore != "" {
-		if o.Object != "" && o.Object != "skills" || o.Operation == "disable" || o.Operation == "check" {
-			return fmt.Errorf("当前对象不接受 Skill 选择，check 直接显示已有选择")
-		}
-		if o.Skills != "" {
-			if o.Operation == "update" {
-				return fmt.Errorf("更新时统一版本并保留原选择，按项增装或调整请用 install skills")
-			}
-			names, err := SkillNames(o.Skills)
-			if err != nil {
-				return err
-			}
-			if o.AutoExplore != "" && !slices.ContainsFunc(names, func(n string) bool { return slices.Contains(resources.Exploration, n) }) {
-				return fmt.Errorf("--auto-explore 仅适用于专业探索项")
-			}
-		}
-		if o.AutoExplore != "" && (o.Operation == "uninstall" || o.AutoExplore != "on" && o.AutoExplore != "off") {
-			return fmt.Errorf("--auto-explore on|off 只用于安装、启用或更新 Skill")
-		}
-	}
 	if o.Object == "cli" && len(o.Hosts) > 0 {
 		return fmt.Errorf("管理 CLI 时不能指定宿主")
 	}
@@ -211,7 +188,6 @@ type Plan struct {
 	o       Options
 	env     hosts.Env
 	kit     map[string]map[string][]byte
-	natural map[string]map[string][]byte
 	report  Report
 	steps   []*step
 	sets    map[string]*skillSet
@@ -233,9 +209,6 @@ func (p *Plan) add(object, scope, host, path string) *step {
 
 // Prepare never creates directories or starts a subprocess to try out a plan.
 func Prepare(o Options) *Plan {
-	if o.Object == "" && (o.Skills != "" || o.AutoExplore != "") && o.Operation != "enable" {
-		o.Object = "skills"
-	}
 	o.Hosts = Unique(o.Hosts)
 	o.Scopes = Unique(o.Scopes)
 	o.Approvals = Unique(o.Approvals)
@@ -263,9 +236,6 @@ func Prepare(o Options) *Plan {
 		p.report.Observations = &Observations{WorkingDir: p.env.CWD, Project: p.env.Project, Current: "unknown", Future: "unknown", Selection: "unknown"}
 	}
 	p.kit, err = resources.Build()
-	if err == nil {
-		p.natural, err = resources.Natural()
-	}
 	if err != nil {
 		p.report = Problem(o, "INTERNAL_ERROR", err.Error(), "重新取得完整程序")
 		return p
@@ -337,9 +307,6 @@ func (p *Plan) selectTargets() {
 		}
 		if h == hosts.Cursor && o.Object != "guidance" && (o.Operation == "enable" || o.Operation == "install") && p.joinCursorSkills() {
 			continue
-		}
-		if o.Operation == "disable" {
-			p.noteNatural(h)
 		}
 		switch o.Operation {
 		case "enable":
@@ -485,9 +452,6 @@ func (p *Plan) run(apply bool) Report {
 				}
 			} else {
 				res.Outcome = s.done
-				if res.TargetSelection != nil {
-					res.Selection, res.TargetSelection = res.TargetSelection, nil
-				}
 				if res.Outcome == "removed" {
 					res.State = "missing"
 				} else if res.Object == "cli" {

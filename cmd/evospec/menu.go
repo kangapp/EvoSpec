@@ -51,59 +51,6 @@ func (c *console) pickHosts(optional bool) []string {
 	}
 }
 
-func (c *console) pickSkills(o *manage.Options) bool {
-	prompt := "能力  ↵ 首装全部、已有保留   1 全部 13 项   2 核心 5 项   3 专业 8 项   4 自选   q 取消"
-	if o.Operation == "uninstall" {
-		prompt = "移除  ↵ 全部已装项   1 全部   2 核心   3 专业   4 自选   q 取消"
-	}
-	for {
-		switch c.ask(prompt) {
-		case "":
-			return true
-		case "1":
-			o.Skills = "all"
-		case "2":
-			o.Skills = "core"
-		case "3":
-			o.Skills = "exploration"
-		case "4":
-			fmt.Fprintln(c.out, "核心  explore 共创 · evolve 规格 · change 变更 · acceptance 验收 · audit 审查")
-			fmt.Fprintln(c.out, "专业  business 业务 · domain 领域 · product 产品 · architecture 架构 · data 数据 · metrics 指标 · trace 执行 · history 历史")
-			o.Skills = c.ask("用英文名，逗号分隔   q 取消")
-			if o.Skills == "q" {
-				return false
-			}
-		case "q":
-			return false
-		default:
-			continue
-		}
-		names, err := manage.SkillNames(o.Skills)
-		if err != nil {
-			fmt.Fprintln(c.out, clean(err.Error()))
-			o.Skills = ""
-			continue
-		}
-		if o.Operation != "uninstall" && slices.ContainsFunc(names, func(n string) bool { return slices.Contains(resources.Exploration, n) }) {
-			for {
-				switch c.ask("所选专业项在未启用或无项目时按意图使用   ↵ 保留、新增默认关   1 开   2 关   q 取消") {
-				case "":
-				case "1":
-					o.AutoExplore = "on"
-				case "2":
-					o.AutoExplore = "off"
-				case "q":
-					return false
-				default:
-					continue
-				}
-				break
-			}
-		}
-		return true
-	}
-}
-
 func (c *console) menu() int {
 	status := manage.Prepare(manage.Options{Operation: "check"}).Execute()
 	enabled, installed, risk := false, false, len(status.Issues) > 0
@@ -212,11 +159,6 @@ func (c *console) menu() int {
 				return c.cancel(o)
 			default:
 				continue
-			}
-		}
-		if o.Operation == "enable" && o.Object == "" || o.Object == "skills" && (o.Operation == "install" || o.Operation == "uninstall") {
-			if !c.pickSkills(&o) {
-				return c.cancel(o)
 			}
 		}
 		result := c.execute(o, true)

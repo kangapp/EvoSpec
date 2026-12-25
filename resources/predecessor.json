@@ -1,18 +1,1 @@
-{
-  "version": "0.1.0",
-  "skills": {
-    "evospec-acceptance": "711e196a285bebb8155295d6adf07899e7653c477b3c35fec674ab7079b450e5",
-    "evospec-audit": "5ea43cd9274fcfdeee3d90f4b9695474e208d274422555952cf2e3241288d7a4",
-    "evospec-change": "47f3b6ffb92af5f96a79ca6144048b001ae6912c1c22ae49460dc13c81068aeb",
-    "evospec-evolve": "c4d0104544dd66eb2469bd53415ad83c3317323dc65b1ada86934d21f16bbf95",
-    "evospec-explore": "c6e9d9263daef5b3a4488e6f02d96db750f21dfb429fba14c89694969944aee9"
-  },
-  "guide": "2b03783cf36beac4198d307a9f89b0de3a70cdaa3c7c393482c6f33831c7681c",
-  "blocks": {
-    "created0": "a0be0818801b02ece3f97eb62ead64e16b67911a217284349d4094a7ae39ad08",
-    "existing0": "77edb2b98153ba4006704aa854322bc3e3e54ea732c6241d3785b655d8e1f695",
-    "existing1": "3e163e8d513a77a6e0fd2e25d70a187d40de778d4df0a1ea7c41d6939cb68592",
-    "existing2": "2bef90a4efda92f415bfbd0bac84a29815971bbadccc4e9be1bbfc51dcee0fcc"
-  },
-  "compatible": true
-}
+null

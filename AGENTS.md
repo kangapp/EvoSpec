@@ -2,10 +2,6 @@
 
 始终使用中文回复。开发 EvoSpec 时也遵循本指南，尤其是渐进式共创、阶段确认与授权边界。
 
-**当前发布基线。** [EvoSpec 0.2.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.2.0) 于 2026-12-24 确认交付。开发与接续先看[长期产品规格](evospec/specs/product.md)、[综合验收标准](evospec/specs/acceptance.md)与[实际架构](evospec/architecture/overview.md)。[开发时间线](evospec/devlog.md)可追溯 0001–0009 的归档及[验证范围](evospec/archive/2026-12-24-0009-integrated-exploration/verification/readiness.md)。首版 0.1.0 的行为与实测记录单独核实。
-
-**下文涉及首版的约定。** 五项核心能力继续适用。八项[专业探索](evospec/specs/exploration/spec.md)可独立使用或按需组合。整组安装与统一适用条件按[现行接入规则](evospec/specs/installation/spec.md)调整。项目外自然使用需主动选择，[留存](evospec/specs/knowledge/spec.md)、执行和交付分别授权。
-
 ## 项目目标
 
 EvoSpec 要构建一套可复用的 Agent Skills 和配套的规格驱动开发（SDD）流程，让人和 AI 共同明确产品目标，用规格指导实现和验收，并在后续迭代中延续已达成的共识。

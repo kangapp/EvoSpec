@@ -12,5 +12,3 @@
 | 更多入口与特殊环境 | 云端、容器、远程工作或其他宿主出现明确的用户需求及可验证条件时 |
 
 已保留较完整意图的两项独立变更见 [Hook 增强](changes/hook-enhancement/change.md) 与 [CLI 主动获取新版](changes/cli-online-update/change.md)。具体设计只在相应变更中维护。
-
-2026-12-23 统一恢复的 0001–0008 已与 [0009](archive/2026-12-24-0009-integrated-exploration/change.md) 于 2026-12-24 完成交付并归档。这八项探索已从待办转为现行能力，见[专业规格](specs/product.md)和[开发时间线](devlog.md)。

@@ -16,20 +16,16 @@ type skillSet struct {
 	path, version, problem, reason string
 	count                          int
 	dirs                           []platform.Snapshot
-	record                         platform.Snapshot
-	selected                       Selection
 }
 
-func (set *skillSet) ready() bool {
-	return set.problem == "" && set.count > 0 && set.count == len(set.selected.Skills)
-}
+func (set *skillSet) ready() bool { return set.problem == "" && set.count == len(resources.Names) }
 func (set *skillSet) state() string {
 	switch {
 	case set.problem != "":
 		return "conflict"
 	case set.ready():
 		return "complete"
-	case len(set.selected.Skills) > 0:
+	case set.count > 0:
 		return "incomplete"
 	default:
 		return "missing"
@@ -38,7 +34,7 @@ func (set *skillSet) state() string {
 func (set *skillSet) missing() []string {
 	var names []string
 	for i, d := range set.dirs {
-		if !d.Exists() && slices.Contains(set.selected.Skills, resources.Names[i]) {
+		if !d.Exists() {
 			names = append(names, resources.Names[i])
 		}
 	}
@@ -48,13 +44,13 @@ func (set *skillSet) describe() string {
 	if set.problem != "" {
 		return set.reason
 	}
-	if len(set.selected.Skills) == 0 {
+	if set.count == 0 {
 		return "未安装 Skill"
 	}
 	if !set.ready() {
-		return fmt.Sprintf("已选%s，已部署 %d/%d 个 Skill，缺少 %s", set.selected.describe(), set.count, len(set.selected.Skills), strings.Join(set.missing(), "、"))
+		return fmt.Sprintf("已部署 %d/%d 个 Skill，缺少 %s", set.count, len(resources.Names), strings.Join(set.missing(), "、"))
 	}
-	return set.selected.describe() + "，随附资料完整"
+	return "五个 Skill 及共享资料完整"
 }
 
 // After Inspect, the canonical manifest binds the exact set of files and
@@ -83,7 +79,6 @@ func (p *Plan) scanSkills(dir string) *skillSet {
 	}
 	set := &skillSet{path: dir}
 	p.sets[dir] = set
-	var natural []string
 	for _, name := range resources.Names {
 		s, err := platform.Capture(filepath.Join(dir, name), true)
 		if err != nil {
@@ -109,14 +104,8 @@ func (p *Plan) scanSkills(dir string) *skillSet {
 			return set
 		}
 		known := equivalent(m.Version, s.Files, p.kit[name])
-		auto := !known && equivalent(m.Version, s.Files, p.natural[name])
 		if prev := resources.Previous; prev != nil && prev.Version == m.Version {
-			digest := resources.Hash(resources.LF(s.Files[resources.ManifestFile]))
-			known, auto = digest == prev.Skills[name], digest == prev.Natural[name]
-		}
-		if auto {
-			natural = append(natural, name)
-			known = true
+			known = resources.Hash(resources.LF(s.Files[resources.ManifestFile])) == prev.Skills[name]
 		}
 		if !known {
 			set.version = m.Version
@@ -140,18 +129,6 @@ func (p *Plan) scanSkills(dir string) *skillSet {
 			return set
 		}
 		set.version = m.Version
-	}
-	if err := set.readSelection(); err != nil {
-		set.problem, set.reason = "SELECTION_CONFLICT", err.Error()
-		return set
-	}
-	for i, d := range set.dirs {
-		name := resources.Names[i]
-		if d.Exists() && (!slices.Contains(set.selected.Skills, name) ||
-			slices.Contains(set.selected.AutoExplore, name) != slices.Contains(natural, name)) {
-			set.problem, set.reason = "SELECTION_CONFLICT", name+" 与所选范围或使用条件不一致，请核实 "+set.record.Path
-			break
-		}
 	}
 	return set
 }
@@ -177,9 +154,6 @@ func (p *Plan) skillStep(h, scope string, set *skillSet) *step {
 	s.installed = set.version
 	s.State = set.state()
 	s.Summary = set.describe()
-	if set.problem == "" && len(set.selected.Skills) > 0 {
-		s.Selection = &set.selected
-	}
 	if set.ready() && p.o.TargetVersion != "" && set.version != p.o.TargetVersion && p.o.Operation != "update" {
 		s.block("VERSION_CONFLICT", "已有不同版本，安装不会隐式升级或降级", "核实后用目标程序执行 update skills")
 	}
@@ -190,17 +164,12 @@ func (p *Plan) skillStep(h, scope string, set *skillSet) *step {
 // already satisfied the request. Identical complete copies need no warning.
 func (p *Plan) noteCandidates(h string) {
 	var first string
-	modes := map[string]bool{}
 	for _, scope := range []string{hosts.User, hosts.Project} {
 		for _, dir := range p.env.Candidates(h, scope) {
 			set := p.scanSkills(dir)
 			version := set.version
-			selected := set.selected
 			if s := p.managed[dir]; s != nil && s.issue == nil {
 				version = s.Version
-				if s.TargetSelection != nil {
-					selected = *s.TargetSelection
-				}
 			} else if !set.ready() {
 				if set.state() != "missing" {
 					p.warn("发现候选不完整或来源待核实，实际选用情况未知 " + dir)
@@ -211,29 +180,6 @@ func (p *Plan) noteCandidates(h string) {
 				first = version
 			} else if first != version {
 				p.warn(h + " 的 Skill 候选版本不同，实际选择待宿主确认")
-			}
-			for _, name := range selected.Skills {
-				auto := slices.Contains(selected.AutoExplore, name)
-				if previous, found := modes[name]; found && previous != auto {
-					p.warn(h + " 的 " + name + " 多处使用条件不同，实际选择待宿主确认")
-				}
-				modes[name] = auto
-			}
-		}
-	}
-}
-
-func (p *Plan) noteNatural(h string) {
-	for _, scope := range []string{hosts.User, hosts.Project} {
-		for _, dir := range p.env.Candidates(h, scope) {
-			set := p.scanSkills(dir)
-			if set.problem != "" || !set.ready() && len(set.selected.AutoExplore) > 0 {
-				p.warn("停用引导会保留现有 Skill，无法确认自然使用范围 " + dir +
-					"。请先按原宿主和位置运行 check skills --scope " + scope + " 核实缺失或冲突")
-			} else if len(set.selected.AutoExplore) > 0 {
-				names := strings.Join(set.selected.AutoExplore, ",")
-				p.warn("停用引导后仍保留自然使用设置 " + dir + "。要关闭，请按原安装来源预览 install skills，指定原宿主、--scope " + scope +
-					" --skills " + names + " --auto-explore off --dry-run，核对路径一致且没有增装后再执行")
 			}
 		}
 	}
@@ -277,19 +223,7 @@ func (p *Plan) enableSkills(h string) {
 			set := p.scanSkills(dir)
 			if set.ready() {
 				s := p.skillStep(h, scope, set)
-				if p.o.Skills != "" || p.o.AutoExplore != "" {
-					if scope == hosts.Project && !p.targetSelection(set.selected, "install").equal(set.selected) {
-						s.block("TARGET_REQUIRED", "自动复用不改动已有的项目 Skill", "补装个人项用 --scope user，改变团队选择用 --scope project")
-						return
-					}
-					if dir != p.env.Skills(h, scope) && h != hosts.Cursor && !p.targetSelection(set.selected, "install").equal(set.selected) {
-						s.block("TARGET_REQUIRED", "保留额外发现候选，请按原安装来源管理")
-						return
-					}
-					p.changeSkills(s, set, "install")
-				} else {
-					s.Summary = "复用已有选择，" + set.describe()
-				}
+				s.Summary = "复用已有的完整 Skill，实际选择以宿主为准"
 				return
 			}
 			if set.state() != "missing" && conflict == nil {
@@ -329,11 +263,7 @@ func (p *Plan) installSkills(h, scope string, enable bool) {
 			other := p.scanSkills(alt)
 			if other.ready() {
 				s := p.skillStep(h, scope, other)
-				if !p.targetSelection(other.selected, "install").equal(other.selected) {
-					s.block("TARGET_REQUIRED", "保留额外发现候选，请按原安装来源管理")
-				} else {
-					s.Summary = "复用同范围已有候选，" + other.describe()
-				}
+				s.Summary = "复用同范围已有候选，未重复部署"
 				return
 			}
 			if other.state() != "missing" {
@@ -344,9 +274,12 @@ func (p *Plan) installSkills(h, scope string, enable bool) {
 		}
 	}
 	s := p.skillStep(h, scope, set)
+	if set.ready() {
+		return
+	}
 	p.changeSkills(s, set, "install")
-	if enable && moving(s) {
-		s.Summary = "启用时接入，" + s.Summary
+	if enable && s.issue == nil {
+		s.Summary = "启用时补齐" + map[string]string{"user": "个人", "project": "项目"}[scope] + "范围的五个 Skill 和共享资料"
 	}
 }
 
@@ -399,19 +332,11 @@ func (p *Plan) changeSkills(s *step, set *skillSet, op string) {
 		s.block("VERSION_NEWER", "已有较新版，保留现场", "使用相同或更新的可信程序")
 		return
 	}
-	if s.issue != nil {
-		return
-	}
-	next := p.targetSelection(set.selected, op)
-	if p.o.AutoExplore == "on" && len(next.AutoExplore) == 0 {
-		p.warn("此位置未选择专业探索项，未放开自然使用 " + set.path +
-			"。如需增装，请按原宿主和位置预览 install skills --scope " + s.Scope + " --dry-run，用 --skills 指定所需项")
-	}
-	if next.equal(set.selected) && (op == "uninstall" || set.ready() && (op == "install" || set.version == resources.Version)) {
-		return
-	}
 	if op == "install" && set.version != "" && set.version != resources.Version {
 		s.block("VERSION_CONFLICT", "补装会混用不同版本", "明确更新这一范围")
+		return
+	}
+	if op == "update" && set.ready() && set.version == resources.Version {
 		return
 	}
 	e := p.env
@@ -424,8 +349,8 @@ func (p *Plan) changeSkills(s *step, set *skillSet, op string) {
 		s.block("TARGET_REQUIRED", "当前 CLAUDE_CONFIG_DIR 与共享的默认位置不同，已保留默认目录", "核实 Claude Code 配置目录后重试")
 		return
 	}
-	if len(users) > 1 && (p.o.AutoExplore != "" || op == "update" && len(p.o.Hosts) > 0) {
-		p.warn("选择将作用于 " + hosts.CSV(users) + " 可共用的 Skill 目录 " + set.path)
+	if op == "update" && len(users) > 1 && len(p.o.Hosts) > 0 {
+		p.warn("更新将作用于 " + hosts.CSV(users) + " 可共用的 Skill 目录 " + set.path)
 	}
 	if e.Project != "" && (e.Skills(s.Host, hosts.User) == e.Skills(s.Host, hosts.Project) ||
 		s.Scope == hosts.User && platform.Within(e.Project, set.path)) {
@@ -445,109 +370,76 @@ func (p *Plan) changeSkills(s *step, set *skillSet, op string) {
 		return
 	}
 	p.managed[set.path] = s
-	if missing := set.missing(); len(missing) > 0 {
-		if op == "uninstall" || p.o.Skills != "" {
-			chosen := resources.Names
-			if p.o.Skills != "" {
-				chosen, _ = SkillNames(p.o.Skills)
-			}
-			for _, absent := range missing {
-				if !slices.Contains(chosen, absent) {
-					s.block("SKILLS_INCOMPLETE", set.describe()+"，未在本次范围外恢复或移除", "先核实缺少项，用 update skills 恢复或明确卸载缺少项")
-					return
+	if op != "uninstall" && set.count > 0 && !set.ready() {
+		var payload []string
+		for i, name := range resources.Names {
+			payload = append(payload, resources.Hash(set.dirs[i].Files[resources.ManifestFile]), resources.Hash(p.kit[name][resources.ManifestFile]))
+		}
+		p.requireChoice(s, "restore-skills", "SKILLS_INCOMPLETE", set.describe()+"。补齐会恢复可能已主动移除的能力，并将整组统一到 "+resources.Version,
+			[]any{users, set.version, set.missing(), payload})
+		if s.issue != nil {
+			return
+		}
+		s.before = func() error {
+			for _, d := range set.dirs {
+				if err := d.Recheck(); err != nil {
+					return err
 				}
 			}
-		}
-		if op != "uninstall" {
-			payload := []string{resources.Hash(set.record.Bytes())}
-			for i, name := range resources.Names {
-				files := p.payload(name, next)
-				payload = append(payload, resources.Hash(set.dirs[i].Files[resources.ManifestFile]), resources.Hash(files[resources.ManifestFile]))
-			}
-			p.requireChoice(s, "restore-skills", "SKILLS_INCOMPLETE", set.describe()+"。补齐会恢复可能已主动移除的能力，并将所选项统一到 "+resources.Version+"。"+next.describe(),
-				[]any{users, set.version, missing, next, payload})
-			if s.issue != nil {
-				return
-			}
+			return nil
 		}
 	}
 	var names []string
 	for i, d := range set.dirs {
 		name := resources.Names[i]
-		if !slices.Contains(next.Skills, name) {
+		if op == "uninstall" {
 			if !d.Exists() {
 				continue
 			}
 			s.writes = append(s.writes, platform.Drop(d))
 		} else {
-			if op == "uninstall" || d.Exists() && set.version == resources.Version &&
-				slices.Contains(set.selected.AutoExplore, name) == slices.Contains(next.AutoExplore, name) {
+			if d.Exists() && set.version == resources.Version {
 				continue
 			}
-			s.writes = append(s.writes, platform.Change{Before: d, Files: p.payload(name, next), Mode: 0644})
+			s.writes = append(s.writes, platform.Change{Before: d, Files: p.kit[name], Mode: 0644})
 		}
 		names = append(names, name)
 	}
-	if len(next.Skills) == 0 {
-		if set.record.Exists() {
-			s.writes = append(s.writes, platform.Drop(set.record))
-		}
-	} else if data := next.encode(); !bytes.Equal(data, resources.LF(set.record.Bytes())) {
-		s.writes = append(s.writes, platform.Put(set.record, data, 0644))
-	}
-	s.TargetSelection = &next
-	s.done = "updated"
 	switch op {
 	case "install":
-		if set.count == 0 {
-			s.done = "created"
-		}
-		s.Summary = "安装或调整 " + next.describe()
+		s.done = "created"
+		s.Summary = "安装五个 Skill 及共享资料，不改变项目启用意愿"
 	case "update":
-		s.Summary = "更新到 " + resources.Version + "，" + next.describe()
+		s.done = "updated"
+		s.Summary = "整组更新到 " + resources.Version
 	case "uninstall":
-		if len(next.Skills) == 0 {
-			s.done = "removed"
-		}
-		removed := slices.DeleteFunc(slices.Clone(set.selected.Skills), func(name string) bool { return slices.Contains(next.Skills, name) })
-		s.Summary = "移除 " + strings.Join(removed, "、") + "，保留项目知识。操作后" + next.describe()
+		s.done = "removed"
+		s.Summary = "仅移除核实过的 Skill 和随附资料，保留项目知识"
 	}
 	if op != "uninstall" {
 		s.Version = resources.Version
 	}
 	if p.o.Diff {
 		s.Diff = op + " " + strings.Join(names, ", ")
-		if len(names) == 0 {
-			s.Diff = "更新选择记录"
-		}
 	}
-	s.before = func() error {
-		if err := set.record.Recheck(); err != nil {
-			return err
-		}
-		for _, d := range set.dirs {
-			if err := d.Recheck(); err != nil {
+	s.verify = func() error {
+		for _, name := range resources.Names {
+			snapshot, err := platform.Capture(filepath.Join(set.path, name), true)
+			if err != nil {
 				return err
+			}
+			if op == "uninstall" {
+				if snapshot.Exists() {
+					return platform.ErrChanged
+				}
+				continue
+			}
+			if m, err := resources.Inspect(name, snapshot.Files); err != nil || m.Version != resources.Version || !equivalent(m.Version, snapshot.Files, p.kit[name]) {
+				return fmt.Errorf("%s 复核失败", name)
 			}
 		}
 		return nil
 	}
-	s.verify = func() error {
-		fresh := Plan{kit: p.kit, natural: p.natural, sets: map[string]*skillSet{}}
-		now := fresh.scanSkills(set.path)
-		if now.problem != "" || !now.selected.equal(next) || now.count != len(next.Skills) || now.record.Exists() != (len(next.Skills) > 0) ||
-			now.count > 0 && now.version != s.Version {
-			return fmt.Errorf("Skill 及选择范围复核失败 %s", now.reason)
-		}
-		return nil
-	}
-}
-
-func (p *Plan) payload(name string, selected Selection) map[string][]byte {
-	if slices.Contains(selected.AutoExplore, name) {
-		return p.natural[name]
-	}
-	return p.kit[name]
 }
 
 func (p *Plan) projectNotice(h string) {

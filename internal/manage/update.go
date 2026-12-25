@@ -39,12 +39,8 @@ func (p *Plan) managementRisks() ([]string, error) {
 			continue
 		}
 		// A scan can stop at the first conflict. Bind any explicit choice to
-		// all directories and the selection, not only that conflict.
-		record, err := platform.Capture(filepath.Join(dir, selectionFile), false)
-		if err != nil {
-			return nil, err
-		}
-		contents := []any{record.Exists(), resources.Hash(record.Bytes())}
+		// all five directories, including missing ones, not only that conflict.
+		var contents []any
 		for _, name := range resources.Names {
 			d, err := platform.Capture(filepath.Join(dir, name), true)
 			if err != nil {
@@ -84,7 +80,7 @@ func (p *Plan) guardCLI(s *step, old installRecord, target string) {
 		}
 	}
 	s.before = func() error {
-		fresh := Plan{env: p.env, kit: p.kit, natural: p.natural, sets: map[string]*skillSet{}}
+		fresh := Plan{env: p.env, kit: p.kit, sets: map[string]*skillSet{}}
 		now, err := fresh.managementRisks()
 		if err != nil || !slices.Equal(risks, now) {
 			return platform.ErrChanged

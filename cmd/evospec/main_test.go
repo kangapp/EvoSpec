@@ -89,9 +89,9 @@ func TestMenuAndDirect(t *testing.T) {
 		code  int
 		match string
 	}{
-		{"1\n1\n\n\nd\nn\n", 2, "已取消"},
-		{"1\n1\n2\n\nb\nq\n", 2, "已取消"},
-		{"1\n1\n2\n\ny\n", 0, "已完成并复核"},
+		{"1\n1\n\nd\nn\n", 2, "已取消"},
+		{"1\n1\n2\nb\nq\n", 2, "已取消"},
+		{"1\n1\n2\ny\n", 0, "已完成并复核"},
 		{"2\n1\n", 0, "已部署完整"},
 		{"6\n1 3\ny\n", 0, "已完成并复核"},
 	} {
@@ -226,53 +226,5 @@ func TestRestoreConsentInMenuAndJSON(t *testing.T) {
 	request(t, 0, "update", "--host", "codex", "--scope", "project", "--approve", r.Issues[1].Approval)
 	if !hosts.Exists(missing[1]) {
 		t.Fatal("not restored")
-	}
-}
-
-func TestSkillArgumentsAndMenu(t *testing.T) {
-	home, root := env(t)
-	for _, args := range [][]string{
-		{"install", "--skills", ""},
-		{"install", "--skills", "domain,"},
-		{"install", "--skills", "evospec-../bad"},
-		{"install", "--skills", "metrics", "--skills", "domain"},
-		{"install", "--skills", "core", "--auto-explore", "on"},
-		{"install", "--auto-explore", "maybe"},
-		{"install", "cli", "--skills", "core"},
-		{"update", "--skills", "business"},
-		{"uninstall", "--auto-explore", "off"},
-		{"disable", "--skills", "all"},
-		{"enable", "guidance", "--skills", "product"},
-		{"check", "--auto-explore", "on"},
-	} {
-		if r := request(t, 1, args...); r.Changed || r.Issues[0].Code != "INVALID_ARGUMENT" {
-			t.Fatal(args, r)
-		}
-	}
-	var out bytes.Buffer
-	if run(nil, strings.NewReader("3\n1\n1\n3\nq\n"), &out, true) != 2 || hosts.Exists(filepath.Join(home, ".agents")) {
-		t.Fatal(out.String())
-	}
-	out.Reset()
-	if run(nil, strings.NewReader("3\n1\n2\n4\ndomain,trace\n1\ny\n"), &out, true) != 0 ||
-		!strings.Contains(out.String(), "未启用项目") || hosts.Exists(filepath.Join(root, "AGENTS.md")) {
-		t.Fatal(out.String())
-	}
-	r := request(t, 0, "check", "skills", "--host", "codex", "--scope", "project")
-	s := r.Results[0].Selection
-	if s == nil || len(s.Skills) != 2 || len(s.AutoExplore) != 2 {
-		t.Fatal(r)
-	}
-	out.Reset()
-	if run(nil, strings.NewReader("7\n2\n1 3\n2\n4\ntrace\ny\n"), &out, true) != 0 {
-		t.Fatal(out.String())
-	}
-	r = request(t, 0, "install", "--host", "codex", "--scope", "project", "--skills", "evospec-domain", "--auto-explore", "off", "--dry-run")
-	if r.Changed || len(r.Results[0].Selection.Skills) != 1 || len(r.Results[0].Selection.AutoExplore) != 1 || len(r.Results[0].TargetSelection.AutoExplore) != 0 {
-		t.Fatal(r)
-	}
-	r = request(t, 0, "uninstall", "--skills", "domain", "--scope", "project")
-	if len(r.Results) != 1 || r.Results[0].Object != "skills" || r.Results[0].State != "missing" {
-		t.Fatal(r)
 	}
 }
