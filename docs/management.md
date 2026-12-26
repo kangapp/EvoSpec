@@ -4,7 +4,7 @@
 
 ## 获取和核对
 
-从 [EvoSpec 0.1.2 发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.2)取得对应平台的单文件程序和 `SHA256SUMS`，核实来源与摘要后可离线使用。程序包含全部资源。下表列出本版发布文件的[验证范围](../evospec/changes/v0.1/verification/report.md#配套升级复验)。
+从 [EvoSpec 0.1.2 发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.2)取得对应平台的单文件程序和 `SHA256SUMS`，核实来源与摘要后可离线使用。程序包含全部资源。下表列出本版发布文件的[验证范围](../evospec/changes/v0.1/verification/report.md#正式版下载与升级复验)。
 
 | 发布文件 | 已取得的证据 | 仍需验证 |
 | --- | --- | --- |
