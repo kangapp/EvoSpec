@@ -1,10 +1,10 @@
 # EvoSpec 安装与管理
 
-[返回快速开始](../README.md) · [实际架构](../evospec/architecture/overview.md) · [本次变更](../evospec/changes/v0.1/change.md)
+[返回快速开始](../README.md) · [实际架构](../evospec/architecture/overview.md) · [首版归档](../evospec/archive/2026-12-26-v0.1/change.md)
 
 ## 获取和核对
 
-从 [EvoSpec 0.1.2 发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.2)取得对应平台的单文件程序和 `SHA256SUMS`，核实来源与摘要后可离线使用。程序包含全部资源。下表列出本版发布文件的[验证范围](../evospec/changes/v0.1/verification/report.md#正式版下载与升级复验)。
+从 [EvoSpec 0.1.2 发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.2)取得对应平台的单文件程序和 `SHA256SUMS`，核实来源与摘要后可离线使用。程序包含全部资源。下表列出本版发布文件的[验证范围](../evospec/archive/2026-12-26-v0.1/verification/report.md#正式版下载与升级复验)。
 
 | 发布文件 | 已取得的证据 | 仍需验证 |
 | --- | --- | --- |

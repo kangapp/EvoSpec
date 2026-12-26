@@ -52,7 +52,7 @@ AI 会先介绍[五个核心 Skill](#五个核心-skill)，再帮你选择安装
 
 无需记忆特定命令，也无需提前准备完整的需求文档。
 
-如果在会话中途更新了项目指引，建议新开会话。需要保留当前对话时，可以说「请从磁盘重新完整读取 `evospec/guidance.md`，按当前版本继续」。[查看三个宿主的实测结果](evospec/changes/v0.1/verification/host-index.md)
+如果在会话中途更新了项目指引，建议新开会话。需要保留当前对话时，可以说「请从磁盘重新完整读取 `evospec/guidance.md`，按当前版本继续」。[查看三个宿主的实测结果](evospec/archive/2026-12-26-v0.1/verification/host-index.md)
 
 <details>
 <summary><strong>其他安装方式</strong> · 项目级部署、多宿主与手动安装</summary>

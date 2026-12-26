@@ -39,7 +39,7 @@ EvoSpec 要构建一套可复用的 Agent Skills 和配套的规格驱动开发�
 
 ### 首版产品规格的能力模块
 
-首版作为 EvoSpec 自身的首次正式变更。目标规格放在 `evospec/changes/v0.1/specs/`，用 `product.md` 说明产品全局定义，用根级 `acceptance.md` 承载跨模块验收标准。各模块以 `spec.md` 为入口，独立维护对应的 `acceptance.md`。
+首版以 0.1.2 交付，见[首版归档](evospec/archive/2026-12-26-v0.1/change.md)。现行规格位于 `evospec/specs/`，用 [product.md](evospec/specs/product.md) 说明产品全局定义，用根级 [acceptance.md](evospec/specs/acceptance.md) 承载跨模块验收标准。各模块以 `spec.md` 为入口，独立维护对应的 `acceptance.md`。
 
 **规格按产品能力组织，源码按实现职责组织。** 七个能力模块可以独立理解、验证和演化，与五个 Skill、共享参考资料及 CLI 无须一一对应。每项规则由一个模块完整定义，其他模块保留理解自身行为所需的简述，按需引用细节。专属记录由负责相应业务的模块定义内容和维护规则。
 
