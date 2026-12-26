@@ -47,10 +47,7 @@ func TestCursorCombinationOrder(t *testing.T) {
 			expect(t, p.Preview(), "success", false)
 			r := expect(t, p.Execute(), "success", true)
 			expect(t, Prepare(o).Execute(), "success", false)
-			want := 2
-			if len(target) == 2 && target[1] == hosts.Claude {
-				want = 3
-			}
+			want := 3
 			if len(target) == 3 {
 				want = 4
 			}
@@ -85,7 +82,7 @@ func TestCursorIndependentGuide(t *testing.T) {
 	expect(t, Prepare(o).Execute(), "success", true)
 	expect(t, Prepare(o).Execute(), "success", false)
 	first := read(t, rule)
-	if !bytes.HasPrefix(first, []byte(cursorHeader)) || !bytes.Contains(first, resources.Guide) || string(read(t, common)) != "keep" {
+	if !bytes.HasPrefix(first, []byte(cursorHeader)) || !bytes.Contains(first, resources.Index) || string(read(t, common)) != "keep" {
 		t.Fatal("wrong native entry")
 	}
 	o.Hosts = []string{hosts.Cursor}
@@ -94,7 +91,7 @@ func TestCursorIndependentGuide(t *testing.T) {
 	expect(t, Prepare(o).Execute(), "action_required", false, "OWNERSHIP_UNKNOWN")
 	save(t, rule, bytes.ReplaceAll(first, []byte("\n"), []byte("\r\n")))
 	expect(t, Prepare(o).Execute(), "success", true)
-	if hosts.Exists(rule) || !bytes.Contains(read(t, override), resources.Guide) {
+	if hosts.Exists(rule) || !bytes.Contains(read(t, override), resources.Index) || !hosts.Exists(filepath.Join(root, "evospec", "guidance.md")) {
 		t.Fatal("removed other host or retained owned rule")
 	}
 }

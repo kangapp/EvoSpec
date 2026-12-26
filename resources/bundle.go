@@ -20,6 +20,10 @@ var release string
 //go:embed guidance/project.md
 var rawGuide []byte
 
+//go:embed guidance/index.md
+var rawIndex []byte
+
+var Index = LF(rawIndex)
 var Guide = LF(rawGuide)
 
 //go:embed skills references

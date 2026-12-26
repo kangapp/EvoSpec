@@ -69,8 +69,8 @@ func TestDiscoveryAndPriority(t *testing.T) {
 func TestClaudeReuse(t *testing.T) {
 	e := sample(t)
 	write(t, filepath.Join(e.Project, "AGENTS.md"), "## 本项目已启用 EvoSpec 0.1.0")
-	if filepath.Base(e.ClaudeEntry().Path) != "evospec.md" {
-		t.Fatal("assumed import")
+	if filepath.Base(e.ClaudeEntry().Path) != "AGENTS.md" {
+		t.Fatal("missing shared entry")
 	}
 	write(t, filepath.Join(e.Project, "CLAUDE.md"), "@./AGENTS.md\n")
 	entry := e.ClaudeEntry()

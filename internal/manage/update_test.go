@@ -55,16 +55,16 @@ func TestDifferentPayloadUpgrade(t *testing.T) {
 	_, root := fixture(t)
 	file := priorRelease(t, root, true)
 	other := Options{Operation: "enable", Object: "guidance", Hosts: []string{hosts.Claude}, Project: root}
-	expect(t, Prepare(other).Execute(), "success", true)
+	expect(t, Prepare(other).Execute(), "success", false)
 	rule := filepath.Join(root, ".claude", "rules", "evospec.md")
-	if !bytes.Contains(read(t, rule), []byte("旧规则")) {
+	if hosts.Exists(rule) || !bytes.Contains(read(t, file), []byte("旧规则")) {
 		t.Fatal("adoption changed version")
 	}
 	o := Options{Operation: "update", Scopes: []string{hosts.Project}, Project: root}
 	expect(t, Prepare(o).Preview(), "success", false)
 	expect(t, Prepare(o).Execute(), "success", true)
 	expect(t, Prepare(o).Execute(), "success", false)
-	if !bytes.HasPrefix(read(t, file), []byte("team\r\n")) || !bytes.Contains(resources.LF(read(t, file)), resources.Guide) {
+	if !bytes.HasPrefix(read(t, file), []byte("team\r\n")) || !bytes.Contains(resources.LF(read(t, file)), resources.Index) || !bytes.Contains(read(t, filepath.Join(root, "evospec", "guidance.md")), resources.Guide) {
 		t.Fatal("bad rebase")
 	}
 	for _, name := range resources.Names {

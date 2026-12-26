@@ -76,12 +76,12 @@ func TestIndividualAndTeam(t *testing.T) {
 	o := codex("enable", root)
 	p := Prepare(o)
 	preview := expect(t, p.Preview(), "success", false)
-	if len(preview.Results) != 2 || preview.Results[0].Outcome != "planned" || hosts.Exists(filepath.Join(home, ".agents")) || hosts.Exists(filepath.Join(root, "AGENTS.md")) {
+	if len(preview.Results) != 3 || preview.Results[0].Outcome != "planned" || hosts.Exists(filepath.Join(home, ".agents")) || hosts.Exists(filepath.Join(root, "AGENTS.md")) {
 		t.Fatal(preview)
 	}
 	expect(t, p.Execute(), "success", true)
 	expect(t, Prepare(o).Execute(), "success", false)
-	if hosts.Exists(filepath.Join(root, ".agents")) || hosts.Exists(filepath.Join(other, "AGENTS.md")) || hosts.Exists(filepath.Join(root, "evospec")) {
+	if hosts.Exists(filepath.Join(root, ".agents")) || hosts.Exists(filepath.Join(other, "AGENTS.md")) || !hosts.Exists(filepath.Join(root, "evospec", "guidance.md")) {
 		t.Fatal("scope leak")
 	}
 	o.Scopes = []string{"project"}
@@ -136,7 +136,7 @@ func TestApprovalBindsOnlyAffectedContent(t *testing.T) {
 		t.Fatal("prefix/suffix changed")
 	}
 	o.Approvals = nil
-	o.Hosts = append(o.Hosts, hosts.Cursor)
+	o.Hosts = hosts.All
 	o.Operation = "disable"
 	save(t, file, bytes.Replace(edited, []byte(endMarker), []byte("damaged"), 1))
 	expect(t, Prepare(o).Execute(), "action_required", false, "GUIDANCE_AMBIGUOUS")
@@ -204,7 +204,7 @@ func TestTargetsAndConflicts(t *testing.T) {
 	o.Hosts = append(o.Hosts, hosts.Cursor)
 	expect(t, Prepare(o).Preview(), "success", false)
 	r := expect(t, Prepare(o).Execute(), "success", true)
-	if len(r.Results) != 2 || hosts.Exists(filepath.Join(root, ".cursor")) {
+	if len(r.Results) != 3 || hosts.Exists(filepath.Join(root, ".cursor")) {
 		t.Fatal("cursor should share resources", r)
 	}
 	for _, opts := range []Options{

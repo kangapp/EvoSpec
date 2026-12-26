@@ -14,13 +14,14 @@ import (
 const endMarker = "<!-- evospec:end -->"
 
 var startPattern = regexp.MustCompile(`^<!-- evospec:begin format="1" version="([0-9]+\.[0-9]+\.[0-9]+)" file="(existing|created)" sep="([012])" sha256="([a-f0-9]{64})" -->$`)
+var indexPattern = regexp.MustCompile(`^<!-- evospec:begin format="2" file="(existing|created)" sep="([012])" sha256="([a-f0-9]{64})" -->$`)
 var bom = []byte{0xef, 0xbb, 0xbf}
 
 type block struct {
 	version, origin, nl string
 	sep, start, end     int
 	body                []byte
-	edited              bool
+	edited, index       bool
 }
 
 func checksum(version, origin string, sep int, body []byte) string {
@@ -38,8 +39,17 @@ func (b block) originalHash() string {
 	return checksum(b.version, b.origin, b.sep, b.expectedGuide())
 }
 
+func (b block) indexHash() string {
+	return resources.Hash(append([]byte(fmt.Sprintf("2|%s|%d\n", b.origin, b.sep)), resources.Index...))
+}
+
 func (b block) render(version string, body []byte) []byte {
-	marker := fmt.Sprintf(`<!-- evospec:begin format="1" version="%s" file="%s" sep="%d" sha256="%s" -->`, version, b.origin, b.sep, checksum(version, b.origin, b.sep, body))
+	var marker string
+	if bytes.Equal(resources.LF(body), resources.Index) {
+		marker = fmt.Sprintf(`<!-- evospec:begin format="2" file="%s" sep="%d" sha256="%s" -->`, b.origin, b.sep, b.indexHash())
+	} else {
+		marker = fmt.Sprintf(`<!-- evospec:begin format="1" version="%s" file="%s" sep="%d" sha256="%s" -->`, version, b.origin, b.sep, checksum(version, b.origin, b.sep, body))
+	}
 	return []byte(strings.Repeat(b.nl, b.sep) + marker + b.nl + strings.ReplaceAll(string(resources.LF(body)), "\n", b.nl) + endMarker + b.nl)
 }
 
@@ -122,7 +132,7 @@ func parseBlock(src []byte, exists bool) (block, string) {
 	lower := bytes.ToLower(src)
 	markers := bytes.Count(lower, []byte("evospec:begin")) + bytes.Count(lower, []byte("evospec:end"))
 	if markers == 0 {
-		if bytes.Contains(lower, []byte("本项目已启用 evospec")) || !topLevel(src) {
+		if bytes.Contains(lower, []byte("本项目已启用 evospec")) || bytes.Contains(text, []byte("@evospec/guidance.md")) || !topLevel(src) {
 			return b, "GUIDANCE_AMBIGUOUS"
 		}
 		if len(text) > 0 {
@@ -151,15 +161,18 @@ func parseBlock(src []byte, exists bool) (block, string) {
 		b.nl = "\r\n"
 	}
 	line := string(bytes.TrimSuffix(header, []byte("\r")))
-	if strings.HasPrefix(line, `<!-- evospec:begin format="`) && !strings.HasPrefix(line, `<!-- evospec:begin format="1"`) {
+	var digest string
+	if m := indexPattern.FindStringSubmatch(line); m != nil {
+		b.index, b.origin, digest = true, m[1], m[3]
+		b.sep, _ = strconv.Atoi(m[2])
+	} else if m := startPattern.FindStringSubmatch(line); m != nil && resources.ValidVersion(m[1]) {
+		b.version, b.origin, digest = m[1], m[2], m[4]
+		b.sep, _ = strconv.Atoi(m[3])
+	} else if strings.HasPrefix(line, `<!-- evospec:begin format="`) && !strings.HasPrefix(line, `<!-- evospec:begin format="1"`) && !strings.HasPrefix(line, `<!-- evospec:begin format="2"`) {
 		return b, "FORMAT_UNSUPPORTED"
-	}
-	m := startPattern.FindStringSubmatch(line)
-	if m == nil || !resources.ValidVersion(m[1]) {
+	} else {
 		return b, bad
 	}
-	b.version, b.origin = m[1], m[2]
-	b.sep, _ = strconv.Atoi(m[3])
 	b.start = i - b.sep*len(b.nl)
 	if b.start < 0 || string(src[b.start:i]) != strings.Repeat(b.nl, b.sep) ||
 		(b.origin == "created" && b.sep != 0) {
@@ -175,10 +188,17 @@ func parseBlock(src []byte, exists bool) (block, string) {
 	if !topLevel(b.body) {
 		return b, bad
 	}
-	if checksum(b.version, b.origin, b.sep, b.body) != m[4] {
+	if b.index {
+		if digest != b.indexHash() {
+			return b, bad
+		}
+		b.edited = !bytes.Equal(resources.LF(b.body), resources.Index)
+		return b, ""
+	}
+	if checksum(b.version, b.origin, b.sep, b.body) != digest {
 		// Explicit replacement is only offered if the original boundary
 		// fields can be recovered from our own known release.
-		if b.originalHash() != m[4] {
+		if b.originalHash() != digest {
 			return b, bad
 		}
 		b.edited = true

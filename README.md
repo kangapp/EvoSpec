@@ -20,26 +20,39 @@
 
 **Codex 桌面应用与 CLI　·　Claude Code CLI　·　Cursor 编辑器内的 Agent**
 
-> **[下载 EvoSpec 0.1.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.0)**　选择与你的系统和处理器匹配的单文件程序，核对 SHA-256 后即可离线使用。首版未提供发布者签名。[查看各平台验证进展](docs/management.md#获取和核对)
+> **[下载 EvoSpec 0.1.1](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.1)**　选择与你的系统和处理器匹配的单文件程序，核对 SHA-256 后即可离线使用。本版未提供发布者签名。[查看各平台验证进展](docs/management.md#获取和核对)
 
 ### 一句话安装
 
 在 AI 编程工具中打开希望使用 EvoSpec 的项目，将下面这句话发送给 AI。
 
 ```text
-请按以下指南从官方发布页获取并核验 EvoSpec，完成安装，启用当前项目，允许按需配置用户级 PATH。
+请帮我安装 EvoSpec，并根据以下安装指南引导我完成配置。
 https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md
 ```
 
-AI 会检查环境、核验程序并验证项目接入。默认安装到个人环境，可在多个项目中复用。仅在指定项目中启用，保留已有配置。
+AI 会先介绍[五个核心 Skill](#五个核心-skill)，再帮你选择安装范围和是否启用当前项目。已经说清的选择无需重复回答。
+
+| 你想怎么用 | 建议选择 |
+| --- | --- |
+| 自己在多个项目里使用 | **个人级（推荐）**。安装到个人目录，各项目单独启用 |
+| 只在当前项目使用，或随仓库分享给团队 | **项目级**。资源放在项目里，不改个人配置 |
+
+只安装也可以，之后再启用。执行前可以查看将写入哪些文件，也可以调整或取消。
+
+启用后，EvoSpec 默认在项目根目录的 `AGENTS.md` 中追加一段简短索引，保留原有约定。完整指引和版本号放在 `evospec/guidance.md`。三个宿主共用这份指引，无需安装 Hook。Claude Code 请使用支持 `AGENTS.md` 的版本。
+
+> **已在使用 0.1.0？** 用 [0.1.1 发布程序](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.1) 分别预览个人和项目更新。只升级个人环境会保留项目原有引导。[查看升级步骤](docs/management.md#从-010-升级)
 
 ### 开始共创
 
-安装完成后，在当前项目中新建会话，直接说出你的想法。
+启用项目后，在当前项目中新建会话，直接说出你的想法。
 
 > 我有一个产品设想，还没有完全想清楚。我们一起探索一下。
 
 无需记忆特定命令，也无需提前准备完整的需求文档。
+
+如果在会话中途更新了项目指引，建议新开会话。需要保留当前对话时，可以说「请从磁盘重新完整读取 `evospec/guidance.md`，按当前版本继续」。[查看三个宿主的实测结果](evospec/changes/v0.1/verification/host-index.md)
 
 <details>
 <summary><strong>其他安装方式</strong> · 项目级部署、多宿主与手动安装</summary>
@@ -63,12 +76,12 @@ https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md
 
 #### 手动安装
 
-从[发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.0)下载对应程序和 `SHA256SUMS`，按[安装指南](docs/management.md#获取和核对)核验。在目标项目中用程序完整路径打开交互菜单。
+从[发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.1)下载对应程序和 `SHA256SUMS`，按[安装指南](docs/management.md#获取和核对)核验。在目标项目中用程序完整路径打开交互菜单。
 
 也可从源码构建。以下示例适用于 macOS 和 Linux，需要 Git 和 Go 1.26 或更新的兼容版本。
 
 ```sh
-git clone --branch v0.1.0 --depth 1 https://github.com/kangapp/EvoSpec.git
+git clone --depth 1 --branch v0.1.1 https://github.com/kangapp/EvoSpec.git
 cd EvoSpec
 go build -mod=readonly -trimpath -buildvcs=false -o ./dist/evospec ./cmd/evospec
 ./dist/evospec --version
@@ -251,6 +264,7 @@ EvoSpec 将值得长期保留的知识组织在项目自己的 `evospec/` 目录
 
 ```text
 evospec/
+├── guidance.md        启用时安装的协作指引与版本号
 ├── specs/             已交付的产品规格与验收标准
 ├── architecture/      持续演化的技术架构
 ├── changes/           正在推进或暂时搁置的变更
@@ -260,7 +274,7 @@ evospec/
 └── backlog.md         后续想法与遗留事项
 ```
 
-项目知识根据实际需要逐步产生。
+除 `guidance.md` 由安装程序管理外，项目知识按需逐步积累。停用 EvoSpec 时会移除受管指引，保留项目知识。
 
 - **新项目**可以从第一次共创开始积累设计依据。
 - **已有项目**可以从正在解决的问题开始，逐步补充和完善规格。

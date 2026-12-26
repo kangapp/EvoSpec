@@ -174,13 +174,20 @@ func (p *Plan) coordinateUpdates() {
 			}
 		}
 	}
+}
+
+func (p *Plan) checkGroups() {
 	for _, s := range p.steps {
 		if s.group == nil {
 			continue
 		}
 		for _, other := range s.group.steps {
 			if other.issue != nil && s.issue == nil {
-				s.block("DEPENDENCY_BLOCKED", "需要共同更新的资源已保留 "+other.Path)
+				if len(s.writes) == 0 {
+					s.goal = false
+					break
+				}
+				s.block("DEPENDENCY_BLOCKED", "关联文件未能一起处理，已保留 "+other.Path)
 				break
 			}
 		}

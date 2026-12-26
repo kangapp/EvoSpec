@@ -4,16 +4,37 @@
 
 EvoSpec 包含五个核心 Skill、共享规范、项目引导和用于安装管理的 CLI。你的目标是让用户在期望的项目中顺畅地使用 EvoSpec。根据用户意图和实际环境自主完成检查、获取、安装与验证，只在需要用户参与的地方停下来。
 
-> **[EvoSpec 0.1.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.0)**　优先复用来源可信、版本兼容的程序。需要下载时按[使用正式发布程序](#使用正式发布程序)核验。首版未提供发布者签名，平台实测范围见[安装与管理](docs/management.md#获取和核对)。
+> **[EvoSpec 0.1.1](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.1)**　优先复用来源可信、版本兼容的程序。需要下载时按[使用正式发布程序](#使用正式发布程序)核验。本版未提供发布者签名，平台实测范围见[安装与管理](docs/management.md#获取和核对)。
 
 ## 理解安装需求
 
-EvoSpec 默认采用个人级安装、项目级启用。个人级 Skill 可以跨项目复用，项目级 Skill 可以随仓库共享。项目启用后，宿主 AI 通过项目引导了解协作约定。日常使用 Skill 无须运行 CLI。
+首次安装时，先用一句话说明 EvoSpec 可以帮用户从想法走到交付，并在下一次开发中沿用已有共识。说清当前 AI 工具和目标项目，避免直接展示一长串命令。
+
+默认提供全部五个 Skill 和随附资料。向用户简要介绍它们，说明 AI 会按需选用，无需记住名称或逐个勾选。
+
+| Skill | 可以怎样帮你 |
+| --- | --- |
+| 探索共创 `evospec-explore` | 一起理清目标、需求和重要取舍 |
+| 规格演化 `evospec-evolve` | 持续维护产品规格和验收标准 |
+| 变更管理 `evospec-change` | 跟踪开发进度，换会话也能接着做 |
+| 成果验收 `evospec-acceptance` | 引导体验、整理反馈并复验 |
+| 一致性审查 `evospec-audit` | 检查实际实现与规格的差异 |
+
+**只问尚未确定的选择。** 用户直接说“帮我安装”时，先说明两种范围，等用户选择，再确认是否启用。可以把两个选择放在一次交流里。
+
+> 你希望在哪里使用 EvoSpec？
+>
+> 1. **个人级（推荐）**。安装个人管理程序和 Skill，多个项目可以复用，其他项目不会自动启用。
+> 2. **项目级**。用便携程序将 Skill 放在项目中，方便随仓库共享，不改个人配置。
+>
+> 需要同时在当前项目启用吗？启用后，AI 会默认遵循项目协作指引。也可以先只安装，以后再启用。
+
+若目标已明确，直接预览相应操作。没有确定项目时，不为了个人安装强行指定项目。项目级安装即使暂不启用，也会写入项目的 Skill 目录。
 
 | 用户意图 | 推荐处理方式 |
 | --- | --- |
-| 安装 EvoSpec | 长期安装个人 CLI 和当前宿主的个人级 Skill |
-| 安装并在当前项目中使用 | 完整个人安装，并启用当前项目 |
+| 仅安装，暂不启用 | 按所选范围安装，跳过项目引导 |
+| 安装并在当前项目中使用 | 确认安装范围，安装并启用该项目 |
 | 在已有项目中启用 | 复用已有资源，必要时告知并补齐缺少的 Skill |
 | 仅在当前项目中使用 | 便携 CLI，项目级安装和启用，保留个人配置 |
 | 为团队部署 | 项目级安装和启用，确保必要资源可随仓库共享 |
@@ -72,6 +93,12 @@ go build -mod=readonly -trimpath -buildvcs=false -o ./dist/evospec ./cmd/evospec
 
 ## 安装与启用
 
+执行前简述整体计划，按个人环境和项目列出将新增、复用或更新的内容，包括实际路径、项目现有约定如何保留，以及是否需要调整 PATH。让用户可以调整或取消。明确授权过的选择不重问。
+
+从 0.1.1 开始，启用通常在 `AGENTS.md` 增加简短索引，把唯一完整指引及版本放在 `evospec/guidance.md`。Claude Code 使用支持原生读取 `AGENTS.md` 的版本，不另建 rules，不引入 Hook。检测到已有 `CLAUDE.md` 等可能遮蔽入口时，说明影响，提示可在 `/config` 的 Project instructions 选择同时读取两者，不擅改设置。
+
+已使用 0.1.0 的项目需要[单独升级项目引导](docs/management.md#从-010-升级)。用核验过的 0.1.1 程序按用户指定的范围预览。仅升级个人环境时保留项目原状。
+
 通过 CLI 部署资源和管理配置。以下示例中的 `evospec` 指已核实的程序，可用其完整路径替代。
 
 ```sh
@@ -81,7 +108,13 @@ evospec install cli
 # 仅安装个人级 Skill
 evospec install skills --host <host>
 
-# 启用项目，必要时自动补齐个人级 Skill
+# 只为当前项目安装 Skill，暂不启用
+evospec install skills --host <host> --project <project> --scope project
+
+# 个人级安装并启用该项目时，明确指定个人范围
+evospec enable --host <host> --project <project> --scope user
+
+# 只要求启用时，优先复用，必要时补齐个人级 Skill
 evospec enable --host <host> --project <project>
 
 # 为项目部署完整资源并启用
@@ -109,7 +142,7 @@ evospec check --host <host> --project <project>
 
 ```sh
 evospec install cli --path add --dry-run --json
-evospec enable --host codex --project . --dry-run --json
+evospec enable --host codex --project . --scope user --dry-run --json
 ```
 
 整体了解安装计划后，在授权范围内使用相同目标和参数执行，移除 `--dry-run`。已明确授权的事项无须重复确认。
@@ -139,6 +172,8 @@ evospec enable --host codex --project . --dry-run --json
 
 分清文件已经部署、当前会话已获得指导、新会话能够自动加载。只报告有证据支持的结论。必要时建议重开终端或宿主会话，无需强制验证新会话的自动加载。
 
-清理本次产生且不再需要的临时文件。简要说明安装了什么、在哪些范围生效、还有哪些限制，以及如何开始使用。
+清理不再需要的临时文件，保留用户需要的便携程序。简要说明已安装或复用的五个 Skill、安装范围、项目是否启用、实际验证结果及限制。只安装时，说明以后可请 AI “在这个项目启用 EvoSpec”。
+
+启用或更新项目后建议新开会话。继续使用当前会话时，在授权内主动重读磁盘上的有效指引。已启用的新版项目读取 `evospec/guidance.md`。不要依赖旧会话摘要。可以邀请用户从一句话开始，例如“我有个产品想法，想和你一起理清需求。”
 
 详细命令、平台差异、异常恢复、更新及卸载见[安装与管理指南](docs/management.md)。

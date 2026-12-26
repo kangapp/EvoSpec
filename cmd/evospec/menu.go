@@ -23,17 +23,21 @@ func (c *console) cancel(o manage.Options) int {
 }
 
 func (c *console) pickHosts(optional bool) []string {
-	if env, err := hosts.Detect(""); err == nil {
-		if current := env.Suggested(); len(current) > 0 {
-			fmt.Fprintln(c.out, "检测到的宿主线索  "+hosts.CSV(current))
-		}
+	var current string
+	if env, err := hosts.Detect(""); err == nil && len(env.Hints) == 1 && !optional {
+		current = env.Hints[0]
 	}
 	for {
-		prompt := "宿主  1 Codex   2 Claude Code   3 Cursor  可用空格多选"
+		prompt := "选择 AI 工具  1 Codex   2 Claude Code   3 Cursor  可用空格多选"
 		if optional {
 			prompt += "   ↵ 全部相关入口"
+		} else if current != "" {
+			prompt += "   ↵ 当前工具 " + current
 		}
 		input := c.ask(prompt + "   q 取消")
+		if input == "" && current != "" {
+			return []string{current}
+		}
 		if input == "" && optional {
 			return []string{}
 		}
@@ -47,9 +51,16 @@ func (c *console) pickHosts(optional bool) []string {
 		if len(values) > 0 && hosts.Validate(values) == nil {
 			return manage.Unique(values)
 		}
-		fmt.Fprintln(c.out, "请选择列出的宿主。")
+		fmt.Fprintln(c.out, "请输入上方编号，多选时用空格分隔。")
 	}
 }
+
+const skillHelp = `默认提供全部 5 个 Skill，AI 会按任务选用，无需记住命令。
+  evospec-explore     探索共创    一起理清目标和取舍
+  evospec-evolve      规格演化    维护产品规格与验收标准
+  evospec-change      变更管理    跟踪进度，跨会话接续
+  evospec-acceptance  成果验收    体验成果，反馈并复验
+  evospec-audit       一致性审查  核对实现与规格的差异`
 
 func (c *console) menu() int {
 	status := manage.Prepare(manage.Options{Operation: "check"}).Execute()
@@ -65,7 +76,7 @@ func (c *console) menu() int {
 			risk = true
 		}
 	}
-	msg, def := "从启用项目开始", "1"
+	msg, def := "欢迎使用！建议从安装与启用开始", "1"
 	switch {
 	case risk:
 		msg, def = "发现部署差异，建议先检查", "2"
@@ -79,7 +90,7 @@ func (c *console) menu() int {
 		fmt.Fprintln(c.out, clean(status.Observations.Project))
 	}
 	for {
-		fmt.Fprintln(c.out, "\n1 启用项目       2 只读检查       3 安装 Skill\n4 长期安装 CLI   5 更新已有安装   6 停用项目\n7 卸载           q 退出")
+		fmt.Fprintln(c.out, "\n1 安装与启用     2 只读检查       3 仅安装 Skill\n4 长期安装 CLI   5 更新已有安装   6 停用项目\n7 卸载           q 退出")
 		choice := c.ask("选择操作  [" + def + "]")
 		if choice == "" {
 			choice = def
@@ -132,11 +143,16 @@ func (c *console) menu() int {
 				return c.cancel(o)
 			}
 		}
-		if o.Object != "cli" && o.Object != "guidance" && o.Operation != "disable" && o.Operation != "check" {
+		if choice == "1" || choice == "3" {
+			if ok, cancel := c.installChoices(&o, installed, enabled); !ok {
+				if cancel {
+					return c.cancel(o)
+				}
+				continue
+			}
+		} else if (o.Operation == "update" || o.Operation == "uninstall") && o.Object != "cli" && o.Object != "guidance" {
 			prompt := "资源范围  1 个人   2 项目"
-			if o.Operation == "enable" {
-				prompt += "   ↵ 自动复用   3 仅引导"
-			} else if o.Operation == "update" && o.Object == "" {
+			if o.Operation == "update" && o.Object == "" {
 				prompt += "   3 个人和项目   ↵ 默认个人"
 			} else {
 				prompt += "   ↵ 默认个人"
@@ -149,8 +165,6 @@ func (c *console) menu() int {
 			case "3":
 				if o.Operation == "update" && o.Object == "" {
 					o.Scopes = []string{hosts.User, hosts.Project}
-				} else if o.Operation == "enable" {
-					o.Object = "guidance"
 				} else {
 					continue
 				}
@@ -166,6 +180,64 @@ func (c *console) menu() int {
 			return result
 		}
 	}
+}
+
+func (c *console) installChoices(o *manage.Options, installed, enabled bool) (ok, cancel bool) {
+	setup := o.Operation == "enable"
+	fmt.Fprintln(c.out, "\n"+skillHelp)
+	fmt.Fprintln(c.out, "\n你希望在哪里安装 Skill？")
+	fmt.Fprintln(c.out, "  1 个人级（推荐）  多个项目可复用，不会自动启用其他项目")
+	fmt.Fprintln(c.out, "  2 项目级          仅写入当前项目，可随仓库共享，不修改个人配置")
+	defScope := "1"
+	if setup {
+		fmt.Fprintln(c.out, "  3 仅启用项目，不安装 Skill")
+		if installed {
+			fmt.Fprintln(c.out, "  4 优先复用现有 Skill，缺少时补装到个人目录")
+			defScope = "4"
+		}
+	}
+	scope := c.ask("安装范围 [" + defScope + "]   b 返回   q 取消")
+	if scope == "" {
+		scope = defScope
+	}
+	switch scope {
+	case "1":
+		o.Scopes = []string{hosts.User}
+		if setup {
+			fmt.Fprintln(c.out, "个人级安装包含 EvoSpec 管理程序，可在终端管理安装和更新。")
+			o.PersonalCLI = true
+		}
+	case "2":
+		o.Scopes = []string{hosts.Project}
+	case "3":
+		if !setup {
+			return false, false
+		}
+		o.Object = "guidance"
+	case "4":
+		if !setup || !installed {
+			return false, false
+		}
+	case "q":
+		return false, true
+	default:
+		return false, false
+	}
+	if setup && (scope == "1" || scope == "2") && !enabled {
+		fmt.Fprintln(c.out, "\n启用后，AI 会在本项目中使用 EvoSpec。项目将增加简短索引和 evospec/guidance.md。")
+		switch c.ask("同时启用当前项目？  [1] 启用   2 暂不启用   b 返回   q 取消") {
+		case "1", "":
+		case "2":
+			o.Operation = "install"
+			o.Object = "skills"
+		case "q":
+			return false, true
+		default:
+			return false, false
+		}
+	}
+
+	return true, false
 }
 
 func (c *console) execute(o manage.Options, menu bool) int {
@@ -198,7 +270,7 @@ func (c *console) execute(o manage.Options, menu bool) int {
 					again = true
 				case issue.Code == "PATH_CHOICE":
 					fmt.Fprintln(c.out, "位置  "+clean(issue.Path))
-					answer := c.ask("路径  1 追加用户 PATH   2 跳过，保留完整路径   q 取消")
+					answer := c.ask("让新终端能直接运行 evospec？  1 添加到个人 PATH   2 保持原配置，用完整路径运行   q 取消")
 					if answer == "1" {
 						o.Path = "add"
 					} else if answer == "2" {
@@ -238,6 +310,9 @@ func (c *console) execute(o manage.Options, menu bool) int {
 		}
 		planned := slices.ContainsFunc(plan.Results, func(r manage.Result) bool { return r.Outcome == "planned" })
 		if planned && !o.JSON {
+			if !menu && (o.Operation == "enable" || o.Operation == "install") && slices.ContainsFunc(plan.Results, func(r manage.Result) bool { return r.Object == "skills" && r.Outcome == "planned" }) {
+				fmt.Fprintln(c.out, skillHelp)
+			}
 			var details []string
 			if !requestedDiff {
 				for i := range plan.Results {

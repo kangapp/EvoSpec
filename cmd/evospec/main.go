@@ -257,8 +257,24 @@ func (c *console) print(r manage.Report, final bool) {
 	if r.Observations != nil {
 		println("仅核实本地文件。当前会话、新会话自动加载及实际选中的 Skill 仍待核实。")
 	}
-	if r.Mode == "apply" && r.Operation == "enable" && r.Status == "success" {
-		println("项目引导已就位。可在新会话里从一个具体需求开始。")
+	if r.Mode == "apply" && r.Status == "success" {
+		switch r.Operation {
+		case "enable":
+			if slices.ContainsFunc(r.Results, func(i manage.Result) bool { return i.Object == "guidance" && i.Host == "" }) {
+				println("项目引导已部署。建议新开会话，或请 AI 重新读取 evospec/guidance.md。")
+			} else {
+				println("已沿用项目原有引导。建议新开会话，或请 AI 重新读取项目指引。")
+			}
+			println("可以直接说「我有个产品想法，想和你一起理清需求。」")
+		case "install":
+			if slices.ContainsFunc(r.Results, func(i manage.Result) bool { return i.Object == "skills" }) {
+				println("已准备好 5 个 Skill。本次未改变项目启用状态。要在项目中使用，请在项目根目录用当前程序运行 enable，或请 AI 帮你启用。")
+			}
+		case "update":
+			if r.Changed {
+				println("建议新开会话使用更新后的资源。继续原会话时，请 AI 核实项目版本并重读当前指引。")
+			}
+		}
 	}
 	status := map[string]string{"success": "完成", "failed": "失败", "partial": "部分完成", "action_required": "需要决定"}[r.Status]
 	if r.Mode == "preview" {

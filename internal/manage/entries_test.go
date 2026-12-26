@@ -33,7 +33,7 @@ func TestChildImportAndDuplicates(t *testing.T) {
 	}
 }
 
-func TestIndependentRuleAndExistingImport(t *testing.T) {
+func TestReuseExistingImport(t *testing.T) {
 	_, root := fixture(t)
 	save(t, filepath.Join(root, "CLAUDE.md"), []byte("@AGENTS.md\n"))
 	o := codex("enable", root)
@@ -41,8 +41,8 @@ func TestIndependentRuleAndExistingImport(t *testing.T) {
 	o.Hosts = []string{hosts.Claude}
 	expect(t, Prepare(o).Execute(), "success", true)
 	o.Hosts = []string{hosts.Codex}
-	expect(t, Prepare(o).Execute(), "action_required", false, "GUIDANCE_DUPLICATE")
-	if hosts.Exists(filepath.Join(root, "AGENTS.md")) {
+	expect(t, Prepare(o).Execute(), "success", false)
+	if !hosts.Exists(filepath.Join(root, "AGENTS.md")) || hosts.Exists(filepath.Join(root, ".claude", "rules", "evospec.md")) {
 		t.Fatal("duplicate")
 	}
 }
@@ -74,7 +74,7 @@ func TestForeignRule(t *testing.T) {
 	rule := filepath.Join(root, ".claude", "rules", "evospec.md")
 	save(t, rule, []byte("user"))
 	o := Options{Operation: "enable", Project: root, Hosts: []string{hosts.Claude}, Object: "guidance"}
-	expect(t, Prepare(o).Execute(), "action_required", false, "OWNERSHIP_UNKNOWN")
+	expect(t, Prepare(o).Execute(), "success", true)
 	if string(read(t, rule)) != "user" {
 		t.Fatal("overwrote existing rule")
 	}
@@ -114,8 +114,8 @@ func TestAdoptionSeparateFromHostAndHistory(t *testing.T) {
 	o.Object = "guidance"
 	expect(t, Prepare(o).Execute(), "success", true)
 	r = Prepare(check).Execute()
-	if r.Observations.Adoption != "enabled" || len(r.Observations.GuideSources) != 1 ||
-		r.Results[0].State != "missing" || r.Observations.Current != "unknown" {
+	if r.Observations.Adoption != "enabled" || len(r.Observations.GuideSources) != 2 ||
+		r.Results[0].State != "complete" || r.Observations.Current != "unknown" {
 		t.Fatal(r)
 	}
 	path := filepath.Join(root, "AGENTS.md")
@@ -130,7 +130,7 @@ func TestRebaseOnlyExternalEdit(t *testing.T) {
 	path := filepath.Join(root, "AGENTS.md")
 	save(t, path, []byte("# EvoSpec: team notes"))
 	o := codex("enable", root)
-	o.Hosts = append(o.Hosts, hosts.Cursor)
+	o.Hosts = hosts.All
 	o.Object = "guidance"
 	expect(t, Prepare(o).Execute(), "success", true)
 	o.Operation = "disable"

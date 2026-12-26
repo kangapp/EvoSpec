@@ -10,6 +10,7 @@ import (
 
 	"evospec/internal/hosts"
 	"evospec/internal/manage"
+	"evospec/resources"
 )
 
 func env(t *testing.T) (string, string) {
@@ -89,11 +90,11 @@ func TestMenuAndDirect(t *testing.T) {
 		code  int
 		match string
 	}{
-		{"1\n1\n\nd\nn\n", 2, "已取消"},
-		{"1\n1\n2\nb\nq\n", 2, "已取消"},
-		{"1\n1\n2\ny\n", 0, "已完成并复核"},
+		{"1\n1\n2\n1\nd\nn\n", 2, "已取消"},
+		{"1\n1\n2\n1\nb\nq\n", 2, "已取消"},
+		{"1\n1\n2\n1\ny\n", 0, "已完成并复核"},
 		{"2\n1\n", 0, "已部署完整"},
-		{"6\n1 3\ny\n", 0, "已完成并复核"},
+		{"6\n1 2 3\ny\n", 0, "已完成并复核"},
 	} {
 		var out bytes.Buffer
 		if exit := run(nil, strings.NewReader(c.input), &out, true); exit != c.code || !strings.Contains(out.String(), c.match) {
@@ -182,21 +183,21 @@ func TestApprovalUI(t *testing.T) {
 	}
 }
 
-func TestKeepAndReplaceSeparateEdits(t *testing.T) {
+func TestIndexAndBodyApprovalsArePaired(t *testing.T) {
 	_, root := env(t)
 	request(t, 0, "enable", "guidance", "--host", "codex", "--host", "claude-code")
-	paths := []string{filepath.Join(root, "AGENTS.md"), filepath.Join(root, ".claude", "rules", "evospec.md")}
+	paths := []string{filepath.Join(root, "AGENTS.md"), filepath.Join(root, "evospec", "guidance.md")}
 	for _, path := range paths {
 		addLocalGuideEdit(t, path)
 	}
 	var out bytes.Buffer
 	code := run([]string{"update", "guidance"}, strings.NewReader("\nyes\n"), &out, true)
-	if code != 3 || strings.Count(out.String(), "输入 yes") != 2 {
+	if code != 2 || strings.Count(out.String(), "输入 yes") != 2 {
 		t.Fatal(out.String())
 	}
-	for i, path := range paths {
+	for _, path := range paths {
 		data, err := os.ReadFile(path)
-		if err != nil || bytes.Contains(data, []byte("本地改写")) != (i == 0) {
+		if err != nil || !bytes.Contains(data, []byte("本地改写")) {
 			t.Fatal(path, err)
 		}
 	}
@@ -226,5 +227,25 @@ func TestRestoreConsentInMenuAndJSON(t *testing.T) {
 	request(t, 0, "update", "--host", "codex", "--scope", "project", "--approve", r.Issues[1].Approval)
 	if !hosts.Exists(missing[1]) {
 		t.Fatal("not restored")
+	}
+}
+
+func TestGuidedProjectInstallWithoutEnable(t *testing.T) {
+	home, root := env(t)
+	t.Setenv("CODEX_THREAD_ID", "current")
+	var b bytes.Buffer
+	code := run(nil, strings.NewReader("1\n\n2\n2\ny\n"), &b, true)
+	if code != 0 || hosts.Exists(filepath.Join(root, "AGENTS.md")) || hosts.Exists(filepath.Join(root, "evospec")) || hosts.Exists(filepath.Join(home, ".agents")) {
+		t.Fatal(code, b.String())
+	}
+	for _, name := range resources.Names {
+		if !strings.Contains(b.String(), name) || !hosts.Exists(filepath.Join(root, ".agents", "skills", name, "SKILL.md")) {
+			t.Fatal(name, b.String())
+		}
+	}
+	for _, msg := range []string{"个人级", "项目级", "暂不启用", "尚未写入", "未改变项目启用状态"} {
+		if !strings.Contains(b.String(), msg) {
+			t.Fatal(msg, b.String())
+		}
 	}
 }

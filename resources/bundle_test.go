@@ -116,7 +116,7 @@ func TestAssembled(t *testing.T) {
 					t.Errorf("unknown skill: %s", p)
 				}
 			}
-			if !strings.HasSuffix(p, ".md") || strings.Contains(filepath.ToSlash(p), "/references/shared/") || dir == "guidance" && d.Name() != "project.md" {
+			if !strings.HasSuffix(p, ".md") || strings.Contains(filepath.ToSlash(p), "/references/shared/") || dir == "guidance" && d.Name() != "project.md" && d.Name() != "index.md" {
 				t.Errorf("unexpected: %s", p)
 			}
 			return nil

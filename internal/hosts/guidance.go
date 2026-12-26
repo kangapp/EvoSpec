@@ -144,17 +144,17 @@ var parentImport = regexp.MustCompile(`(?m)^[ \t]{0,3}@\.\./AGENTS\.md[ \t]*\r?$
 
 func (e Env) ClaudeEntry() Entry {
 	root := e.Project
+	common := filepath.Join(root, "AGENTS.md")
+	// The old standalone rule is only a migration/removal candidate.
 	rule := filepath.Join(root, ".claude", "rules", "evospec.md")
-	entry := Entry{Path: rule, Paths: []string{rule}, Budget: -1}
-	file, err := platform.Capture(rule, false)
-	if err != nil {
-		entry.Conflict = err.Error()
-	} else if file.Exists() {
-		if bytes.HasPrefix(bytes.TrimSpace(bytes.TrimPrefix(file.Bytes(), []byte{0xef, 0xbb, 0xbf})), []byte("---")) {
-			entry.Conflict = "独立规则带有额外头部，需先核实是否只在部分路径生效"
-		}
+	entry := Entry{Path: common, Paths: []string{common, rule}, Budget: -1}
+	codex := e.CodexEntry()
+	if codex.Path == common {
+		entry.Budget = codex.Budget
+	} else if filepath.Base(codex.Path) != "AGENTS.override.md" && !Exists(common) {
+		entry.Conflict = "创建 AGENTS.md 会遮蔽现有 Codex 备用指引，请先核实项目配置"
 	}
-	importedPath := filepath.Join(root, "AGENTS.md")
+	var existing string
 	for _, n := range []string{"CLAUDE.md", "CLAUDE.local.md", ".claude/CLAUDE.md"} {
 		p := filepath.Join(root, n)
 		s, err := platform.Capture(p, false)
@@ -166,8 +166,9 @@ func (e Env) ClaudeEntry() Entry {
 			continue
 		}
 		entry.Paths = append(entry.Paths, p)
-		if ManagedText(p) {
-			entry.Path = p
+		existing = n
+		if codex.Path == p {
+			entry.Path, entry.Budget, entry.Conflict = p, codex.Budget, codex.Conflict
 		}
 		if n != ".claude/CLAUDE.md" && imported.Match(s.Bytes()) || n == ".claude/CLAUDE.md" && parentImport.Match(s.Bytes()) {
 			entry.Imported = true
@@ -177,14 +178,13 @@ func (e Env) ClaudeEntry() Entry {
 		}
 	}
 	if entry.Imported {
-		entry.Paths = append(entry.Paths, importedPath)
-		if ManagedText(importedPath) {
-			entry.Path = importedPath
-		}
 		if platform.Within(root, e.CWD) && e.CWD != root {
 			entry.ImportRisk = true
 		}
-		entry.Warnings = append(entry.Warnings, "发现 AGENTS.md 导入。从子目录启动可能缺失正文，请从根目录核实，或协调已有导入与独立规则")
+		entry.Warnings = append(entry.Warnings, "已有 AGENTS.md 导入。建议从项目根目录启动 Claude Code，子目录可能缺少指引")
+	} else if existing != "" && entry.Path == common {
+		entry.ImportRisk = true
+		entry.Warnings = append(entry.Warnings, "检测到 "+existing+"，Claude Code 默认可能忽略 AGENTS.md。可在 /config 的 Project instructions 选择 claude-md-and-agents-md，或自行导入 @AGENTS.md。已保留原有配置")
 	}
 	return entry
 }

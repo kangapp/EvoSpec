@@ -254,7 +254,7 @@ func (p *Plan) self() {
 	dirs := pathDirs()
 	hits := visiblePrograms(dirs)
 	check := o.Operation == "check"
-	install := o.Operation == "install"
+	install := o.Operation == "install" || o.PersonalCLI
 	remove := o.Operation == "uninstall"
 	prior := slices.Clone(p.steps)
 	s := p.add("cli", hosts.User, "", current)

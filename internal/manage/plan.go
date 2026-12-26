@@ -14,6 +14,7 @@ import (
 )
 
 type Options struct {
+	PersonalCLI                        bool // Interactive personal setup includes the management program.
 	Operation, Object                  string
 	Hosts, Scopes, Approvals           []string
 	Project, Dir, Path, TargetVersion  string
@@ -138,7 +139,7 @@ func (o Options) Validate() error {
 	if len(Unique(o.Scopes)) > 1 && o.Operation != "check" && !(o.Operation == "update" && o.Object == "") {
 		return fmt.Errorf("本操作只能指定一个范围")
 	}
-	if (o.Dir != "" || o.Path != "") && !(o.Operation == "install" && o.Object == "cli") {
+	if (o.Dir != "" || o.Path != "") && !o.PersonalCLI && !(o.Operation == "install" && o.Object == "cli") {
 		return fmt.Errorf("--dir 和 --path 仅用于 install cli")
 	}
 	if o.Path != "" && o.Path != "add" && o.Path != "skip" {
@@ -254,6 +255,7 @@ func Prepare(o Options) *Plan {
 	if slices.Contains([]string{"update", "check", "enable", "install"}, o.Operation) {
 		p.coordinateUpdates()
 	}
+	p.checkGroups()
 	return p
 }
 
@@ -348,8 +350,9 @@ func (p *Plan) selectTargets() {
 				p.manageGuide(h)
 			}
 		}
+		p.linkGuides()
 	}
-	if user && o.Object == "" && len(o.Hosts) == 0 && slices.Contains([]string{"check", "update", "uninstall"}, o.Operation) {
+	if o.PersonalCLI || user && o.Object == "" && len(o.Hosts) == 0 && slices.Contains([]string{"check", "update", "uninstall"}, o.Operation) {
 		p.self()
 	}
 }

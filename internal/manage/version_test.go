@@ -58,19 +58,17 @@ func TestIndependentUpdates(t *testing.T) {
 		t.Fatal(check)
 	}
 	other := Options{Operation: "enable", Object: "guidance", Hosts: []string{hosts.Claude}, Project: root}
-	expect(t, Prepare(other).Execute(), "success", true)
+	expect(t, Prepare(other).Execute(), "success", false)
 	rule := filepath.Join(root, ".claude", "rules", "evospec.md")
-	if !bytes.Equal(read(t, rule), original) {
+	if hosts.Exists(rule) || !bytes.Equal(read(t, ag), original) {
 		t.Fatal("adding host upgraded guide")
 	}
 	o.Hosts = nil
 	o.Scopes = []string{hosts.Project}
 	expect(t, Prepare(o).Execute(), "success", true)
 	expect(t, Prepare(o).Execute(), "success", false)
-	for _, p := range []string{ag, rule} {
-		if !bytes.Contains(resources.LF(read(t, p)), resources.Guide) {
-			t.Fatal("outdated", p)
-		}
+	if !bytes.Contains(read(t, ag), resources.Index) || !bytes.Contains(read(t, filepath.Join(root, "evospec", "guidance.md")), resources.Guide) || hosts.Exists(rule) {
+		t.Fatal("old guide not migrated")
 	}
 }
 
