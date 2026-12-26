@@ -20,7 +20,7 @@
 
 **Codex 桌面应用与 CLI　·　Claude Code CLI　·　Cursor 编辑器内的 Agent**
 
-> **[下载 EvoSpec 0.1.1](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.1)**　选择与你的系统和处理器匹配的单文件程序，核对 SHA-256 后即可离线使用。本版未提供发布者签名。[查看各平台验证进展](docs/management.md#获取和核对)
+> **[下载 EvoSpec 0.1.2](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.2)**　选择与你的系统和处理器匹配的单文件程序，核对 SHA-256 后即可离线使用。本版未提供发布者签名。[查看各平台验证进展](docs/management.md#获取和核对)
 
 ### 一句话安装
 
@@ -42,7 +42,7 @@ AI 会先介绍[五个核心 Skill](#五个核心-skill)，再帮你选择安装
 
 启用后，EvoSpec 默认在项目根目录的 `AGENTS.md` 中追加一段简短索引，保留原有约定。完整指引和版本号放在 `evospec/guidance.md`。三个宿主共用这份指引，无需安装 Hook。Claude Code 请使用支持 `AGENTS.md` 的版本。
 
-> **已在使用 0.1.0？** 用 [0.1.1 发布程序](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.1) 分别预览个人和项目更新。只升级个人环境会保留项目原有引导。[查看升级步骤](docs/management.md#从-010-升级)
+> **从旧版升级**　0.1.1 用户请在目标项目中预览更新，让项目引导和关联的 Skill 一起升级。如果仍在使用 0.1.0，请先升级到正式版 0.1.1。[按安装范围选择升级命令](docs/management.md#从-011-升级)
 
 ### 开始共创
 
@@ -76,12 +76,12 @@ https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md
 
 #### 手动安装
 
-从[发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.1)下载对应程序和 `SHA256SUMS`，按[安装指南](docs/management.md#获取和核对)核验。在目标项目中用程序完整路径打开交互菜单。
+从[发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.2)下载对应程序和 `SHA256SUMS`，按[安装指南](docs/management.md#获取和核对)核验。在目标项目中用程序完整路径打开交互菜单。
 
 也可从源码构建。以下示例适用于 macOS 和 Linux，需要 Git 和 Go 1.26 或更新的兼容版本。
 
 ```sh
-git clone --depth 1 --branch v0.1.1 https://github.com/kangapp/EvoSpec.git
+git clone --depth 1 --branch v0.1.2 https://github.com/kangapp/EvoSpec.git
 cd EvoSpec
 go build -mod=readonly -trimpath -buildvcs=false -o ./dist/evospec ./cmd/evospec
 ./dist/evospec --version
@@ -157,7 +157,7 @@ AI 可以广泛探索、深入思考，每次交流聚焦当下值得共同思�
 
 **统一质量，自由表达**　根据产品特点组织规格。行为规则、用户旅程、状态变化和交互原型，都可以成为理解产品的方式。
 
-**完整规格与变更摘要并存**　每次迭代都能看清产品变化后的完整行为，也能快速了解这一次具体改变了什么。
+**简单变更只写一处**　目标明确、规模很小的正式变更，可以直接在 `change.md` 写清目标行为和验收依据。需要独立规格时，再将整项变更的目标移入变更目录下的 `specs/`，入口保留摘要和链接。
 
 [查看 evospec-evolve 的设计 →](resources/skills/evospec-evolve/SKILL.md)
 
@@ -196,6 +196,8 @@ AI 可以自主制定和调整执行计划。EvoSpec 只维护值得长期保留
 **你专注于体验产品。** 你可以按照自己的习惯自由探索，也可以让 AI 带你走过核心使用场景。遇到困难时，AI 提供必要的帮助，并结合你的反馈理解实际感受。
 
 **AI 负责维护验收依据。** AI 在后台将实际体验与最初的目标、验收标准和验证结果关联起来，主动发现遗漏，处理问题，并根据影响安排复验。
+
+**让关键例子保护下一次迭代。** 例如，重复报名时既要保留原来的备注，也不能多占名额。AI 会复用已有测试，适合稳定复验时主动补充自动化测试。验收标准可以引用同一组示例，后续修改时继续核对原有预期。
 
 **共同判断是否值得交付。** AI 会帮助你回顾已经实现的价值、仍然存在的限制和未验证项。你可以接受交付、继续调整，也可以在体验中发现下一次迭代的方向。
 

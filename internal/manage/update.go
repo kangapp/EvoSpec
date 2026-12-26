@@ -126,6 +126,13 @@ func (p *Plan) coordinateUpdates() {
 			continue
 		}
 		g := p.guide(path)
+		if body := p.managed[p.guideBody()]; p.o.Operation == "update" && g.index && moving(body) {
+			// The body carries the release. The unchanged index is not an independent update.
+			if guide != nil && len(guide.writes) == 0 {
+				guide.goal = false
+			}
+			guide = body
+		}
 		for _, scope := range []string{hosts.Project, hosts.User} {
 			for _, dir := range p.env.Candidates(h, scope) {
 				skill := p.managed[dir]

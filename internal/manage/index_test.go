@@ -95,9 +95,16 @@ func TestLegacyClaudeMigration(t *testing.T) {
 	rule := filepath.Join(root, ".claude", "rules", "evospec.md")
 	entry := filepath.Join(root, "AGENTS.md")
 	body := filepath.Join(root, "evospec", "guidance.md")
-	v := resources.Previous.Version
-	old := block{origin: "created", nl: "\n", version: v}
-	data := old.render(v, old.expectedGuide())
+	// Keep the legacy payload and its baseline independent of the current guide.
+	const v = "0.0.8"
+	legacy := []byte("## 本项目已启用 EvoSpec " + v + "\n\n旧版 Claude 规则\n")
+	prev := resources.Previous
+	t.Cleanup(func() { resources.Previous = prev })
+	resources.Previous = &resources.Baseline{
+		Version: v, Guide: resources.Hash(legacy),
+		Blocks: map[string]string{"created0": checksum(v, "created", 0, legacy)},
+	}
+	data := block{origin: "created", nl: "\n"}.render(v, legacy)
 	save(t, rule, data)
 	save(t, entry, []byte("~~~unclosed"))
 	o := Options{Operation: "update", Object: "guidance", Project: root}

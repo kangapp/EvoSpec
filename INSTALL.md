@@ -4,7 +4,7 @@
 
 EvoSpec 包含五个核心 Skill、共享规范、项目引导和用于安装管理的 CLI。你的目标是让用户在期望的项目中顺畅地使用 EvoSpec。根据用户意图和实际环境自主完成检查、获取、安装与验证，只在需要用户参与的地方停下来。
 
-> **[EvoSpec 0.1.1](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.1)**　优先复用来源可信、版本兼容的程序。需要下载时按[使用正式发布程序](#使用正式发布程序)核验。本版未提供发布者签名，平台实测范围见[安装与管理](docs/management.md#获取和核对)。
+> **[EvoSpec 0.1.2](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.2)**　优先复用来源可信、版本兼容的程序。需要下载时按[使用正式发布程序](#使用正式发布程序)核验。本版未提供发布者签名，平台实测范围见[安装与管理](docs/management.md#获取和核对)。
 
 ## 理解安装需求
 
@@ -62,10 +62,10 @@ EvoSpec 包含五个核心 Skill、共享规范、项目引导和用于安装管
 
 仅在用户明确选择源码安装，或了解构建要求并同意后执行。需要 Git 和 Go 1.26 或更新的兼容版本。缺少工具时说明限制，未经授权不安装开发环境。
 
-在独立临时目录中获取[官方仓库](https://github.com/kangapp/EvoSpec)的源码，核实来源与实际提交。用户指定版本时固定到对应版本。首次构建需要下载依赖，保留模块校验。以下命令适用于 macOS 和 Linux，Windows 将输出文件改为 `./dist/evospec.exe`。
+在独立临时目录中获取[官方仓库](https://github.com/kangapp/EvoSpec)的源码，核实来源与实际提交。示例固定到本版，用户指定其他版本时改用相应标签。首次构建需要下载依赖，保留模块校验。以下命令适用于 macOS 和 Linux，Windows 将输出文件改为 `./dist/evospec.exe`。
 
 ```sh
-git clone https://github.com/kangapp/EvoSpec.git
+git clone --depth 1 --branch v0.1.2 https://github.com/kangapp/EvoSpec.git
 cd EvoSpec
 git remote get-url origin
 git rev-parse HEAD
@@ -91,13 +91,21 @@ go build -mod=readonly -trimpath -buildvcs=false -o ./dist/evospec ./cmd/evospec
 
 来源无法确认、校验失败或系统安全机制阻止执行时，停止受影响的操作并说明原因。不要绕过系统防护或自行改用第三方程序。
 
+## 升级已有安装
+
+先用核验过的目标程序在项目根目录运行 `check --json`，分别核对 CLI、Skill 和引导。0.1.2 可直接更新正式 0.1.1。若仍有 0.1.0 资源，先按[分步升级说明](docs/management.md#从-010-升级)迁移到正式 0.1.1。同号异稿或来源不明的资源保留原件。
+
+按[已授权范围](docs/management.md#从-011-升级)预览，确认后用相同参数去掉 `--dry-run` 执行。
+
+- 只更新个人环境用 `update --dry-run --json`，只更新当前项目用 `update --scope project --dry-run --json`。
+- 0.1.1 的项目引导和关联 Skill 需配套升级。项目使用个人 Skill 时，只有用户同意同时更新个人和项目，才用 `update --scope user --scope project --dry-run --json`。说明个人 Skill 也供其他项目使用。
+- 遇到 `DEPENDENCY_BLOCKED`，先核实保留项与授权，不能自行扩大范围。`partial` 可能仅更新了个人 CLI。执行后再次运行 `check --json`，按实际结果说明哪些资源仍是旧版。
+
 ## 安装与启用
 
 执行前简述整体计划，按个人环境和项目列出将新增、复用或更新的内容，包括实际路径、项目现有约定如何保留，以及是否需要调整 PATH。让用户可以调整或取消。明确授权过的选择不重问。
 
 从 0.1.1 开始，启用通常在 `AGENTS.md` 增加简短索引，把唯一完整指引及版本放在 `evospec/guidance.md`。Claude Code 使用支持原生读取 `AGENTS.md` 的版本，不另建 rules，不引入 Hook。检测到已有 `CLAUDE.md` 等可能遮蔽入口时，说明影响，提示可在 `/config` 的 Project instructions 选择同时读取两者，不擅改设置。
-
-已使用 0.1.0 的项目需要[单独升级项目引导](docs/management.md#从-010-升级)。用核验过的 0.1.1 程序按用户指定的范围预览。仅升级个人环境时保留项目原状。
 
 通过 CLI 部署资源和管理配置。以下示例中的 `evospec` 指已核实的程序，可用其完整路径替代。
 

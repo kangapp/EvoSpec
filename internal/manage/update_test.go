@@ -217,3 +217,86 @@ func TestLocalManifestCannotBlessChangedPayload(t *testing.T) {
 	o.Operation = "uninstall"
 	expect(t, Prepare(o).Execute(), "action_required", false, "CONTENT_UNKNOWN")
 }
+
+// Like priorRelease, with a versionless index and the guide in its own file.
+func indexedPrevious(t *testing.T, root string, compatible bool) (string, string) {
+	t.Helper()
+	index := priorRelease(t, root, compatible)
+	guide, problem := parseBlock(read(t, index), true)
+	if problem != "" {
+		t.Fatal(problem)
+	}
+	b := block{origin: "created", nl: "\n"}
+	body := filepath.Join(root, "evospec", "guidance.md")
+	save(t, body, b.render(guide.version, resources.LF(guide.body)))
+	save(t, index, b.render(guide.version, resources.Index))
+	return index, body
+}
+
+func TestIndexedPredecessor(t *testing.T) {
+	for _, name := range []string{"both", "guidance", "skills", "retry", "edited", "mixed", "custom-skill", "rollback"} {
+		t.Run(name, func(t *testing.T) {
+			_, root := fixture(t)
+			index, body := indexedPrevious(t, root, name == "mixed")
+			skill := filepath.Join(root, ".agents", "skills", "evospec-change", "SKILL.md")
+			o := Options{Operation: "update", Scopes: []string{hosts.Project}, Project: root}
+			switch name {
+			case "guidance", "skills":
+				o.Object = name
+			case "edited", "mixed", "retry":
+				save(t, body, editGuideBody(t, read(t, body), "team"))
+			case "custom-skill":
+				save(t, skill, append(read(t, skill), []byte("manual\n")...))
+			}
+
+			origIndex, origBody, origSkill := read(t, index), read(t, body), read(t, skill)
+			t.Cleanup(func() {
+				if !bytes.Equal(origIndex, read(t, index)) {
+					t.Error("index unexpectedly changed")
+				}
+			})
+			unchanged := func() {
+				t.Helper()
+				if !bytes.Equal(origBody, read(t, body)) || !bytes.Equal(origSkill, read(t, skill)) {
+					t.Fatal("paired resources changed")
+				}
+			}
+
+			switch name {
+			case "guidance", "skills", "edited", "custom-skill":
+				expect(t, Prepare(o).Preview(), "action_required", false, "DEPENDENCY_BLOCKED")
+				expect(t, Prepare(o).Execute(), "action_required", false, "DEPENDENCY_BLOCKED")
+				unchanged()
+				return
+			case "mixed":
+				expect(t, Prepare(o).Execute(), "partial", true, "GUIDANCE_MODIFIED")
+				if !bytes.Equal(origBody, read(t, body)) || bytes.Equal(origSkill, read(t, skill)) {
+					t.Fatal("expected independent Skill update and preserved guide")
+				}
+				return
+			case "rollback":
+				p := Prepare(o)
+				p.managed[body].verify = func() error { return errors.New("injected") }
+				expect(t, p.Execute(), "failed", false, "VERIFY_FAILED")
+				unchanged()
+			case "retry":
+				r := expect(t, Prepare(o).Execute(), "action_required", false, "GUIDANCE_MODIFIED")
+				unchanged()
+				for _, issue := range r.Issues {
+					if issue.Code == "GUIDANCE_MODIFIED" {
+						o.Approvals = []string{issue.Approval}
+					}
+				}
+			}
+
+			expect(t, Prepare(o).Preview(), "success", false)
+			unchanged()
+			expect(t, Prepare(o).Execute(), "success", true)
+			if !bytes.Contains(read(t, body), resources.Guide) || bytes.Equal(origSkill, read(t, skill)) {
+				t.Fatal("missing paired update")
+			}
+			o.Approvals = nil
+			expect(t, Prepare(o).Execute(), "success", false)
+		})
+	}
+}
