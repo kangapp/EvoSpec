@@ -25,3 +25,9 @@
 Go 1.27.5 隔离构建、静态检查和五个包测试通过。macOS 与 Linux 四个目标分别验证从正式 0.1.2 升级、重复更新、退出和新装，Windows AMD64 仅交叉编译和静态检查。七份 GitHub 附件的摘要及下载内容均与发布构建一致。详见[验证范围](../docs/management.md#获取和核对)。
 
 本仓库及从 Git 暂存内容还原的空个人环境项目均通过 Codex、Claude Code、Cursor 部署检查。两套六项 Skill 清单、所列文件和引导正文与发行依据一致。重复更新无改动。当前会话已重读指引，未重新验证三个宿主新会话的自动加载。
+
+## 2026-12-27 · README 与 GitHub Pages 改版
+
+[README](../README.md) 前置安装提示，用代家人报名的例子说明人和 AI 如何分工。[官网](https://kangapp.github.io/EvoSpec/)沿用同一幅折纸插画，可切换报名规则对照回执。原支付调查移到 `investigation.html`，兼容原首页的 `#start` 和 `#trial` 链接。
+
+Chromium 和 WebKit 在 320–1920 像素视口检查布局，复验规则切换、键盘操作、安装提示手动选择、旧链接、看板返回和离线下载。Chromium 另核对剪贴板内容。README 用 GitHub 风格样式本地试排。用户确认后，[官网部署](https://github.com/kangapp/EvoSpec/actions/runs/52076388122)成功，线上首页与定稿一致，两个浏览器引擎均通过线上交互复验。

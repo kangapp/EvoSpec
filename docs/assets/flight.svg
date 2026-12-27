@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1440" height="480" viewBox="0 0 1440 480" role="img" aria-labelledby="title" fill="none">
+  <title id="title">EvoSpec · 让 AI 自主探索，让人决定关键取舍。</title>
+  <defs>
+    <linearGradient id="air" x2="0" y2="1">
+      <stop stop-color="#f9fbf9"/><stop offset=".65" stop-color="#f7fbf8"/><stop offset="1" stop-color="#ecf7f1"/>
+    </linearGradient>
+    <radialGradient id="haze">
+      <stop stop-color="#ade5d4" stop-opacity=".48"/><stop offset="1" stop-color="#d0f6e8" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sun" x2=".2" y2="1">
+      <stop stop-color="#ffad62"/><stop offset="1" stop-color="#ffdda1"/>
+    </linearGradient>
+    <linearGradient id="far" x1="0" y1=".5" x2=".9" y2=".4">
+      <stop stop-color="#e6f4ee"/><stop offset="1" stop-color="#acdccc"/>
+    </linearGradient>
+    <linearGradient id="mid" x1=".3" y1="1" x2=".92" y2=".2">
+      <stop stop-color="#d6f1e6"/><stop offset="1" stop-color="#68c5ae"/>
+    </linearGradient>
+    <linearGradient id="front" x1="0" y1="1" x2="1" y2=".1">
+      <stop stop-color="#b7ead8"/><stop offset=".64" stop-color="#2aa68f"/><stop offset="1" stop-color="#007267"/>
+    </linearGradient>
+    <linearGradient id="wing" x1=".25" y1=".25" x2=".76" y2=".8">
+      <stop stop-color="#b0f1d7"/><stop offset=".5" stop-color="#58cfb2"/><stop offset="1" stop-color="#009480"/>
+    </linearGradient>
+    <linearGradient id="kite" x1=".46" y1=".14" x2=".73" y2=".86">
+      <stop stop-color="#9beed2"/><stop offset=".52" stop-color="#2bb99a"/><stop offset="1" stop-color="#008474"/>
+    </linearGradient>
+    <linearGradient id="fold" x1=".3" y1=".9" x2=".62" y2=".17">
+      <stop stop-color="#003d3c"/><stop offset=".5" stop-color="#006d61"/><stop offset="1" stop-color="#16a990"/>
+    </linearGradient>
+    <linearGradient id="shade" x1=".64" y1=".2" x2=".57" y2=".85">
+      <stop stop-color="#004342"/><stop offset="1" stop-color="#0c987d"/>
+    </linearGradient>
+    <pattern id="dots" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".85" fill="#6caaa3"/></pattern>
+    <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(29)"><path d="M0 0V5" stroke="#fff" opacity=".34"/></pattern>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".72" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <path id="plus" d="M-5 0H5M0 -5V5" stroke="#39887c"/>
+    <g id="point"><circle r="11" fill="#f7fcf9" stroke="#5bb8a5"/><circle r="4" fill="#008777"/></g>
+  </defs>
+  <g transform="translate(166 -69) scale(.886)">
+  <path fill="url(#air)" d="M-200 0H1440V620H-200Z"/>
+  <ellipse fill="url(#haze)" cx="1150" cy="336" rx="560" ry="390"/>
+  <path fill="url(#dots)" opacity=".35" d="M708 74H932V225H708ZM1214 221H1440V389H1214Z"/>
+  <g stroke="#73ae9d" stroke-width=".85" opacity=".46">
+    <circle cx="1044" cy="267" r="207" stroke-dasharray="3 6"/>
+    <path d="M753 335 1339 55M1196 53 1370 330M835 267H1340M1044 25V497" stroke-dasharray="5 6"/>
+    <path d="M926 436A239 239 0 0 1 1115 39M1257 161A239 239 0 0 1 1257 372"/>
+    <circle cx="1044" cy="267" r="239" stroke-dasharray="1 10" stroke-width="6"/>
+  </g>
+  <g opacity=".75">
+    <use xlink:href="#plus" x="735" y="100"/><use xlink:href="#plus" x="1044" y="60"/>
+    <use xlink:href="#plus" x="1339" y="55"/><use xlink:href="#plus" x="617" y="421"/>
+  </g>
+  <circle fill="url(#sun)" cx="1274" cy="342" r="62"/>
+  <path fill="url(#far)" d="M0 555 142 541 276 583 422 576 723 494 787 496 959 415 1050 449 1198 363 1287 379 1440 286V620H0Z"/>
+  <path fill="url(#far)" d="M365 620 755 540 921 462 1149 519 1304 397 1440 338V620Z"/>
+  <path fill="#f6fffa" opacity=".48" d="M660 550 959 415 921 462 755 540ZM1050 449 1198 363 1159 418Z"/>
+  <path fill="url(#mid)" d="M-200 620 -200 528 356 620ZM357 620 680 518 810 545 1031 460 1134 483 1352 379 1440 366V620Z"/>
+  <path fill="#f4fcf8" opacity=".4" d="M539 620 680 518 810 545 686 620ZM810 545 1031 460 927 558 772 583ZM1134 483 1352 379 1241 480Z"/>
+  <path fill="#008577" opacity=".21" d="M1031 460 1106 572 927 558ZM1352 379 1392 500 1241 480Z"/>
+  <path fill="url(#hatch)" d="M810 545 1031 460 927 558 772 583ZM1134 483 1352 379 1241 480Z"/>
+  <path fill="#e8f7ef" d="M-200 560 293 591 483 547 726 620H0Z"/>
+  <path fill="#bbebda" d="M-200 620 248 576 400 620ZM489 620 806 550 1018 620Z"/>
+  <path fill="url(#front)" d="M627 620 943 549 1067 554 1266 458 1440 427V620Z"/>
+  <path fill="#004f49" opacity=".24" d="M1266 458 1434 620 1050 620Z"/>
+  <path fill="#b9f4df" opacity=".31" d="M1266 458 1050 620 963 620 1067 554Z"/>
+  <path fill="url(#hatch)" d="M1067 554 1266 458 1050 620 963 620Z"/>
+  <path fill="url(#front)" d="M1050 620 1440 479V620Z"/>
+  <path fill="#004d46" opacity=".45" d="M1210 620 1440 479V620Z"/>
+  <g stroke="#fff" stroke-opacity=".78">
+    <path d="M357 620 680 518 810 545 1031 460 1134 483 1352 379 1440 366M627 620 943 549 1067 554 1266 458 1440 427M1050 620 1440 479"/>
+  </g>
+  <path stroke="#178d7d" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="5 7" d="M332 620C632 608 819 284 707 316S697 537 968 315"/>
+  <use xlink:href="#point" x="586" y="530"/>
+  <use xlink:href="#point" x="813" y="409"/>
+  <g transform="translate(0 32)" stroke-linejoin="round">
+    <path fill="url(#shade)" d="M953 398 1078 299 1274 98 934 266Z"/>
+    <path fill="url(#fold)" d="M923 259 953 398 994 289 1274 98Z"/>
+    <path fill="url(#wing)" d="M754 203 1274 98 923 260Z"/>
+    <path fill="#f3fff9" opacity=".45" d="M754 203 1274 98 816 212Z"/>
+    <path fill="url(#kite)" d="M977 280 1274 98 1111 372Z"/>
+    <path fill="#e7fff6" opacity=".28" d="M977 280 1274 98 1008 287Z"/>
+    <path fill="#004f4a" opacity=".23" d="M1111 372 1274 98 1083 345Z"/>
+    <path stroke="#e7fff6" opacity=".87" stroke-width="1.3" d="M754 203 1274 98 923 260M977 280 1274 98"/>
+  </g>
+  <path filter="url(#grain)" opacity=".095" d="M-200 0H1440V620H-200Z" style="mix-blend-mode:multiply"/>
+  </g>
+  <g font-family="Helvetica Neue,Arial,sans-serif" fill="#102b2b">
+    <text x="84" y="215" font-size="143" font-weight="700" letter-spacing="-5">Evo<tspan fill="#007965">Spec</tspan></text>
+    <text x="92" y="305" font-size="36" font-weight="500" font-family="PingFang SC,Microsoft YaHei,sans-serif">让 AI 自主探索，让人决定关键取舍。</text>
+  </g>
+</svg>
