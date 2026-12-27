@@ -17,3 +17,11 @@
 用户确认[设计 Skill 与配套接入](archive/2026-12-27-0001-design-skill/change.md)，后续按实际项目反馈改进。新增[第六项能力](specs/workflow/skills.md)，可独立委托或按需参与，沿用现有阶段和授权。已同步[设计验收](specs/workflow/acceptance.md)和[升级验收](specs/installation/acceptance.md)。
 
 0.2.0 候选通过隔离构建、测试和安装升级检查。声屿试用观察到未点名时主动选用，尚未验证跨宿主触发率和真人效率。未正式发布，本仓库仍使用 0.1.2。
+
+## 2026-12-27 · 发布 0.2.0 并升级本仓库
+
+按用户授权发布 [v0.2.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.2.0)，随后按 [D-0006](decision.md#d-0006--使用已交付的-evospec-开发后续版本) 用下载并核验的 macOS ARM64 正式程序预览和执行项目级升级。标签对应[发布提交](https://github.com/kangapp/EvoSpec/commit/a88f84ae4e6912f2faf779ba49c4835b092235de)，仓库接入单独提交。保留根目录索引、个人环境和其他项目。
+
+Go 1.27.5 隔离构建、静态检查和五个包测试通过。macOS 与 Linux 四个目标分别验证从正式 0.1.2 升级、重复更新、退出和新装，Windows AMD64 仅交叉编译和静态检查。七份 GitHub 附件的摘要及下载内容均与发布构建一致。详见[验证范围](../docs/management.md#获取和核对)。
+
+本仓库及从 Git 暂存内容还原的空个人环境项目均通过 Codex、Claude Code、Cursor 部署检查。两套六项 Skill 清单、所列文件和引导正文与发行依据一致。重复更新无改动。当前会话已重读指引，未重新验证三个宿主新会话的自动加载。

@@ -1,6 +1,6 @@
 # EvoSpec 实际技术架构
 
-2026-12-27 · 当前源码为 [0.2.0](../archive/2026-12-27-0001-design-skill/change.md)。[产品规格](../specs/product.md)已纳入设计能力，本仓库实际接入仍为 0.1.2。产品取舍见[重大决策](../decision.md)。
+2026-12-27 · 当前源码为 [0.2.0](../archive/2026-12-27-0001-design-skill/change.md)。[产品规格](../specs/product.md)已纳入设计能力，本仓库已用[正式发布程序](https://github.com/kangapp/EvoSpec/releases/tag/v0.2.0)将项目接入升级至 0.2.0。产品取舍见[重大决策](../decision.md)。
 
 ## 两条独立的工作路径
 

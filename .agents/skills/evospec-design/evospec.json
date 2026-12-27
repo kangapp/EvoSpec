@@ -1,0 +1,27 @@
+{
+  "format": 1,
+  "name": "evospec-design",
+  "version": "0.2.0",
+  "files": {
+    "SKILL.md": "23662bbd4210b34dca0d14d7b932f63ef1d276f06d54d6bea08b32ed32de8279",
+    "references/access.md": "988460c71c6fe9974ac7e68480a6d2bb5b94f95e3bc476c2985679c8bf315a0f",
+    "references/action.md": "80315e6b2bda0fb6e7f62982324e6eb264f85dc9157416b00118b52568135995",
+    "references/analysis.md": "ab0b40920a6c7cf52812ec8c3c7a70d5fb79efc032f24d6ac23122f083be1ea7",
+    "references/art.md": "ad011eb0ce62f183a4aeb2f6496dcacdcb41e376aeb3ed277a388595c18b1957",
+    "references/counter.md": "a52d5dcb28ffd54e775a77bcb8b94fdb33af173cd58423a652859556fbd13953",
+    "references/critique.md": "cdced235c86f6365c8168562590419b21d3936625bb3e900a3938829e1e761ef",
+    "references/identity.md": "1b6ed38fb6b15f3f840976759114f241a124d48c070d870287b17bb43ede1de0",
+    "references/inquiry.md": "98ee96dd3a54e68eebb3b230011a21be7de5db8b7640bd81277f4e3f522f4ec8",
+    "references/refine.md": "95bd775c0cc5dd4bfd228c88d15300db2a5bebb65e5df336965bc8d8218b44fc",
+    "references/shared/authority.md": "6a5358c043febea35eb3a267205a3fe53a6b9bcd0d5f478e7a76a8128c8fd265",
+    "references/shared/consistency.md": "29162e95716c88c008654b8ccca1ce522fe9f4c7953e58ad1be67ff8ee3fc440",
+    "references/shared/criteria.md": "366299a9e0c12e2822e812a986c1c1fc4fbbcc3504ada6b0066c8960a91550d3",
+    "references/shared/decisions.md": "c7f5fbf4d7a5ad98a7086f91137d6bf81eeabffa9722a0af51006edb58566bc8",
+    "references/shared/evidence.md": "2b4e289f7dd2520fe9777e32f6ba3809a9b6a635be28b0de4c6f69eb62f5f751",
+    "references/shared/knowledge.md": "5e2f59c004efc1df0383072f39c0474ba474ed002450ee604212a0f65e2172af",
+    "references/space.md": "47e9f57f120746017d59c16af9af8ea66ed5dd0c094400e87bfccaca65153d07",
+    "references/system.md": "731974e9b4cd120a8d9d3a31d0df5989b290437324fe7d2fe13c2f3eda829314",
+    "references/tools.md": "467b0b652cd1a750f136581ac660d02719adb3499fa95e3a0cb71e0706f3b7a3",
+    "references/type.md": "53f94c9c0d9f74e4fbd82e62b509995a94dc46ace5b497cecbdce6d65bbbde99"
+  }
+}
