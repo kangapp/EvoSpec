@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 332" width="960" height="332" role="img" aria-labelledby="title">
+  <title id="title">从提出困难到确认交付。你决定关键规则，AI 在授权内比较方案、实现和复验。获认可的结果成为下次迭代的依据。</title>
+  <defs>
+    <pattern id="grid" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#cce5dc"/></pattern>
+    <linearGradient id="fold" x2=".3" y2="1"><stop stop-color="#42b594"/><stop offset="1" stop-color="#006656"/></linearGradient>
+    <g id="choice"><circle r="18" fill="#fff1d9"/><circle r="10" fill="#ffbd64" stroke="#9c520c" stroke-width="2"/></g>
+  </defs>
+  <rect width="960" height="332" rx="16" fill="#f3faf7"/>
+  <rect width="960" height="332" rx="16" fill="url(#grid)"/>
+  <g fill="none" stroke="#219579" stroke-width="2.5">
+    <path d="M-5 144H940" stroke-dasharray="5 7" opacity=".6"/>
+    <path d="M108 144C220 144 210 230 312 230S397 144 480 144C570 144 565 230 660 230S754 144 852 144H962"/>
+    <path d="M108 144C220 144 210 198 312 198S397 144 480 144C570 144 565 198 660 198S754 144 852 144" opacity=".55"/>
+    <path d="M108 144C220 144 210 166 312 166S397 144 480 144C570 144 565 166 660 166S754 144 852 144" opacity=".3"/>
+    <path d="M108 99v30m372-30v30m372-30v30" stroke="#d09143"/>
+  </g>
+  <use href="#choice" x="108" y="144"/><use href="#choice" x="480" y="144"/><use href="#choice" x="852" y="144"/>
+  <path fill="url(#fold)" d="m284 226 52-18-21 40-9-14zm348 0 52-18-21 40-9-14z"/>
+  <path fill="#07493e" d="m306 234 30-26-36 22 3 13zm348 0 30-26-36 22 3 13z"/>
+  <g text-anchor="middle" font-family="PingFang SC,Microsoft YaHei,sans-serif" font-weight="600" font-size="26" fill="#183c36">
+    <text x="108" y="57">说出困难</text><text x="480" y="57">决定规则</text><text x="852" y="57">体验与交付</text>
+    <g font-size="20" font-weight="400" fill="#77421e"><text x="108" y="86">有人重复报名</text><text x="480" y="86">每人每场一席</text><text x="852" y="86">回执能看懂吗？</text></g>
+    <g fill="#006552" font-size="23"><text x="310" y="287">AI 查证、推演反例</text><text x="658" y="287">AI 实现、测试、复验</text></g>
+  </g>
+</svg>

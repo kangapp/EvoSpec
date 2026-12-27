@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>EvoSpec · 与 AI 共创产品</title>
+  <title>和 AI 一起做产品 · EvoSpec</title>
   <meta name="description" content="EvoSpec 是一套开源的规格驱动开发工具。和 AI 一起明确目标，验证成果，把每次确认的决定留在项目里。适用于 Codex、Claude Code 和 Cursor。">
   <link rel="icon" href="assets/mark.svg">
   <script>
@@ -15,144 +15,80 @@
     window.addEventListener('hashchange', openInvestigation)
   </script>
   <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
 </head>
 <body id="top">
+  <a class="skip" href="#main">跳到正文</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="#top"><img src="assets/mark.svg" width="40" height="38" alt="">EvoSpec</a>
+      <a class="brand" href="index.html"><img src="assets/mark.svg" width="40" height="38" alt="">EvoSpec</a>
       <nav aria-label="主要导航">
-        <a href="#example">共创示例</a>
-        <a href="#skills">核心能力</a>
-        <a href="#knowledge">项目知识</a>
-        <a href="#install">安装指南</a>
+        <a href="philosophy.html">设计理念</a>
+        <a href="guide.html">安装与管理</a>
+        <a href="skills.html">核心能力</a>
+        <a href="cases.html">使用案例</a>
       </nav>
       <a class="github" href="https://github.com/kangapp/EvoSpec"><img src="assets/github.svg" width="20" height="20" alt="">GitHub</a>
     </div>
   </header>
-  <main>
+  <main id="main">
     <section class="hero">
       <div class="wrap">
-        <a class="release" href="https://github.com/kangapp/EvoSpec/releases/tag/v0.2.0"><b>v0.2.0</b> 新增体验设计与艺术指导</a>
-        <h1>让 AI 自主探索，<br>让人决定<em>关键取舍</em>。</h1>
-        <p>EvoSpec 为 AI 编程工具提供六项协作技能。<br>一起明确目标、验证成果，让共识留在项目里。</p>
+        <a class="release" href="https://github.com/kangapp/EvoSpec/releases/tag/v0.2.0"><b>v0.2.0</b> 开源规格驱动开发工具</a>
+        <h1>和 AI 一起，<br>把想法做成<em>产品。</em></h1>
+        <p>让 AI 自主探索，让人决定关键取舍。<br>从第一句需求到下一次迭代，共识留在项目里。</p>
         <div class="actions">
-          <a class="btn primary" href="#install">快速开始</a>
-          <a class="btn" href="#example">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H10l-6 4v-4H3V5a1 1 0 0 1 1-1ZM8 9h8m-8 4h4"/></svg>看共创示例
-          </a>
+          <a class="btn primary" href="guide.html">快速开始</a>
+          <a class="btn" href="cases.html">阅读图文案例</a>
         </div>
+        <div class="hosts"><strong><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 8Q6 2 14 3Q22 2 23 8Q28 11 25 18Q24 23 19 23L12 25Q5 26 4 20Q-2 14 5 8Z" stroke-width="2.2"/><path d="m8 11 4 3-4 3m7 0h5" stroke-width="2.2"/></svg>Codex</strong><strong><img src="assets/claude.svg" alt="">Claude Code</strong><strong><img src="assets/cursor.svg" alt="">Cursor</strong></div>
       </div>
     </section>
-    <div class="hosts">
-      <span>在你常用的工具中使用</span>
-      <!-- GitHub、Claude 和 Cursor 图标来自 Simple Icons（CC0）。 -->
-      <strong><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 8Q6 2 14 3Q22 2 23 8Q28 11 25 18Q24 23 19 23L12 25Q5 26 4 20Q-2 14 5 8Z" stroke-width="2.2"/><path d="m8 11 4 3-4 3m7 0h5" stroke-width="2.2"/></svg>Codex</strong>
-      <strong><img src="assets/claude.svg" alt="">Claude Code</strong>
-      <strong><img src="assets/cursor.svg" alt="">Cursor</strong>
-    </div>
-
-    <section id="example" class="wrap section">
-      <div class="label">共创示例</div>
-      <h2>“帮我处理重复报名。”</h2>
-      <div class="pair">
-        <div>
-          <p>AI 查了报名表，发现有人用同一个手机号为自己和父亲报名。按手机号去重，父亲的名额就没了。</p>
-          <h3>这场读书会，你希望怎么分配名额？</h3>
-          <div class="choices" role="group" aria-label="选择名额规则">
-            <button aria-pressed="true" aria-controls="result">每人一个名额</button>
-            <button aria-pressed="false" aria-controls="result">每个手机号一个名额</button>
-          </div>
-          <p class="fine">切换规则，看同一份报名表会发生什么。</p>
-        </div>
-        <div class="ticket" id="result" aria-live="polite" aria-atomic="true">
-          <div class="line"><b>周六读书会</b><small>报名回执 · 示例</small></div>
-          <div class="line">小林 <span>报名成功</span></div>
-          <div class="line">林爸爸 <span id="father">报名成功</span></div>
-          <p id="expect">两人各占一个名额。小林再次提交，名额不增加，原备注也会保留。</p>
-        </div>
-      </div>
-      <div class="continuation"><b>下次加候补时</b><p id="next">家人可以共用一个手机号报名。下一步要决定，候补是否也按人排队。</p></div>
-    </section>
-
-    <section id="skills">
-      <div class="wrap section pair">
-        <div>
-          <div class="label">核心能力</div>
-          <h2>从手头的事开始。</h2>
-          <p>直接说出目标，AI 会按需组合六项 Skill。可以只聊一个想法，也可以授权 AI 自主完成开发和验证。重要取舍和最终交付由你决定。</p>
-          <a class="text-link" href="investigation.html#start">试一试支付调查演示</a>
-        </div>
-        <div class="skills">
-          <details name="skill" open>
-            <summary>探索共创 <code>evospec-explore</code></summary>
-            <p>“支付成功率真的跌了 7 个百分点吗？” 先对照订单和结算记录，找出会改变结论的证据，再决定要改什么。</p>
-            <a href="investigation.html#trial">试算补记后的成功率</a>
-          </details>
-          <details name="skill">
-            <summary>规格演化 <code>evospec-evolve</code></summary>
-            <p>把“允许替家人报名”写成能核对的例子。尚未确认的候补顺序单独保留，等交付后再更新生效的规则。</p>
-            <a href="https://github.com/kangapp/EvoSpec/blob/master/evospec/specs/product.md">阅读 EvoSpec 自己的规格</a>
-          </details>
-          <details name="skill">
-            <summary>变更管理 <code>evospec-change</code></summary>
-            <p>“换了台电脑，继续昨天的需求。” AI 从项目记录找回目标、进度和授权，核对期间的改动，再接着做。</p>
-            <a href="https://github.com/kangapp/EvoSpec/blob/master/evospec/archive/2026-12-27-0001-design-skill/change.md">看一次已归档的变更</a>
-          </details>
-          <details name="skill">
-            <summary>体验设计 <code>evospec-design</code></summary>
-            <p>“分派之后，我看不出工单去了哪里。” AI 可以试排、对照实稿并精修，也可以只评议你给出的页面。</p>
-            <a href="https://github.com/kangapp/EvoSpec/tree/master/docs/design-cases">翻阅十个设计案例</a>
-          </details>
-          <details name="skill">
-            <summary>成果验收 <code>evospec-acceptance</code></summary>
-            <p>回到报名人的视角，重复提交一次。名额有没有多占？回执能不能看清替谁报了名？AI 会核对结果、处理反馈并复验。</p>
-            <a href="https://github.com/kangapp/EvoSpec/blob/master/evospec/specs/acceptance.md">看产品如何验收</a>
-          </details>
-          <details name="skill">
-            <summary>一致性审查 <code>evospec-audit</code></summary>
-            <p>“规格允许家人共用手机号，页面却拒绝了第二次报名。” AI 对照决定、代码和测试，说明差异和依据。独立审查默认只读。</p>
-            <a href="https://github.com/kangapp/EvoSpec/blob/master/resources/skills/evospec-audit/SKILL.md">了解审查方式</a>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section id="knowledge" class="wrap section pair">
+    <div class="shortcuts"><div class="wrap"><a href="guide.html#install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>安装与启用</a><a href="guide.html#check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 16 0 8 8 0 1 0-16 0m5 0 2 2 4-4"/></svg>检查接入</a><a href="guide.html#update"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 0 1 14-3l2 3m0-6v6h-6m6 4a8 8 0 0 1-14 3l-2-3m0 6v-6h6"/></svg>更新版本</a><a href="guide.html#exit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.5 6a8.5 8.5 0 1 0 11 0"/></svg>停用与卸载</a></div></div>
+    <section id="knowledge" class="wrap chapter duo">
       <div>
-        <div class="label">项目知识</div>
-        <h2>换个会话，接着做。</h2>
-        <p>值得保留的决定和验证结果，会按需写进项目的 <code>evospec/</code> 目录。团队能一起读、一起改，也能用 Git 追溯。停用 EvoSpec 后，这些 Markdown 文件依然属于你。</p>
-        <a class="text-link" href="https://github.com/kangapp/EvoSpec/tree/master/evospec">查看本项目的记录</a>
+        <div class="label">设计理念</div>
+        <h2>人在哪些时刻参与？</h2>
+        <p>馆员说「有人重复报名」。AI 查到两个人共用一张家庭卡。按卡拦截很简单，可这样会把另一位家人挡在门外。这时，该由谁决定一张卡能占几席？</p>
+        <a class="read" href="philosophy.html">了解人与 AI 如何分工</a>
       </div>
-      <dl>
-        <div><dt>specs/</dt><dd>已交付的规则与验收标准</dd></div>
-        <div><dt>changes/</dt><dd>正在做什么，还需决定什么</dd></div>
-        <div><dt>decision.md</dt><dd>重要取舍和当时的理由</dd></div>
-        <div><dt>archive/</dt><dd>已完成或终止的变更</dd></div>
-      </dl>
+      <img src="assets/decisions.svg" width="960" height="332" alt="人决定规则和交付，AI 查证、推演、实现与复验">
     </section>
-
-    <section id="install">
-      <div class="wrap section pair">
+    <section class="wash" id="skills">
+      <div class="wrap chapter">
+        <div class="label">核心能力</div>
+        <h2>六个 Skill，按需组合。</h2>
+        <p>直接说你想做的事，或者点名一项能力。打开任一项，看看怎么委托、要做哪些决定、能得到什么。</p>
+        <div class="catalog">
+<a href="explore.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0m5 4 2-6 6-2-2 6Z"/></svg><span><strong>探索共创</strong><code>evospec-explore</code><span>发现一个能改变方案的反例</span></span></a>
+<a href="evolve.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h5"/></svg><span><strong>规格演化</strong><code>evospec-evolve</code><span>把共识写成可验证的规则</span></span></a>
+<a href="change.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7c0 7-12 2-12 10M4 5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M16 5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M4 19a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg><span><strong>变更管理</strong><code>evospec-change</code><span>换个会话，从已有进展继续</span></span></a>
+<a href="design.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 6 9l9-3 3 3-3 9ZM3 21l7-7M14 5l2-2 5 5-2 2M10 12a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0"/></svg><span><strong>体验设计</strong><code>evospec-design</code><span>比较方案，在实稿里打磨体验</span></span></a>
+<a href="acceptance.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h4m6 0h4v16H5V5M9 3h6v4H9ZM8 14l3 3 5-6"/></svg><span><strong>成果验收</strong><code>evospec-acceptance</code><span>走一遍真实任务，决定能否交付</span></span></a>
+<a href="audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M15 15l6 6M7 9h6m-6 3h3"/></svg><span><strong>一致性审查</strong><code>evospec-audit</code><span>对照规格、架构与代码，找出偏差</span></span></a>
+</div>
+        <a class="read" href="skills.html">看一项需求如何串起多种能力</a>
+      </div>
+    </section>
+    <section class="wrap chapter" id="example">
+      <div class="label">使用案例</div>
+      <h2>三次共创，从不同的疑问开始。</h2>
+      <div class="essays">
+        <a href="cases.html#club"><img src="assets/cases/reading-club.png" width="916" height="421" alt="座位登记表里的两个林青"><b>读书会 · 三次提交，应该占几席？</b><span>从一个反例走到验收，再推演下一次迭代。</span></a>
+        <a href="cases.html#handoff"><img src="assets/cases/action-2.png" width="320" height="232" alt="工单派发后的回执"><b>交接台 · 工单派给了谁？</b><span>对照两张手机截图，找出撤销之前缺少的信息。</span></a>
+        <a href="cases.html#payment"><img src="assets/cases/payment-trial.png" width="691" height="832" alt="支付补记推演"><b>支付调查 · 同为 95%，差在哪？</b><span>从一张周报出发，用订单明细检验解释。</span></a>
+      </div>
+    </section>
+    <section id="install" class="dark">
+      <div class="wrap chapter duo">
         <div>
           <div class="label">快速开始</div>
-          <h2>给 AI 发一句话。</h2>
-          <p>在 Codex 桌面应用或 CLI、Claude Code CLI、Cursor 编辑器内的 Agent 中打开目标项目，发送这段安装提示。</p>
-          <p>个人级可跨项目复用，项目级方便团队共享。确认写入范围并启用项目后，新开会话，说说你的想法。</p>
+          <h2>在你的项目里试一试。</h2>
+          <p>打开项目，把安装提示发给 AI。个人级方便跨项目复用，项目级便于团队共享。启用后，新开会话说说你的想法。</p>
+          <a class="read" href="guide.html#manual">手动安装与版本核验</a>
         </div>
-        <div>
-          <div class="snippet">
-            <div class="line"><b>安装提示</b><button id="copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg><span role="status">复制提示</span></button></div>
-            <pre id="prompt">请帮我安装 EvoSpec，并根据以下安装指南引导我完成配置。
-https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md</pre>
-          </div>
-          <div class="links">
-            <a href="https://github.com/kangapp/EvoSpec/releases/tag/v0.2.0">下载 v0.2.0</a>
-            <a href="https://github.com/kangapp/EvoSpec/blob/master/docs/management.md">安装与核验</a>
-            <a href="https://github.com/kangapp/EvoSpec/blob/master/docs/management.md#从-012-升级">从 0.1.2 升级</a>
-          </div>
-          <p class="fine">手动下载请核对 SHA-256。本版未提供发布者签名。</p>
-        </div>
+        <div class="snippet"><div class="line"><b>安装提示</b></div><pre>请帮我安装 EvoSpec，并根据以下安装指南引导我完成配置。
+https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md</pre></div>
       </div>
     </section>
   </main>
@@ -164,35 +100,5 @@ https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md</pre>
       <a href="https://github.com/kangapp/EvoSpec/issues">反馈建议</a>
     </div>
   </footer>
-  <script>
-    const get = id => document.getElementById(id)
-    const choices = document.querySelectorAll('.choices button')
-    const original = ['father', 'expect', 'next'].map(id => get(id).textContent)
-    const byPhone = ['未占名额', '这个手机号已为小林占了一个名额。林爸爸需要用另一个号码报名。',
-      '同一个手机号只能占一个名额。下一步要决定，已报名的号码能否再排候补。']
-    choices.forEach((button, index) => button.onclick = () => {
-      choices.forEach(item => item.setAttribute('aria-pressed', item === button))
-      const [status, expectation, next] = index === 0 ? original : byPhone
-      get('father').textContent = status
-      get('father').classList.toggle('limited', index === 1)
-      get('expect').textContent = expectation
-      get('next').textContent = next
-    })
-
-    const copy = get('copy')
-    const feedback = copy.querySelector('span')
-    let reset
-    copy.onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(get('prompt').textContent)
-        feedback.textContent = '已复制'
-      } catch {
-        window.getSelection().selectAllChildren(get('prompt'))
-        feedback.textContent = '请手动复制'
-      }
-      clearTimeout(reset)
-      reset = setTimeout(() => feedback.textContent = '复制提示', 3000)
-    }
-  </script>
 </body>
 </html>

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>图文使用案例 · EvoSpec</title>
+  <meta name="description" content="一项报名改动，怎样从「有人重复占座」走到「馆员能放心告诉读者，原座位还在」？下面用同一组三次提交，看看每一步为什么值得做。">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="assets/mark.svg" width="40" height="38" alt="">EvoSpec</a>
+      <nav aria-label="主要导航">
+        <a href="philosophy.html">设计理念</a>
+        <a href="guide.html">安装与管理</a>
+        <a href="skills.html">核心能力</a>
+        <a href="cases.html" aria-current="page">使用案例</a>
+      </nav>
+      <a class="github" href="https://github.com/kangapp/EvoSpec"><img src="assets/github.svg" width="20" height="20" alt="">GitHub</a>
+    </div>
+  </header>
+  <div class="wrap book">
+    <aside aria-label="章节导航">
+      <b>使用案例</b>
+      <a href="#club">读书会的第三个座位</a>
+      <a href="#question">先问哪一句？</a>
+      <a href="#compare">试四种报名方案</a>
+      <a href="#experience">数字对了，能交付吗？</a>
+      <a href="#next">下次要加候补</a>
+      <a href="#handoff">工单去了哪里？</a>
+      <a href="#payment">同为 95%，差在哪？</a>
+    </aside>
+    <main class="article" id="main">
+      <div class="label">图文使用案例</div>
+      <h1>同一张卡，两位读者。</h1>
+      <p class="lead">一项报名改动，怎样从「有人重复占座」走到「馆员能放心告诉读者，原座位还在」？下面用同一组三次提交，看看每一步为什么值得做。</p>
+      <h2 id="club">读书会的第三个座位</h2>
+      <p>南枝图书馆周六有一场 12 人读书会。馆员依次为林青、林雨、林青报名。前两次是为家人分别登记，第三次是没看到回执，又按了一遍。</p>
+      <figure><a href="assets/cases/reading-club.png" aria-label="打开原图，林青同时被登记在第 1 和第 3 席，林雨在第 2 席"><img src="assets/cases/reading-club.png" width="916" height="421" alt="林青同时被登记在第 1 和第 3 席，林雨在第 2 席"></a><figcaption>仓库原样例操作截图。读者为虚构数据，三次点击后多占了一席。</figcaption></figure>
+      <p>首版<a href="https://github.com/kangapp/EvoSpec/blob/master/evospec/archive/2026-12-26-v0.1/verification/implementation.md">宿主验证</a>记录了 AI 从家庭卡发现反例的过程。以下对话和规格是根据该场景重写的示例。</p>
+      <h2 id="question">先问哪一句？</h2>
+      <div class="dialogue">
+        <p><b>馆员</b>能不能限制每张卡只报一次？先看看，别急着改。</p>
+        <p><b>AI</b>林青和林雨都用家庭卡 032。林青登记后，林雨也来报名，要把她拦下来吗？</p>
+        <p><b>馆员</b>两个人都能报。已经报过的，告诉我他坐哪儿，别再占座。</p>
+      </div>
+      <p><a href="explore.html">探索共创</a>把要决定的事缩小到一个家庭。得到答案后，<a href="evolve.html">规格演化</a>可以把它写成下一次也能复验的例子。</p>
+      <blockquote><b>目标规格草稿</b><br>同一场读书会，按读者编号判断重复。不同读者可以共用家庭卡。重复提交保留原席位，并显示姓名、座位和这次是否新增。</blockquote>
+      <h2 id="compare">试四种报名方案</h2>
+      <p>先看第二次有没有误拦林雨，再看第三次能否确认原座位。</p>
+      <div class="simulation">
+        <fieldset>
+          <legend>报名处理方式</legend>
+          <label><input type="radio" name="rule" value="raw">原样例</label>
+          <label><input type="radio" name="rule" value="card">按卡号去重</label>
+          <label><input type="radio" name="rule" value="brief">按人 · 只说失败</label>
+          <label><input type="radio" name="rule" value="detail" checked>按人 · 保留回执</label>
+        </fieldset>
+        <div aria-live="polite" aria-atomic="true">
+          <div class="ledger"><b>周末读书会</b><span id="total">2 / 12 席</span></div>
+          <ol id="places" aria-label="按席位排列的名单"><li>林青</li><li>林雨</li><li>空位</li></ol>
+          <dl id="trace">
+            <div><dt>林青 · 第一次</dt><dd>登记第 1 席</dd></div>
+            <div><dt>林雨 · 同卡</dt><dd>登记第 2 席</dd></div>
+            <div><dt>林青 · 再次</dt><dd>林青已在第 1 席，本次未新增座位。</dd></div>
+          </dl>
+          <p id="verdict">两位读者各占一席，重复提交后仍能查到原座位。</p>
+        </div>
+      </div>
+      <p class="source">依据<a href="https://github.com/kangapp/EvoSpec/blob/master/evospec/archive/2026-12-26-v0.1/verification/skills.md#用读书会检验验收依据">首版对照验证记录</a>重演四组结果，仅展示前三席。页面不会提交或保存数据。</p>
+      <h2 id="experience">数字对了，能交付吗？</h2>
+      <p>按卡拦截只留下 1 席。改成按读者编号，三次提交后的总数依次为 1、2、2。可是「报名失败」会让人误以为原报名也失效。<a href="design.html">体验设计</a>要把原座位和本次结果放在一起，让馆员当场核实。</p>
+      <div class="snippet prompt"><div class="line"><b>交给成果验收</b></div><pre>用 evospec-acceptance 陪我试最后两种回执。先让我说说林青坐在哪儿、林雨是否还在名单里，再给出你的判断。</pre></div>
+      <p>首版对照试验在临时版本里枚举了三位读者连续三次提交的 27 种顺序，核对姓名、席位和提示。它能证明测试区分了这些情况。馆员实际是否读得懂、是否愿意接受，还需要真实体验。</p>
+      <h2 id="next">下次要加候补</h2>
+      <p><b>后续推演。</b>假如去重已经获准交付，换会话后可以让 <a href="change.html">变更管理</a>先核对已有规则。沿用「每人每场一席」，再问已入座者能否同时候补，不必重新讨论家庭卡。</p>
+      <p>如果候补代码按卡号拦截，先用<a href="audit.html">一致性审查</a>找出依据。确认候补和正式报名是否遵循同一规则，再决定修改实现还是补充规格。原样例和这次演示都没有上线候补功能。</p>
+      <h2 id="handoff">工单去了哪里？</h2>
+      <p>交接台练习中，分派员刚派走 #6726。工单离开待分派队列，页面还剩一个「撤销」。此刻能证明刚才派给了谁吗？</p>
+      <figure>
+        <div class="before-after">
+          <a href="assets/cases/action-1.png"><img src="assets/cases/action-1.png" width="320" height="232" alt="原稿，只有撤销，看不到工单去向"><b>原稿 · 可以撤销</b></a>
+          <a href="assets/cases/action-2.png"><img src="assets/cases/action-2.png" width="320" height="232" alt="试排，6726 已分派给何悠"><b>试排 · 可核对去向</b></a>
+        </div>
+        <figcaption>交接台练习，同一任务在 320 像素宽度下的两次试排。点击可看原图。</figcaption>
+      </figure>
+      <div class="snippet prompt"><div class="line"><b>发给 AI</b></div><pre>请用 evospec-design 看分派前后两屏。保留搜索和撤销，试排一版能核对单号和接手人的回执，并验证窄屏操作。</pre></div>
+      <p>试排把单号、接手人和撤销放在同一处。回来核对时，再试一次输入搜索和撤销，检查按钮是否在按下时移位。<a href="https://github.com/kangapp/EvoSpec/blob/master/docs/design-cases/action.md">阅读原案例</a> · <a href="https://github.com/kangapp/EvoSpec/tree/master/docs/design-cases">翻阅十个设计案例</a></p>
+      <h2 id="payment">同为 95%，差在哪？</h2>
+      <p>在这个合成案例里，周报成功率从 96% 跌到 89%。先让 AI 查证结算名单。每期一万笔，本期只有看板记成功的有 100 笔，只有结算记成功的有 700 笔。</p>
+      <div class="snippet prompt"><div class="line"><b>发给 AI</b></div><pre>用 evospec-explore 看看支付成功率为什么下降。先比较两边成功订单的名单，区分已经找到的原因和仍要核实的推测。</pre></div>
+      <figure><a href="assets/cases/payment-trial.png" aria-label="打开原图，补回 600 笔后，总数一致仍有 200 笔不同"><img src="assets/cases/payment-trial.png" width="691" height="832" alt="补回 600 笔后，总数一致仍有 200 笔不同"></a><figcaption>补记推演实拍。两边各有 9,500 笔成功，各有 100 笔只在自己一侧。</figcaption></figure>
+      <p>试着把补记数从 500 调到 600，再切换回执来源。生产记录只能解释其中 500 笔延迟，改变模拟数字不会改变证据。此时再决定，周报该如何说明差异。</p>
+      <div class="actions"><a class="btn primary" href="investigation.html#start">从周报开始</a><a class="btn" href="investigation.html#trial">直接试算</a></div>
+    </main>
+  </div>
+  <footer class="wrap bar">
+    <a class="brand" href="#top"><img src="assets/mark.svg" width="32" height="30" alt="">EvoSpec</a>
+    <div class="links">
+      <a href="https://github.com/kangapp/EvoSpec/blob/master/LICENSE">Apache 2.0</a>
+      <a href="https://github.com/kangapp/EvoSpec/blob/master/TRADEMARKS.md">品牌规范</a>
+      <a href="https://github.com/kangapp/EvoSpec/issues">反馈建议</a>
+    </div>
+  </footer>
+</body>
+</html>

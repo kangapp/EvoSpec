@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>设计理念 · EvoSpec</title>
+  <meta name="description" content="AI 可以独立完成越来越多的工作。把每一步都交给人确认，注意力会耗在细节上。等产品做完才看，又可能错过最早那个会改变方案的问题。">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="assets/mark.svg" width="40" height="38" alt="">EvoSpec</a>
+      <nav aria-label="主要导航">
+        <a href="philosophy.html" aria-current="page">设计理念</a>
+        <a href="guide.html">安装与管理</a>
+        <a href="skills.html">核心能力</a>
+        <a href="cases.html">使用案例</a>
+      </nav>
+      <a class="github" href="https://github.com/kangapp/EvoSpec"><img src="assets/github.svg" width="20" height="20" alt="">GitHub</a>
+    </div>
+  </header>
+  <div class="wrap book">
+    <aside aria-label="章节导航">
+      <b>设计理念</b>
+      <a href="#trust">给 AI 探索的空间</a>
+      <a href="#conversation">让共创逐渐深入</a>
+      <a href="#choice">由人决定关键取舍</a>
+      <a href="#memory">让共识随项目演化</a>
+    </aside>
+    <main class="article" id="main">
+      <div class="label">设计理念</div>
+      <h1>人在哪些时刻参与？</h1>
+      <p class="lead">AI 可以独立完成越来越多的工作。把每一步都交给人确认，注意力会耗在细节上。等产品做完才看，又可能错过最早那个会改变方案的问题。</p>
+      <figure><a href="assets/decisions.svg" aria-label="打开原图，报名需求里人的决定和 AI 的工作"><img src="assets/decisions.svg" width="960" height="332" alt="报名需求里人的决定和 AI 的工作"></a><figcaption>以一次报名改动为例。你可以随时参与，也可以提前约定下一次一起看的时刻。</figcaption></figure>
+      <h2 id="trust">给 AI 探索的空间</h2>
+      <p>“同一张卡只能报名一次。” 假如 AI 直接照做，林雨就无法和林青共用家庭卡。允许它先看数据、读代码、尝试反例，就有机会发现「卡」和「人」之间的差别。</p>
+      <p>你可以带着困难、愿景或明确方案开始。告诉 AI 哪些条件不能动，哪些判断可以交给它。AI 在授权内自行选择调查、实现和验证方法。</p>
+      <h2 id="conversation">让共创逐渐深入</h2>
+      <blockquote>好像哪里不太对。先帮我看看，不要改代码，也不用建档。</blockquote>
+      <p>先围绕最影响判断的例子交流。只要你决定允许家庭成员分别报名，就可以把两种回执摆出来试读。若难处只是按钮重复发送请求，目标又明确，直接修复、验证并简记即可。</p>
+      <h2 id="choice">由人决定关键取舍</h2>
+      <p>AI 可以负责查证、试排、写代码和测试。是否改变参加资格，是否多采集身份信息，最终是否接受成果，都需要人判断。把选择说成可以体验的后果，人就能参与技术决策。</p>
+      <div class="snippet prompt"><div class="line"><b>提前约定授权范围</b></div><pre>用现有读者编号完成开发、测试和修复，做到本地可试用为止。若需要采集新信息，先说明影响，其他独立工作继续。</pre></div>
+      <p>正式变更默认在当前阶段内自主推进。进入下一阶段前回顾成果与限制，由你确认。换会话或使用另一项 Skill 仍沿用有效授权。</p>
+      <h2 id="memory">让共识随项目演化</h2>
+      <p>规格是一份可以回到产品里核对的约定。草稿记录未来想做的事。验证通过且你愿意接受后，再把已交付的行为合入长期规格。后来的人既能读到规则，也能找到当时的理由。</p>
+      <dl>
+        <div><dt>changes/</dt><dd>正在试的方案、进度和授权终点</dd></div>
+        <div><dt>specs/</dt><dd>已交付的规则与验收例子</dd></div>
+        <div><dt>decision.md</dt><dd>为什么按读者编号判断重复</dd></div>
+        <div><dt>archive/</dt><dd>回看已完成或终止的工作</dd></div>
+      </dl>
+      <p>这些 Markdown 文件按需放在项目自己的 <code>evospec/</code> 下，可以和代码一起管理。已有项目从正在处理的问题开始即可。停用后项目知识仍会保留。</p>
+      <p>看看 EvoSpec 自己的<a href="https://github.com/kangapp/EvoSpec/blob/master/evospec/specs/product.md">产品规格</a>和<a href="https://github.com/kangapp/EvoSpec/blob/master/evospec/decision.md">重大决策</a>，或去<a href="cases.html#compare">试三次报名</a>。</p>
+    </main>
+  </div>
+  <footer class="wrap bar">
+    <a class="brand" href="#top"><img src="assets/mark.svg" width="32" height="30" alt="">EvoSpec</a>
+    <div class="links">
+      <a href="https://github.com/kangapp/EvoSpec/blob/master/LICENSE">Apache 2.0</a>
+      <a href="https://github.com/kangapp/EvoSpec/blob/master/TRADEMARKS.md">品牌规范</a>
+      <a href="https://github.com/kangapp/EvoSpec/issues">反馈建议</a>
+    </div>
+  </footer>
+</body>
+</html>

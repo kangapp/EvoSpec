@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>体验设计 · EvoSpec</title>
+  <meta name="description" content="把体验设计与艺术指导交给 AI。可以从零构思、研究视觉参考，也可以指定已有页面，边看边改或只要评议。">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="assets/mark.svg" width="40" height="38" alt="">EvoSpec</a>
+      <nav aria-label="主要导航">
+        <a href="philosophy.html">设计理念</a>
+        <a href="guide.html">安装与管理</a>
+        <a href="skills.html" aria-current="page">核心能力</a>
+        <a href="cases.html">使用案例</a>
+      </nav>
+      <a class="github" href="https://github.com/kangapp/EvoSpec"><img src="assets/github.svg" width="20" height="20" alt="">GitHub</a>
+    </div>
+  </header>
+  <div class="wrap book">
+    <aside aria-label="章节导航">
+      <b>核心能力</b>
+      <a href="skills.html">如何组合</a>
+      <a href="explore.html">探索共创</a>
+      <a href="evolve.html">规格演化</a>
+      <a href="change.html">变更管理</a>
+      <a href="design.html" aria-current="page">体验设计</a>
+      <a href="acceptance.html">成果验收</a>
+      <a href="audit.html">一致性审查</a>
+    </aside>
+    <main class="article" id="main">
+      <div class="label">evospec-design · v0.2.0 新增</div>
+      <h1>体验设计</h1>
+      <p class="lead">把体验设计与艺术指导交给 AI。可以从零构思、研究视觉参考，也可以指定已有页面，边看边改或只要评议。</p>
+      <div class="snippet prompt"><div class="line"><b>试着这样委托</b></div><pre>请用 evospec-design 评议这个派单页。工单离开队列后，分派员能看出刚才派给了谁吗？先只给建议。</pre></div>
+      <h2>盯住工单离开列表的那一刻</h2>
+      <figure>
+        <div class="before-after">
+          <a href="assets/cases/action-1.png"><img src="assets/cases/action-1.png" width="320" height="232" alt="原稿，只有撤销，看不到工单去向"><b>原稿 · 可以撤销</b></a>
+          <a href="assets/cases/action-2.png"><img src="assets/cases/action-2.png" width="320" height="232" alt="试排，6726 已分派给何悠"><b>试排 · 可核对去向</b></a>
+        </div>
+        <figcaption>交接台练习，同一任务在 320 像素宽度下的两次试排。点击可看原图。</figcaption>
+      </figure>
+      <dl>
+          <div><dt>先比较任务</dt><dd>保留搜索位置和撤销入口，同时让人能核对刚派走的单号与接手人。</dd></div>
+          <div><dt>推荐试排</dt><dd>回执明确写出「#6726 已分派给何悠」。把单号和人名一起留在当前视野。</dd></div>
+          <div><dt>再看实稿</dt><dd>用窄屏、长姓名和真实操作测试。能读清后还要试撤销和搜索，核对操作位置。</dd></div>
+      </dl>
+      <p><strong>由你决定。</strong>可以直接委托一版，也可以只听判断。改变保存信息的范围等重大决定仍需确认。一次反馈只用于眼前任务。</p>
+      <div class="snippet prompt"><div class="line"><b>换一种用法</b></div><pre>给赠笺页面选一个视觉方向，试排两张不同的画和长短题句。请直接做出推荐稿，再让我看实物。</pre></div>
+      <p><a href="cases.html#handoff">看交接台案例</a> · <a href="https://github.com/kangapp/EvoSpec/blob/master/resources/skills/evospec-design/SKILL.md">查看 Skill 原文</a></p>
+    </main>
+  </div>
+  <footer class="wrap bar">
+    <a class="brand" href="#top"><img src="assets/mark.svg" width="32" height="30" alt="">EvoSpec</a>
+    <div class="links">
+      <a href="https://github.com/kangapp/EvoSpec/blob/master/LICENSE">Apache 2.0</a>
+      <a href="https://github.com/kangapp/EvoSpec/blob/master/TRADEMARKS.md">品牌规范</a>
+      <a href="https://github.com/kangapp/EvoSpec/issues">反馈建议</a>
+    </div>
+  </footer>
+</body>
+</html>

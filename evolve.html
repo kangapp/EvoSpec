@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>规格演化 · EvoSpec</title>
+  <meta name="description" content="口头结论里常藏着条件和例外。用规格演化把它们写成别人能理解、下次能复验的预期。适用于补建、修订和合并规格。">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="assets/mark.svg" width="40" height="38" alt="">EvoSpec</a>
+      <nav aria-label="主要导航">
+        <a href="philosophy.html">设计理念</a>
+        <a href="guide.html">安装与管理</a>
+        <a href="skills.html" aria-current="page">核心能力</a>
+        <a href="cases.html">使用案例</a>
+      </nav>
+      <a class="github" href="https://github.com/kangapp/EvoSpec"><img src="assets/github.svg" width="20" height="20" alt="">GitHub</a>
+    </div>
+  </header>
+  <div class="wrap book">
+    <aside aria-label="章节导航">
+      <b>核心能力</b>
+      <a href="skills.html">如何组合</a>
+      <a href="explore.html">探索共创</a>
+      <a href="evolve.html" aria-current="page">规格演化</a>
+      <a href="change.html">变更管理</a>
+      <a href="design.html">体验设计</a>
+      <a href="acceptance.html">成果验收</a>
+      <a href="audit.html">一致性审查</a>
+    </aside>
+    <main class="article" id="main">
+      <div class="label">evospec-evolve</div>
+      <h1>规格演化</h1>
+      <p class="lead">口头结论里常藏着条件和例外。用规格演化把它们写成别人能理解、下次能复验的预期。适用于补建、修订和合并规格。</p>
+      <div class="snippet prompt"><div class="line"><b>试着这样委托</b></div><pre>请用 evospec-evolve 整理本次报名规则，先写入已建立的变更草稿。允许家庭卡分别报名，保留待定项，不改已交付规格。</pre></div>
+      <h2>从一句话到一条可验证的约定</h2>
+
+      <dl>
+          <div><dt>已确认</dt><dd>同一场次按读者编号去重。不同读者可以共用家庭卡，重复提交保留原座位。</dd></div>
+          <div><dt>验收例子</dt><dd>林青、林雨、林青先后报名。三次提交后占座数依次为 1、2、2，最后一张回执仍能找到林青的第 1 席。</dd></div>
+          <div><dt>还没决定</dt><dd>满员后能否候补，以及按什么顺序补位。这些不属于本次承诺。</dd></div>
+      </dl>
+      <p><strong>由你决定。</strong>确认哪些条件和例外成立。小型正式变更可直接在 change.md 写清目标与验收依据，成果通过验证且获认可后再同步长期规格。</p>
+      <div class="snippet prompt"><div class="line"><b>换一种用法</b></div><pre>从现有测试和实际操作补建已交付的退款规则。证据矛盾的地方先标出来，别把新建议写成现状。</pre></div>
+      <p><a href="https://github.com/kangapp/EvoSpec/blob/master/evospec/specs/product.md">阅读 EvoSpec 自己的产品规格</a> · <a href="https://github.com/kangapp/EvoSpec/blob/master/resources/skills/evospec-evolve/SKILL.md">查看 Skill 原文</a></p>
+    </main>
+  </div>
+  <footer class="wrap bar">
+    <a class="brand" href="#top"><img src="assets/mark.svg" width="32" height="30" alt="">EvoSpec</a>
+    <div class="links">
+      <a href="https://github.com/kangapp/EvoSpec/blob/master/LICENSE">Apache 2.0</a>
+      <a href="https://github.com/kangapp/EvoSpec/blob/master/TRADEMARKS.md">品牌规范</a>
+      <a href="https://github.com/kangapp/EvoSpec/issues">反馈建议</a>
+    </div>
+  </footer>
+</body>
+</html>

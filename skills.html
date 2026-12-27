@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>六项能力 · EvoSpec</title>
+  <meta name="description" content="在已启用的项目中，像平常一样告诉 AI 你想做什么。宿主负责推理、编程与测试，EvoSpec 提供协作指引。想指定方法时，直接说「用 evospec-design 评议这一页」。">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="assets/mark.svg" width="40" height="38" alt="">EvoSpec</a>
+      <nav aria-label="主要导航">
+        <a href="philosophy.html">设计理念</a>
+        <a href="guide.html">安装与管理</a>
+        <a href="skills.html" aria-current="page">核心能力</a>
+        <a href="cases.html">使用案例</a>
+      </nav>
+      <a class="github" href="https://github.com/kangapp/EvoSpec"><img src="assets/github.svg" width="20" height="20" alt="">GitHub</a>
+    </div>
+  </header>
+  <div class="wrap book">
+    <aside aria-label="章节导航">
+      <b>核心能力</b>
+      <a href="skills.html" aria-current="page">如何组合</a>
+      <a href="explore.html">探索共创</a>
+      <a href="evolve.html">规格演化</a>
+      <a href="change.html">变更管理</a>
+      <a href="design.html">体验设计</a>
+      <a href="acceptance.html">成果验收</a>
+      <a href="audit.html">一致性审查</a>
+    </aside>
+    <main class="article" id="main">
+      <div class="label">核心能力</div>
+      <h1>按手头的任务选 Skill</h1>
+      <p class="lead">在已启用的项目中，像平常一样告诉 AI 你想做什么。宿主负责推理、编程与测试，EvoSpec 提供协作指引。想指定方法时，直接说「用 evospec-design 评议这一页」。</p>
+      <div class="catalog">
+<a href="explore.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0m5 4 2-6 6-2-2 6Z"/></svg><span><strong>探索共创</strong><code>evospec-explore</code><span>发现一个能改变方案的反例</span></span></a>
+<a href="evolve.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h5"/></svg><span><strong>规格演化</strong><code>evospec-evolve</code><span>把共识写成可验证的规则</span></span></a>
+<a href="change.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7c0 7-12 2-12 10M4 5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M16 5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M4 19a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg><span><strong>变更管理</strong><code>evospec-change</code><span>换个会话，从已有进展继续</span></span></a>
+<a href="design.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 6 9l9-3 3 3-3 9ZM3 21l7-7M14 5l2-2 5 5-2 2M10 12a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0"/></svg><span><strong>体验设计</strong><code>evospec-design</code><span>比较方案，在实稿里打磨体验</span></span></a>
+<a href="acceptance.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h4m6 0h4v16H5V5M9 3h6v4H9ZM8 14l3 3 5-6"/></svg><span><strong>成果验收</strong><code>evospec-acceptance</code><span>走一遍真实任务，决定能否交付</span></span></a>
+<a href="audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M15 15l6 6M7 9h6m-6 3h3"/></svg><span><strong>一致性审查</strong><code>evospec-audit</code><span>对照规格、架构与代码，找出偏差</span></span></a>
+</div>
+      <h2>一项需求如何串起多种能力？</h2>
+      <p>只想知道重复报名的原因，可以只用探索共创。若要改变名额规则，规格演化会把家庭卡反例写成验收依据，变更管理让下一次会话接着做。实际体验时，回执里缺少原座位，体验设计就可以参与精修。</p>
+      <figure><a href="assets/skills.svg" aria-label="打开原图，六项能力围绕人与 AI 共创，彼此配合"><img src="assets/skills.svg" width="1080" height="380" alt="六项能力围绕人与 AI 共创，彼此配合"></a><figcaption>能力可以独立调用。引入一个 Skill 不会自动推进阶段、授权写入或触发整套流程。</figcaption></figure>
+      <p>日常自测由宿主完成。要决定是否交付，用成果验收走一遍实际任务。需要另行核对文档、架构和实现时，再发起只读审查。</p>
+      <p>未启用的项目里，如果宿主已能发现 Skill，可以明确点名，仅限当前委托。想默认使用，请先<a href="guide.html">安装与启用</a>。</p>
+    </main>
+  </div>
+  <footer class="wrap bar">
+    <a class="brand" href="#top"><img src="assets/mark.svg" width="32" height="30" alt="">EvoSpec</a>
+    <div class="links">
+      <a href="https://github.com/kangapp/EvoSpec/blob/master/LICENSE">Apache 2.0</a>
+      <a href="https://github.com/kangapp/EvoSpec/blob/master/TRADEMARKS.md">品牌规范</a>
+      <a href="https://github.com/kangapp/EvoSpec/issues">反馈建议</a>
+    </div>
+  </footer>
+</body>
+</html>

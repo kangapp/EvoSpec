@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>变更管理 · EvoSpec</title>
+  <meta name="description" content="工作需要跨越会话、多人协作或暂停时，让接手的人知道已完成什么、能继续做到哪里。也可以用它处理范围调整、回退与归档。">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="assets/mark.svg" width="40" height="38" alt="">EvoSpec</a>
+      <nav aria-label="主要导航">
+        <a href="philosophy.html">设计理念</a>
+        <a href="guide.html">安装与管理</a>
+        <a href="skills.html" aria-current="page">核心能力</a>
+        <a href="cases.html">使用案例</a>
+      </nav>
+      <a class="github" href="https://github.com/kangapp/EvoSpec"><img src="assets/github.svg" width="20" height="20" alt="">GitHub</a>
+    </div>
+  </header>
+  <div class="wrap book">
+    <aside aria-label="章节导航">
+      <b>核心能力</b>
+      <a href="skills.html">如何组合</a>
+      <a href="explore.html">探索共创</a>
+      <a href="evolve.html">规格演化</a>
+      <a href="change.html" aria-current="page">变更管理</a>
+      <a href="design.html">体验设计</a>
+      <a href="acceptance.html">成果验收</a>
+      <a href="audit.html">一致性审查</a>
+    </aside>
+    <main class="article" id="main">
+      <div class="label">evospec-change</div>
+      <h1>变更管理</h1>
+      <p class="lead">工作需要跨越会话、多人协作或暂停时，让接手的人知道已完成什么、能继续做到哪里。也可以用它处理范围调整、回退与归档。</p>
+      <div class="snippet prompt"><div class="line"><b>试着这样委托</b></div><pre>请用 evospec-change 接续读书会去重需求。先核对变更入口、实际代码和并行修改，告诉我上次停在哪里。</pre></div>
+      <h2>接续摘要示例</h2>
+
+      <dl>
+          <div><dt>已确认</dt><dd>按读者和场次判断重复，保留原座位。已授权做到本地试用。</dd></div>
+          <div><dt>需要重查</dt><dd>另一项改动新增会场字段。核对它是否改变场次定义，保留并行工作。</dd></div>
+          <div><dt>下一步</dt><dd>先复验家庭卡样例，确认会场是否改变名额规则。上线仍需另行授权。</dd></div>
+      </dl>
+      <p><strong>由你决定。</strong>是否改变范围、回退或继续推进。换会话不会扩大或清空旧授权。终止时也要保留值得回看的依据。</p>
+      <div class="snippet prompt"><div class="line"><b>换一种用法</b></div><pre>暂时搁置候补功能，保留原因、未决问题和恢复前要复查的依赖，别把草案合入正式规格。</pre></div>
+      <p><a href="https://github.com/kangapp/EvoSpec/blob/master/evospec/archive/2026-12-27-0001-design-skill/change.md">查看真实变更记录</a> · <a href="https://github.com/kangapp/EvoSpec/blob/master/resources/skills/evospec-change/SKILL.md">查看 Skill 原文</a></p>
+    </main>
+  </div>
+  <footer class="wrap bar">
+    <a class="brand" href="#top"><img src="assets/mark.svg" width="32" height="30" alt="">EvoSpec</a>
+    <div class="links">
+      <a href="https://github.com/kangapp/EvoSpec/blob/master/LICENSE">Apache 2.0</a>
+      <a href="https://github.com/kangapp/EvoSpec/blob/master/TRADEMARKS.md">品牌规范</a>
+      <a href="https://github.com/kangapp/EvoSpec/issues">反馈建议</a>
+    </div>
+  </footer>
+</body>
+</html>

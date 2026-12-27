@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>探索共创 · EvoSpec</title>
+  <meta name="description" content="当你只知道哪里不对，或已经有个办法却拿不准时，让 AI 先查现场、寻找反例，再把会影响决定的问题带回来。">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="site.css">
+  <script src="site.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="index.html"><img src="assets/mark.svg" width="40" height="38" alt="">EvoSpec</a>
+      <nav aria-label="主要导航">
+        <a href="philosophy.html">设计理念</a>
+        <a href="guide.html">安装与管理</a>
+        <a href="skills.html" aria-current="page">核心能力</a>
+        <a href="cases.html">使用案例</a>
+      </nav>
+      <a class="github" href="https://github.com/kangapp/EvoSpec"><img src="assets/github.svg" width="20" height="20" alt="">GitHub</a>
+    </div>
+  </header>
+  <div class="wrap book">
+    <aside aria-label="章节导航">
+      <b>核心能力</b>
+      <a href="skills.html">如何组合</a>
+      <a href="explore.html" aria-current="page">探索共创</a>
+      <a href="evolve.html">规格演化</a>
+      <a href="change.html">变更管理</a>
+      <a href="design.html">体验设计</a>
+      <a href="acceptance.html">成果验收</a>
+      <a href="audit.html">一致性审查</a>
+    </aside>
+    <main class="article" id="main">
+      <div class="label">evospec-explore</div>
+      <h1>探索共创</h1>
+      <p class="lead">当你只知道哪里不对，或已经有个办法却拿不准时，让 AI 先查现场、寻找反例，再把会影响决定的问题带回来。</p>
+      <div class="snippet prompt"><div class="line"><b>试着这样委托</b></div><pre>请用 evospec-explore 查一下读书会为什么重复占座。我想每张卡只允许报名一次。先看看会误伤谁，只讨论，先别改文件。</pre></div>
+      <h2>一个反例如何改变问题</h2>
+      <figure><a href="assets/cases/reading-club.png" aria-label="打开原图，林青重复占座，林雨与林青共享卡号"><img src="assets/cases/reading-club.png" width="916" height="421" alt="林青重复占座，林雨与林青共享卡号"></a><figcaption>原样例里，同一张卡对应两个人，同一个人又占了两席。</figcaption></figure>
+      <dl>
+          <div><dt>现场</dt><dd>林青和林雨都持有家庭卡 032，读者编号却分别是 M21 和 M22。</dd></div>
+          <div><dt>两种后果</dt><dd>按卡号去重，林雨无法报名。按读者编号判断，林雨能报名，林青再点一次也不多占座。</dd></div>
+          <div><dt>值得问的一句</dt><dd>活动要限制每个家庭的人数，还是只想防止同一位读者重复占座？</dd></div>
+      </dl>
+      <p><strong>由你决定。</strong>哪一种后果符合活动目的。需要时再看原型，也可以就此结束。讨论默认不建档。</p>
+      <div class="snippet prompt"><div class="line"><b>换一种用法</b></div><pre>我想让馆员少接几个确认电话。先从读者的角度推演两种原因，不预设一定要开发新功能。</pre></div>
+      <p><a href="cases.html#club">看完整读书会案例</a> · <a href="https://github.com/kangapp/EvoSpec/blob/master/resources/skills/evospec-explore/SKILL.md">查看 Skill 原文</a></p>
+    </main>
+  </div>
+  <footer class="wrap bar">
+    <a class="brand" href="#top"><img src="assets/mark.svg" width="32" height="30" alt="">EvoSpec</a>
+    <div class="links">
+      <a href="https://github.com/kangapp/EvoSpec/blob/master/LICENSE">Apache 2.0</a>
+      <a href="https://github.com/kangapp/EvoSpec/blob/master/TRADEMARKS.md">品牌规范</a>
+      <a href="https://github.com/kangapp/EvoSpec/issues">反馈建议</a>
+    </div>
+  </footer>
+</body>
+</html>
