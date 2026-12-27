@@ -4,39 +4,39 @@
 
 ## 获取和核对
 
-从 [EvoSpec 0.1.2 发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.2)取得对应平台的单文件程序和 `SHA256SUMS`，核实来源与摘要后可离线使用。程序包含全部资源。下表列出本版发布文件的[验证范围](../evospec/archive/2026-12-26-v0.1/verification/report.md#正式版下载与升级复验)。
+从 [EvoSpec 0.2.0 发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.2.0)取得对应平台的单文件程序和 `SHA256SUMS`，核实来源与摘要后可离线使用。程序包含全部资源。下表列出本版发布前的验证范围。
 
 | 发布文件 | 已取得的证据 | 仍需验证 |
 | --- | --- | --- |
-| `evospec-0.1.2-darwin-arm64` | Apple 芯片 Mac 本地运行、安装、升级和退出，只有临时签名 | 正式签名、公证、浏览器下载后首次启动 |
-| `evospec-0.1.2-darwin-amd64` | Apple 芯片 Mac 上经转译验证项目启用、检查、更新和退出 | Intel Mac 真机、签名、公证与下载分发 |
-| `evospec-0.1.2-linux-amd64` | Linux 容器内跨架构验证项目启用、检查、更新和退出 | 原生 AMD64 发行版、实际 Shell 和宿主 |
-| `evospec-0.1.2-linux-arm64` | Linux ARM64 容器内验证项目启用、检查、更新和退出 | 用户发行版和宿主 |
-| `evospec-0.1.2-windows-amd64.exe` | 编译与静态检查 | Windows 真机、下载信誉、Path、占用和退出 |
+| `evospec-0.2.0-darwin-arm64` | Apple 芯片 Mac 本地运行、安装、升级和退出，只有临时签名 | 正式签名、公证、浏览器下载后首次启动 |
+| `evospec-0.2.0-darwin-amd64` | Apple 芯片 Mac 上经转译验证项目启用、检查、更新和退出 | Intel Mac 真机、签名、公证与下载分发 |
+| `evospec-0.2.0-linux-amd64` | Linux 容器内跨架构验证项目启用、检查、更新和退出 | 原生 AMD64 发行版、实际 Shell 和宿主 |
+| `evospec-0.2.0-linux-arm64` | Linux ARM64 容器内验证项目启用、检查、更新和退出 | 用户发行版和宿主 |
+| `evospec-0.2.0-windows-amd64.exe` | 编译与静态检查 | Windows 真机、下载信誉、Path、占用和退出 |
 
 从可信来源取得程序后，先比对该版本及平台的发布记录、签名情况和 SHA-256。在下载目录运行下面的命令，将结果与同一发布页的 `SHA256SUMS` 中对应文件逐字核对。
 
 ```sh
 # macOS
-shasum -a 256 evospec-0.1.2-darwin-arm64
+shasum -a 256 evospec-0.2.0-darwin-arm64
 # Linux
-sha256sum evospec-0.1.2-linux-amd64
+sha256sum evospec-0.2.0-linux-amd64
 ```
 
 ```powershell
-Get-FileHash .\evospec-0.1.2-windows-amd64.exe -Algorithm SHA256
-Get-AuthenticodeSignature .\evospec-0.1.2-windows-amd64.exe
+Get-FileHash .\evospec-0.2.0-windows-amd64.exe -Algorithm SHA256
+Get-AuthenticodeSignature .\evospec-0.2.0-windows-amd64.exe
 ```
 
 `SHA256SUMS` 便于检查构建后文件是否变化，不能单独证明发布者身份。当前构建没有正式发布者签名。macOS 本地运行与下载后首次启动应分开验证，见 [Apple 的测试说明](https://developer.apple.com/forums/thread/130560)。遇到系统阻止或无法核实来源时先停止，不关闭系统防护。来源及内容确认后，macOS 或 Linux 上缺执行权限时才对**选中的文件**使用 `chmod u+x`。
 
-以下命令中，`evospec` 可替换为已核实的文件完整路径，例如 `./evospec-0.1.2-darwin-arm64`。先用 `--version` 核对版本、系统和架构。便携运行不自动自安装。
+以下命令中，`evospec` 可替换为已核实的文件完整路径，例如 `./evospec-0.2.0-darwin-arm64`。先用 `--version` 核对版本、系统和架构。便携运行不自动自安装。
 
 ## 第一次安装
 
-本页使用 0.1.2 的安装菜单和项目索引。请先用 `--version` 核对手里的程序。
+本页使用 0.2.0 的安装菜单和项目索引。请先用 `--version` 核对手里的程序。
 
-在项目根目录直接运行程序，选择 **安装与启用**。菜单会介绍探索共创、规格演化、变更管理、成果验收、一致性审查这五个 Skill，AI 之后会按任务选用。
+在项目根目录直接运行程序，选择 **安装与启用**。菜单会介绍探索共创、规格演化、变更管理、体验设计、成果验收、一致性审查这六个 Skill，AI 之后会按任务选用。
 
 - **个人级**适合跨项目复用。安装个人管理程序和 Skill。需要配置 PATH 时可以选择跳过，保留程序完整路径。
 - **项目级**将 Skill 和随附资料放进项目，便于团队共享。使用便携管理程序，不修改个人配置。
@@ -102,11 +102,13 @@ evospec check cli
 
 zsh 使用适用的 `.zshrc`，交互式 Bash 使用 `.bashrc`。自定义启动链、登录 Shell 或其他 Shell 建议先跳过，核实后手动配置。Windows 的候选实现只处理当前用户的 Path。原进程的环境不会被改写。重新打开终端后，用 `command -v evospec` 或 PowerShell 的 `Get-Command evospec -All` 检查实际位置，再核实版本。
 
-### 从 0.1.1 升级
+### 从 0.1.2 升级
 
-从[发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.2)取得 0.1.2，放在既有安装目录之外，按[获取和核对](#获取和核对)验证。CLI 不在线自更新。进入目标项目根目录，用 **0.1.2 程序的完整路径**运行 `check`，查看个人和项目的安装位置与版本。不要直接调用 PATH 中的旧程序。
+从[发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.2.0)取得 0.2.0，放在既有安装目录之外，按[获取和核对](#获取和核对)验证。CLI 不在线自更新。进入目标项目根目录，用 **0.2.0 程序的完整路径**运行 `check`，查看个人和项目的安装位置与版本。不要直接调用 PATH 中的旧程序。
 
-**0.1.1 的项目引导与关联 Skill 需要一起升级。** 即使 `AGENTS.md` 索引不变，完整正文 `evospec/guidance.md` 也会更新。根据实际使用的范围选择一行，先预览，核实涉及的文件后再执行。
+完整的 0.1.2 五项安装在更新预览中会显示「新增 evospec-design」。这项能力随附十三篇设计专题，另有[独立案例册](design-cases/README.md)。旧版缺少原有项，或新版缺少设计能力，都需单独确认恢复。若新名称已被个人稿占用、来源不明或混用多版，先保留现场。
+
+**项目引导与关联 Skill 需要一起升级。** 即使 `AGENTS.md` 索引不变，完整正文 `evospec/guidance.md` 也会更新。根据使用范围选择一行，先预览，核实涉及的文件后再执行。
 
 | 使用情况 | 预览 | 确认后执行 |
 | --- | --- | --- |
@@ -120,9 +122,13 @@ zsh 使用适用的 `.zshrc`，交互式 Bash 使用 `.bashrc`。自定义启动
 
 完成后用目标程序运行 `check`，核对引导和 Skill 的版本及警告，再新开会话。若要继续原会话，请 AI 从磁盘重新完整读取 `evospec/guidance.md`。普通用户无需另行下载维护者留存的资源清单。
 
-### 从 0.1.0 升级
+### 更早版本
 
-先使用[正式 0.1.1](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.1)，按[该版升级说明](https://github.com/kangapp/EvoSpec/blob/v0.1.1/docs/management.md#从-010-升级)迁移范围内的个人和项目资源，包括旧内联引导和 Claude Code 旧规则。用 0.1.1 的 `check` 核实后，再按[从 0.1.1 升级](#从-011-升级)操作。0.1.2 只收录正式 0.1.1 的前序资源清单，无法直接确认 0.1.0 或同号异稿的来源。
+0.2.0 只收录正式 0.1.2 的前序资源清单。各步使用对应版本的程序，按授权范围更新并运行 `check`，确认结果后再继续。
+
+- 0.1.0 先按[正式 0.1.1 的说明](https://github.com/kangapp/EvoSpec/blob/v0.1.1/docs/management.md#从-010-升级)迁移旧内联引导和 Claude Code 旧规则。
+- 0.1.1 按[正式 0.1.2 的说明](https://github.com/kangapp/EvoSpec/blob/v0.1.2/docs/management.md#从-011-升级)更新项目引导和关联 Skill。
+- 已到 0.1.2 后，按[本版说明](#从-012-升级)继续升级到 0.2.0。
 
 ### 根据结果处理问题
 
@@ -130,7 +136,7 @@ zsh 使用适用的 `.zshrc`，交互式 Bash 使用 `.bashrc`。自定义启动
 | --- | --- |
 | `CONTENT_UNKNOWN`、`VERSION_CONFLICT`、`VERSION_NEWER` | 保留原件，用已验证的原程序检查，核对发布来源和版本。不要手改版本、清单或标记来绕过检查 |
 | `SKILLS_INCOMPLETE` | 查看缺少的名称。若是主动移除可保留。其余内容完整时，确认具体缺项后可将整组统一到目标版本 |
-| `DEPENDENCY_BLOCKED` | 核对关联的引导、Skill 或管理入口。需要配套更新时先按[实际范围](#从-011-升级)重新预览。已保留可信原版便携程序且确实只需换 CLI 时，可单独预览 `update cli --dry-run` 并按提示决定 |
+| `DEPENDENCY_BLOCKED` | 核对关联的引导、Skill 或管理入口。需要配套更新时先按[实际范围](#从-012-升级)重新预览。已保留可信原版便携程序且确实只需换 CLI 时，可单独预览 `update cli --dry-run` 并按提示决定 |
 | `GUIDANCE_BUDGET` 或 `GUIDANCE_SHADOWED` | 核实实际入口、配置、工作目录和预算。用户决定是否精简原文或调整宿主配置。保留原文，不另建覆盖文件 |
 | `GUIDANCE_MODIFIED` | 用相同操作加 `--dry-run --diff` 核实受管区块。可保留定制，也可由用户选择替换或移除这一处。建议长期约定放在区块外 |
 | `GUIDANCE_AMBIGUOUS`、`OWNERSHIP_UNKNOWN`、`FORMAT_UNSUPPORTED` | 核对原件、清单、配置或可信发行物。边界损坏、链接、来源不明或额外文件不能强制覆盖 |

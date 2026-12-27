@@ -55,10 +55,11 @@ func (c *console) pickHosts(optional bool) []string {
 	}
 }
 
-const skillHelp = `默认提供全部 5 个 Skill，AI 会按任务选用，无需记住命令。
+const skillHelp = `默认提供全部 6 个 Skill，AI 会按任务选用，无需记住命令。
   evospec-explore     探索共创    一起理清目标和取舍
   evospec-evolve      规格演化    维护产品规格与验收标准
   evospec-change      变更管理    跟踪进度，跨会话接续
+  evospec-design      体验设计    做界面、定视觉方向或一起看稿
   evospec-acceptance  成果验收    体验成果，反馈并复验
   evospec-audit       一致性审查  核对实现与规格的差异`
 

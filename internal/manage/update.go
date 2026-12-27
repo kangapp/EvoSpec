@@ -39,7 +39,7 @@ func (p *Plan) managementRisks() ([]string, error) {
 			continue
 		}
 		// A scan can stop at the first conflict. Bind any explicit choice to
-		// all five directories, including missing ones, not only that conflict.
+		// all target directories, including missing ones, not only that conflict.
 		var contents []any
 		for _, name := range resources.Names {
 			d, err := platform.Capture(filepath.Join(dir, name), true)

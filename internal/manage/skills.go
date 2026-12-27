@@ -16,9 +16,10 @@ type skillSet struct {
 	path, version, problem, reason string
 	count                          int
 	dirs                           []platform.Snapshot
+	missing, added                 []string
 }
 
-func (set *skillSet) ready() bool { return set.problem == "" && set.count == len(resources.Names) }
+func (set *skillSet) ready() bool { return set.problem == "" && set.count > 0 && len(set.missing) == 0 }
 func (set *skillSet) state() string {
 	switch {
 	case set.problem != "":
@@ -31,15 +32,6 @@ func (set *skillSet) state() string {
 		return "missing"
 	}
 }
-func (set *skillSet) missing() []string {
-	var names []string
-	for i, d := range set.dirs {
-		if !d.Exists() {
-			names = append(names, resources.Names[i])
-		}
-	}
-	return names
-}
 func (set *skillSet) describe() string {
 	if set.problem != "" {
 		return set.reason
@@ -48,9 +40,9 @@ func (set *skillSet) describe() string {
 		return "未安装 Skill"
 	}
 	if !set.ready() {
-		return fmt.Sprintf("已部署 %d/%d 个 Skill，缺少 %s", set.count, len(resources.Names), strings.Join(set.missing(), "、"))
+		return fmt.Sprintf("已部署 %d/%d 个 Skill，缺少 %s", set.count, set.count+len(set.missing), strings.Join(set.missing, "、"))
 	}
-	return "五个 Skill 及共享资料完整"
+	return fmt.Sprintf("%d 个 Skill 及共享资料完整", set.count)
 }
 
 // After Inspect, the canonical manifest binds the exact set of files and
@@ -129,6 +121,18 @@ func (p *Plan) scanSkills(dir string) *skillSet {
 			return set
 		}
 		set.version = m.Version
+	}
+	// Only a verified predecessor can explain an absent directory as a new skill.
+	for i, d := range set.dirs {
+		if d.Exists() {
+			continue
+		}
+		name := resources.Names[i]
+		if prev := resources.Previous; prev != nil && prev.Version == set.version && prev.Skills[name] == "" {
+			set.added = append(set.added, name)
+		} else {
+			set.missing = append(set.missing, name)
+		}
 	}
 	return set
 }
@@ -279,7 +283,7 @@ func (p *Plan) installSkills(h, scope string, enable bool) {
 	}
 	p.changeSkills(s, set, "install")
 	if enable && s.issue == nil {
-		s.Summary = "启用时补齐" + map[string]string{"user": "个人", "project": "项目"}[scope] + "范围的五个 Skill 和共享资料"
+		s.Summary = "启用时补齐" + map[string]string{"user": "个人", "project": "项目"}[scope] + "范围的整组 Skill 和共享资料"
 	}
 }
 
@@ -370,13 +374,17 @@ func (p *Plan) changeSkills(s *step, set *skillSet, op string) {
 		return
 	}
 	p.managed[set.path] = s
+	additions := ""
+	if len(set.added) > 0 {
+		additions = "，新增 " + strings.Join(set.added, "、")
+	}
 	if op != "uninstall" && set.count > 0 && !set.ready() {
 		var payload []string
 		for i, name := range resources.Names {
 			payload = append(payload, resources.Hash(set.dirs[i].Files[resources.ManifestFile]), resources.Hash(p.kit[name][resources.ManifestFile]))
 		}
-		p.requireChoice(s, "restore-skills", "SKILLS_INCOMPLETE", set.describe()+"。补齐会恢复可能已主动移除的能力，并将整组统一到 "+resources.Version,
-			[]any{users, set.version, set.missing(), payload})
+		p.requireChoice(s, "restore-skills", "SKILLS_INCOMPLETE", set.describe()+"。补齐会恢复可能已主动移除的能力，并将整组统一到 "+resources.Version+additions,
+			[]any{users, set.version, set.missing, payload})
 		if s.issue != nil {
 			return
 		}
@@ -408,10 +416,10 @@ func (p *Plan) changeSkills(s *step, set *skillSet, op string) {
 	switch op {
 	case "install":
 		s.done = "created"
-		s.Summary = "安装五个 Skill 及共享资料，不改变项目启用意愿"
+		s.Summary = fmt.Sprintf("安装 %d 个 Skill 及共享资料，不改变项目启用意愿", len(resources.Names))
 	case "update":
 		s.done = "updated"
-		s.Summary = "整组更新到 " + resources.Version
+		s.Summary = "整组更新到 " + resources.Version + additions
 	case "uninstall":
 		s.done = "removed"
 		s.Summary = "仅移除核实过的 Skill 和随附资料，保留项目知识"

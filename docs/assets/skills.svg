@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="380" viewBox="0 0 1080 380" role="img" aria-labelledby="title desc">
+  <title id="title">EvoSpec 的六项能力</title>
+  <desc id="desc">以人与 AI 共创为中心。探索共创、体验设计、规格演化、变更管理、成果验收与一致性审查均可独立使用或按需组合。</desc>
+  <defs>
+    <linearGradient id="sea" x2="1" y2=".4">
+      <stop stop-color="#061a29"/><stop offset="1" stop-color="#0b3541"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".7" y2="1">
+      <stop stop-color="#c0f8e7"/><stop offset="1" stop-color="#60dcbb"/>
+    </linearGradient>
+    <g id="branch" fill="none" stroke="#6edaca" stroke-width="2">
+      <path d="M92 0H210M65-65C122-122 133-113 210-113M65 65C122 122 133 113 210 113"/>
+      <g fill="#092a34">
+        <circle cx="210" cy="-113" r="6"/><circle cx="210" r="6"/><circle cx="210" cy="113" r="6"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="1080" height="380" rx="20" fill="url(#sea)"/>
+  <g transform="translate(540 190)">
+    <circle r="142" fill="none" stroke="#48767b" stroke-dasharray="2 7"/>
+    <circle r="115" fill="none" stroke="#48767b"/>
+    <use href="#branch"/><use href="#branch" transform="scale(-1 1)"/>
+    <circle r="94" fill="url(#glass)"/>
+    <circle cy="-115" r="5" fill="#ffcb75"/><circle cy="115" r="5" fill="#ffcb75"/>
+  </g>
+  <g font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="27" fill="#f1fbfa" font-weight="600">
+    <g text-anchor="middle" fill="#062635">
+      <text x="540" y="182">人与 AI</text><text x="540" y="220" font-size="32">共创</text>
+    </g>
+    <g text-anchor="end">
+      <text x="302" y="73">探索共创</text><text x="302" y="186">体验设计</text><text x="302" y="299">规格演化</text>
+    </g>
+    <text x="778" y="73">变更管理</text><text x="778" y="186">成果验收</text><text x="778" y="299">一致性审查</text>
+    <g font-size="20" font-weight="400" fill="#b2d5d5">
+      <g text-anchor="end">
+        <text x="302" y="105">弄清目标，比较取舍</text><text x="302" y="218">推敲界面、交互与视觉方向</text><text x="302" y="331">把共识写成可验证的预期</text>
+      </g>
+      <text x="778" y="105">协调授权，接续进展</text><text x="778" y="218">在实际使用中判断成果</text><text x="778" y="331">核对长期约定与实际表现</text>
+    </g>
+  </g>
+</svg>

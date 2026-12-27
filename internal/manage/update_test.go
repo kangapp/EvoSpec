@@ -300,3 +300,69 @@ func TestIndexedPredecessor(t *testing.T) {
 		})
 	}
 }
+
+func TestDesignSkillUpgrade(t *testing.T) {
+	for _, scenario := range []string{"complete", "old-missing", "new-missing", "personal", "mixed"} {
+		t.Run(scenario, func(t *testing.T) {
+			home, root := fixture(t)
+			dir := filepath.Join(home, ".agents", "skills")
+			design := filepath.Join(dir, "evospec-design")
+			o := codex("update", root)
+			if scenario == "new-missing" {
+				seedRelease(t, home, resources.Version)
+			} else {
+				priorRelease(t, home, true)
+				delete(resources.Previous.Skills, "evospec-design")
+			}
+			if err := os.RemoveAll(design); err != nil {
+				t.Fatal(err)
+			}
+			switch scenario {
+			case "complete":
+				r := expect(t, Prepare(o).Preview(), "success", false)
+				if !strings.Contains(r.Results[0].Summary, "新增 evospec-design") || hosts.Exists(design) {
+					t.Fatal(r)
+				}
+				expect(t, Prepare(o).Execute(), "success", true)
+				read(t, filepath.Join(design, "references", "art.md"))
+				expect(t, Prepare(o).Execute(), "success", false)
+			case "old-missing", "new-missing":
+				if scenario == "old-missing" {
+					if err := os.RemoveAll(filepath.Join(dir, "evospec-evolve")); err != nil {
+						t.Fatal(err)
+					}
+				}
+				r := expect(t, Prepare(o).Execute(), "action_required", false, "SKILLS_INCOMPLETE")
+				want := "缺少 evospec-design"
+				if scenario == "old-missing" {
+					want = "4/5 个 Skill，缺少 evospec-evolve。"
+					if !strings.Contains(r.Issues[0].Impact, "新增 evospec-design") {
+						t.Fatal(r)
+					}
+				}
+				if !strings.Contains(r.Issues[0].Impact, want) || hosts.Exists(design) {
+					t.Fatal(r)
+				}
+				o.Approvals = []string{r.Issues[0].Approval}
+				expect(t, Prepare(o).Execute(), "success", true)
+				read(t, filepath.Join(design, "SKILL.md"))
+			case "personal":
+				file := filepath.Join(design, "SKILL.md")
+				save(t, file, []byte("mine"))
+				expect(t, Prepare(o).Execute(), "action_required", false, "OWNERSHIP_UNKNOWN")
+				if string(read(t, file)) != "mine" {
+					t.Fatal("overwrote personal skill")
+				}
+			case "mixed":
+				kit, err := resources.Build()
+				if err != nil {
+					t.Fatal(err)
+				}
+				for path, data := range kit["evospec-design"] {
+					save(t, filepath.Join(design, path), data)
+				}
+				expect(t, Prepare(o).Execute(), "action_required", false, "VERSION_CONFLICT")
+			}
+		})
+	}
+}

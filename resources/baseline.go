@@ -54,10 +54,18 @@ func readBaseline(raw []byte) (*Baseline, error) {
 		return len(s) == 64 && err == nil
 	}
 	if err := json.Unmarshal(raw, &b); err != nil || !ValidVersion(Version) || !ValidVersion(b.Version) || Compare(b.Version, Version) >= 0 ||
-		len(b.Skills) != len(Names) || len(b.Blocks) != 4 || !valid(b.Guide) {
+		len(b.Blocks) != 4 || !valid(b.Guide) {
 		return nil, fmt.Errorf("前序发行基线无效，请核实来源和版本")
 	}
-	for _, name := range Names {
+	// Validate the exact release inventory, including across the five-to-six upgrade.
+	names := Names
+	if b.Version == "0.1.2" {
+		names = names012
+	}
+	if len(b.Skills) != len(names) {
+		return nil, fmt.Errorf("前序发行的 Skill 集合不匹配")
+	}
+	for _, name := range names {
 		if !valid(b.Skills[name]) {
 			return nil, fmt.Errorf("前序 Skill 摘要无效 %s", name)
 		}

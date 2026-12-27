@@ -2,21 +2,22 @@
 
 本文面向协助用户安装 EvoSpec 的 AI Agent。
 
-EvoSpec 包含五个核心 Skill、共享规范、项目引导和用于安装管理的 CLI。你的目标是让用户在期望的项目中顺畅地使用 EvoSpec。根据用户意图和实际环境自主完成检查、获取、安装与验证，只在需要用户参与的地方停下来。
+EvoSpec 包含一组核心 Skill、共享规范、项目引导和用于安装管理的 CLI。你的目标是让用户在期望的项目中顺畅地使用 EvoSpec。根据用户意图和实际环境自主完成检查、获取、安装与验证，只在需要用户参与的地方停下来。
 
-> **[EvoSpec 0.1.2](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.2)**　优先复用来源可信、版本兼容的程序。需要下载时按[使用正式发布程序](#使用正式发布程序)核验。本版未提供发布者签名，平台实测范围见[安装与管理](docs/management.md#获取和核对)。
+> **[EvoSpec 0.2.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.2.0)**　优先复用来源可信、版本兼容的程序。需要下载时按[使用正式发布程序](#使用正式发布程序)核验。本版未提供发布者签名，平台实测范围见[安装与管理](docs/management.md#获取和核对)。
 
 ## 理解安装需求
 
 首次安装时，先用一句话说明 EvoSpec 可以帮用户从想法走到交付，并在下一次开发中沿用已有共识。说清当前 AI 工具和目标项目，避免直接展示一长串命令。
 
-默认提供全部五个 Skill 和随附资料。向用户简要介绍它们，说明 AI 会按需选用，无需记住名称或逐个勾选。
+按实际版本介绍整组能力。0.2.0 在 0.1.2 的五项能力基础上新增了体验设计。AI 按需选用，用户无需记住名称或逐个勾选。
 
 | Skill | 可以怎样帮你 |
 | --- | --- |
 | 探索共创 `evospec-explore` | 一起理清目标、需求和重要取舍 |
 | 规格演化 `evospec-evolve` | 持续维护产品规格和验收标准 |
 | 变更管理 `evospec-change` | 跟踪开发进度，换会话也能接着做 |
+| 体验设计 `evospec-design` | 自主设计或边看边改，提供艺术指导、界面精修和评议 |
 | 成果验收 `evospec-acceptance` | 引导体验、整理反馈并复验 |
 | 一致性审查 `evospec-audit` | 检查实际实现与规格的差异 |
 
@@ -65,7 +66,7 @@ EvoSpec 包含五个核心 Skill、共享规范、项目引导和用于安装管
 在独立临时目录中获取[官方仓库](https://github.com/kangapp/EvoSpec)的源码，核实来源与实际提交。示例固定到本版，用户指定其他版本时改用相应标签。首次构建需要下载依赖，保留模块校验。以下命令适用于 macOS 和 Linux，Windows 将输出文件改为 `./dist/evospec.exe`。
 
 ```sh
-git clone --depth 1 --branch v0.1.2 https://github.com/kangapp/EvoSpec.git
+git clone --depth 1 --branch v0.2.0 https://github.com/kangapp/EvoSpec.git
 cd EvoSpec
 git remote get-url origin
 git rev-parse HEAD
@@ -93,12 +94,12 @@ go build -mod=readonly -trimpath -buildvcs=false -o ./dist/evospec ./cmd/evospec
 
 ## 升级已有安装
 
-先用核验过的目标程序在项目根目录运行 `check --json`，分别核对 CLI、Skill 和引导。0.1.2 可直接更新正式 0.1.1。若仍有 0.1.0 资源，先按[分步升级说明](docs/management.md#从-010-升级)迁移到正式 0.1.1。同号异稿或来源不明的资源保留原件。
+先用核验过的目标程序在项目根目录运行 `check --json`，分别核对 CLI、Skill 和引导。0.2.0 可直接升级正式 0.1.2。更早版本先按[分步升级说明](docs/management.md#更早版本)迁移至 0.1.2。同号异稿或来源不明的资源保留原件。
 
-按[已授权范围](docs/management.md#从-011-升级)预览，确认后用相同参数去掉 `--dry-run` 执行。
+完整的 0.1.2 五项安装会在升级预览中显示新增 `evospec-design`。如果原版应有的能力缺失，需单独确认是否恢复。按[已授权范围](docs/management.md#从-012-升级)预览，确认后用相同参数去掉 `--dry-run` 执行。
 
 - 只更新个人环境用 `update --dry-run --json`，只更新当前项目用 `update --scope project --dry-run --json`。
-- 0.1.1 的项目引导和关联 Skill 需配套升级。项目使用个人 Skill 时，只有用户同意同时更新个人和项目，才用 `update --scope user --scope project --dry-run --json`。说明个人 Skill 也供其他项目使用。
+- 0.1.2 的项目引导和关联 Skill 需配套升级。项目使用个人 Skill 时，只有用户同意同时更新个人和项目，才用 `update --scope user --scope project --dry-run --json`。说明个人 Skill 也供其他项目使用。
 - 遇到 `DEPENDENCY_BLOCKED`，先核实保留项与授权，不能自行扩大范围。`partial` 可能仅更新了个人 CLI。执行后再次运行 `check --json`，按实际结果说明哪些资源仍是旧版。
 
 ## 安装与启用
@@ -180,7 +181,7 @@ evospec enable --host codex --project . --scope user --dry-run --json
 
 分清文件已经部署、当前会话已获得指导、新会话能够自动加载。只报告有证据支持的结论。必要时建议重开终端或宿主会话，无需强制验证新会话的自动加载。
 
-清理不再需要的临时文件，保留用户需要的便携程序。简要说明已安装或复用的五个 Skill、安装范围、项目是否启用、实际验证结果及限制。只安装时，说明以后可请 AI “在这个项目启用 EvoSpec”。
+清理不再需要的临时文件，保留用户需要的便携程序。简要说明实际安装或复用的 Skill、安装范围、项目是否启用、实际验证结果及限制。只安装时，说明以后可请 AI “在这个项目启用 EvoSpec”。
 
 启用或更新项目后建议新开会话。继续使用当前会话时，在授权内主动重读磁盘上的有效指引。已启用的新版项目读取 `evospec/guidance.md`。不要依赖旧会话摘要。可以邀请用户从一句话开始，例如“我有个产品想法，想和你一起理清需求。”
 

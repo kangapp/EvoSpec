@@ -31,9 +31,11 @@ var content embed.FS
 
 var Version = strings.TrimSpace(release)
 
-var Names = []string{
+var names012 = []string{
 	"evospec-explore", "evospec-evolve", "evospec-change", "evospec-acceptance", "evospec-audit",
 }
+
+var Names = append(names012, "evospec-design")
 
 const ManifestFile = "evospec.json"
 

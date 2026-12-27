@@ -16,8 +16,15 @@ func TestAssembled(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(kit) != 5 {
-		t.Fatal("expected five skills")
+	if len(kit) != 6 || kit["evospec-design"] == nil {
+		t.Fatal("expected six skills including evospec-design")
+	}
+	design := kit["evospec-design"]
+	for _, topic := range []string{"art", "type", "space", "action", "access", "tools", "identity", "inquiry", "analysis", "counter", "critique", "system", "refine"} {
+		ref := "references/" + topic + ".md"
+		if len(design[ref]) == 0 || !bytes.Contains(design["SKILL.md"], []byte("]("+ref+")")) {
+			t.Errorf("missing design topic or entry link: %s", ref)
+		}
 	}
 	links := regexp.MustCompile(`\]\(([^)]+)\)`)
 	shared := map[string]bool{}

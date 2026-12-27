@@ -13,14 +13,16 @@
 <p align="center"><strong>充分探索　·　渐进共创　·　自主执行　·　持续演化</strong></p>
 
 <p align="center">
-  <a href="#快速开始">快速开始</a>　·　<a href="#设计哲学">设计哲学</a>　·　<a href="#五个核心-skill">核心能力</a>　·　<a href="#skill-如何协作">协作机制</a>　·　<a href="#让项目拥有持续演化的记忆">项目知识</a>
+  <a href="#快速开始">快速开始</a>　·　<a href="#设计哲学">设计哲学</a>　·　<a href="#核心-skill">核心能力</a>　·　<a href="#skill-如何协作">协作机制</a>　·　<a href="#让项目拥有持续演化的记忆">项目知识</a>
 </p>
 
 ## 快速开始
 
 **Codex 桌面应用与 CLI　·　Claude Code CLI　·　Cursor 编辑器内的 Agent**
 
-> **[下载 EvoSpec 0.1.2](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.2)**　选择与你的系统和处理器匹配的单文件程序，核对 SHA-256 后即可离线使用。本版未提供发布者签名。[查看各平台验证进展](docs/management.md#获取和核对)
+> **[下载 EvoSpec 0.2.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.2.0)**　选择与你的系统和处理器匹配的单文件程序，核对 SHA-256 后即可离线使用。本版未提供发布者签名。[查看各平台验证进展](docs/management.md#获取和核对)
+
+> 0.2.0 新增[体验设计与艺术指导](#体验设计)。可以直接委托 AI 选出一版方案，也可以边看边改。
 
 ### 一句话安装
 
@@ -31,7 +33,7 @@
 https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md
 ```
 
-AI 会先介绍[五个核心 Skill](#五个核心-skill)，再帮你选择安装范围和是否启用当前项目。已经说清的选择无需重复回答。
+AI 会先介绍[当前版本的核心 Skill](#核心-skill)，再帮你选择安装范围和是否启用当前项目。已经说清的选择无需重复回答。
 
 | 你想怎么用 | 建议选择 |
 | --- | --- |
@@ -42,7 +44,7 @@ AI 会先介绍[五个核心 Skill](#五个核心-skill)，再帮你选择安装
 
 启用后，EvoSpec 默认在项目根目录的 `AGENTS.md` 中追加一段简短索引，保留原有约定。完整指引和版本号放在 `evospec/guidance.md`。三个宿主共用这份指引，无需安装 Hook。Claude Code 请使用支持 `AGENTS.md` 的版本。
 
-> **从旧版升级**　0.1.1 用户请在目标项目中预览更新，让项目引导和关联的 Skill 一起升级。如果仍在使用 0.1.0，请先升级到正式版 0.1.1。[按安装范围选择升级命令](docs/management.md#从-011-升级)
+> **从旧版升级**　0.1.2 用户请在目标项目中预览更新，核对新增的设计能力，让项目引导和关联的 Skill 一起升级。更早的版本请先逐版升级到 0.1.2。[按安装范围选择升级命令](docs/management.md#从-012-升级)
 
 ### 开始共创
 
@@ -52,7 +54,7 @@ AI 会先介绍[五个核心 Skill](#五个核心-skill)，再帮你选择安装
 
 无需记忆特定命令，也无需提前准备完整的需求文档。
 
-如果在会话中途更新了项目指引，建议新开会话。需要保留当前对话时，可以说「请从磁盘重新完整读取 `evospec/guidance.md`，按当前版本继续」。[查看三个宿主的实测结果](evospec/archive/2026-12-26-v0.1/verification/host-index.md)
+如果在会话中途更新了项目指引，建议新开会话。需要保留当前对话时，可以说「请从磁盘重新完整读取 `evospec/guidance.md`，按当前版本继续」。[查看首版三个宿主的实测结果](evospec/archive/2026-12-26-v0.1/verification/host-index.md)
 
 <details>
 <summary><strong>其他安装方式</strong> · 项目级部署、多宿主与手动安装</summary>
@@ -76,18 +78,18 @@ https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md
 
 #### 手动安装
 
-从[发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.1.2)下载对应程序和 `SHA256SUMS`，按[安装指南](docs/management.md#获取和核对)核验。在目标项目中用程序完整路径打开交互菜单。
+从[发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.2.0)下载对应程序和 `SHA256SUMS`，按[安装指南](docs/management.md#获取和核对)核验。在目标项目中用程序完整路径打开交互菜单。
 
 也可从源码构建。以下示例适用于 macOS 和 Linux，需要 Git 和 Go 1.26 或更新的兼容版本。
 
 ```sh
-git clone --depth 1 --branch v0.1.2 https://github.com/kangapp/EvoSpec.git
+git clone --depth 1 --branch v0.2.0 https://github.com/kangapp/EvoSpec.git
 cd EvoSpec
 go build -mod=readonly -trimpath -buildvcs=false -o ./dist/evospec ./cmd/evospec
 ./dist/evospec --version
 ```
 
-用构建出的程序完整路径在目标项目中运行，按交互菜单选择操作。Windows 可将输出文件改为 `./dist/evospec.exe`。CLI 已内嵌五个 Skill、共享规范和项目引导。
+用构建出的程序完整路径在目标项目中运行，按交互菜单选择操作。Windows 可将输出文件改为 `./dist/evospec.exe`。上述 v0.2.0 程序已内嵌六个 Skill、共享规范和项目引导。
 
 [AI 安装指南](INSTALL.md) · [手动接入、检查、更新与卸载](docs/management.md)
 
@@ -115,15 +117,16 @@ AI 可以广泛探索、深入思考，每次交流聚焦当下值得共同思�
 
 > **AI 可以充分思考，人可以从容参与。**
 
-## 五个核心 Skill
+## 核心 Skill
 
-五种专业能力可以独立使用，也可以按需组合。
+以下是 EvoSpec 的六项能力。每项都可以独立使用，也可以按需组合。
 
 | Skill | 关注的核心问题 |
 | --- | --- |
 | [探索共创](#探索共创) · `evospec-explore` | 我们真正想要实现什么？ |
 | [规格演化](#规格演化) · `evospec-evolve` | 如何让共识准确地延续？ |
 | [变更管理](#变更管理) · `evospec-change` | 如何让工作持续推进？ |
+| [体验设计](#体验设计) · `evospec-design` | 界面怎样让人看得明白、用得顺手，又有自己的气质？ |
 | [成果验收](#成果验收) · `evospec-acceptance` | 产品是否真正实现了我们的期待？ |
 | [一致性审查](#一致性审查) · `evospec-audit` | 产品预期与实际实现是否依然一致？ |
 
@@ -187,6 +190,22 @@ AI 可以自主制定和调整执行计划。EvoSpec 只维护值得长期保留
 
 ---
 
+### 体验设计
+
+**你可以只看推荐稿，也可以从一段能操作的页面开始共创。**
+
+> “这个工单后台每天都在用。帮我把分派做顺一点，具体怎么排你决定。”
+
+面对三张同名工单，AI 可以先试着把门店和单号放在容易对读的位置，再看分派后那一屏。刚才的工单离开了列表，还能看清交给了谁吗？[看看交接台上的一次取舍](docs/design-cases/tools.md)。
+
+从零构思时，AI 可以主动研究真实作品，提出视觉方向，让字体、构图、动作和收尾彼此呼应。比如[六枝的赠笺](docs/design-cases/art.md)，换掉一幅画，送给朋友的话也跟着变。
+
+在已启用的项目里直接描述需要即可。也可以点名“请用 evospec-design 评议这一页，只给建议，暂时不要修改”。它不会自动开始新阶段，或把一次反馈记成你的长期偏好。
+
+[查看 evospec-design 的入口与专题 →](resources/skills/evospec-design/SKILL.md)　[按问题翻阅十个带图案例 →](docs/design-cases/README.md)
+
+---
+
 ### 成果验收
 
 **产品完成之后，回到最初想要解决的问题。**
@@ -225,7 +244,7 @@ AI 可以自主制定和调整执行计划。EvoSpec 只维护值得长期保留
 
 宿主 AI 根据当前目标、已有信息和实际需要，自主选择、组合和复用这些能力。
 
-<img src="docs/assets/skills.png" width="100%" alt="人与 AI 共创居于中心，探索共创、规格演化、变更管理、成果验收、一致性审查五个 Skill 平等连接，按需组合，没有固定调用顺序。">
+<img src="docs/assets/skills.svg" width="100%" alt="人与 AI 共创居于中心。探索共创、规格演化、变更管理、体验设计、成果验收与一致性审查按需组合。">
 
 ### 一次正式需求如何推进
 

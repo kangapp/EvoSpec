@@ -26,7 +26,7 @@ const usage = `EvoSpec  ·  本地安装与项目接入
   evospec update --dry-run --json            预览个人更新，无网络请求
 
 用法   evospec <操作> [对象] [选项]
-  install    [skills|cli]           安装五个 Skill，或单独长期安装 CLI
+  install    [skills|cli]           安装整组 Skill，或单独长期安装 CLI
   enable     [guidance]             启用项目，可仅接入引导
   check      [skills|guidance|cli]  只读检查
   update     [skills|guidance|cli]  用当前程序更新已有安装，默认只更新个人环境
@@ -268,7 +268,7 @@ func (c *console) print(r manage.Report, final bool) {
 			println("可以直接说「我有个产品想法，想和你一起理清需求。」")
 		case "install":
 			if slices.ContainsFunc(r.Results, func(i manage.Result) bool { return i.Object == "skills" }) {
-				println("已准备好 5 个 Skill。本次未改变项目启用状态。要在项目中使用，请在项目根目录用当前程序运行 enable，或请 AI 帮你启用。")
+				println("已准备好整组 Skill。本次未改变项目启用状态。要在项目中使用，请在项目根目录用当前程序运行 enable，或请 AI 帮你启用。")
 			}
 		case "update":
 			if r.Changed {
