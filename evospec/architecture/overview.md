@@ -2,6 +2,8 @@
 
 2026-12-30 · [0.3.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.3.0) 更新了[项目引导与探索](../archive/2026-12-28-0003-professional-exploration/change.md)、[变更接续与知识归属](../archive/2026-12-29-0004-change-handoff/change.md)、[成果验收](../archive/2026-12-29-0005-acceptance-focus/change.md)和[设计实践](../archive/2026-12-30-0002-design-practice/change.md)，沿用六项能力及原有接入机制。发布提交保留 0.2.0 的项目安装。本仓库随后使用核验过的正式程序，单独将 Codex、Claude Code 和 Cursor 的项目接入升级至 0.3.0。产品取舍见[重大决策](../decision.md)。
 
+2026-12-30 · [0.4.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.4.0) 在六项核心之外内嵌工具包 1.0.0，支持[离线选装与单独管理](../specs/installation/cli.md#选装与单独管理工具)。发布提交保留项目安装 0.3.0。
+
 ## 两条独立的工作路径
 
 ```text
@@ -22,7 +24,7 @@
 
 ## 内容如何到达宿主
 
-[资源包](../../resources/bundle.go)通过 Go 的 `embed` 嵌入发布版本、[索引](../../resources/guidance/index.md)、[轻量引导](../../resources/guidance/project.md)、[六个入口](../../resources/skills)和[共享规范](../../resources/references)。每个安装目录都有自己的 `SKILL.md`、`references/shared/` 和 `evospec.json`。所有入口使用安装后的相对路径，共享规范只维护一份。管理清单按规范化行尾核对内容，现场并发检查仍比较原始字节与文件身份。
+[资源包](../../resources/bundle.go)通过 Go 的 `embed` 嵌入发布版本、[索引](../../resources/guidance/index.md)、[轻量引导](../../resources/guidance/project.md)、[六个入口](../../resources/skills)和[共享规范](../../resources/references)。每个核心安装目录都有自己的 `SKILL.md`、`references/shared/` 和 `evospec.json`。所有入口使用安装后的相对路径，共享规范只维护一份。管理清单按规范化行尾核对内容，现场并发检查仍比较原始字节与文件身份。
 
 [体验设计](../../resources/skills/evospec-design/SKILL.md)的专属专题仅随本项组装到 `references/`。0.2.0 含十三篇。0.3.0 采用[第五轮修订版](../archive/2026-12-30-0002-design-practice/change.md)，清单共 26 个文件，含一个入口、十九篇专属专题和六篇共享规范。十三篇[图文案例及配套演示](../../docs/design-cases/README.md)独立维护，不进入安装清单。
 
@@ -34,7 +36,11 @@
 
 ## 独立工具包
 
-[工具包 v1.0.0](../../resources/tools/README.md) 在 `resources/tools/` 单独维护，未嵌入 Go 发行程序。用户可指定入口文件或自行放入宿主的 Skill 目录。两个目录各自携带说明、参考资料和 Python 3 标准库脚本。Codex 的 `agents/openai.yaml` 关闭隐式调用。其他宿主的自动发现与调用开关未验证。
+[工具包 v1.0.0](../../resources/tools/README.md) 在 `resources/tools/` 单独维护，正式 0.3.0 程序未内嵌工具。用户可指定入口文件或自行放入宿主的 Skill 目录。两个目录各自携带说明、参考资料和 Python 3 标准库脚本。Codex 的 `agents/openai.yaml` 关闭隐式调用。其他宿主的自动发现与调用开关未验证。
+
+[0007 已确认交付的实现](../archive/2026-12-30-0007-optional-tools/change.md)从同一份源码嵌入两个工具的入口、YAML、专题和脚本，排除包说明、自测和缓存。[组装与检查](../../resources/tools.go)分别验证[独立发行摘要](../../resources/tool-releases.json)、目录内清单和目录外的范围记录。随机安装标识关联两处，更新时沿用。团队克隆可以保留管理关系，单独复制目录或手放同版原件不自动接管。记录不证明外部项目可信。
+
+[工具计划](../../internal/manage/tools.go)按工具和实际位置处理，先规划原生路径，再合并 Cursor 可复用的目标。每项的目录和记录同组执行、复核和恢复，独立于六项核心及引导的配套更新。单独管理工具跳过核心组装。完整卸载在个人 CLI 之前处理受管工具，个人 CLI 更新也复查尚不能核实的工具。[验收候选](../archive/2026-12-30-0007-optional-tools/verification.md)和 0.4.0 使用相同的工具发行依据。
 
 普通点名由宿主核实项目证据。增强用法中，`compare.py` 对照隔离副本，`arena.py` 准备材料并复跑获准的程序，独立会话由宿主组织。两份 `check.py` 只核对验收原文或 JSON 预期与实测记录，判定由测试提供。[工具自测](../../resources/tools/tests)检查两份检查器和回归说明保持一致。
 
@@ -42,7 +48,7 @@
 
 [终端入口](../../cmd/evospec)将菜单和参数转换成同一种操作意图。[管理包](../../internal/manage)只在内存中生成计划，按宿主、范围和实际目标区分无需改动、受阻和可执行项。预览与执行共用相同预检。人工修改过的引导只有在来源与边界仍可核实、用户确认具体差异时才允许替换或移除。摘要用于检测现场是否改变，无法代替用户授权。
 
-[发行基线](../../resources/baseline.go)从内嵌资源生成，支持携带一份经过核实的前序发行依据。0.3.0 内嵌[正式 0.2.0 的资源摘要](../../resources/predecessor.json)，核对六项能力及项目引导。0.1.2 的五项安装先用正式 0.2.0 升级并补入设计能力，详见[分步升级](../../docs/management.md#更早版本)。两版引导和关联 Skill 需要配套更新。[更新计划](../../internal/manage/update.go)区分共同使用与继续管理，按实际宿主发现路径协调须配套的引导与 Skill。入口索引不变时，由实际写入的引导正文参与配套判断。缺少关联范围的授权时保留整组，独立的个人 CLI 仍可能完成更新并返回 `partial`。已有安装缺整份目录时先确认恢复影响。默认更新保留仍需管理未知旧内容的个人程序。
+[发行基线](../../resources/baseline.go)从内嵌资源生成，支持携带一份经过核实的前序发行依据。0.4.0 内嵌[正式 0.3.0 的资源摘要](../../resources/predecessor.json)，核对六项能力及项目引导。0.2.0 须先升级到 0.3.0，更早版本按顺序迁移，详见[分步升级](../../docs/management.md#更早版本)。两版引导和关联 Skill 需要配套更新。[更新计划](../../internal/manage/update.go)区分共同使用与继续管理，按实际宿主发现路径协调须配套的引导与 Skill。入口索引不变时，由实际写入的引导正文参与配套判断。缺少关联范围的授权时保留整组，独立的个人 CLI 仍可能完成更新并返回 `partial`。已有安装缺整份目录时先确认恢复影响。默认更新保留仍需管理未知旧内容的个人程序。
 
 [文件操作](../../internal/platform)按组暂存，核实旧件后在同卷换入，回读目标及原件。六个 Skill 作为一组，项目引导可以独立使用。跨组部分成功会单独返回。发生冲突时只恢复可确认的现场，遇到并发编辑保留双方和恢复位置。文件系统能力决定能否交换或需要分步移动，未提供跨卷事务或后台恢复服务。
 
@@ -52,4 +58,4 @@
 
 [Go 模块](../../go.mod)以 Go 1.26 为语言基线，平台接口依赖锁定的 `golang.org/x/sys`。[构建脚本](../../scripts/build.sh)运行校验、静态检查和测试，再以 `CGO_ENABLED=0`、`-trimpath` 产生本地候选和 SHA-256 清单。运行管理程序无需 Go 环境。
 
-0.3.0 发布前已验证从完整 0.2.0 升级、重复更新、停用、卸载与新装。macOS ARM64 有本地运行证据，macOS AMD64 在转译环境运行，Linux 两种架构在隔离容器中运行。Windows AMD64 已构建、编译测试并通过静态检查，未实机运行。详见[平台验证范围](../../docs/management.md#获取和核对)。命令行下载未覆盖浏览器下载后的系统放行。
+0.4.0 验证覆盖正式 0.3.0 升级、离线选装、补装、重复更新、卸载与手动副本保护。macOS ARM64 有本地运行证据，macOS AMD64 在转译环境运行，Linux 两种架构在隔离容器中运行。Windows AMD64 已构建、编译测试并通过静态检查，未实机运行。详见[平台验证范围](../../docs/management.md#获取和核对)。命令行下载未覆盖浏览器下载后的系统放行。

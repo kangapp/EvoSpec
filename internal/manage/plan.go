@@ -14,11 +14,11 @@ import (
 )
 
 type Options struct {
-	PersonalCLI                        bool // Interactive personal setup includes the management program.
-	Operation, Object                  string
-	Hosts, Scopes, Approvals           []string
-	Project, Dir, Path, TargetVersion  string
-	DryRun, JSON, NonInteractive, Diff bool
+	PersonalCLI                                  bool // Interactive personal setup includes the management program.
+	Operation, Object                            string
+	Hosts, Scopes, Approvals, Tools              []string
+	Project, Dir, Path, TargetVersion, ToolScope string
+	DryRun, JSON, NonInteractive, Diff           bool
 }
 
 type Issue struct {
@@ -30,16 +30,20 @@ type Issue struct {
 }
 
 type Result struct {
-	Object  string `json:"object"`
-	Scope   string `json:"scope"`
-	Host    string `json:"host,omitempty"`
-	Path    string `json:"path,omitempty"`
-	Version string `json:"version,omitempty"`
-	State   string `json:"state,omitempty"`
-	Summary string `json:"summary"`
-	Diff    string `json:"diff,omitempty"`
-	Outcome string `json:"outcome"`
-	Changed bool   `json:"changed"`
+	Tool           string `json:"tool,omitempty"`
+	BundledVersion string `json:"bundled_version,omitempty"`
+	Ownership      string `json:"ownership,omitempty"`
+	RecordPath     string `json:"record_path,omitempty"`
+	Object         string `json:"object"`
+	Scope          string `json:"scope"`
+	Host           string `json:"host,omitempty"`
+	Path           string `json:"path,omitempty"`
+	Version        string `json:"version,omitempty"`
+	State          string `json:"state,omitempty"`
+	Summary        string `json:"summary"`
+	Diff           string `json:"diff,omitempty"`
+	Outcome        string `json:"outcome"`
+	Changed        bool   `json:"changed"`
 }
 
 type Observations struct {
@@ -97,12 +101,12 @@ func Problem(o Options, code, impact string, choices ...string) Report {
 }
 
 var objects = map[string][]string{
-	"install":   {"", "cli", "skills"},
+	"install":   {"", "cli", "skills", "tools"},
 	"enable":    {"", "guidance"},
-	"check":     {"", "cli", "skills", "guidance"},
-	"update":    {"", "cli", "skills", "guidance"},
+	"check":     {"", "cli", "skills", "tools", "guidance"},
+	"update":    {"", "cli", "skills", "tools", "guidance"},
 	"disable":   {"", "guidance"},
-	"uninstall": {"", "cli", "skills"},
+	"uninstall": {"", "cli", "skills", "tools"},
 }
 
 func Unique(in []string) []string {
@@ -118,6 +122,17 @@ func Unique(in []string) []string {
 func (o Options) Validate() error {
 	if v, ok := objects[o.Operation]; !ok || !slices.Contains(v, o.Object) {
 		return fmt.Errorf("不支持操作或对象 %q", strings.TrimSpace(o.Operation+" "+o.Object))
+	}
+	if len(o.Tools) != 0 && o.Object != "tools" && !(o.Object == "" && (o.Operation == "enable" || o.Operation == "install")) {
+		return fmt.Errorf("--tool 仅用于 install、enable 或 tools 对象")
+	}
+	for _, name := range o.Tools {
+		if !slices.Contains(resources.ToolNames, name) {
+			return fmt.Errorf("未知工具 %q，可选 impact、challenge", name)
+		}
+	}
+	if o.ToolScope != "" && (o.Operation != "enable" || len(o.Scopes) != 0 || o.ToolScope != hosts.User && o.ToolScope != hosts.Project) {
+		return fmt.Errorf("复用核心时才能单独选择工具范围")
 	}
 	if err := hosts.Validate(o.Hosts); err != nil {
 		return err
@@ -213,9 +228,14 @@ func Prepare(o Options) *Plan {
 	o.Hosts = Unique(o.Hosts)
 	o.Scopes = Unique(o.Scopes)
 	o.Approvals = Unique(o.Approvals)
+	o.Tools = Unique(o.Tools)
 	p := &Plan{o: o, report: blank(o), sets: map[string]*skillSet{}, guides: map[string]*guideFile{}, managed: map[string]*step{}}
 	if err := o.Validate(); err != nil {
 		p.report = Problem(o, "INVALID_ARGUMENT", err.Error(), "查看 evospec --help")
+		return p
+	}
+	if o.Object == "tools" && len(o.Tools) == 0 && (o.Operation == "install" || o.Operation == "uninstall") {
+		p.report = Problem(o, "TOOL_REQUIRED", "请用 --tool 明确选择工具，可重复指定", "--tool impact", "--tool challenge")
 		return p
 	}
 	if o.TargetVersion != "" && o.TargetVersion != resources.Version {
@@ -236,10 +256,12 @@ func Prepare(o Options) *Plan {
 	if o.Operation == "check" && o.Object != "cli" {
 		p.report.Observations = &Observations{WorkingDir: p.env.CWD, Project: p.env.Project, Current: "unknown", Future: "unknown", Selection: "unknown"}
 	}
-	p.kit, err = resources.Build()
-	if err != nil {
-		p.report = Problem(o, "INTERNAL_ERROR", err.Error(), "重新取得完整程序")
-		return p
+	if o.Object != "tools" {
+		p.kit, err = resources.Build()
+		if err != nil {
+			p.report = Problem(o, "INTERNAL_ERROR", err.Error(), "重新取得完整程序")
+			return p
+		}
 	}
 	p.selectTargets()
 	for _, s := range p.steps {
@@ -252,7 +274,7 @@ func Prepare(o Options) *Plan {
 			}
 		}
 	}
-	if slices.Contains([]string{"update", "check", "enable", "install"}, o.Operation) {
+	if o.Object != "tools" && slices.Contains([]string{"update", "check", "enable", "install"}, o.Operation) {
 		p.coordinateUpdates()
 	}
 	p.checkGroups()
@@ -296,10 +318,14 @@ func (p *Plan) selectTargets() {
 			}
 		} else {
 			targets = []string{hosts.Codex, hosts.Claude}
-			if o.Operation == "check" || slices.Contains(e.Hints, hosts.Cursor) || p.cursorFound(project, user) {
+			if o.Object == "tools" || o.Operation == "check" || slices.Contains(e.Hints, hosts.Cursor) || p.cursorFound(project, user) {
 				targets = append(targets, hosts.Cursor)
 			}
 		}
+	}
+	if o.Object == "tools" {
+		p.planTools(targets, scopes)
+		return
 	}
 	// Plan the narrower discovery paths first. Cursor can reuse either
 	// native group, independently of the order of --host arguments.
@@ -351,6 +377,12 @@ func (p *Plan) selectTargets() {
 			}
 		}
 		p.linkGuides()
+	}
+	if o.Object == "" && (len(o.Tools) != 0 || slices.Contains([]string{"check", "update", "uninstall"}, o.Operation)) {
+		if len(o.Hosts) == 0 && o.Operation != "install" && o.Operation != "enable" {
+			targets = hosts.All
+		}
+		p.planTools(targets, scopes)
 	}
 	if o.PersonalCLI || user && o.Object == "" && len(o.Hosts) == 0 && slices.Contains([]string{"check", "update", "uninstall"}, o.Operation) {
 		p.self()
@@ -462,13 +494,22 @@ func (p *Plan) run(apply bool) Report {
 				} else {
 					res.State = "complete"
 				}
+				if s.Object == "tools" {
+					res.Version, res.Ownership = s.BundledVersion, "cli"
+					if s.done == "removed" {
+						res.Version, res.Ownership = "", "none"
+					}
+				}
 				if s.after != nil {
 					r.Warnings = append(r.Warnings, s.after()...)
 				}
 			}
 		}
 		if issue != nil {
-			if p.o.Operation == "update" && s.installed != "" {
+			if s.Object == "tools" && (res.Outcome == "unverified" || res.Outcome == "failed") {
+				res.Version, res.Ownership, res.State = "", "unknown", "unknown"
+				res.Summary = "工具和配套记录需要重新检查"
+			} else if p.o.Operation == "update" && s.installed != "" {
 				if res.Outcome == "unverified" {
 					res.Version = ""
 					res.Summary = "更新结果待核实，请先检查现场"

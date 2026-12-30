@@ -22,16 +22,23 @@ const usage = `EvoSpec  ·  本地安装与项目接入
   evospec                                    交互管理
   evospec enable --host codex                接入当前项目，按需补装个人 Skill
   evospec enable --host codex --host claude-code --scope project
+  evospec install tools --host codex --scope project --tool impact
   evospec check --project ./demo             检查部署和加载风险
   evospec update --dry-run --json            预览个人更新，无网络请求
 
 用法   evospec <操作> [对象] [选项]
-  install    [skills|cli]           安装整组 Skill，或单独长期安装 CLI
-  enable     [guidance]             启用项目，可仅接入引导
-  check      [skills|guidance|cli]  只读检查
-  update     [skills|guidance|cli]  用当前程序更新已有安装，默认只更新个人环境
-  disable    [guidance]             停用项目，保留资源和项目知识
-  uninstall  [skills|cli]           卸载个人安装，项目范围只移除 Skill
+  install    [skills|tools|cli]           默认安装六项核心，可选装工具，cli 仅安装程序
+  enable     [guidance]                   启用项目，可仅接入引导
+  check      [skills|tools|guidance|cli]  只读检查
+  update     [skills|tools|guidance|cli]  用当前程序更新已有安装，默认只更新个人环境
+  disable    [guidance]                   停用项目，保留资源和项目知识
+  uninstall  [skills|tools|cli]           完整卸载包括同范围 CLI 管理的工具
+
+选装   --tool impact|challenge           影响分析或检验判断，可重复。安装后仅明确点名使用
+       install 和 enable 可附加 --tool。单装或移除用 install/uninstall tools 并指定名称
+       check tools 查看两项。update tools 只更新已安装的受管工具
+迁移   uninstall --scope project 也移除受管工具。仅卸核心用 uninstall skills --scope project
+       两者均保留手动副本、项目引导和项目知识
 
 范围   --host codex|claude-code|cursor   可重复。会复用共享目录
        --scope user|project              个人或项目资源。启用始终针对项目
@@ -78,7 +85,7 @@ func parse(args []string) (manage.Options, error) {
 			return nil
 		})
 	}
-	for key, ptr := range map[string]*[]string{"host": &o.Hosts, "scope": &o.Scopes, "approve": &o.Approvals} {
+	for key, ptr := range map[string]*[]string{"host": &o.Hosts, "scope": &o.Scopes, "approve": &o.Approvals, "tool": &o.Tools} {
 		fs.Func(key, "", func(v string) error {
 			if v == "" || strings.HasPrefix(v, "--") {
 				return fmt.Errorf("--%s 缺少值", key)
@@ -167,6 +174,8 @@ func (c *console) finish(o manage.Options, r manage.Report) int {
 	return r.ExitCode()
 }
 
+var scopeLabel = map[string]string{"user": "个人", "project": "项目"}
+
 func (c *console) print(r manage.Report, final bool) {
 	println := func(s string) { fmt.Fprintln(c.out, s) }
 	states := map[string]string{"planned": "拟执行", "blocked": "待决定", "unchanged": "无变化", "created": "已新增", "updated": "已更新", "removed": "已移除", "preserved": "已保留", "restored": "已恢复原件", "unverified": "待核实", "failed": "未完成"}
@@ -194,7 +203,7 @@ func (c *console) print(r manage.Report, final bool) {
 			}
 			key := item
 			key.Host = ""
-			if n, ok := seen[key]; ok && item.State == "complete" {
+			if n, ok := seen[key]; ok && (item.State == "complete" || item.Object == "tools") {
 				rows[n].Host += "," + item.Host
 			} else {
 				seen[key] = len(rows)
@@ -207,26 +216,41 @@ func (c *console) print(r manage.Report, final bool) {
 		if r.Mode == "check" && item.State == "missing" && item.Object == "skills" && available[item.Host] {
 			continue
 		}
-		if final && c.announced && r.Status == "success" && item.Changed {
+		if final && c.announced && r.Status == "success" && (item.Changed || item.Object == "tools") {
 			continue
 		}
-		if !final && item.Outcome != "planned" && item.Outcome != "blocked" {
+		if !final && item.Object != "tools" && item.Outcome != "planned" && item.Outcome != "blocked" {
 			continue
 		}
 		name := strings.TrimSpace(strings.ReplaceAll(item.Host, ",", "、") + " " + labels[item.Object])
-		if item.Object == "skills" {
-			name += " · " + map[string]string{"user": "个人", "project": "项目"}[item.Scope]
+		if item.Object == "tools" {
+			name = strings.TrimSpace(name + " " + toolLabel[item.Tool])
+		}
+		if item.Object == "skills" || item.Object == "tools" {
+			name += " · " + scopeLabel[item.Scope]
 		}
 		status := states[item.Outcome]
 		if r.Mode == "check" {
 			status = "检查"
 		}
 		if item.Version != "" && item.Object != "cli" {
+			if item.Object == "tools" {
+				name += " · 已装"
+			}
 			name += " " + item.Version
+		}
+		if item.Object == "tools" {
+			name += " · 随附 " + item.BundledVersion
+			if item.Ownership == "unknown" {
+				name += " · 归属待核实"
+			}
 		}
 		println(clean(status + "  " + name + "  " + item.Summary))
 		if item.Path != "" && (item.State != "missing" || item.Outcome != "unchanged") && !(item.Object == "cli" && strings.Contains(item.Summary, item.Path)) {
 			println("        " + clean(item.Path))
+			if item.RecordPath != "" && item.Ownership != "manual" {
+				println("        配套记录  " + clean(item.RecordPath))
+			}
 		}
 		if item.Diff != "" {
 			for _, line := range strings.Split(strings.TrimSuffix(item.Diff, "\n"), "\n") {
@@ -257,6 +281,17 @@ func (c *console) print(r manage.Report, final bool) {
 	if r.Observations != nil {
 		println("仅核实本地文件。当前会话、新会话自动加载及实际选中的 Skill 仍待核实。")
 	}
+	if r.Mode == "apply" {
+		var tools []string
+		for _, item := range r.Results {
+			if item.Object == "tools" && (item.Outcome == "created" || item.Outcome == "updated") {
+				tools = append(tools, "evospec-"+item.Tool)
+			}
+		}
+		if len(tools) > 0 {
+			println("新开会话后可明确点名使用 " + strings.Join(manage.Unique(tools), "、") + "。安装不会自动调用工具。")
+		}
+	}
 	if r.Mode == "apply" && r.Status == "success" {
 		switch r.Operation {
 		case "enable":
@@ -271,7 +306,7 @@ func (c *console) print(r manage.Report, final bool) {
 				println("已准备好整组 Skill。本次未改变项目启用状态。要在项目中使用，请在项目根目录用当前程序运行 enable，或请 AI 帮你启用。")
 			}
 		case "update":
-			if r.Changed {
+			if slices.ContainsFunc(r.Results, func(i manage.Result) bool { return i.Changed && i.Object != "tools" }) {
 				println("建议新开会话使用更新后的资源。继续原会话时，请 AI 核实项目版本并重读当前指引。")
 			}
 		}

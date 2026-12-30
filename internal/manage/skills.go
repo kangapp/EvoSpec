@@ -343,31 +343,10 @@ func (p *Plan) changeSkills(s *step, set *skillSet, op string) {
 	if op == "update" && set.ready() && set.version == resources.Version {
 		return
 	}
-	e := p.env
-	users := e.SkillUsers(set.path, s.Scope)
-	if op == "uninstall" && p.protectShared(s, users) {
+	if !p.allowSkillDir(s, set.path, op) {
 		return
 	}
-	if s.Host == hosts.Cursor && s.Scope == hosts.User && set.path == filepath.Join(e.Home, ".claude", "skills") &&
-		set.path != e.Skills(hosts.Claude, hosts.User) {
-		s.block("TARGET_REQUIRED", "当前 CLAUDE_CONFIG_DIR 与共享的默认位置不同，已保留默认目录", "核实 Claude Code 配置目录后重试")
-		return
-	}
-	if op == "update" && len(users) > 1 && len(p.o.Hosts) > 0 {
-		p.warn("更新将作用于 " + hosts.CSV(users) + " 可共用的 Skill 目录 " + set.path)
-	}
-	if e.Project != "" && (e.Skills(s.Host, hosts.User) == e.Skills(s.Host, hosts.Project) ||
-		s.Scope == hosts.User && platform.Within(e.Project, set.path)) {
-		s.block("SCOPE_CONFLICT", "个人目录与项目目录重合，无法单独管理")
-		return
-	}
-	if s.Host == hosts.Claude && s.Scope == hosts.User && e.ClaudeHome != filepath.Join(e.Home, ".claude") {
-		if !platform.Within(e.Home, e.ClaudeHome) || len(p.o.Hosts) == 0 || !slices.Contains(p.o.Scopes, hosts.User) {
-			s.block("TARGET_REQUIRED", "检测到自定义 CLAUDE_CONFIG_DIR，未将临时配置当作个人安装位置", "核实用户目录内的配置位置，明确传入 --host claude-code --scope user")
-			return
-		}
-		p.warn("本次使用明确选定的个人配置目录 " + e.ClaudeHome)
-	}
+	users := p.env.SkillUsers(set.path, s.Scope)
 	if other := p.managed[set.path]; other != nil {
 		s.block("SCOPE_CONFLICT", "该资源同时是另一个目标，需先核实影响")
 		other.block("SCOPE_CONFLICT", s.issue.Impact)
@@ -466,4 +445,33 @@ func (p *Plan) projectNotice(h string) {
 			p.warn(h + " 有可选的引导更新。由团队决定是否运行 update guidance --host " + h)
 		}
 	}
+}
+
+func (p *Plan) allowSkillDir(s *step, dir, op string) bool {
+	e := p.env
+	users := e.SkillUsers(dir, s.Scope)
+	if op == "uninstall" && p.protectShared(s, users) {
+		return false
+	}
+	if s.Host == hosts.Cursor && s.Scope == hosts.User && dir == filepath.Join(e.Home, ".claude", "skills") &&
+		dir != e.Skills(hosts.Claude, hosts.User) {
+		s.block("TARGET_REQUIRED", "当前 CLAUDE_CONFIG_DIR 与共享的默认位置不同，已保留默认目录", "核实 Claude Code 配置目录后重试")
+		return false
+	}
+	if op == "update" && len(users) > 1 && len(p.o.Hosts) > 0 {
+		p.warn("更新将作用于 " + hosts.CSV(users) + " 可共用的 Skill 目录 " + dir)
+	}
+	if e.Project != "" && (e.Skills(s.Host, hosts.User) == e.Skills(s.Host, hosts.Project) ||
+		s.Scope == hosts.User && platform.Within(e.Project, dir)) {
+		s.block("SCOPE_CONFLICT", "个人目录与项目目录重合，无法单独管理")
+		return false
+	}
+	if s.Host == hosts.Claude && s.Scope == hosts.User && e.ClaudeHome != filepath.Join(e.Home, ".claude") {
+		if !platform.Within(e.Home, e.ClaudeHome) || len(p.o.Hosts) == 0 || !slices.Contains(p.o.Scopes, hosts.User) && !(s.Object == "tools" && p.o.ToolScope == hosts.User) {
+			s.block("TARGET_REQUIRED", "检测到自定义 CLAUDE_CONFIG_DIR，未将临时配置当作个人安装位置", "核实用户目录内的配置位置，明确传入 --host claude-code --scope user")
+			return false
+		}
+		p.warn("本次使用明确选定的个人配置目录 " + e.ClaudeHome)
+	}
+	return true
 }

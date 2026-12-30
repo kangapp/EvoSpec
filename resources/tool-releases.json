@@ -1,0 +1,9 @@
+{
+  "current": "1.0.0",
+  "releases": {
+    "1.0.0": {
+      "evospec-impact": "ae0c8aee9de0a2af13db474e9c19cd7119ccac58b56ae72e6a717339a8e63fab",
+      "evospec-challenge": "7019695b7e2011e5c7c437780375492b1f64de40adf80084ff560a55f30452ad"
+    }
+  }
+}

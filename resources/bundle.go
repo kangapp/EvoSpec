@@ -27,6 +27,8 @@ var Index = LF(rawIndex)
 var Guide = LF(rawGuide)
 
 //go:embed skills references
+//go:embed tools/evospec-impact/SKILL.md tools/evospec-impact/agents/openai.yaml tools/evospec-impact/references/*.md tools/evospec-impact/scripts/*.py
+//go:embed tools/evospec-challenge/SKILL.md tools/evospec-challenge/agents/openai.yaml tools/evospec-challenge/references/*.md tools/evospec-challenge/scripts/*.py
 var content embed.FS
 
 var Version = strings.TrimSpace(release)

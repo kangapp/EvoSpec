@@ -34,6 +34,16 @@ func (p *Plan) managementRisks() ([]string, error) {
 		dirs = append(dirs, p.env.Candidates(h, hosts.User)...)
 	}
 	for _, dir := range Unique(dirs) {
+		for _, key := range resources.ToolNames {
+			t := inspectTool(dir, hosts.User, key)
+			if t.readErr != nil {
+				return nil, t.readErr
+			}
+			if t.Ownership == "unknown" {
+				b, _ := json.Marshal([]any{t.tree.Exists(), t.tree.Files, t.record.Files})
+				risks = append(risks, t.Path, resources.Hash(b))
+			}
+		}
 		set := p.scanSkills(dir)
 		if set.problem == "" || set.problem == "VERSION_NEWER" {
 			continue
@@ -61,7 +71,7 @@ func (p *Plan) managementRisks() ([]string, error) {
 func (p *Plan) guardCLI(s *step, old installRecord, target string) {
 	risks, err := p.managementRisks()
 	if err != nil {
-		s.block("DEPENDENCY_BLOCKED", "无法核实个人 Skill，保留原管理程序。"+err.Error())
+		s.block("DEPENDENCY_BLOCKED", "无法核实个人 Skill 或工具，保留原管理程序。"+err.Error())
 		return
 	}
 	if len(risks) > 0 {
@@ -69,7 +79,7 @@ func (p *Plan) guardCLI(s *step, old installRecord, target string) {
 		for i := 0; i < len(risks); i += 2 {
 			paths = append(paths, risks[i])
 		}
-		impact := "目标程序无法核实以下个人 Skill，替换后可能无法继续管理 " + strings.Join(paths, "、") + "。请先用原程序检查，并保留已验证的 " + old.Version + " 便携程序"
+		impact := "目标程序无法核实以下个人 Skill 或工具，替换后可能无法继续管理 " + strings.Join(paths, "、") + "。请先用原程序检查，并保留已验证的 " + old.Version + " 便携程序"
 		if p.o.Object != "cli" {
 			s.block("DEPENDENCY_BLOCKED", impact, "保留原程序，核实旧资源", "如已保留可用入口，仅预览 update cli --dry-run 后单独决定")
 			return

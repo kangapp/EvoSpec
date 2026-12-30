@@ -1,19 +1,19 @@
 {
-  "version": "0.2.0",
+  "version": "0.3.0",
   "skills": {
-    "evospec-acceptance": "ac8d961b873850aca0c4e9cacf94f7c724a67be3e9fc84afdde89aa0c4564fd3",
-    "evospec-audit": "f66d7f5313c0c28fa4301349ef2b55cba1912faf62751553d881d3a4e594dfcf",
-    "evospec-change": "49fb20d85aa473c8835e7ab3a5660d5ae76c78828e2ee8c39f3ae7452877beb4",
-    "evospec-design": "3314c9ddb123b0cfd39b860e5f6b34f4bf8e65f3c7a5ccae131f82108b3cb7ef",
-    "evospec-evolve": "eaa4bc972435fdb0340f5afb436f82cd4d10014e8569d994e1db5372e02d1d9f",
-    "evospec-explore": "ce227db9aac2cbee01b3f1dd985769ae5e30995f39e52a589fef5a289bc31267"
+    "evospec-acceptance": "7082a98e627a9742a886709c054b4138e1fe503dd57c2769594265a9b25fedf4",
+    "evospec-audit": "629c0d5449e1a071a8f52ddbee7074ca77e322d1b76ee4d75d043a4a8fa261ca",
+    "evospec-change": "c91f361fd73367d406d62ffed586592c803de3450e4e3d7bccae46887bfc20cf",
+    "evospec-design": "f4ef6d55a2fb12c63c2463487302404dc61e734f7c9b296fda0abf93a9623ffb",
+    "evospec-evolve": "b541970fefab7ad7b924758d12698c7862270686d4a5b9a7f616307bf27c50e6",
+    "evospec-explore": "6a0e5521dde7573e7f3cc8a974b2bf6cb9e17baf8ac5b9e7d740efc5eb498d62"
   },
-  "guide": "2441954f905bfabe0d2a18754be3b5e1ba9362a35c801f97c458336d682c562c",
+  "guide": "88af72684dd51512e550941040817b6f893a7deb38fe02c9bf615be09a3203d2",
   "blocks": {
-    "created0": "70a1f27d9386aa1372c48ad233d8cf07004c6c419b381de8ee9f62734759e633",
-    "existing0": "341bb53412f476e12e00ab497bead60059ea7ef3d7a825bcc710824992699b6e",
-    "existing1": "ff3707ca14278764c6451680088aa7195ca5a6e6218c0a5d7cf76a8856daeb23",
-    "existing2": "80ff6557c8d94377f93a8fe988a698f92d205c2597b29b41f636b9e1f9fcac77"
+    "created0": "69ba965b2a8d401b5f364732f66fe98638a7fbd7992cfcaae7f62d3c622d401f",
+    "existing0": "b0f4a2ee5f7b067d5162d998177a92c00a538ef69ed5128ae61aa565d21af11e",
+    "existing1": "f1ce59cdcd033577d317b6862a59e7af6f8064d1695584943955d05e0c638f94",
+    "existing2": "2ebd8f4c195630a059213949613d0b1cb595ea2130757569419f700b014ab8d9"
   },
   "compatible": false
 }

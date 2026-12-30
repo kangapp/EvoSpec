@@ -4,39 +4,39 @@
 
 ## 获取和核对
 
-从 [EvoSpec 0.3.0 发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.3.0)取得对应平台的单文件程序和 `SHA256SUMS`，核实来源与摘要后可离线使用。程序内置六项 Skill 和项目引导。[独立工具包](https://github.com/kangapp/EvoSpec/releases/tag/tools-v1.0.0) 由用户自行管理。下表列出本版发布前的验证范围。
+从 [EvoSpec 0.4.0 发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.4.0)取得对应平台的单文件程序和 `SHA256SUMS`，核实来源与摘要后可离线使用。程序内置六项核心 Skill、项目引导和两项[可选工具](#可选工具)。也可自行下载[独立工具包 v1.0.0](https://github.com/kangapp/EvoSpec/releases/tag/tools-v1.0.0)。下表列出本版发布前的验证范围。
 
 | 发布文件 | 已取得的证据 | 仍需验证 |
 | --- | --- | --- |
-| `evospec-0.3.0-darwin-arm64` | Apple 芯片 Mac 本地运行、安装、升级和退出，只有临时签名 | 正式签名、公证、浏览器下载后首次启动 |
-| `evospec-0.3.0-darwin-amd64` | Apple 芯片 Mac 上经转译验证项目启用、检查、更新和退出 | Intel Mac 真机、签名、公证与下载分发 |
-| `evospec-0.3.0-linux-amd64` | Linux 容器内跨架构验证项目启用、检查、更新和退出 | 原生 AMD64 发行版、实际 Shell 和宿主 |
-| `evospec-0.3.0-linux-arm64` | Linux ARM64 容器内验证项目启用、检查、更新和退出 | 用户发行版和宿主 |
-| `evospec-0.3.0-windows-amd64.exe` | 编译与静态检查 | Windows 真机、下载信誉、Path、占用和退出 |
+| `evospec-0.4.0-darwin-arm64` | Apple 芯片 Mac 本地运行、安装、升级和退出，只有临时签名 | 正式签名、公证、浏览器下载后首次启动 |
+| `evospec-0.4.0-darwin-amd64` | Apple 芯片 Mac 上经转译验证项目启用、检查、更新和退出 | Intel Mac 真机、签名、公证与下载分发 |
+| `evospec-0.4.0-linux-amd64` | Linux 容器内跨架构验证项目启用、检查、更新和退出 | 原生 AMD64 发行版、实际 Shell 和宿主 |
+| `evospec-0.4.0-linux-arm64` | Linux ARM64 容器内验证项目启用、检查、更新和退出 | 用户发行版和宿主 |
+| `evospec-0.4.0-windows-amd64.exe` | 编译与静态检查 | Windows 真机、下载信誉、Path、占用和退出 |
 
 从可信来源取得程序后，先比对该版本及平台的发布记录、签名情况和 SHA-256。在下载目录运行下面的命令，将结果与同一发布页的 `SHA256SUMS` 中对应文件逐字核对。
 
 ```sh
 # macOS
-shasum -a 256 evospec-0.3.0-darwin-arm64
+shasum -a 256 evospec-0.4.0-darwin-arm64
 # Linux
-sha256sum evospec-0.3.0-linux-amd64
+sha256sum evospec-0.4.0-linux-amd64
 ```
 
 ```powershell
-Get-FileHash .\evospec-0.3.0-windows-amd64.exe -Algorithm SHA256
-Get-AuthenticodeSignature .\evospec-0.3.0-windows-amd64.exe
+Get-FileHash .\evospec-0.4.0-windows-amd64.exe -Algorithm SHA256
+Get-AuthenticodeSignature .\evospec-0.4.0-windows-amd64.exe
 ```
 
 `SHA256SUMS` 便于检查构建后文件是否变化，不能单独证明发布者身份。当前构建没有正式发布者签名。macOS 本地运行与下载后首次启动应分开验证，见 [Apple 的测试说明](https://developer.apple.com/forums/thread/130560)。遇到系统阻止或无法核实来源时先停止，不关闭系统防护。来源及内容确认后，macOS 或 Linux 上缺执行权限时才对**选中的文件**使用 `chmod u+x`。
 
-以下命令中，`evospec` 可替换为已核实的文件完整路径，例如 `./evospec-0.3.0-darwin-arm64`。先用 `--version` 核对版本、系统和架构。便携运行不自动自安装。
+以下命令中，`evospec` 可替换为已核实的文件完整路径，例如 `./evospec-0.4.0-darwin-arm64`。先用 `--version` 核对版本、系统和架构。便携运行不自动自安装。
 
 ## 第一次安装
 
-本页使用 0.3.0 的安装菜单和项目索引。请先用 `--version` 核对手里的程序。
+本页使用 0.4.0 的安装菜单和项目索引。请先用 `--version` 核对手里的程序。
 
-在项目根目录直接运行程序，选择 **安装与启用**。菜单会介绍探索共创、规格演化、变更管理、体验设计、成果验收、一致性审查这六个 Skill，AI 之后会按任务选用。
+在项目根目录直接运行程序，选择 **安装与启用**。菜单会介绍探索共创、规格演化、变更管理、体验设计、成果验收、一致性审查这六个 Skill，AI 之后会按任务选用。预览中按 `t` 可另选工具，也可跳过，以后从「8 可选工具」补装。
 
 - **个人级**适合跨项目复用。安装个人管理程序和 Skill。需要配置 PATH 时可以选择跳过，保留程序完整路径。
 - **项目级**将 Skill 和随附资料放进项目，便于团队共享。使用便携管理程序，不修改个人配置。
@@ -75,14 +75,14 @@ evospec check --project ./demo --host codex
 
 | 操作 | 默认范围 | 可选对象 |
 | --- | --- | --- |
-| `install` | 个人 Skill 和资料，项目不启用 | `skills` 或 `cli` |
+| `install` | 个人 Skill 和资料，项目不启用 | `skills`、`tools` 或 `cli` |
 | `enable` | 指定项目，复用已有资源，必要时补装个人版 | `guidance` 只写引导 |
-| `check` | 检查相关位置和风险，只读 | `skills`、`guidance`、`cli` |
-| `update` | 用当前程序更新已有个人安装，提示当前项目可选项 | `skills`、`guidance`、`cli` |
+| `check` | 检查相关位置和风险，只读 | `skills`、`tools`、`guidance`、`cli` |
+| `update` | 用当前程序更新已有个人安装，提示当前项目可选项 | `skills`、`tools`、`guidance`、`cli` |
 | `disable` | 停用本项目受管理引导，保留资源 | `guidance` |
-| `uninstall` | 移除可确认的个人资源，最后移除自安装 CLI | `skills` 或 `cli` |
+| `uninstall` | 移除可确认的个人资源，最后移除自安装 CLI | `skills`、`tools` 或 `cli` |
 
-`--scope user` 指定个人资源，`--scope project` 指定项目资源。`enable` 无论资源范围如何都会接入项目引导。显式 `cli` 只支持个人，`guidance` 只支持项目。指定宿主只处理宿主资源，不处理 CLI。`check` 和省略对象的 `update` 可以重复指定两个范围。`update --scope project` 仅处理该项目已有的资源与引导。`uninstall --scope project` 只处理该项目的 Skill。
+`--scope user` 指定个人资源，`--scope project` 指定项目资源。`enable` 无论资源范围如何都会接入项目引导。显式 `cli` 只支持个人，`guidance` 只支持项目。指定宿主只处理宿主资源，不处理 CLI。`check` 和省略对象的 `update` 可以重复指定两个范围。`update --scope project` 仅处理该项目已有的资源与引导。从 0.4.0 起，`uninstall --scope project` 同时移除项目核心和受管工具。只卸核心请用 `uninstall skills --scope project`。
 
 ### 长期安装、PATH 与更新
 
@@ -102,11 +102,11 @@ evospec check cli
 
 zsh 使用适用的 `.zshrc`，交互式 Bash 使用 `.bashrc`。自定义启动链、登录 Shell 或其他 Shell 建议先跳过，核实后手动配置。Windows 的候选实现只处理当前用户的 Path。原进程的环境不会被改写。重新打开终端后，用 `command -v evospec` 或 PowerShell 的 `Get-Command evospec -All` 检查实际位置，再核实版本。
 
-### 从 0.2.0 升级
+### 从 0.3.0 升级
 
-从[发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.3.0)取得 0.3.0，放在既有安装目录之外，按[获取和核对](#获取和核对)验证。CLI 不在线自更新。进入目标项目根目录，用 **0.3.0 程序的完整路径**运行 `check`，查看个人和项目的安装位置与版本。不要直接调用 PATH 中的旧程序。
+从[发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.4.0)取得 0.4.0，放在既有安装目录之外，按[获取和核对](#获取和核对)验证。CLI 不在线自更新。进入目标项目根目录，用 **0.4.0 程序的完整路径**运行 `check`，查看个人和项目的安装位置与版本。不要直接调用 PATH 中的旧程序。
 
-从正式 0.2.0 升级后仍为六项能力，设计专题从十三篇增至十九篇，另有[独立案例册](design-cases/README.md)。原版缺项需单独确认恢复。若存在手改、来源不明或混用多版，先保留现场。
+从正式 0.3.0 升级保留六项核心，不新增工具或接管手动副本。**先检查卸载脚本。** 若需要保留受管工具，请将 `uninstall --scope project` 改为 `uninstall skills --scope project`。原版缺项需单独确认恢复。若存在手改、来源不明或混用多版，先保留现场。
 
 **项目引导与关联 Skill 需要一起升级。** 即使 `AGENTS.md` 索引不变，完整正文 `evospec/guidance.md` 也会更新。根据使用范围选择一行，先预览，核实涉及的文件后再执行。
 
@@ -124,12 +124,15 @@ zsh 使用适用的 `.zshrc`，交互式 Bash 使用 `.bashrc`。自定义启动
 
 ### 更早版本
 
-0.3.0 只收录正式 0.2.0 的前序资源清单。各步使用对应版本的程序，按授权范围更新并运行 `check`，确认结果后再继续。
+0.4.0 只收录正式 0.3.0 的前序资源清单。各步使用对应版本的程序，按授权范围更新并运行 `check`，确认结果后再继续。
 
 - 0.1.0 先按[正式 0.1.1 的说明](https://github.com/kangapp/EvoSpec/blob/v0.1.1/docs/management.md#从-010-升级)迁移旧内联引导和 Claude Code 旧规则。
 - 0.1.1 按[正式 0.1.2 的说明](https://github.com/kangapp/EvoSpec/blob/v0.1.2/docs/management.md#从-011-升级)更新项目引导和关联 Skill。
 - 0.1.2 按[正式 0.2.0 的说明](https://github.com/kangapp/EvoSpec/blob/v0.2.0/docs/management.md#从-012-升级)升级，随整组新增 `evospec-design`。
-- 已到 0.2.0 后，按[本版说明](#从-020-升级)继续升级到 0.3.0。
+
+### 从 0.2.0 升级
+
+先按[正式 0.3.0 的说明](https://github.com/kangapp/EvoSpec/blob/v0.3.0/docs/management.md#从-020-升级)进行配套升级。核实 0.3.0 的引导与核心后，再按[本版说明](#从-030-升级)升级到 0.4.0。
 
 ### 根据结果处理问题
 
@@ -137,7 +140,7 @@ zsh 使用适用的 `.zshrc`，交互式 Bash 使用 `.bashrc`。自定义启动
 | --- | --- |
 | `CONTENT_UNKNOWN`、`VERSION_CONFLICT`、`VERSION_NEWER` | 保留原件，用已验证的原程序检查，核对发布来源和版本。不要手改版本、清单或标记来绕过检查 |
 | `SKILLS_INCOMPLETE` | 查看缺少的名称。若是主动移除可保留。其余内容完整时，确认具体缺项后可将整组统一到目标版本 |
-| `DEPENDENCY_BLOCKED` | 核对关联的引导、Skill 或管理入口。需要配套更新时先按[实际范围](#从-020-升级)重新预览。已保留可信原版便携程序且确实只需换 CLI 时，可单独预览 `update cli --dry-run` 并按提示决定 |
+| `DEPENDENCY_BLOCKED` | 核对关联的引导、Skill 或管理入口。需要配套更新时先按[实际范围](#从-030-升级)重新预览。已保留可信原版便携程序且确实只需换 CLI 时，可单独预览 `update cli --dry-run` 并按提示决定 |
 | `GUIDANCE_BUDGET` 或 `GUIDANCE_SHADOWED` | 核实实际入口、配置、工作目录和预算。用户决定是否精简原文或调整宿主配置。保留原文，不另建覆盖文件 |
 | `GUIDANCE_MODIFIED` | 用相同操作加 `--dry-run --diff` 核实受管区块。可保留定制，也可由用户选择替换或移除这一处。建议长期约定放在区块外 |
 | `GUIDANCE_AMBIGUOUS`、`OWNERSHIP_UNKNOWN`、`FORMAT_UNSUPPORTED` | 核对原件、清单、配置或可信发行物。边界损坏、链接、来源不明或额外文件不能强制覆盖 |
@@ -149,18 +152,43 @@ zsh 使用适用的 `.zshrc`，交互式 Bash 使用 `.bashrc`。自定义启动
 
 ```sh
 evospec disable --project ./demo
+evospec uninstall --scope project --project ./demo --dry-run
 evospec uninstall skills --scope project --project ./demo
 evospec uninstall skills --scope user --host codex --host cursor
 evospec uninstall cli
 ```
 
-按需选择其中一条。撤销项目引导和移除项目资源是两次独立操作。个人完整退出可用 `evospec uninstall`。个人资源清理受阻时优先保留管理程序。公共目录、有其他用途或人工改过的配置会保留。Windows 上若正在运行的程序无法移除，退出后用经验证的同版便携文件执行 `uninstall cli`。
+按需选择其中一条。项目完整卸载示例仅预览，核实范围后去掉 `--dry-run` 执行。撤销项目引导和移除项目资源是两次独立操作。个人完整退出可用 `evospec uninstall`。个人资源清理受阻时优先保留管理程序。公共目录、有其他用途或人工改过的配置会保留。Windows 上若正在运行的程序无法移除，退出后用经验证的同版便携文件执行 `uninstall cli`。
 
 **共享入口按实际路径保护。** 例如只选 `--host codex`，移除共享的 `AGENTS.md` 索引也会影响 Claude Code 和 Cursor，因此先保留。确认停用整个项目时用 `evospec disable --project ./demo`。最后一个入口停用时一并移除可核实的受管正文，项目知识保留。相同原则适用于卸载共享 Skill。没有宿主登记，即使只用过一个宿主也可能需要明确范围。省略宿主表示按操作处理选定范围内全部相关入口。
 
 停用后旧会话仍可能带有之前的引导。请明确告诉 AI 已停用，或另开会话。所有管理操作都保留 `evospec/` 内的项目资料。
 
 重新启用、换宿主或压缩上下文后，先从 `evospec/changes/<编号>-<英文短名>/change.md` 核实当前阶段、已授权的范围和待决事项。项目引导依然可见时，最早的讨论也可能已离开上下文。
+
+## 可选工具
+
+**0.4.0 已内嵌影响分析和检验判断。** 可以随 `install` 或 `enable` 附加 `--tool impact`、`--tool challenge`，也可单独安装。0.3.0 及更早版本可用[独立包或免安装方式](../resources/tools/README.md)。
+
+- 安装预览直接确认仍只装六项核心。按 `t` 可选影响分析、检验判断或两项。回车保留选择，`0` 撤销本次新增选择，`q` 取消。仅启用引导或仅安装 CLI 时没有选装步骤。
+- 选「8 可选工具」可查看、补装、更新或移除。只装工具不会添加核心、引导、个人 CLI 或 PATH 配置。复用核心且需要新增工具时，明确工具放在个人目录还是项目里。
+- 两项随附工具来自独立包 1.0.0，离线安装，不执行脚本。新开会话后可明确点名，例如「用 evospec-impact 看改掉导出文件名会影响哪些脚本」。增强用法需 Python 3，见[工具说明](../resources/tools/README.md)。
+
+在临时 Git 项目中任选相应命令，核实预览后去掉 `--dry-run` 执行。安装和移除单项需要名称，可重复指定。检查和更新可省略名称。未安装或已移除的工具不会被更新补回。
+
+```sh
+evospec enable --scope project --host codex --tool impact --dry-run
+evospec install tools --scope project --host codex --tool challenge --dry-run
+evospec check tools --scope project --json
+evospec update tools --scope project --tool impact --dry-run
+evospec uninstall tools --scope project --tool challenge --dry-run
+```
+
+**从 0.4.0 升级前先核对卸载脚本。** 0.4.0 的 `uninstall --scope project` 会同时移除项目核心和受管工具。只卸核心请改为 `uninstall skills --scope project`。两者保留项目引导、项目知识、手动工具和个人安装。个人完整卸载 `uninstall` 最后才移除自安装 CLI，有受阻的受管工具时保留 CLI。显式限定宿主不移除个人 CLI。共享目录须覆盖所有相关宿主，例如 `--host codex --host cursor`。单独 `disable`、`uninstall cli` 均保留工具。
+
+**团队提交要保留两处文件。** 以 Codex 项目为例，提交完整的 `.agents/skills/evospec-impact/`（含 `evospec.json`）与 `.agents/evospec-impact.json`。完整复制会延续管理关系。只想手动分发时用独立 ZIP 中的原件。遇到单侧缺失、内容变动或较新版本，先核对版本库、安装来源和工具版本。不要手动伪造记录或删除副本来消除提示。
+
+JSON 仍为 schema 1。工具行使用 `object=tools`，按 `tool`、`scope`、`host` 和 `path` 定位。`record_path` 是配套记录位置。`version` 表示可读到的版本，`bundled_version` 表示程序随附版本。`ownership` 分为 `cli`、`manual`、`none`、`unknown`。检查成功不保证文件完整或宿主已加载。缺少工具名或安装范围时查看 `TOOL_REQUIRED` 或 `TOOL_SCOPE_REQUIRED`。若手动目录占位，`TOOL_UNMANAGED` 提示保留原件。出现 `partial` 时按各行 `outcome` 和 `issues` 核对独立完成项。
 
 ## 给宿主 AI 与脚本
 
