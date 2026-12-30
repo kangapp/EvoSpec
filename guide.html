@@ -28,13 +28,14 @@
       <b>安装与管理</b>
       <a href="#install">安装与启用</a>
       <a href="#manual">手动安装与核验</a>
+      <a href="#tools">可选工具</a>
       <a href="#check">检查接入</a>
       <a href="#update">更新版本</a>
       <a href="#exit">停用与卸载</a>
       <a href="#issues">有警告怎么办？</a>
     </aside>
     <main class="article" id="main">
-      <div class="label">使用指南 · v0.2.0</div>
+      <div class="label">使用指南 · v0.4.0</div>
       <h1>安装与管理</h1>
       <p class="lead">可以请 AI 协助，也可以用单文件程序离线管理。已有安装请先<a href="#check">检查接入</a>，再选择<a href="#update">更新</a>或<a href="#exit">退出</a>。</p>
       <h2 id="install">安装与启用</h2>
@@ -49,14 +50,14 @@ https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md</pre></div>
       </dl>
       <p>启用后从项目根目录新开会话，试着说「帮我看看这个想法有没有遗漏，先不要写代码」。</p>
       <h2 id="manual">手动安装与核验</h2>
-      <p>从<a href="https://github.com/kangapp/EvoSpec/releases/tag/v0.2.0">0.2.0 发布页</a>下载与你的系统和处理器匹配的程序以及 <code>SHA256SUMS</code>。macOS 选 darwin，Linux 选 linux，Apple 芯片选 arm64。Windows 仅提供 AMD64 版本，目前只做过编译与静态检查。</p>
+      <p>从<a href="https://github.com/kangapp/EvoSpec/releases/tag/v0.4.0">0.4.0 发布页</a>下载与你的系统和处理器匹配的程序以及 <code>SHA256SUMS</code>。macOS 选 darwin，Linux 选 linux，Apple 芯片选 arm64。Windows 仅提供 AMD64 版本，目前只做过编译与静态检查。</p>
       <div class="note">本版没有正式发布者签名。先核实下载来源，再逐字比对摘要。摘要一致不能单独证明来源。无法核实或遇到系统阻止时先停止，保留系统防护。</div>
       <details>
         <summary>查看 macOS、Linux 和 Windows 的核验示例</summary>
         <p>在下载目录运行对应命令，文件名换成实际下载的版本。与同一发布页清单里的对应行核对。</p>
-        <div class="snippet"><div class="line"><b>macOS · Apple 芯片</b></div><pre>shasum -a 256 evospec-0.2.0-darwin-arm64</pre></div>
-        <div class="snippet"><div class="line"><b>Linux · AMD64</b></div><pre>sha256sum evospec-0.2.0-linux-amd64</pre></div>
-        <div class="snippet"><div class="line"><b>Windows · PowerShell</b></div><pre>Get-FileHash ./evospec-0.2.0-windows-amd64.exe -Algorithm SHA256</pre></div>
+        <div class="snippet"><div class="line"><b>macOS · Apple 芯片</b></div><pre>shasum -a 256 evospec-0.4.0-darwin-arm64</pre></div>
+        <div class="snippet"><div class="line"><b>Linux · AMD64</b></div><pre>sha256sum evospec-0.4.0-linux-amd64</pre></div>
+        <div class="snippet"><div class="line"><b>Windows · PowerShell</b></div><pre>Get-FileHash ./evospec-0.4.0-windows-amd64.exe -Algorithm SHA256</pre></div>
         <p>macOS 或 Linux 上核实来源与内容后，若缺执行权限，只对选中的文件使用 <code>chmod u+x</code>。<a href="https://github.com/kangapp/EvoSpec/blob/master/docs/management.md#获取和核对">各平台的验证范围</a></p>
       </details>
       <p>在目标项目根目录运行核验过的程序，菜单选「安装与启用」。输入 <code>d</code> 看差异、<code>b</code> 调整、<code>y</code> 确认。下文所有 <code>evospec</code> 都可以换成程序的完整路径。先用 <code>evospec --version</code> 核对版本与平台。</p>
@@ -71,6 +72,11 @@ https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md</pre></div>
         <div class="snippet"><div class="line"><b>确认预览后执行</b></div><pre>evospec enable --host codex --scope project</pre></div>
       </div>
       <p>多宿主可重复传入 <code>--host</code>。只装个人 Skill，使用 <code id="personal">evospec install --host codex</code>。长期安装管理程序可用 <code>evospec install cli --path skip</code>，保留原 PATH。<a href="https://github.com/kangapp/EvoSpec/blob/master/docs/management.md#长期安装path-与更新">查看安装路径和配置</a></p>
+      <h2 id="tools">可选工具</h2>
+      <p>默认只安装六项核心 Skill。在「安装与启用」预览按 <code>t</code>，可以选装影响分析、检验判断或两项都装。按 <code>0</code> 撤销本次新增选择。升级不会自动补装。</p>
+      <p>也可随时打开「8 可选工具」查看、补装、更新或移除。只装工具不会启用项目或安装核心 Skill。两项工具都内嵌在程序里，可以离线安装。</p>
+      <div class="snippet"><div class="line"><b>示例 · 只为 Codex 项目补装影响分析</b></div><pre>evospec install tools --host codex --scope project --tool impact --dry-run</pre></div>
+      <p>检验判断用 <code>--tool challenge</code>。确认预览后去掉 <code>--dry-run</code> 执行。新开会话后可说「用 evospec-impact 检查改掉导出文件名会影响哪些脚本」。需要手动安装或免安装使用时，可下载<a href="https://github.com/kangapp/EvoSpec/releases/tag/tools-v1.0.0">独立工具包 v1.0.0</a>。<a href="https://github.com/kangapp/EvoSpec/blob/v0.4.0/docs/management.md#可选工具">查看工具管理与团队共享说明</a></p>
       <h2 id="check">检查接入</h2>
       <div class="snippet prompt"><div class="line"><b>发给 AI</b></div><pre>请只读检查 EvoSpec 的安装位置、项目引导、六项 Skill 的版本与警告。把已经部署、当前会话能用和新会话会自动加载的证据分开。</pre></div>
       <div id="check-command"><div class="snippet"><div class="line"><b>终端 · 只读检查</b></div><pre>evospec check --host codex</pre></div></div>
@@ -82,10 +88,10 @@ https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md</pre></div>
       </dl>
       <p>更新后可请 AI 从磁盘完整重读 <code>evospec/guidance.md</code>。验证自动加载时要另开会话，在主动补读前查看宿主实际提供的内容。仅凭 AI 自述或菜单可见还不足以下结论。<a href="https://github.com/kangapp/EvoSpec/blob/master/docs/management.md#哪些入口有证据">宿主实测与限制</a></p>
       <h2 id="update">更新版本</h2>
-      <p><strong>从 0.1.2 升级到 0.2.0</strong> 会新增体验设计与艺术指导。更早版本先按<a href="https://github.com/kangapp/EvoSpec/blob/master/docs/management.md#更早版本">对应说明逐版升到 0.1.2</a>。</p>
-      <div class="snippet prompt"><div class="line"><b>发给 AI</b></div><pre>请按官方指南检查当前项目和个人环境的 EvoSpec。用已核验的 0.2.0 程序预览更新，说明文件差异与共享范围，先不要写入。
-https://github.com/kangapp/EvoSpec/blob/master/docs/management.md#从-012-升级</pre></div>
-      <div class="note">0.2.0 不在线自更新。先把新版程序下载到旧安装目录之外，按上文核验。进入目标项目，用<strong>新版完整路径</strong>替换下方的 evospec，先运行 check。不要调用 PATH 中的旧版。</div>
+      <p><strong>从 0.3.0 升级到 0.4.0</strong> 可直接更新。先核对<a href="#exit">卸载脚本的范围</a>。更早版本先按<a href="https://github.com/kangapp/EvoSpec/blob/master/docs/management.md#更早版本">对应说明逐版升到 0.3.0</a>。</p>
+      <div class="snippet prompt"><div class="line"><b>发给 AI</b></div><pre>请按官方指南检查当前项目和个人环境的 EvoSpec。用已核验的 0.4.0 程序预览更新，说明文件差异与共享范围，先不要写入。
+https://github.com/kangapp/EvoSpec/blob/master/docs/management.md#从-030-升级</pre></div>
+      <div class="note">0.4.0 不在线自更新。先把新版程序下载到旧安装目录之外，按上文核验。进入目标项目，用<strong>新版完整路径</strong>替换下方的 evospec，先运行 check。不要调用 PATH 中的旧版。</div>
       <p>引导与关联 Skill 要配套升级。根据实际安装位置只选一项预览。</p>
       <div class="snippet"><div class="line"><b>仅个人环境 · 保留项目原状</b></div><pre>evospec update --dry-run</pre></div>
       <div class="snippet"><div class="line"><b>项目引导与项目级 Skill</b></div><pre>evospec update --scope project --dry-run</pre></div>
@@ -93,11 +99,12 @@ https://github.com/kangapp/EvoSpec/blob/master/docs/management.md#从-012-升级
       <p>最后一种会同时处理个人环境和当前项目。其他项目的指引保持原样，切换项目时要分别检查。发现人工改动，加 <code>--diff</code> 核对，遇到同名个人稿先保留。</p>
       <p>核对目标后，去掉选中命令里的 <code>--dry-run</code> 执行。再用新版 <code>check</code> 确认引导和六个 Skill 的版本，另开会话。只下载程序或运行 install 不会升级原有安装。</p>
       <h2 id="exit">停用与卸载</h2>
-      <p>只想让项目停止自动加载，选停用。要把项目级资源一起移除，先停用再卸载项目 Skill。个人安装可以独立处理。</p>
-      <div class="snippet prompt"><div class="line"><b>发给 AI</b></div><pre>请只预览停用当前项目并卸载项目级 Skill，保留个人配置和全部项目知识。列出会影响的共享入口，等我确认后再执行。</pre></div>
+      <p>只想让项目停止自动加载，选停用。要退出并移除项目资源，先停用，再卸载项目核心和受管工具。个人完整卸载也会移除个人范围内由 CLI 管理的工具。手动安装的工具会保留。</p>
+      <div class="snippet prompt"><div class="line"><b>发给 AI</b></div><pre>请只预览停用当前项目并卸载项目核心和受管工具，保留手动工具、个人配置和全部项目知识。列出会影响的共享入口，等我确认后再执行。</pre></div>
       <div class="snippet"><div class="line"><b>停用项目引导 · 保留 Skill</b></div><pre>evospec disable --dry-run</pre></div>
-      <div class="snippet"><div class="line"><b>移除当前项目的 Skill</b></div><pre>evospec uninstall skills --scope project --dry-run</pre></div>
-      <div class="snippet"><div class="line"><b>移除个人 Skill · 保留管理程序</b></div><pre>evospec uninstall skills --scope user --dry-run</pre></div>
+      <div class="snippet"><div class="line"><b>移除项目核心和受管工具</b></div><pre>evospec uninstall --scope project --dry-run</pre></div>
+      <div class="snippet"><div class="line"><b>只移除项目核心 · 保留工具</b></div><pre>evospec uninstall skills --scope project --dry-run</pre></div>
+      <div class="snippet"><div class="line"><b>只移除个人核心 · 保留工具和管理程序</b></div><pre>evospec uninstall skills --scope user --dry-run</pre></div>
       <div class="snippet"><div class="line"><b>卸载个人资源与自安装 CLI</b></div><pre>evospec uninstall --dry-run</pre></div>
       <p>确认每项范围后分别去掉 <code>--dry-run</code> 执行。个人完整卸载最后才移除管理程序。只移除自安装程序可预览 <code>evospec uninstall cli --dry-run</code>。卸载后用同版便携程序检查。</p>
       <div class="note">共享入口可能影响其他宿主，个人 Skill 也可能被其他项目复用。停用会清理可确认归属的项目引导，保留规格、决策和变更记录。请勿删除整个 evospec/。旧会话可能仍带着原引导，请新开会话。</div>
