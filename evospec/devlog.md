@@ -67,3 +67,11 @@ Codex 隔离对照 33 轮，可写项目补测 4 轮。两份指导合读减少 
 用户确认交付 [evospec-design 第五轮修订版](archive/2026-12-30-0002-design-practice/change.md)。已同步[设计方法](specs/workflow/skills.md#体验设计的取舍)、[验收标准](specs/workflow/acceptance.md#任务和能力选择)、[架构](architecture/overview.md#内容如何到达宿主)与 [D-0008](decision.md#d-0008--完整设计委托默认包含制作与精修)。完整设计先试关键片段，依据使用效果发展和精修作品。局部调稿和只评议仍按委托范围处理。
 
 第六至第八轮候选未纳入交付。归档前隔离重建，设计资源摘要为 `e60337f1`，26 个分发文件与第五轮修订清单一致。Go 测试、vet、项目启用与检查通过。未对外发布，本仓库项目安装仍为正式版 0.2.0。
+
+## 2026-12-30 · 发布 0.3.0 与独立工具包 1.0.0，升级本仓库
+
+按用户授权从[同一提交](https://github.com/kangapp/EvoSpec/commit/a79f2346f14b6517fe48ac62177c2295f743a010)分别发布 [EvoSpec v0.3.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.3.0) 与[工具包 v1.0.0](https://github.com/kangapp/EvoSpec/releases/tag/tools-v1.0.0)。主程序仍为六项，GitHub Latest 指向 v0.3.0。两份发布共九个附件，回下载内容与发行物逐字节一致。工具包沿用 0006 归档原件，解压核对 17 份文件、20 项自测通过。
+
+用 Go 1.27.5 从发布树隔离构建，模块校验、静态检查、五包测试和五个目标的摘要核验通过。macOS ARM64 本机、macOS AMD64 转译、Linux ARM64 与 AMD64 容器均从正式 0.2.0 配套升级，重复更新无改动，退出保留手写约定与项目记录，新装与升级内容一致。macOS ARM64 另在隔离目录验证个人与项目联合更新、手改保护、独立工具与 CLI 共存。Windows AMD64 仅编译程序和测试并做静态检查，未实机运行。未提供发布者签名，未复测浏览器下载放行和宿主新会话自动加载。
+
+按 [D-0006](decision.md#d-0006--使用已交付的-evospec-开发后续版本)，在独立检出中用下载核验的 macOS ARM64 正式 CLI 预览并升级项目，单独提交。空个人环境下三个宿主部署检查通过，两套六项 Skill 的清单、各 61 份文件与引导正文均符合发行依据，根索引不变，重复更新无改动。个人环境若另有 0.2.0，Codex 和 Cursor 可能发现不同版本的候选，须核实实际选用的入口，详见[配套升级说明](../docs/management.md#从-020-升级)。
