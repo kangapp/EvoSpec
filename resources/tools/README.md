@@ -19,9 +19,10 @@
 ## 选一种使用方式
 
 - **免安装**　在当前项目里把下句中的路径换成所选工具的实际路径。「请读取并使用 `/解压目录/evospec-impact/SKILL.md`。切换图纸时去掉保存提示会怎样？」在 EvoSpec 仓库可直接指定 `resources/tools/evospec-impact/SKILL.md` 或 `resources/tools/evospec-challenge/SKILL.md`。
-- **按名称调用**　把选中的整个目录复制到目标项目的 `.agents/skills/`，或个人 `$CODEX_HOME/skills/`（默认 `~/.codex/skills/`）。例如 `.agents/skills/evospec-impact/SKILL.md`。已有同名目录先核对，保留原件，避免重复安装。新开会话后用上面的问法。
+- **用 CLI 选装**　EvoSpec 0.4.0 起随程序携带这两项，默认不装。例如在目标项目运行 `evospec install tools --scope project --host codex --tool impact --dry-run`，核实预览后去掉 `--dry-run`。见[可选工具](https://github.com/kangapp/EvoSpec/blob/master/docs/management.md#可选工具)。
+- **手动放置**　把选中的整个目录复制到目标项目的 `.agents/skills/`，或个人 `$CODEX_HOME/skills/`（默认 `~/.codex/skills/`）。例如 `.agents/skills/evospec-impact/SKILL.md`。已有同名目录先核对，保留原件，避免重复安装。新开会话后用上面的问法。
 
-两个工具独立于 EvoSpec 0.2.0 默认安装。正式 CLI 不检查、更新或卸载它们。移除时只移走自己单独放入的目录，重开会话。本仓库的项目级安装由正式 CLI 管理，在此开发时用免安装方式。Codex 元数据关闭隐式调用，其他宿主可直接指定文件，自动发现与开关未验证。
+CLI 选装的副本由 CLI 检查、更新和移除。手动放置的目录由自己维护，CLI 不会接管、更新或卸载，移除时只移走自己放入的目录，重开会话。本仓库的项目级安装由正式 CLI 管理，在此开发时用免安装方式。Codex 元数据关闭隐式调用，其他宿主可直接指定文件，自动发现与开关未验证。
 
 ## 需要复跑或独立评审时
 
