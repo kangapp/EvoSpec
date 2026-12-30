@@ -1,6 +1,6 @@
 # EvoSpec 实际技术架构
 
-2026-12-27 · 当前源码为 [0.2.0](../archive/2026-12-27-0001-design-skill/change.md)。[产品规格](../specs/product.md)已纳入设计能力，本仓库已用[正式发布程序](https://github.com/kangapp/EvoSpec/releases/tag/v0.2.0)将项目接入升级至 0.2.0。产品取舍见[重大决策](../decision.md)。
+2026-12-30 · [0.3.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.3.0) 更新了[项目引导与探索](../archive/2026-12-28-0003-professional-exploration/change.md)、[变更接续与知识归属](../archive/2026-12-29-0004-change-handoff/change.md)、[成果验收](../archive/2026-12-29-0005-acceptance-focus/change.md)和[设计实践](../archive/2026-12-30-0002-design-practice/change.md)，沿用六项能力及原有接入机制。发布提交保留 0.2.0 的项目安装，正式程序验证后单独升级。产品取舍见[重大决策](../decision.md)。
 
 ## 两条独立的工作路径
 
@@ -22,7 +22,9 @@
 
 ## 内容如何到达宿主
 
-[资源包](../../resources/bundle.go)通过 Go 的 `embed` 嵌入发布版本、[索引](../../resources/guidance/index.md)、[轻量引导](../../resources/guidance/project.md)、[六个入口](../../resources/skills)和[共享规范](../../resources/references)。每个安装目录都有自己的 `SKILL.md`、`references/shared/` 和 `evospec.json`。所有入口使用安装后的相对路径，共享规范只维护一份。[体验设计](../../resources/skills/evospec-design/SKILL.md)的十三篇专属专题仅随本项组装，放在 `references/` 下。[图文案例](../../docs/design-cases/README.md)独立于安装清单。管理清单按规范化行尾核对内容，现场并发检查仍比较原始字节与文件身份。
+[资源包](../../resources/bundle.go)通过 Go 的 `embed` 嵌入发布版本、[索引](../../resources/guidance/index.md)、[轻量引导](../../resources/guidance/project.md)、[六个入口](../../resources/skills)和[共享规范](../../resources/references)。每个安装目录都有自己的 `SKILL.md`、`references/shared/` 和 `evospec.json`。所有入口使用安装后的相对路径，共享规范只维护一份。管理清单按规范化行尾核对内容，现场并发检查仍比较原始字节与文件身份。
+
+[体验设计](../../resources/skills/evospec-design/SKILL.md)的专属专题仅随本项组装到 `references/`。0.2.0 含十三篇。0.3.0 采用[第五轮修订版](../archive/2026-12-30-0002-design-practice/change.md)，清单共 26 个文件，含一个入口、十九篇专属专题和六篇共享规范。十三篇[图文案例及配套演示](../../docs/design-cases/README.md)独立维护，不进入安装清单。
 
 [宿主适配](../../internal/hosts)定位当前目录、指定项目根、个人配置目录及候选。Codex 使用 `.agents/skills/` 和适用的项目指引，考虑同级覆盖、可识别的备用文件、已知目录链及字节预算。Claude Code 使用 `.claude/skills/`，默认读取根 `AGENTS.md`，提示已有项目指引可能造成的遮蔽。旧 `.claude/rules/evospec.md` 仅用于检查、迁移与停用。Cursor 优先复用同范围已部署或正在部署的可发现目录，尊重已有原生副本。引导优先共用根 `AGENTS.md`，在需要保留 Codex 覆盖或备用入口时使用独立的 `.cursor/rules/evospec.mdc`。文件存在、当前会话已获得正文和未来会话的行为分别取证。
 
@@ -30,11 +32,17 @@
 
 同一路径只规划一次写入。共享关系根据宿主已知的发现位置和项目导入推导，不登记用户使用过的宿主。指定部分宿主停用或卸载时，只有所有共享方均在授权范围内才移除该入口。选中的独立项可以先完成，剩余影响随结果返回。
 
+## 独立工具包
+
+[工具包 v1.0.0](../../resources/tools/README.md) 在 `resources/tools/` 单独维护，未嵌入 Go 发行程序。用户可指定入口文件或自行放入宿主的 Skill 目录。两个目录各自携带说明、参考资料和 Python 3 标准库脚本。Codex 的 `agents/openai.yaml` 关闭隐式调用。其他宿主的自动发现与调用开关未验证。
+
+普通点名由宿主核实项目证据。增强用法中，`compare.py` 对照隔离副本，`arena.py` 准备材料并复跑获准的程序，独立会话由宿主组织。两份 `check.py` 只核对验收原文或 JSON 预期与实测记录，判定由测试提供。[工具自测](../../resources/tools/tests)检查两份检查器和回归说明保持一致。
+
 ## 一次操作如何落地
 
 [终端入口](../../cmd/evospec)将菜单和参数转换成同一种操作意图。[管理包](../../internal/manage)只在内存中生成计划，按宿主、范围和实际目标区分无需改动、受阻和可执行项。预览与执行共用相同预检。人工修改过的引导只有在来源与边界仍可核实、用户确认具体差异时才允许替换或移除。摘要用于检测现场是否改变，无法代替用户授权。
 
-[发行基线](../../resources/baseline.go)从内嵌资源生成，支持携带一份经过核实的前序发行依据。0.2.0 内嵌[正式 0.1.2 的资源摘要](../../resources/predecessor.json)。按前序版的五个名称核对摘要，扫描六个目标位置。只有已核实为该前序版时，空出的设计目录才属于新增。缺少原项仍须确认恢复，同名占用仍须核实。两版引导和关联 Skill 需要配套更新。[更新计划](../../internal/manage/update.go)区分共同使用与继续管理，按实际宿主发现路径协调须配套的引导与 Skill。入口索引不变时，由实际写入的引导正文参与配套判断。缺少关联范围的授权时保留整组，独立的个人 CLI 仍可能完成更新并返回 `partial`。已有安装缺整份目录时先确认恢复影响。默认更新保留仍需管理未知旧内容的个人程序。
+[发行基线](../../resources/baseline.go)从内嵌资源生成，支持携带一份经过核实的前序发行依据。0.3.0 内嵌[正式 0.2.0 的资源摘要](../../resources/predecessor.json)，核对六项能力及项目引导。0.1.2 的五项安装先用正式 0.2.0 升级并补入设计能力，详见[分步升级](../../docs/management.md#更早版本)。两版引导和关联 Skill 需要配套更新。[更新计划](../../internal/manage/update.go)区分共同使用与继续管理，按实际宿主发现路径协调须配套的引导与 Skill。入口索引不变时，由实际写入的引导正文参与配套判断。缺少关联范围的授权时保留整组，独立的个人 CLI 仍可能完成更新并返回 `partial`。已有安装缺整份目录时先确认恢复影响。默认更新保留仍需管理未知旧内容的个人程序。
 
 [文件操作](../../internal/platform)按组暂存，核实旧件后在同卷换入，回读目标及原件。六个 Skill 作为一组，项目引导可以独立使用。跨组部分成功会单独返回。发生冲突时只恢复可确认的现场，遇到并发编辑保留双方和恢复位置。文件系统能力决定能否交换或需要分步移动，未提供跨卷事务或后台恢复服务。
 
@@ -44,4 +52,4 @@
 
 [Go 模块](../../go.mod)以 Go 1.26 为语言基线，平台接口依赖锁定的 `golang.org/x/sys`。[构建脚本](../../scripts/build.sh)运行校验、静态检查和测试，再以 `CGO_ENABLED=0`、`-trimpath` 产生本地候选和 SHA-256 清单。运行管理程序无需 Go 环境。
 
-0.2.0 发布前已验证从完整 0.1.2 升级、重复更新、停用、卸载与新装。macOS ARM64 有本地运行证据，macOS AMD64 在转译环境运行，Linux 两种架构在隔离容器中运行。Windows AMD64 已构建、编译测试并通过静态检查，未实机运行。详见[平台验证范围](../../docs/management.md#获取和核对)。命令行下载未覆盖浏览器下载后的系统放行。
+0.3.0 发布前已验证从完整 0.2.0 升级、重复更新、停用、卸载与新装。macOS ARM64 有本地运行证据，macOS AMD64 在转译环境运行，Linux 两种架构在隔离容器中运行。Windows AMD64 已构建、编译测试并通过静态检查，未实机运行。详见[平台验证范围](../../docs/management.md#获取和核对)。命令行下载未覆盖浏览器下载后的系统放行。

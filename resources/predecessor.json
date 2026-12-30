@@ -1,18 +1,19 @@
 {
-  "version": "0.1.2",
+  "version": "0.2.0",
   "skills": {
-    "evospec-acceptance": "f5d84425a4eacb83f821344bf94340f9b35e3c6820f1bad10a3192bb9a0f1088",
-    "evospec-audit": "bc5cadfc553711aa24a5c542f6ae5f8aa5c82bec106b8b5d869697496eb14953",
-    "evospec-change": "7316857b017ebb8ea820cafe3cdac2247dee7db4aa228b464b5613a61a161fc1",
-    "evospec-evolve": "2277dd9d0fd99c9026ed70b0734eda8ce8472412aebfe9092f475f0fa7934471",
-    "evospec-explore": "c7c0d671989bd49de78a65558191275e9b4817cf6f10ded5995bc6a23c16621c"
+    "evospec-acceptance": "ac8d961b873850aca0c4e9cacf94f7c724a67be3e9fc84afdde89aa0c4564fd3",
+    "evospec-audit": "f66d7f5313c0c28fa4301349ef2b55cba1912faf62751553d881d3a4e594dfcf",
+    "evospec-change": "49fb20d85aa473c8835e7ab3a5660d5ae76c78828e2ee8c39f3ae7452877beb4",
+    "evospec-design": "3314c9ddb123b0cfd39b860e5f6b34f4bf8e65f3c7a5ccae131f82108b3cb7ef",
+    "evospec-evolve": "eaa4bc972435fdb0340f5afb436f82cd4d10014e8569d994e1db5372e02d1d9f",
+    "evospec-explore": "ce227db9aac2cbee01b3f1dd985769ae5e30995f39e52a589fef5a289bc31267"
   },
-  "guide": "30eade1715642aa49a3dff12b892dcd7f58b9d24d9bf1cb1a7e53af67ba619a2",
+  "guide": "2441954f905bfabe0d2a18754be3b5e1ba9362a35c801f97c458336d682c562c",
   "blocks": {
-    "created0": "9284fbc87c46001dcd5c8dccd20389067851bcf793e17c667c4301ae6a3d3a59",
-    "existing0": "45f66631eb5c0a8a8c2c5683c2e3ecca34c2aa476c57b546e5dc6a2306d85db7",
-    "existing1": "5cce660f3b0ea04660889371aa3886526745d824b2c6ffbba89c7aa0b9199311",
-    "existing2": "3808d9bea8f6ac0575f82953e6ebced2c4d3e768d4ed394f51d1c4b392928e4d"
+    "created0": "70a1f27d9386aa1372c48ad233d8cf07004c6c419b381de8ee9f62734759e633",
+    "existing0": "341bb53412f476e12e00ab497bead60059ea7ef3d7a825bcc710824992699b6e",
+    "existing1": "ff3707ca14278764c6451680088aa7195ca5a6e6218c0a5d7cf76a8856daeb23",
+    "existing2": "80ff6557c8d94377f93a8fe988a698f92d205c2597b29b41f636b9e1f9fcac77"
   },
   "compatible": false
 }

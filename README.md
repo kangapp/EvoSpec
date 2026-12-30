@@ -12,7 +12,7 @@
 
 EvoSpec 是一套开源的规格驱动开发（SDD）工具。它把协作指引和六个 Skill 带进 **Codex、Claude Code 和 Cursor**。你和 AI 一起明确目标，用实际体验检验成果，确认过的规则留在项目里。换会话、换工具或换人，都能接着做。
 
-[官网与使用手册](https://kangapp.github.io/EvoSpec/) · [下载 v0.2.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.2.0) · [安装管理参考](docs/management.md) · [产品规格](evospec/specs/product.md)
+[官网与使用手册](https://kangapp.github.io/EvoSpec/) · [下载 v0.3.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.3.0) · [安装管理参考](docs/management.md) · [产品规格](evospec/specs/product.md)
 
 <a name="设计哲学"></a>
 
@@ -57,7 +57,7 @@ https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md
 
 ### 手动安装与检查
 
-从[发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.2.0)取得适合系统和处理器的单文件程序与 `SHA256SUMS`。**本版未提供发布者签名。** 核实来源并[核对 SHA-256](docs/management.md#获取和核对)，遇到系统阻止先停止。Windows AMD64 仅有编译和静态检查，尚未真机验证。
+从[发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.3.0)取得适合系统和处理器的单文件程序与 `SHA256SUMS`。**本版未提供发布者签名。** 核实来源并[核对 SHA-256](docs/management.md#获取和核对)，遇到系统阻止先停止。Windows AMD64 仅有编译和静态检查，尚未真机验证。
 
 在目标项目根目录运行程序，可离线使用。菜单选「安装与启用」。也可以按下面的例子为 Codex 安装项目级资源并启用。本文命令里的 `evospec` 代表核验过的程序，未配置 PATH 时换成它的完整路径。
 
@@ -98,7 +98,7 @@ https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md
 **从源码构建**　以下示例适用于 macOS 和 Linux，需要 Git 和 Go 1.26 或更新的兼容版本。
 
 ```sh
-git clone --depth 1 --branch v0.2.0 https://github.com/kangapp/EvoSpec.git
+git clone --depth 1 --branch v0.3.0 https://github.com/kangapp/EvoSpec.git
 cd EvoSpec
 go build -mod=readonly -trimpath -buildvcs=false -o ./dist/evospec ./cmd/evospec
 ./dist/evospec --version
@@ -110,9 +110,9 @@ Windows 可将输出文件改为 `./dist/evospec.exe`。构建出的程序已内
 
 ## 更新
 
-> 请检查当前项目和个人环境的 EvoSpec 版本。用核验过的 0.2.0 程序预览升级，列出受影响的引导、Skill 和手改文件，先不要写入。
+> 请检查当前项目和个人环境的 EvoSpec 版本。用核验过的 0.3.0 程序预览升级，列出受影响的引导、Skill 和手改文件，先不要写入。
 
-**0.2.0 使用离线更新。** 先把新版程序放到旧安装目录之外，用新版完整路径运行 `check` 和下面的命令。直接调用 PATH 中的旧程序或重新安装都不能完成升级。早于 0.1.2 的版本先[逐版升级](docs/management.md#更早版本)。
+**0.3.0 使用离线更新。** 先把新版程序放到旧安装目录之外，用新版完整路径运行 `check` 和下面的命令。直接调用 PATH 中的旧程序或重新安装都不能完成升级。正式 0.2.0 可直接升级，更早版本先[逐版升级](docs/management.md#更早版本)。
 
 按实际情况**选一条**预览。项目引导与关联 Skill 需要配套更新。
 
@@ -122,7 +122,7 @@ Windows 可将输出文件改为 `./dist/evospec.exe`。构建出的程序已内
 | 项目引导与项目内的 Skill | `evospec update --scope project --dry-run` |
 | 项目用个人 Skill 或两级都有，且同意更新两边 | `evospec update --scope user --scope project --dry-run` |
 
-从完整 0.1.2 升级会新增 `evospec-design`。出现手改或冲突，保留原件，加 `--diff` 查看差异。确认后去掉同一条命令里的 `--dry-run` 执行。再运行 `evospec check`，核对六项能力与引导版本，另开会话。其他项目的引导需分别核对。[处理部分成功和依赖阻塞](docs/management.md#根据结果处理问题)
+从 0.2.0 升级保留六项能力，同时更新引导和随附资料。出现手改或冲突，保留原件，加 `--diff` 查看差异。确认后去掉同一条命令里的 `--dry-run` 执行。再运行 `evospec check`，核对六项能力与引导版本，另开会话。其他项目的引导需分别核对。[处理部分成功和依赖阻塞](docs/management.md#根据结果处理问题)
 
 ## 停用与卸载
 
@@ -141,7 +141,7 @@ Windows 可将输出文件改为 `./dist/evospec.exe`。构建出的程序已内
 
 ## 核心 Skill
 
-0.2.0 新增了体验设计与艺术指导。启用后，直接说目标即可。也可以说「用 EvoSpec 帮我……」或像下文一样点名。未启用时，已安装且能被宿主发现的 Skill 可以按明确委托单独使用。
+0.3.0 改进了探索共创、变更接续、体验设计和成果验收。启用后，直接说目标即可。也可以说「用 EvoSpec 帮我……」或像下文一样点名。未启用时，已安装且能被宿主发现的 Skill 可以按明确委托单独使用。
 
 [探索共创](#探索共创) · [规格演化](#规格演化) · [变更管理](#变更管理) · [体验设计](#体验设计) · [成果验收](#成果验收) · [一致性审查](#一致性审查)
 
@@ -199,6 +199,8 @@ AI 追查差异的来源，区分实现问题、过时记录和证据不足。�
 
 小修复可以直接完成、验证并简记。正式需求可以从探索进入规格与设计，再由宿主 AI 自主开发、自测和修复。验收中一旦发现回执不清楚，设计能力可以就地参与。调用新的 Skill 会沿用当前阶段、已有共识和授权。
 
+想单独问「改了会影响谁」或「这个判断可靠吗」，可以选用[两个主动调用的工具](resources/tools/README.md)。[工具包 v1.0.0](https://github.com/kangapp/EvoSpec/releases/tag/tools-v1.0.0) 独立分发，默认安装仍为六个 Skill。
+
 ## 使用案例
 
 ### 读书会 · 三次提交应该占几席？
@@ -237,7 +239,7 @@ AI 追查差异的来源，区分实现问题、过时记录和证据不足。�
   <img width="46%" src="docs/design-cases/images/action-2.png" alt="试排保留工单 6726、接手人何悠和撤销操作">
 </p>
 
-左图的工单已离开队列，右图保留了单号和接手人。再试一次撤销和搜索，确认新回执没有挤走手头的操作。[看设计取舍](docs/design-cases/action.md) · [十个图文案例](docs/design-cases/README.md)
+左图的工单已离开队列，右图保留了单号和接手人。再试一次撤销和搜索，确认新回执没有挤走手头的操作。[看设计取舍](docs/design-cases/action.md) · [图文案例](docs/design-cases/README.md)
 
 ### 支付调查 · 两边都是 95%，为什么还差 200 笔？
 

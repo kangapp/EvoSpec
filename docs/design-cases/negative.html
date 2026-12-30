@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手还在这里 · 底片社取片台</title>
+<style>
+*{box-sizing:border-box}
+body{--blue:#113492;--paper:#fffef6;margin:6vh auto;padding:0 18px;max-width:760px;background:#efeee8;color:var(--blue);font:16px/1.65 system-ui,sans-serif}
+header,nav,li,footer{display:flex;align-items:center;justify-content:space-between}
+header{border-top:8px solid;padding:12px 0 20px;border-bottom:1px solid}
+h1{margin:0;font-size:clamp(32px,7vw,56px);font-weight:900;letter-spacing:-.06em}
+small{font:12px/1.3 monospace;letter-spacing:.08em}
+header small{text-align:right}
+nav{margin:22px 0;flex-wrap:wrap;gap:12px}
+label{cursor:pointer;padding:9px 10px 9px 4px}
+input{accent-color:var(--blue)}
+ul{padding:0;margin:0;min-height:212px}
+li{background:var(--paper);padding:18px 4%;min-height:106px}
+li+li{border-top:2px dashed}
+strong{font:700 clamp(25px,6vw,46px) monospace;letter-spacing:-.05em}
+b{margin-right:auto;margin-left:6%;font-size:19px}
+i{font:700 16px monospace;letter-spacing:.02em;margin-right:5%;border:2px solid;transform:rotate(-7deg);color:#b73709;padding:2px}
+i:empty{border:0}
+button{padding:12px 14px;border:none;background:var(--blue);color:white;font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #da4416;outline-offset:4px}
+.taken{background:#e2e3de}
+.taken button,nav button{color:inherit;background:transparent;box-shadow:inset 0 0 0 1px}
+@media(prefers-reduced-motion:no-preference){.taken i{animation:stamp .14s ease-out}}
+@keyframes stamp{from{transform:rotate(-7deg) scale(1.45)}}
+footer{border-top:3px solid;margin-top:12px}
+p{margin:12px 0}
+aside{max-width:36em;font-size:15px;color:#383e49}
+@media(max-width:380px){li{padding:12px 8px}b{margin-left:8px}i{font-size:13px;margin-right:8px}button{padding:10px}}
+</style>
+<header><h1>底片社 <small>取片台</small></h1><small>NEGATIVE<br>CLUB / 35</small></header>
+<nav aria-label="对照试验">
+  <div><label><input type="radio" name="mode" checked>取走一行</label>
+  <label><input type="radio" name="mode" id="keep">原位留根</label></div>
+  <button id="reset">重置</button>
+</nav>
+<ul aria-label="取片单"></ul>
+<footer><p role="status"></p><small>№ 04</small></footer>
+<aside>同一位客人只取 0421。把焦点放到第一行的「交片」，按两次回车，或在同一位置连点两下。换个做法再试。第二下发生了什么？切换方案会重置数据。</aside>
+<script>
+const list=document.querySelector('ul'),statusLine=document.querySelector('[role=status]')
+function report(last=''){
+  statusLine.textContent=last+'待取 '+list.querySelectorAll('li:not(.taken)').length+' 卷'
+}
+function start(){
+  list.innerHTML=[['0421','林乔'],['0427','林桥']].map(([id,name])=>
+    `<li><strong>${id}</strong><b>${name}</b><i></i><button aria-label="交片 ${id}">交片</button></li>`
+  ).join('')
+  report()
+}
+document.querySelector('nav').onchange=start
+document.querySelector('#reset').onclick=start
+list.onclick=e=>{
+  const button=e.target
+  if(button.tagName!=='BUTTON')return
+  const item=button.parentElement,id=item.firstChild.textContent
+  if(!document.querySelector('#keep').checked){
+    item.remove()
+    list.querySelector('button')?.focus()
+    report(id+' 已取，')
+    return
+  }
+  const taken=item.classList.toggle('taken')
+  item.querySelector('i').textContent=taken?'已取':''
+  button.textContent=taken?'撤回':'交片'
+  button.setAttribute('aria-label',button.textContent+' '+id)
+  report(id+(taken?' 已取，':' 已撤回，'))
+}
+start()
+</script>
+</html>

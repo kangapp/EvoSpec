@@ -20,7 +20,11 @@ func TestAssembled(t *testing.T) {
 		t.Fatal("expected six skills including evospec-design")
 	}
 	design := kit["evospec-design"]
-	for _, topic := range []string{"art", "type", "space", "action", "access", "tools", "identity", "inquiry", "analysis", "counter", "critique", "system", "refine"} {
+	for _, topic := range []string{
+		"art", "type", "space", "action", "access", "tools", "identity",
+		"inquiry", "analysis", "counter", "critique", "system", "refine",
+		"patterns", "color", "components", "content", "visuals", "motion",
+	} {
 		ref := "references/" + topic + ".md"
 		if len(design[ref]) == 0 || !bytes.Contains(design["SKILL.md"], []byte("]("+ref+")")) {
 			t.Errorf("missing design topic or entry link: %s", ref)

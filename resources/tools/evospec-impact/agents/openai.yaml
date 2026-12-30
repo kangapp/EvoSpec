@@ -1,0 +1,7 @@
+interface:
+  display_name: "EvoSpec 影响分析"
+  short_description: "沿实际使用路径验证改动的连带影响和下一次操作的风险"
+  default_prompt: "使用 $evospec-impact 评估这项改动会影响谁，下一次使用时会发生什么？"
+
+policy:
+  allow_implicit_invocation: false

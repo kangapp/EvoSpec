@@ -1,0 +1,7 @@
+interface:
+  display_name: "EvoSpec 检验判断"
+  short_description: "用项目中的对照和反例检验一个具体判断在什么条件下成立"
+  default_prompt: "使用 $evospec-challenge 检验这个判断，指出会改变结论的证据。"
+
+policy:
+  allow_implicit_invocation: false
