@@ -83,3 +83,11 @@ Codex 隔离对照 33 轮，可写项目补测 4 轮。两份指导合读减少 
 已同步[工具规格](specs/tools/spec.md#选择安装方式)、[CLI 规则](specs/installation/cli.md#选装与单独管理工具)、[AC-TOOL-009～016](specs/tools/acceptance.md#选装与管理)及[实际架构](architecture/overview.md#独立工具包)。隔离候选 0.4.0 内嵌工具包 1.0.0，[重点验收](archive/2026-12-30-0007-optional-tools/verification.md#成果验收)覆盖首次选装、独立补装、混装卸载及并发修改保护。归档时复核候选摘要，Go 静态检查、全量测试和独立工具包 20 项自测通过。Windows AMD64 仅完成编译与静态检查，未实测真实宿主新会话的发现与调用。
 
 本次未发布，未升级本仓库。项目安装继续使用正式 0.3.0。
+
+## 2026-12-30 · 发布 EvoSpec 0.4.0 并升级本仓库
+
+已从 [f33a275](https://github.com/kangapp/EvoSpec/commit/f33a27524afe1f53ca4da1e6c5e8fdb552d05b28) 构建并发布 [v0.4.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.4.0)，同步[官网安装指南](https://kangapp.github.io/EvoSpec/guide.html#tools)。五个平台程序和资源清单与验收候选逐字节一致。七个正式附件回下载后与构建产物一致，SHA-256 校验通过。[独立工具包 v1.0.0](https://github.com/kangapp/EvoSpec/releases/tag/tools-v1.0.0) 的标签、发布记录和附件均沿用原版。
+
+Go 测试和工具包 20 项测试通过。回下载后在 macOS ARM64、转译运行的 macOS AMD64 以及两种架构的 Linux 容器中复测升级、选装和卸载保护。macOS ARM64 另经终端菜单复测首次选装、独立补装和项目完整卸载。Windows AMD64 完成程序和测试编译及静态检查，未实机运行。
+
+按 [D-0006](decision.md#d-0006--使用已交付的-evospec-开发后续版本)，在独立检出中使用已核验的正式 CLI 预览并执行项目级升级。三个宿主的项目部署检查通过，两套各六份清单、61 份文件和项目指引均符合发行依据，根索引不变，重复更新无改动。未选装工具或修改个人环境。个人级若仍保留 0.3.0，Codex 和 Cursor 可能发现多个版本，实际选用及新会话加载需在宿主内核实。

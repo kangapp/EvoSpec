@@ -2,7 +2,7 @@
 
 2026-12-30 · [0.3.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.3.0) 更新了[项目引导与探索](../archive/2026-12-28-0003-professional-exploration/change.md)、[变更接续与知识归属](../archive/2026-12-29-0004-change-handoff/change.md)、[成果验收](../archive/2026-12-29-0005-acceptance-focus/change.md)和[设计实践](../archive/2026-12-30-0002-design-practice/change.md)，沿用六项能力及原有接入机制。发布提交保留 0.2.0 的项目安装。本仓库随后使用核验过的正式程序，单独将 Codex、Claude Code 和 Cursor 的项目接入升级至 0.3.0。产品取舍见[重大决策](../decision.md)。
 
-2026-12-30 · [0.4.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.4.0) 在六项核心之外内嵌工具包 1.0.0，支持[离线选装与单独管理](../specs/installation/cli.md#选装与单独管理工具)。发布提交保留项目安装 0.3.0。
+2026-12-30 · [0.4.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.4.0) 在六项核心之外内嵌工具包 1.0.0，支持[离线选装与单独管理](../specs/installation/cli.md#选装与单独管理工具)。发布提交保留项目安装 0.3.0。发布验证后，本仓库用正式 CLI 将 Codex、Claude Code 和 Cursor 的项目接入升级到 0.4.0，保留六项核心，未选装工具。
 
 ## 两条独立的工作路径
 

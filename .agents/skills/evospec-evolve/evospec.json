@@ -1,9 +1,9 @@
 {
   "format": 1,
   "name": "evospec-evolve",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "files": {
-    "SKILL.md": "8146944e59525f51693bdb9efdcfc6109de2415ca2b267b49125452ea5675852",
+    "SKILL.md": "8c5c8ecba1083da7dd7bc0b7db87df517f13e65da0923e3a05137eea65f74fef",
     "references/shared/authority.md": "6a5358c043febea35eb3a267205a3fe53a6b9bcd0d5f478e7a76a8128c8fd265",
     "references/shared/consistency.md": "29162e95716c88c008654b8ccca1ce522fe9f4c7953e58ad1be67ff8ee3fc440",
     "references/shared/criteria.md": "366299a9e0c12e2822e812a986c1c1fc4fbbcc3504ada6b0066c8960a91550d3",
