@@ -24,7 +24,7 @@
 
 ## 内容如何到达宿主
 
-[资源包](../../resources/bundle.go)通过 Go 的 `embed` 嵌入发布版本、[索引](../../resources/guidance/index.md)、[轻量引导](../../resources/guidance/project.md)、[六个入口](../../resources/skills)和[共享规范](../../resources/references)。每个核心安装目录都有自己的 `SKILL.md`、`references/shared/` 和 `evospec.json`。所有入口使用安装后的相对路径，共享规范只维护一份。管理清单按规范化行尾核对内容，现场并发检查仍比较原始字节与文件身份。
+[资源包](../../resources/bundle.go)通过 Go 的 `embed` 嵌入发布版本、[索引](../../resources/guidance/index.md)、[轻量引导](../../resources/guidance/project.md)、[六个入口](../../resources/skills)和[共享规范](../../resources/references)。每个核心安装目录都有自己的 `SKILL.md`、`references/shared/` 和 `evospec.json`。所有入口使用安装后的相对路径，共享规范只维护一份。六个入口的标题后有同一句适用条件，以项目根的 `evospec/guidance.md` 判断是否启用，自 0.4.0 之后的源码加入，尚未发布。管理清单按规范化行尾核对内容，现场并发检查仍比较原始字节与文件身份。
 
 [体验设计](../../resources/skills/evospec-design/SKILL.md)的专属专题仅随本项组装到 `references/`。0.2.0 含十三篇。0.3.0 采用[第五轮修订版](../archive/2026-12-30-0002-design-practice/change.md)，清单共 26 个文件，含一个入口、十九篇专属专题和六篇共享规范。十三篇[图文案例及配套演示](../../docs/design-cases/README.md)独立维护，不进入安装清单。
 

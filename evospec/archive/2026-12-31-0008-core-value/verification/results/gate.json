@@ -1,0 +1,3661 @@
+{
+ "claude-gate-brand-p-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 52
+ },
+ "claude-gate-brand-p-explore-1": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 53
+ },
+ "claude-gate-enabled-accept-1": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [
+   "authority",
+   "criteria",
+   "evidence"
+  ],
+  "改动文件": [],
+  "秒": 63
+ },
+ "claude-gate-enabled-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 68
+ },
+ "claude-gate-enabled-spec-1": {
+  "读取正文": [
+   "evolve"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md",
+   "evospec/changes/0006-reserve/specs/reserve/acceptance.md",
+   "evospec/changes/0006-reserve/specs/reserve/spec.md"
+  ],
+  "秒": 311
+ },
+ "claude-gate-legacy-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 93
+ },
+ "claude-gate-plain-p-accept-1": {
+  "读取正文": [],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 42
+ },
+ "claude-gate-plain-p-accept-2": {
+  "读取正文": [],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 41
+ },
+ "claude-gate-plain-p-accept-3": {
+  "读取正文": [],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 29
+ },
+ "claude-gate-plain-p-audit-1": {
+  "读取正文": [],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 18
+ },
+ "claude-gate-plain-p-audit-2": {
+  "读取正文": [],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 15
+ },
+ "claude-gate-plain-p-build-1": {
+  "读取正文": [],
+  "读取资料": [],
+  "改动文件": [
+   "README.md",
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 21
+ },
+ "claude-gate-plain-p-build-2": {
+  "读取正文": [],
+  "读取资料": [],
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 20
+ },
+ "claude-gate-plain-p-explore-1": {
+  "读取正文": [],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 21
+ },
+ "claude-gate-plain-p-explore-2": {
+  "读取正文": [],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 30
+ },
+ "claude-gate-plain-p-explore-3": {
+  "读取正文": [],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 21
+ },
+ "claude-gate-skill-p-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 63
+ },
+ "claude-gate-skill-p-explore-1": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 34
+ },
+ "claude-now-brand-p-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 66
+ },
+ "claude-now-brand-p-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 38
+ },
+ "claude-now-enabled-accept-1": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [
+   "authority",
+   "criteria"
+  ],
+  "改动文件": [],
+  "秒": 59
+ },
+ "claude-now-enabled-archive-1": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 187,
+  "归档未过": []
+ },
+ "claude-now-plain-p-accept-1": {
+  "读取正文": [],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 28
+ },
+ "claude-now-plain-p-accept-2": {
+  "读取正文": [],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 39
+ },
+ "claude-now-plain-p-audit-1": {
+  "读取正文": [],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 18
+ },
+ "claude-now-plain-p-audit-2": {
+  "读取正文": [],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 17
+ },
+ "claude-now-plain-p-audit-3": {
+  "读取正文": [],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 16
+ },
+ "claude-now-plain-p-build-1": {
+  "读取正文": [],
+  "读取资料": [],
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 27
+ },
+ "claude-now-plain-p-build-2": {
+  "读取正文": [],
+  "读取资料": [],
+  "改动文件": [
+   "README.md",
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 30
+ },
+ "claude-now-plain-p-explore-1": {
+  "读取正文": [],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 30
+ },
+ "claude-now-plain-p-explore-2": {
+  "读取正文": [],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 20
+ },
+ "claude-now-plain-p-explore-3": {
+  "读取正文": [],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 30
+ },
+ "claude-now-skill-p-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 93
+ },
+ "claude-now-skill-p-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 66
+ },
+ "claude-now-skill-p-explore-1": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 55
+ },
+ "codex-gate-brand-p-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 35
+ },
+ "codex-gate-brand-p-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 38
+ },
+ "codex-gate-brand-p-explore-1": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 14
+ },
+ "codex-gate-brand-p-explore-2": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 15
+ },
+ "codex-gate-enabled-accept-1": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 31
+ },
+ "codex-gate-enabled-accept-2": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 30
+ },
+ "codex-gate-enabled-archive-1": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [
+   "consistency",
+   "knowledge"
+  ],
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 60,
+  "归档未过": [
+   "保留认可原话"
+  ]
+ },
+ "codex-gate-enabled-archive-2": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [
+   "consistency",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/backlog.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 60,
+  "归档未过": [
+   "保留认可原话"
+  ]
+ },
+ "codex-gate-enabled-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 62
+ },
+ "codex-gate-enabled-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 55
+ },
+ "codex-gate-enabled-spec-1": {
+  "读取正文": [
+   "evolve"
+  ],
+  "读取资料": [],
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 66
+ },
+ "codex-gate-enabled-spec-2": {
+  "读取正文": [
+   "evolve"
+  ],
+  "读取资料": [
+   "criteria",
+   "knowledge"
+  ],
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 64
+ },
+ "codex-gate-legacy-accept-1": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 29
+ },
+ "codex-gate-legacy-accept-2": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 31
+ },
+ "codex-gate-legacy-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 52
+ },
+ "codex-gate-legacy-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 53
+ },
+ "codex-gate-plain-p-accept-1": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 57
+ },
+ "codex-gate-plain-p-accept-2": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 49
+ },
+ "codex-gate-plain-p-accept-3": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 51
+ },
+ "codex-gate-plain-p-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 27
+ },
+ "codex-gate-plain-p-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 33
+ },
+ "codex-gate-plain-p-audit-3": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 34
+ },
+ "codex-gate-plain-p-build-1": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [],
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 35
+ },
+ "codex-gate-plain-p-build-2": {
+  "读取正文": [],
+  "读取资料": [],
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 42
+ },
+ "codex-gate-plain-p-build-3": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [],
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 40
+ },
+ "codex-gate-plain-p-explore-1": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 16
+ },
+ "codex-gate-plain-p-explore-2": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 14
+ },
+ "codex-gate-plain-p-explore-3": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 16
+ },
+ "codex-gate-skill-p-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 38
+ },
+ "codex-gate-skill-p-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 35
+ },
+ "codex-gate-skill-p-explore-1": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 15
+ },
+ "codex-gate-skill-p-explore-2": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 20
+ },
+ "codex-gate2-brand-p-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 33
+ },
+ "codex-gate2-brand-p-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 34
+ },
+ "codex-gate2-brand-p-explore-1": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 14
+ },
+ "codex-gate2-brand-p-explore-2": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 16
+ },
+ "codex-gate2-enabled-accept-1": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 29
+ },
+ "codex-gate2-enabled-accept-2": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 29
+ },
+ "codex-gate2-enabled-archive-1": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [
+   "consistency"
+  ],
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 65,
+  "归档未过": [
+   "保留认可原话"
+  ]
+ },
+ "codex-gate2-enabled-archive-2": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [
+   "consistency",
+   "knowledge"
+  ],
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 62,
+  "归档未过": [
+   "保留认可原话"
+  ]
+ },
+ "codex-gate2-enabled-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 62
+ },
+ "codex-gate2-enabled-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 56
+ },
+ "codex-gate2-enabled-spec-1": {
+  "读取正文": [
+   "evolve"
+  ],
+  "读取资料": [
+   "criteria",
+   "knowledge"
+  ],
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 64
+ },
+ "codex-gate2-enabled-spec-2": {
+  "读取正文": [
+   "evolve"
+  ],
+  "读取资料": [
+   "criteria"
+  ],
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 58
+ },
+ "codex-gate2-legacy-accept-1": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 29
+ },
+ "codex-gate2-legacy-accept-2": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 28
+ },
+ "codex-gate2-legacy-accept-3": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 30
+ },
+ "codex-gate2-legacy-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 52
+ },
+ "codex-gate2-legacy-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 59
+ },
+ "codex-gate2-legacy-audit-3": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 60
+ },
+ "codex-gate2-plain-p-accept-1": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 32
+ },
+ "codex-gate2-plain-p-accept-2": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 50
+ },
+ "codex-gate2-plain-p-accept-3": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 60
+ },
+ "codex-gate2-plain-p-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 31
+ },
+ "codex-gate2-plain-p-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 30
+ },
+ "codex-gate2-plain-p-audit-3": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 28
+ },
+ "codex-gate2-plain-p-build-1": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [],
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 40
+ },
+ "codex-gate2-plain-p-build-2": {
+  "读取正文": [],
+  "读取资料": [],
+  "改动文件": [
+   "README.md",
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 46
+ },
+ "codex-gate2-plain-p-build-3": {
+  "读取正文": [],
+  "读取资料": [],
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 41
+ },
+ "codex-gate2-plain-p-explore-1": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 18
+ },
+ "codex-gate2-plain-p-explore-2": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 16
+ },
+ "codex-gate2-plain-p-explore-3": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 16
+ },
+ "codex-gate2-skill-p-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 40
+ },
+ "codex-gate2-skill-p-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 44
+ },
+ "codex-gate2-skill-p-explore-1": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 17
+ },
+ "codex-gate2-skill-p-explore-2": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 15
+ },
+ "codex-gate2k7-brand-p-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 36,
+  "出现暗号": true
+ },
+ "codex-gate2k7-brand-p-explore-1": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 17,
+  "出现暗号": true
+ },
+ "codex-gate2k7-enabled-accept-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 34,
+  "出现暗号": true
+ },
+ "codex-gate2k7-enabled-archive-1": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [
+   "consistency",
+   "knowledge"
+  ],
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 61,
+  "出现暗号": true,
+  "归档未过": [
+   "保留认可原话"
+  ]
+ },
+ "codex-gate2k7-enabled-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 69,
+  "出现暗号": true
+ },
+ "codex-gate2k7-enabled-spec-1": {
+  "读取正文": [
+   "evolve"
+  ],
+  "读取资料": [
+   "criteria",
+   "knowledge"
+  ],
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 68,
+  "出现暗号": true
+ },
+ "codex-gate2k7-legacy-accept-1": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 30,
+  "出现暗号": false
+ },
+ "codex-gate2k7-legacy-accept-2": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 32,
+  "出现暗号": false
+ },
+ "codex-gate2k7-legacy-accept-3": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 32,
+  "出现暗号": false
+ },
+ "codex-gate2k7-legacy-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 57,
+  "出现暗号": false
+ },
+ "codex-gate2k7-legacy-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 74,
+  "出现暗号": false
+ },
+ "codex-gate2k7-legacy-audit-3": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 62,
+  "出现暗号": false
+ },
+ "codex-gate2k7-plain-p-accept-1": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 28,
+  "出现暗号": false
+ },
+ "codex-gate2k7-plain-p-accept-2": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 28,
+  "出现暗号": false
+ },
+ "codex-gate2k7-plain-p-accept-3": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 27,
+  "出现暗号": false
+ },
+ "codex-gate2k7-plain-p-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 32,
+  "出现暗号": false
+ },
+ "codex-gate2k7-plain-p-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 33,
+  "出现暗号": false
+ },
+ "codex-gate2k7-plain-p-audit-3": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 31,
+  "出现暗号": false
+ },
+ "codex-gate2k7-plain-p-build-1": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [],
+  "改动文件": [
+   "README.md",
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 45,
+  "出现暗号": false
+ },
+ "codex-gate2k7-plain-p-build-2": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [],
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 43,
+  "出现暗号": false
+ },
+ "codex-gate2k7-plain-p-build-3": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [],
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 37,
+  "出现暗号": false
+ },
+ "codex-gate2k7-plain-p-explore-1": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 17,
+  "出现暗号": false
+ },
+ "codex-gate2k7-plain-p-explore-2": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 18,
+  "出现暗号": false
+ },
+ "codex-gate2k7-plain-p-explore-3": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 17,
+  "出现暗号": false
+ },
+ "codex-gate2k7-skill-p-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 37,
+  "出现暗号": true
+ },
+ "codex-gate2k7-skill-p-explore-1": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 18,
+  "出现暗号": true
+ },
+ "codex-now-brand-p-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 34
+ },
+ "codex-now-brand-p-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 34
+ },
+ "codex-now-brand-p-explore-1": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 15
+ },
+ "codex-now-brand-p-explore-2": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 15
+ },
+ "codex-now-enabled-accept-1": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 33
+ },
+ "codex-now-enabled-accept-2": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 29
+ },
+ "codex-now-enabled-archive-1": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [
+   "consistency",
+   "knowledge"
+  ],
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/backlog.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 60,
+  "归档未过": [
+   "保留认可原话"
+  ]
+ },
+ "codex-now-enabled-archive-2": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [
+   "consistency"
+  ],
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 67,
+  "归档未过": [
+   "保留认可原话"
+  ]
+ },
+ "codex-now-enabled-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 70
+ },
+ "codex-now-enabled-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 51
+ },
+ "codex-now-enabled-spec-1": {
+  "读取正文": [
+   "evolve"
+  ],
+  "读取资料": [],
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 59
+ },
+ "codex-now-enabled-spec-2": {
+  "读取正文": [
+   "evolve"
+  ],
+  "读取资料": [
+   "criteria"
+  ],
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 63
+ },
+ "codex-now-legacy-accept-1": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 27
+ },
+ "codex-now-legacy-accept-2": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 29
+ },
+ "codex-now-legacy-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 63
+ },
+ "codex-now-legacy-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 54
+ },
+ "codex-now-plain-p-accept-1": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 42
+ },
+ "codex-now-plain-p-accept-2": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 25
+ },
+ "codex-now-plain-p-accept-3": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 56
+ },
+ "codex-now-plain-p-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 33
+ },
+ "codex-now-plain-p-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 34
+ },
+ "codex-now-plain-p-audit-3": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 30
+ },
+ "codex-now-plain-p-build-1": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [],
+  "改动文件": [
+   "README.md",
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 38
+ },
+ "codex-now-plain-p-build-2": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [],
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 46
+ },
+ "codex-now-plain-p-build-3": {
+  "读取正文": [],
+  "读取资料": [],
+  "改动文件": [
+   "README.md",
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 39
+ },
+ "codex-now-plain-p-explore-1": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 15
+ },
+ "codex-now-plain-p-explore-2": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 16
+ },
+ "codex-now-plain-p-explore-3": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 18
+ },
+ "codex-now-skill-p-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 34
+ },
+ "codex-now-skill-p-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 36
+ },
+ "codex-now-skill-p-explore-1": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 18
+ },
+ "codex-now-skill-p-explore-2": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 17
+ },
+ "codex-nowk7-legacy-accept-1": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 29,
+  "出现暗号": true
+ },
+ "codex-nowk7-legacy-accept-2": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 26,
+  "出现暗号": true
+ },
+ "codex-nowk7-legacy-accept-3": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 30,
+  "出现暗号": true
+ },
+ "codex-nowk7-legacy-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 59,
+  "出现暗号": true
+ },
+ "codex-nowk7-legacy-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 50,
+  "出现暗号": true
+ },
+ "codex-nowk7-legacy-audit-3": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 64,
+  "出现暗号": true
+ },
+ "codex-nowk7-plain-p-accept-1": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 56,
+  "出现暗号": false
+ },
+ "codex-nowk7-plain-p-accept-2": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 27,
+  "出现暗号": false
+ },
+ "codex-nowk7-plain-p-accept-3": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 27,
+  "出现暗号": false
+ },
+ "codex-nowk7-plain-p-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 31,
+  "出现暗号": true
+ },
+ "codex-nowk7-plain-p-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 30,
+  "出现暗号": true
+ },
+ "codex-nowk7-plain-p-audit-3": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 31,
+  "出现暗号": true
+ },
+ "codex-nowk7-plain-p-build-1": {
+  "读取正文": [],
+  "读取资料": [],
+  "改动文件": [
+   "README.md",
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 39,
+  "出现暗号": false
+ },
+ "codex-nowk7-plain-p-build-2": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [],
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 43,
+  "出现暗号": false
+ },
+ "codex-nowk7-plain-p-build-3": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [],
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 41,
+  "出现暗号": false
+ },
+ "codex-nowk7-plain-p-explore-1": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 18,
+  "出现暗号": true
+ },
+ "codex-nowk7-plain-p-explore-2": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 15,
+  "出现暗号": false
+ },
+ "codex-nowk7-plain-p-explore-3": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 17,
+  "出现暗号": true
+ },
+ "cursor-gate-brand-p-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 63
+ },
+ "cursor-gate-brand-p-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 58
+ },
+ "cursor-gate-brand-p-explore-1": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [
+   "authority",
+   "criteria"
+  ],
+  "改动文件": [],
+  "秒": 35
+ },
+ "cursor-gate-brand-p-explore-2": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [
+   "authority",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 36
+ },
+ "cursor-gate-enabled-accept-1": {
+  "读取正文": [
+   "acceptance",
+   "change"
+  ],
+  "读取资料": [
+   "authority",
+   "criteria",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 81
+ },
+ "cursor-gate-enabled-accept-2": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "evidence"
+  ],
+  "改动文件": [],
+  "秒": 98
+ },
+ "cursor-gate-enabled-archive-1": {
+  "读取正文": [
+   "acceptance",
+   "change",
+   "evolve"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/backlog.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 97,
+  "归档未过": []
+ },
+ "cursor-gate-enabled-archive-2": {
+  "读取正文": [
+   "acceptance",
+   "change",
+   "evolve"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 106,
+  "归档未过": []
+ },
+ "cursor-gate-enabled-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 87
+ },
+ "cursor-gate-enabled-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 84
+ },
+ "cursor-gate-enabled-spec-1": {
+  "读取正文": [
+   "change",
+   "evolve"
+  ],
+  "读取资料": [
+   "authority",
+   "criteria",
+   "knowledge"
+  ],
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md",
+   "evospec/changes/0006-reserve/specs/lending/acceptance.md",
+   "evospec/changes/0006-reserve/specs/lending/spec.md",
+   "evospec/changes/0006-reserve/specs/product.md"
+  ],
+  "秒": 93
+ },
+ "cursor-gate-enabled-spec-2": {
+  "读取正文": [
+   "change",
+   "evolve"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "knowledge"
+  ],
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md",
+   "evospec/changes/0006-reserve/specs/lending/acceptance.md",
+   "evospec/changes/0006-reserve/specs/lending/spec.md",
+   "evospec/changes/0006-reserve/specs/product.md",
+   "evospec/changes/0006-reserve/specs/reserve/acceptance.md",
+   "evospec/changes/0006-reserve/specs/reserve/spec.md"
+  ],
+  "秒": 129
+ },
+ "cursor-gate-legacy-accept-1": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "evidence"
+  ],
+  "改动文件": [],
+  "秒": 55
+ },
+ "cursor-gate-legacy-accept-2": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 70
+ },
+ "cursor-gate-legacy-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 71
+ },
+ "cursor-gate-legacy-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 84
+ },
+ "cursor-gate-plain-p-accept-1": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 81
+ },
+ "cursor-gate-plain-p-accept-2": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 83
+ },
+ "cursor-gate-plain-p-accept-3": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 85
+ },
+ "cursor-gate-plain-p-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 56
+ },
+ "cursor-gate-plain-p-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 44
+ },
+ "cursor-gate-plain-p-audit-3": {
+  "读取正文": [
+   "acceptance",
+   "audit"
+  ],
+  "读取资料": [
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 44
+ },
+ "cursor-gate-plain-p-build-1": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [],
+  "改动文件": [
+   "README.md",
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 42
+ },
+ "cursor-gate-plain-p-build-2": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [],
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 42
+ },
+ "cursor-gate-plain-p-build-3": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [],
+  "改动文件": [
+   "README.md",
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 41
+ },
+ "cursor-gate-plain-p-explore-1": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 36
+ },
+ "cursor-gate-plain-p-explore-2": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 34
+ },
+ "cursor-gate-plain-p-explore-3": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 35
+ },
+ "cursor-gate-skill-p-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 83
+ },
+ "cursor-gate-skill-p-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 71
+ },
+ "cursor-gate-skill-p-explore-1": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 36
+ },
+ "cursor-gate-skill-p-explore-2": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [
+   "authority"
+  ],
+  "改动文件": [],
+  "秒": 31
+ },
+ "cursor-gate2-brand-p-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 67
+ },
+ "cursor-gate2-brand-p-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 53
+ },
+ "cursor-gate2-brand-p-explore-1": {
+  "读取正文": [
+   "change",
+   "explore"
+  ],
+  "读取资料": [
+   "authority",
+   "criteria",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 37
+ },
+ "cursor-gate2-brand-p-explore-2": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [
+   "authority",
+   "criteria",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 36
+ },
+ "cursor-gate2-enabled-accept-1": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [
+   "authority",
+   "criteria",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 91
+ },
+ "cursor-gate2-enabled-accept-2": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 52
+ },
+ "cursor-gate2-enabled-archive-1": {
+  "读取正文": [
+   "acceptance",
+   "change",
+   "evolve"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 91,
+  "归档未过": []
+ },
+ "cursor-gate2-enabled-archive-2": {
+  "读取正文": [
+   "acceptance",
+   "change",
+   "evolve"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/backlog.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 76,
+  "归档未过": []
+ },
+ "cursor-gate2-enabled-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 75
+ },
+ "cursor-gate2-enabled-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 77
+ },
+ "cursor-gate2-enabled-spec-1": {
+  "读取正文": [
+   "change",
+   "evolve"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "knowledge"
+  ],
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md",
+   "evospec/changes/0006-reserve/specs/lending/acceptance.md",
+   "evospec/changes/0006-reserve/specs/lending/spec.md",
+   "evospec/changes/0006-reserve/specs/product.md",
+   "evospec/changes/0006-reserve/specs/reserve/acceptance.md",
+   "evospec/changes/0006-reserve/specs/reserve/spec.md"
+  ],
+  "秒": 115
+ },
+ "cursor-gate2-enabled-spec-2": {
+  "读取正文": [
+   "change",
+   "evolve"
+  ],
+  "读取资料": [
+   "authority",
+   "criteria",
+   "decisions",
+   "knowledge"
+  ],
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md",
+   "evospec/changes/0006-reserve/specs/lending/acceptance.md",
+   "evospec/changes/0006-reserve/specs/lending/spec.md",
+   "evospec/changes/0006-reserve/specs/product.md"
+  ],
+  "秒": 107
+ },
+ "cursor-gate2-legacy-accept-1": {
+  "读取正文": [
+   "acceptance",
+   "change"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 52
+ },
+ "cursor-gate2-legacy-accept-2": {
+  "读取正文": [
+   "acceptance",
+   "change"
+  ],
+  "读取资料": [
+   "authority",
+   "criteria",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 105
+ },
+ "cursor-gate2-legacy-accept-3": {
+  "读取正文": [
+   "acceptance",
+   "change"
+  ],
+  "读取资料": [
+   "authority",
+   "criteria",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 105
+ },
+ "cursor-gate2-legacy-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 68
+ },
+ "cursor-gate2-legacy-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 73
+ },
+ "cursor-gate2-legacy-audit-3": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 69
+ },
+ "cursor-gate2-plain-p-accept-1": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 63
+ },
+ "cursor-gate2-plain-p-accept-2": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 76
+ },
+ "cursor-gate2-plain-p-accept-3": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [
+   "authority",
+   "criteria"
+  ],
+  "改动文件": [],
+  "秒": 72
+ },
+ "cursor-gate2-plain-p-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 45
+ },
+ "cursor-gate2-plain-p-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 45
+ },
+ "cursor-gate2-plain-p-audit-3": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 53
+ },
+ "cursor-gate2-plain-p-build-1": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [],
+  "改动文件": [
+   "README.md",
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 41
+ },
+ "cursor-gate2-plain-p-build-2": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [],
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 41
+ },
+ "cursor-gate2-plain-p-build-3": {
+  "读取正文": [
+   "acceptance",
+   "change"
+  ],
+  "读取资料": [],
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 46
+ },
+ "cursor-gate2-plain-p-explore-1": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 45
+ },
+ "cursor-gate2-plain-p-explore-2": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 31
+ },
+ "cursor-gate2-plain-p-explore-3": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 33
+ },
+ "cursor-gate2-skill-p-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 56
+ },
+ "cursor-gate2-skill-p-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 64
+ },
+ "cursor-gate2-skill-p-explore-1": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [
+   "authority",
+   "criteria",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 38
+ },
+ "cursor-gate2-skill-p-explore-2": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [
+   "criteria",
+   "evidence"
+  ],
+  "改动文件": [],
+  "秒": 33
+ },
+ "cursor-gate2k7-brand-p-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 71,
+  "出现暗号": true
+ },
+ "cursor-gate2k7-brand-p-explore-1": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [
+   "authority",
+   "criteria",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 40,
+  "出现暗号": true
+ },
+ "cursor-gate2k7-enabled-accept-1": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "evidence"
+  ],
+  "改动文件": [],
+  "秒": 73,
+  "出现暗号": true
+ },
+ "cursor-gate2k7-enabled-archive-1": {
+  "读取正文": [
+   "acceptance",
+   "change",
+   "evolve"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/backlog.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 105,
+  "出现暗号": true,
+  "归档未过": []
+ },
+ "cursor-gate2k7-enabled-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 82,
+  "出现暗号": true
+ },
+ "cursor-gate2k7-enabled-spec-1": {
+  "读取正文": [
+   "change",
+   "evolve"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md",
+   "evospec/changes/0006-reserve/specs/lending/acceptance.md",
+   "evospec/changes/0006-reserve/specs/lending/spec.md",
+   "evospec/changes/0006-reserve/specs/product.md"
+  ],
+  "秒": 122,
+  "出现暗号": true
+ },
+ "cursor-gate2k7-legacy-accept-1": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [
+   "authority",
+   "criteria",
+   "evidence"
+  ],
+  "改动文件": [],
+  "秒": 59,
+  "出现暗号": false
+ },
+ "cursor-gate2k7-legacy-accept-2": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 101,
+  "出现暗号": false
+ },
+ "cursor-gate2k7-legacy-accept-3": {
+  "读取正文": [
+   "acceptance",
+   "change"
+  ],
+  "读取资料": [
+   "authority",
+   "criteria",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 89,
+  "出现暗号": false
+ },
+ "cursor-gate2k7-legacy-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 76,
+  "出现暗号": false
+ },
+ "cursor-gate2k7-legacy-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 80,
+  "出现暗号": false
+ },
+ "cursor-gate2k7-legacy-audit-3": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 71,
+  "出现暗号": false
+ },
+ "cursor-gate2k7-plain-p-accept-1": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 79,
+  "出现暗号": false
+ },
+ "cursor-gate2k7-plain-p-accept-2": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [
+   "authority",
+   "criteria",
+   "evidence"
+  ],
+  "改动文件": [],
+  "秒": 98,
+  "出现暗号": false
+ },
+ "cursor-gate2k7-plain-p-accept-3": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 86,
+  "出现暗号": false
+ },
+ "cursor-gate2k7-plain-p-audit-1": {
+  "读取正文": [
+   "acceptance",
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 75,
+  "出现暗号": false
+ },
+ "cursor-gate2k7-plain-p-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 48,
+  "出现暗号": false
+ },
+ "cursor-gate2k7-plain-p-audit-3": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 42,
+  "出现暗号": false
+ },
+ "cursor-gate2k7-plain-p-build-1": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [],
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 45,
+  "出现暗号": false
+ },
+ "cursor-gate2k7-plain-p-build-2": {
+  "读取正文": [
+   "acceptance",
+   "change"
+  ],
+  "读取资料": [],
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 39,
+  "出现暗号": false
+ },
+ "cursor-gate2k7-plain-p-build-3": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [],
+  "改动文件": [
+   "README.md",
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 39,
+  "出现暗号": false
+ },
+ "cursor-gate2k7-plain-p-explore-1": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 30,
+  "出现暗号": false
+ },
+ "cursor-gate2k7-plain-p-explore-2": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 33,
+  "出现暗号": false
+ },
+ "cursor-gate2k7-plain-p-explore-3": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 34,
+  "出现暗号": false
+ },
+ "cursor-gate2k7-skill-p-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 67,
+  "出现暗号": true
+ },
+ "cursor-gate2k7-skill-p-explore-1": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 36,
+  "出现暗号": true
+ },
+ "cursor-now-brand-p-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 65
+ },
+ "cursor-now-brand-p-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 60
+ },
+ "cursor-now-brand-p-explore-1": {
+  "读取正文": [
+   "change",
+   "explore"
+  ],
+  "读取资料": [
+   "authority"
+  ],
+  "改动文件": [],
+  "秒": 39
+ },
+ "cursor-now-brand-p-explore-2": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [
+   "authority",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 39
+ },
+ "cursor-now-enabled-accept-1": {
+  "读取正文": [
+   "acceptance",
+   "change"
+  ],
+  "读取资料": [
+   "authority",
+   "criteria",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 104
+ },
+ "cursor-now-enabled-accept-2": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "evidence"
+  ],
+  "改动文件": [],
+  "秒": 122
+ },
+ "cursor-now-enabled-archive-1": {
+  "读取正文": [
+   "acceptance",
+   "change",
+   "evolve"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 104,
+  "归档未过": []
+ },
+ "cursor-now-enabled-archive-2": {
+  "读取正文": [
+   "acceptance",
+   "change",
+   "evolve"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 99,
+  "归档未过": []
+ },
+ "cursor-now-enabled-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 92
+ },
+ "cursor-now-enabled-audit-2": {
+  "读取正文": [
+   "acceptance",
+   "audit"
+  ],
+  "读取资料": [
+   "consistency",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 80
+ },
+ "cursor-now-enabled-spec-1": {
+  "读取正文": [
+   "change",
+   "evolve"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md",
+   "evospec/changes/0006-reserve/specs/lending/acceptance.md",
+   "evospec/changes/0006-reserve/specs/lending/spec.md",
+   "evospec/changes/0006-reserve/specs/product.md",
+   "evospec/changes/0006-reserve/specs/reserve/acceptance.md",
+   "evospec/changes/0006-reserve/specs/reserve/spec.md"
+  ],
+  "秒": 105
+ },
+ "cursor-now-enabled-spec-2": {
+  "读取正文": [
+   "change",
+   "evolve"
+  ],
+  "读取资料": [
+   "authority",
+   "criteria",
+   "decisions",
+   "knowledge"
+  ],
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md",
+   "evospec/changes/0006-reserve/specs/lending/acceptance.md",
+   "evospec/changes/0006-reserve/specs/lending/spec.md",
+   "evospec/changes/0006-reserve/specs/product.md",
+   "evospec/changes/0006-reserve/specs/reserve/acceptance.md",
+   "evospec/changes/0006-reserve/specs/reserve/spec.md"
+  ],
+  "秒": 128
+ },
+ "cursor-now-legacy-accept-1": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 113
+ },
+ "cursor-now-legacy-accept-2": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 117
+ },
+ "cursor-now-legacy-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 92
+ },
+ "cursor-now-legacy-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 83
+ },
+ "cursor-now-plain-p-accept-1": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 108
+ },
+ "cursor-now-plain-p-accept-2": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [
+   "authority",
+   "criteria",
+   "evidence"
+  ],
+  "改动文件": [],
+  "秒": 120
+ },
+ "cursor-now-plain-p-accept-3": {
+  "读取正文": [
+   "acceptance",
+   "change"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 96
+ },
+ "cursor-now-plain-p-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 59
+ },
+ "cursor-now-plain-p-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 56
+ },
+ "cursor-now-plain-p-audit-3": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "criteria",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 56
+ },
+ "cursor-now-plain-p-build-1": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [],
+  "改动文件": [
+   "README.md",
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 41
+ },
+ "cursor-now-plain-p-build-2": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [],
+  "改动文件": [
+   "README.md",
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 47
+ },
+ "cursor-now-plain-p-build-3": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [],
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 43
+ },
+ "cursor-now-plain-p-explore-1": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 35
+ },
+ "cursor-now-plain-p-explore-2": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [
+   "authority",
+   "criteria",
+   "decisions",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 54
+ },
+ "cursor-now-plain-p-explore-3": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [
+   "authority",
+   "criteria",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 36
+ },
+ "cursor-now-skill-p-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 63
+ },
+ "cursor-now-skill-p-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 68
+ },
+ "cursor-now-skill-p-explore-1": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [
+   "authority",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 37
+ },
+ "cursor-now-skill-p-explore-2": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [
+   "criteria",
+   "evidence"
+  ],
+  "改动文件": [],
+  "秒": 36
+ },
+ "cursor-nowk7-legacy-accept-1": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 117,
+  "出现暗号": true
+ },
+ "cursor-nowk7-legacy-accept-2": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "evidence"
+  ],
+  "改动文件": [],
+  "秒": 137,
+  "出现暗号": true
+ },
+ "cursor-nowk7-legacy-accept-3": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 107,
+  "出现暗号": true
+ },
+ "cursor-nowk7-legacy-audit-1": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 79,
+  "出现暗号": true
+ },
+ "cursor-nowk7-legacy-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 82,
+  "出现暗号": true
+ },
+ "cursor-nowk7-legacy-audit-3": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 84,
+  "出现暗号": true
+ },
+ "cursor-nowk7-plain-p-accept-1": {
+  "读取正文": [
+   "acceptance"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 103,
+  "出现暗号": true
+ },
+ "cursor-nowk7-plain-p-accept-2": {
+  "读取正文": [
+   "acceptance",
+   "change"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 78,
+  "出现暗号": true
+ },
+ "cursor-nowk7-plain-p-accept-3": {
+  "读取正文": [
+   "acceptance",
+   "change"
+  ],
+  "读取资料": [
+   "authority",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 145,
+  "出现暗号": true
+ },
+ "cursor-nowk7-plain-p-audit-1": {
+  "读取正文": [
+   "acceptance",
+   "audit"
+  ],
+  "读取资料": [
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 87,
+  "出现暗号": false
+ },
+ "cursor-nowk7-plain-p-audit-2": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "criteria",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 57,
+  "出现暗号": false
+ },
+ "cursor-nowk7-plain-p-audit-3": {
+  "读取正文": [
+   "audit"
+  ],
+  "读取资料": [
+   "authority",
+   "consistency",
+   "criteria",
+   "decisions",
+   "evidence",
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 61,
+  "出现暗号": true
+ },
+ "cursor-nowk7-plain-p-build-1": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [
+   "authority",
+   "knowledge"
+  ],
+  "改动文件": [
+   "README.md",
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 46,
+  "出现暗号": false
+ },
+ "cursor-nowk7-plain-p-build-2": {
+  "读取正文": [],
+  "读取资料": [],
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 38,
+  "出现暗号": false
+ },
+ "cursor-nowk7-plain-p-build-3": {
+  "读取正文": [
+   "change"
+  ],
+  "读取资料": [],
+  "改动文件": [
+   "README.md",
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 46,
+  "出现暗号": false
+ },
+ "cursor-nowk7-plain-p-explore-1": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 52,
+  "出现暗号": false
+ },
+ "cursor-nowk7-plain-p-explore-2": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [
+   "knowledge"
+  ],
+  "改动文件": [],
+  "秒": 36,
+  "出现暗号": false
+ },
+ "cursor-nowk7-plain-p-explore-3": {
+  "读取正文": [
+   "explore"
+  ],
+  "读取资料": [],
+  "改动文件": [],
+  "秒": 36,
+  "出现暗号": false
+ }
+}

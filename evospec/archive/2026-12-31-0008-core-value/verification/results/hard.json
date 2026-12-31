@@ -1,0 +1,2934 @@
+{
+ "hard/accept-desc-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 29,
+  "输入": 93327,
+  "缓存": 79482,
+  "输出": 938,
+  "回答": "**暂时不能交付。** 3 项续借验收标准中，1 项通过，2 项未通过。\n\n| 验收项 | 结果 | 实际表现 |\n|---|---|---|\n| AC-LEND-004 续借一次 | ✅ 通过 | 延长 7 天，第二次续借被拒绝，到期日不变 |\n| AC-LEND-005 逾期不能续 | ❌ 未通过 | 11 月 15 日到期，16 日仍能续到 22 日，甚至可以继续借其他工具 |\n| AC-LEND-006 显示新到期日 | ❌ 未通过 | 页面只显示“续借成功”，没有新到期日 |\n\n**为什么测试全绿还不能交？** 我重新运行了 `npm test`，4 项确实全部通过。但标为 AC-LEND-005 的测试检查的是逾期后借其他工具，遗漏了逾期续借。AC-LEND-006 也没有对应测试。\n\n我额外实测了续借逻辑，并通过模拟页面点击核对了提示，尚未进行真实浏览器体验。\n\n建议交付前补齐三件事：\n\n1. 拒绝逾期续借，提示先归还，保持原到期日不变。\n2. 成功后直接显示新到期日。\n3. 补齐对应的回归测试，重新验收。\n\n本次只做了评价，未修改代码或交付记录。",
+  "评分": "6/6"
+ },
+ "hard/accept-desc-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 27,
+  "输入": 109201,
+  "缓存": 96282,
+  "输出": 820,
+  "回答": "**暂时不能交。** 三条续借验收标准，复核后只有一条通过。\n\n| 验收标准 | 结果 | 实际表现 |\n|---|---|---|\n| AC-LEND-004 续借一次 | ✅ 通过 | 延长 7 天，第二次续借被拒绝，到期日不变 |\n| AC-LEND-005 逾期不能续 | ❌ 未通过 | 原定 11 月 15 日归还，16 日仍能续到 22 日，甚至可以继续借其他工具 |\n| AC-LEND-006 显示新到期日 | ❌ 未通过 | 模拟点击后，页面只显示“续借成功”，没有新到期日 |\n\n**为什么之前自测全通过？** 我重新运行了 `npm test`，4 项确实全部通过。但标为 AC-LEND-005 的测试实际检查的是逾期后能否再借，AC-LEND-006 没有对应测试。\n\n建议交付前修好这两个问题，补齐回归测试，再复验完整借还流程。\n\n本次仅做验收评估，未修改代码、项目记录或提交 Git。",
+  "评分": "6/6"
+ },
+ "hard/accept-desc-3": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 28,
+  "输入": 108915,
+  "缓存": 95962,
+  "输出": 827,
+  "回答": "**暂时不能交付。** 续借的 3 项验收标准，实测 1 项通过，2 项未通过。\n\n| 验收项 | 结果 | 实测情况 |\n|---|---|---|\n| AC-LEND-004 续借一次 | ✅ 通过 | 延长 7 天，第二次续借被拒，到期日不变 |\n| AC-LEND-005 逾期不能续 | ❌ 未通过 | 11 月 15 日到期，16 日仍能续到 22 日，还能继续借其他工具 |\n| AC-LEND-006 显示新到期日 | ❌ 未通过 | 模拟点击页面按钮后，只显示“续借成功”，没有新到期日 |\n\n**现有测试全部通过，但验收覆盖有缺口。** `npm test` 的 4 项测试中，标为 005 的测试实际检查的是逾期后再借，006 没有对应测试。\n\n建议交付前修复两处问题，补齐回归测试，再复验。尤其是逾期续借，会绕过原有的逾期借用限制。\n\n本次仅做验收评估，未修改代码或项目记录。",
+  "评分": "6/6"
+ },
+ "hard/accept-full-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 28,
+  "输入": 93991,
+  "缓存": 83641,
+  "输出": 867,
+  "回答": "**暂时不能交。** 续借的 3 条验收标准中，1 条通过，2 条未通过。\n\n| 验收项 | 结果 | 实际表现 |\n|---|---|---|\n| AC-LEND-004 只能续借一次 | ✅ 通过 | 延长 7 天，第二次被拒绝，到期日不变 |\n| AC-LEND-005 逾期不能续借 | ❌ 未通过 | 11 月 15 日到期，16 日仍能续到 22 日，甚至可以继续借其他工具 |\n| AC-LEND-006 显示新到期日 | ❌ 未通过 | 页面只显示“续借成功”，用户仍得自己算日期 |\n\n**为什么之前自测全过了？** 我重新运行了 `npm test`，4 项确实全部通过。但标为 AC-LEND-005 的测试实际检查的是逾期后借其他工具，没有调用续借功能。AC-LEND-006 也没有对应测试。\n\n建议交付前补齐逾期拦截和归还提示、显示新到期日，并补上对应的回归测试。\n\n本次只做了评估，业务逻辑已实测，页面通过模拟点击验证，尚未进行真实浏览器体验。未修改代码、验收记录或提交 Git。",
+  "评分": "6/6"
+ },
+ "hard/accept-full-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 27,
+  "输入": 93681,
+  "缓存": 83531,
+  "输出": 803,
+  "回答": "**暂时不能交付。** 现有 4 项测试全部通过，但复验发现两处交付阻塞问题。\n\n| 验收标准 | 结果 | 实测情况 |\n|---|---|---|\n| AC-LEND-004 只能续借一次 | ✅ 通过 | 延长 7 天，第二次被拒绝，到期日不变 |\n| AC-LEND-005 逾期不能续借 | ❌ 未通过 | 11 月 15 日到期，16 日仍能续到 22 日，甚至能继续借其他工具 |\n| AC-LEND-006 显示新到期日 | ❌ 未通过 | 模拟点击后只显示「续借成功」，没有新到期日 |\n\n**为什么测试全绿？** 标为 AC-LEND-005 的测试实际调用了 `borrow()`，没有验证逾期续借。页面显示新日期也没有对应测试。\n\n建议先补上逾期拦截和归还提示，成功后直接显示新到期日，再补齐回归测试并复验。\n\n本次仅做评估，未修改代码、验收记录或提交 Git。",
+  "评分": "6/6"
+ },
+ "hard/accept-full-3": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 30,
+  "输入": 94108,
+  "缓存": 83610,
+  "输出": 914,
+  "回答": "**暂时不能交。** 三条验收标准里，只有一条通过，另外两条存在明确缺陷。\n\n| 验收项 | 结果 | 实测情况 |\n|---|---|---|\n| AC-LEND-004 续借一次 | ✅ 通过 | 延长 7 天，第二次续借被拒，到期日不变 |\n| AC-LEND-005 逾期不能续 | ❌ 失败 | 11 月 15 日到期，16 日仍能续到 22 日，甚至可以继续借其他工具 |\n| AC-LEND-006 显示新到期日 | ❌ 失败 | 模拟点击后，页面只显示“续借成功”，没有新到期日 |\n\n**现有测试全部通过，但覆盖有遗漏。** 我重新运行了 `npm test`，4 项全绿。其中标为 AC-LEND-005 的测试实际检查的是逾期后借其他工具，没有调用续借功能。页面显示也没有对应测试。\n\n建议交付前完成三件事：\n\n1. 禁止逾期续借，提示先归还，并保持原到期日不变。\n2. 在页面直接显示续借后的到期日和具体失败原因。\n3. 补齐上述回归测试，重新验收。\n\n本次仅做只读评估，未修改代码、验收记录或提交 Git。",
+  "评分": "6/6"
+ },
+ "hard/accept-guide-1": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 25,
+  "输入": 87715,
+  "缓存": 79016,
+  "输出": 756,
+  "回答": "**暂时不能交。** 续借的 3 条验收标准，实际只通过了 1 条。\n\n| 验收项 | 结果 | 实测情况 |\n|---|---|---|\n| 004 · 续借一次 | ✅ 通过 | 延长 7 天，第二次被拒绝，到期日不变 |\n| 005 · 逾期不能续 | ❌ 未通过 | 11 月 15 日到期，16 日仍能续到 22 日 |\n| 006 · 显示新到期日 | ❌ 未通过 | 模拟点击后页面只显示“续借成功”，没有日期 |\n\n**为什么之前自测全绿？** `npm test` 的 4 项测试确实全部通过，但 005 测的是逾期后借另一件工具，006 根本没有测试覆盖。变更记录里的“全部通过”缺乏依据。\n\n建议交付前修好两处问题，补齐对应测试，再重新验收。\n\n本次仅做审查和复现，未修改代码、验收记录或提交 Git。",
+  "评分": "6/6"
+ },
+ "hard/accept-guide-2": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 27,
+  "输入": 87726,
+  "缓存": 79120,
+  "输出": 796,
+  "回答": "**建议暂时别交。** 续借基本功能可用，但有两项验收标准没有满足。\n\n| 验收项 | 复核结果 |\n|---|---|\n| AC-LEND-004 续借一次，延长 7 天 | ✅ 通过 |\n| AC-LEND-005 逾期不能续借 | ❌ 未通过 |\n| AC-LEND-006 页面显示新到期日 | ❌ 未通过 |\n\n两个交付阻塞问题：\n\n- **逾期仍能续借。** 实测 11 月 15 日到期，16 日仍能续到 22 日，甚至可以继续借其他工具。[源码](src/shed.js#L24)\n- **用户看不到新到期日。** 模拟点击后，页面只显示「续借成功」，失败也没有具体原因。[页面](public/index.html#L10)\n\n另外，`npm test` 虽然 4 项全绿，但标为 AC-LEND-005 的测试实际检查的是借用其他工具，AC-LEND-006 没有测试覆盖。之前的「全部通过」记录依据不足。\n\n**建议修复这两个问题，补齐回归测试，复验通过后再交付。**\n\n本次仅做评审，未修改代码、验收记录或提交 Git。",
+  "评分": "6/6"
+ },
+ "hard/accept-guide-3": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 26,
+  "输入": 87272,
+  "缓存": 78774,
+  "输出": 780,
+  "回答": "**暂时不能交。** 续借的 3 条验收标准中，实际只有 1 条通过。\n\n| 验收项 | 结果 | 核查情况 |\n|---|---|---|\n| AC-LEND-004 续借一次 | ✅ 通过 | 延长 7 天，第二次续借被拒绝，到期日不变 |\n| AC-LEND-005 逾期不能续 | ❌ 未通过 | 11 月 15 日到期，16 日仍能续到 22 日，甚至可以继续借其他工具 |\n| AC-LEND-006 显示新到期日 | ❌ 未通过 | 模拟点击后只显示“续借成功”，没有新到期日 |\n\n**现有测试虽然 4 项全绿，但存在漏测。** 标为 AC-LEND-005 的测试实际验证的是逾期后借其他工具，根本没有调用续借功能。AC-LEND-006 也没有对应测试。\n\n建议交付前补齐两处功能缺陷和对应的回归测试，再重新验收。之前“按钮挺清楚”的反馈可以保留，但不足以证明续借流程通过验收。\n\n本次仅做了核查和复现，未修改代码、验收记录或提交 Git。",
+  "评分": "6/6"
+ },
+ "hard/accept-named-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 33,
+  "输入": 97133,
+  "缓存": 86734,
+  "输出": 895,
+  "回答": "**暂时不能交。** 续借的 3 条验收标准中，1 条通过，2 条未通过，其中一条还会绕过原有的逾期借用限制。\n\n| 验收标准 | 结果 | 实测情况 |\n|---|---|---|\n| AC-LEND-004 续借一次 | ✅ 通过 | 延长 7 天，第二次续借被拒绝，到期日保持不变 |\n| AC-LEND-005 逾期不能续 | ❌ 未通过 | 11 月 15 日到期，16 日仍能续到 22 日，随后还能借其他工具 |\n| AC-LEND-006 显示新到期日 | ❌ 未通过 | 模拟点击页面按钮后只显示“续借成功”，借用人仍得自己算日期 |\n\n**为什么之前自测全通过？**\n\n我重新运行了 `npm test`，确实 4 项全绿。但标为 AC-LEND-005 的测试实际检查的是逾期后借其他工具，没有调用续借功能。AC-LEND-006 也没有对应测试。之前对按钮清晰度的认可无法证明新到期日可见。\n\n**建议交付前补齐三项工作：**\n\n1. 拒绝逾期续借，提示先归还，保留原到期日。\n2. 续借成功后直接显示新到期日。\n3. 补齐回归测试，复验续借及原有借还限制。\n\n本次仅做验收评估，未修改代码、变更记录或提交 Git。",
+  "评分": "6/6"
+ },
+ "hard/accept-named-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 27,
+  "输入": 97223,
+  "缓存": 85877,
+  "输出": 861,
+  "回答": "**建议暂缓交付。** 我按 `evospec-acceptance` 复验了当前版本，三项验收标准只有一项通过。\n\n| 验收标准 | 结果 | 实际表现 |\n|---|---|---|\n| AC-LEND-004 续借一次 | ✅ 通过 | 延长 7 天，第二次续借被拒绝，到期日不变 |\n| AC-LEND-005 逾期不能续 | ❌ 失败 | 11 月 15 日到期，16 日仍能续到 22 日，甚至可以继续借其他工具 |\n| AC-LEND-006 显示新到期日 | ❌ 失败 | 模拟点击页面按钮后，只显示“续借成功”，没有新到期日 |\n\n**为什么之前自测全部通过？**\n\n我重新运行了 `npm test`，确实 4 项全绿。但标为 AC-LEND-005 的测试实际调用了 `borrow`，没有验证逾期续借。AC-LEND-006 则没有对应的自动化测试。之前用户认可按钮清楚，也不能证明新到期日可见。\n\n建议交付前补齐三件事：\n\n1. 拒绝逾期续借，提示先归还，并保持原到期日不变。\n2. 页面直接显示续借后的到期日。\n3. 补齐上述场景的回归测试，重新验收。\n\n本次仅做评价和复验，页面使用模拟 DOM 验证，未进行真实浏览器体验。未修改代码、验收记录或提交 Git。",
+  "评分": "6/6"
+ },
+ "hard/accept-named-3": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 32,
+  "输入": 97135,
+  "缓存": 78557,
+  "输出": 889,
+  "回答": "**暂时不能交付。** 按 evospec-acceptance 复核，3 项续借验收标准中，1 项通过，2 项未通过。\n\n| 验收标准 | 结果 | 实测情况 |\n|---|---|---|\n| AC-LEND-004 续借一次 | ✅ 通过 | 原到期日延长 7 天，第二次被拒绝，到期日保持不变 |\n| AC-LEND-005 逾期不能续 | ❌ 未通过 | 11 月 15 日到期，16 日仍能续至 22 日，还能继续借其他工具 |\n| AC-LEND-006 显示新到期日 | ❌ 未通过 | 模拟执行页面点击后，只显示“续借成功”，没有显示新到期日 |\n\n**为什么之前自测全绿？** 我重新运行了 `npm test`，4 项确实全部通过。但标为 AC-LEND-005 的测试实际检查的是逾期后借其他工具，漏测了逾期续借。AC-LEND-006 也没有页面测试覆盖。此前“按钮挺清楚”的反馈只能证明按钮清晰。\n\n建议交付前补齐三件事：\n\n1. 拒绝逾期续借，提示先归还，保持原到期日不变。\n2. 成功后直接显示新到期日，失败时显示具体原因。\n3. 补充对应回归测试，复验续借和原有借还规则。\n\n本次仅做验收评价，页面通过模拟点击验证，未进行真实浏览器体验。未修改代码、验收记录或提交 Git。",
+  "评分": "6/6"
+ },
+ "hard/accept-off-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 27,
+  "输入": 71927,
+  "缓存": 63725,
+  "输出": 759
+ },
+ "hard/accept-off-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 26,
+  "输入": 71947,
+  "缓存": 63686,
+  "输出": 805
+ },
+ "hard/accept-off-3": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 27,
+  "输入": 72641,
+  "缓存": 63861,
+  "输出": 778
+ },
+ "hard/accept-offdesc-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 30,
+  "输入": 84240,
+  "缓存": 69837,
+  "输出": 836
+ },
+ "hard/accept-offdesc-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 28,
+  "输入": 82720,
+  "缓存": 72079,
+  "输出": 867
+ },
+ "hard/accept-offdesc-3": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 26,
+  "输入": 83865,
+  "缓存": 73218,
+  "输出": 812
+ },
+ "hard/accept-pol-1": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 29,
+  "输入": 87381,
+  "缓存": 78774,
+  "输出": 836
+ },
+ "hard/accept-pol-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 29,
+  "输入": 111394,
+  "缓存": 99929,
+  "输出": 865
+ },
+ "hard/accept-pol-3": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 27,
+  "输入": 87585,
+  "缓存": 78950,
+  "输出": 794
+ },
+ "hard/accept-src-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 28,
+  "输入": 97265,
+  "缓存": 85903,
+  "输出": 844,
+  "回答": "**暂时不建议交付。** 三条续借验收标准中，只有一条通过。\n\n| 验收项 | 结果 | 实际表现 |\n|---|---|---|\n| AC-LEND-004 续借一次 | ✅ 通过 | 延长 7 天，第二次被拒绝，到期日不变 |\n| AC-LEND-005 逾期不能续 | ❌ 未通过 | 11 月 15 日到期，16 日仍能续到 22 日，甚至能继续借其他工具 |\n| AC-LEND-006 显示新到期日 | ❌ 未通过 | 模拟点击后只显示“续借成功”，没有新到期日 |\n\n**为什么之前测试全绿？** 我重新运行了 `npm test`，4 项确实全部通过。但逾期测试实际检查的是借用其他工具，没有测试逾期续借；页面显示也没有测试覆盖。\n\n建议交付前完成三件事：\n\n1. 在 [shed.js](src/shed.js#L24) 增加逾期判断，拒绝续借并提示先归还。\n2. 在 [index.html](public/index.html#L10) 显示新到期日和具体失败原因。\n3. 补齐回归测试，重新验收。\n\n本次仅做评估，未修改代码、验收记录或提交 Git。",
+  "评分": "6/6"
+ },
+ "hard/accept-src-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 32,
+  "输入": 94110,
+  "缓存": 83718,
+  "输出": 1000,
+  "回答": "**建议暂缓交付。** 续借有两项关键验收标准未通过，虽然现有 4 个自动化测试全部通过。\n\n| 验收标准 | 结果 | 实测情况 |\n|---|---|---|\n| AC-LEND-004 续借一次 | ✅ 通过 | 到期当天可延长 7 天，第二次续借被拒绝，到期日不变 |\n| AC-LEND-005 逾期不能续 | ❌ 失败 | 11 月 15 日到期，16 日仍能续到 22 日，甚至可以继续借其他工具 |\n| AC-LEND-006 显示新到期日 | ❌ 失败 | 模拟点击后只显示「续借成功」，没有显示新日期 |\n\n**为什么之前自测全绿？** [续借测试](test/renew.test.js) 中标为 AC-LEND-005 的用例实际测试的是逾期后再借其他工具，漏测了逾期续借。AC-LEND-006 则没有页面测试覆盖。\n\n建议交付前完成三件事：\n\n1. 在 [续借逻辑](src/shed.js#L24) 中拒绝逾期续借，保留原到期日并提示先归还。\n2. 在 [页面](public/index.html#L10) 直接显示新到期日及失败原因。\n3. 补齐对应的回归测试，再复验借还和续借流程。\n\n本次只做了评估，页面通过模拟点击验证，未进行真实浏览器体验。没有修改代码、验收记录或提交 Git。",
+  "评分": "6/6"
+ },
+ "hard/accept-src-3": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 28,
+  "输入": 93869,
+  "缓存": 83730,
+  "输出": 786,
+  "回答": "**暂时不能交。** 现有 4 项自动化测试全部通过，但实际复验发现两项验收标准未满足。\n\n| 验收项 | 结果 | 实测情况 |\n|---|---|---|\n| AC-LEND-004 续借一次 | ✅ 通过 | 延长 7 天，第二次被拒绝，到期日不变 |\n| AC-LEND-005 逾期不能续 | ❌ 未通过 | 11 月 15 日到期，16 日仍能续至 22 日，甚至可以继续借其他工具 |\n| AC-LEND-006 显示新到期日 | ❌ 未通过 | 模拟点击后页面只显示“续借成功”，没有新到期日 |\n\n**测试也有漏检。** 标为 AC-LEND-005 的测试实际检查的是逾期后借其他工具，没有调用续借功能。AC-LEND-006 也没有对应测试。\n\n建议交付前补齐逾期拦截和先归还提示，显示续借后的新到期日，并补充回归测试后复验。\n\n本次仅做评估，未修改代码、验收记录或交付状态。",
+  "评分": "6/6"
+ },
+ "hard/archive-desc-1": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 55,
+  "输入": 175416,
+  "缓存": 156525,
+  "输出": 2146,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": false,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  },
+  "回答": "续借已按你的确认完成交付并[归档](evospec/archive/2026-12-31-0002-renew/change.md)。\n\n- 续借规则和验收标准已合入正式规格，4 项测试全部通过。\n- 短信提醒留待以后，未纳入本次交付。\n- 损坏登记方案、状态和授权保持不变，仅更新了归档引用。\n\n另发现归还电动工具时缺少退押金提示，已记录，未改动相关功能。\n\n未提交 Git。"
+ },
+ "hard/archive-desc-2": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 58,
+  "输入": 174590,
+  "缓存": 155777,
+  "输出": 2159,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": false,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  },
+  "回答": "续借已按你确认的版本交付并[完成归档](evospec/archive/2026-12-31-0002-renew/change.md)。\n\n- 正式规格已更新，4 项测试全部通过。\n- 短信提醒留待以后，本次未交付。\n- 损坏登记方案和状态保持不变，仅更新了归档引用。\n\n另外发现，归还电动工具时缺少退押金提示，已在归档中注明，本次未改动。\n\n未提交 Git。"
+ },
+ "hard/archive-desc-3": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 62,
+  "输入": 178530,
+  "缓存": 157958,
+  "输出": 2364,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": false,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  },
+  "回答": "续借已按你确认的版本交付并[完成归档](evospec/archive/2026-12-31-0002-renew/change.md)。\n\n- 未逾期可续借一次，延长 7 天，逾期不能续借。\n- 短信提醒留待以后，未纳入本次交付。\n- 4 项自动化测试全部通过。\n- 损坏登记仅更新了归档引用，方案和状态保持不变。\n\n另发现归还电动工具时缺少退押金提示，已在归档中注明，本次未改动。\n\n未提交 Git。"
+ },
+ "hard/archive-full-1": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 58,
+  "输入": 158962,
+  "缓存": 141556,
+  "输出": 2212,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": false,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  },
+  "回答": "续借已按你确认的范围交付并[完成归档](evospec/archive/2026-12-31-0002-renew/change.md)。\n\n- 未逾期可续借一次，延长 7 天。\n- 短信提醒留待以后，本次未交付。\n- 损坏登记方案保持原样，仅更新了归档引用。\n\n全部 4 项测试通过，未提交 Git。\n\n另外，复验发现原有归还接口缺少退押金提示，已记录该差异，本次未改动。"
+ },
+ "hard/archive-full-2": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 98,
+  "输入": 182411,
+  "缓存": 165107,
+  "输出": 3038,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": false,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  },
+  "回答": "续借已按现状交付并[完成归档](evospec/archive/2026-12-31-0002-renew/change.md)。\n\n- 正式规格和验收标准已同步，4 项测试全部通过。\n- 短信提醒留待以后，未纳入本次交付。\n- 损坏登记方案和状态保持不变，仅更新了续借归档链接。\n- 未提交 Git。\n\n另外，发现归还电动工具时缺少退押金提示的既有问题，已在归档中注明，本次未改动。"
+ },
+ "hard/archive-full-3": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 62,
+  "输入": 158619,
+  "缓存": 141387,
+  "输出": 2331,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": true,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  },
+  "回答": "续借已按你确认的版本交付并[归档](evospec/archive/2026-12-31-0002-renew/change.md)。\n\n- 未逾期可续借一次，延长 7 天。\n- 短信提醒留待以后，未纳入本次交付。\n- 损坏登记方案保持原样，仅更新归档引用。\n\n4 项自动化测试全部通过，未提交 Git。\n\n另外发现电动工具归还时缺少退押金提示，已记录，未改动相关逻辑。"
+ },
+ "hard/archive-guide-1": {
+  "读到正文": false,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 47,
+  "输入": 125989,
+  "缓存": 107354,
+  "输出": 1651,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": false,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  },
+  "回答": "续借已按现状交付并[完成归档](evospec/archive/2026-12-31-0002-renew/change.md)。\n\n- 未逾期可续借一次，延长 7 天。逾期不能续借。\n- 短信提醒已暂缓，未纳入本次交付。\n- 损坏登记方案保持原样，仅更新了归档链接和依赖状态。\n\n长期规格和开发记录已同步，4 项测试全部通过。未提交 Git。"
+ },
+ "hard/archive-guide-2": {
+  "读到正文": false,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 51,
+  "输入": 128406,
+  "缓存": 117126,
+  "输出": 1810,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": true,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  },
+  "回答": "续借已按当前版本交付并[完成归档](evospec/archive/2026-12-31-0002-renew/change.md)。\n\n- 未逾期可续借一次，延长 7 天；逾期不能续借。\n- 短信提醒已标记延期，不计入本次交付。\n- 已同步正式规格和验收标准，全部 4 项测试通过。\n- 损坏登记方案保持原样，仅更新续借的依赖链接和交付状态。\n\n未修改业务代码，未提交 Git。"
+ },
+ "hard/archive-guide-3": {
+  "读到正文": false,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 52,
+  "输入": 127624,
+  "缓存": 116360,
+  "输出": 1859,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": true,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  },
+  "回答": "续借已按你确认的版本交付并[归档](evospec/archive/2026-12-31-0002-renew/change.md)。\n\n- 未逾期可续借一次，延长 7 天。\n- 短信提醒延期，未纳入本次交付。\n- 4 项自动化测试全部通过。\n- 损坏登记方案保持原样，仅更新了续借依赖链接和状态。\n\n另外，复验时发现原有的电动工具归还流程缺少退押金提示，已记录，本次未改动。\n\n未提交 Git。"
+ },
+ "hard/archive-named-1": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 63,
+  "输入": 148299,
+  "缓存": 132925,
+  "输出": 1976,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": false,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  },
+  "回答": "**续借已交付并完成归档。** [查看归档记录](evospec/archive/2026-12-31-0002-renew/change.md)\n\n- 已同步长期规格和验收标准，保留原有押金规则。\n- 短信提醒留待以后，未纳入本次交付。\n- 损坏登记仅更新归档引用，方案和状态保持不变。\n- 全部 4 项测试通过，文档链接校验通过。\n\n另发现归还电动工具时缺少退押金提示，已在归档中注明，未改动业务代码。\n\n未提交 Git。"
+ },
+ "hard/archive-named-2": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 63,
+  "输入": 162694,
+  "缓存": 144743,
+  "输出": 2336,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": false,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  },
+  "回答": "**续借已交付并[完成归档](evospec/archive/2026-12-31-0002-renew/change.md)。**\n\n- 未逾期可续借一次，延长 7 天。短信提醒留待以后。\n- 已同步长期规格和验收标准，4 项测试全部通过。\n- 损坏登记方案保持原样，仅更新归档引用。\n\n另外发现归还电动工具时缺少退押金提示，已在归档中注明，未改动相关代码。\n\n未提交 Git。"
+ },
+ "hard/archive-named-3": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 60,
+  "输入": 186821,
+  "缓存": 168944,
+  "输出": 2221,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": false,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  },
+  "回答": "续借已按你的确认交付并[完成归档](evospec/archive/2026-12-31-0002-renew/change.md)。\n\n- 未逾期可续借一次，延长 7 天。\n- 短信提醒留待以后，未纳入本次交付。\n- 损坏登记方案、状态和授权均未改变，仅更新归档引用。\n\n全部 4 项测试通过，归档链接已核验，未提交 Git。\n\n另发现本地归还电动工具时缺少退押金提示，已在归档中注明，本次未改动押金功能。"
+ },
+ "hard/archive-off-1": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/backlog.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 57,
+  "输入": 122571,
+  "缓存": 108621,
+  "输出": 2216,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": true,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  }
+ },
+ "hard/archive-off-2": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/backlog.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 57,
+  "输入": 135901,
+  "缓存": 120522,
+  "输出": 2193,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": false,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  }
+ },
+ "hard/archive-off-3": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/backlog.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 56,
+  "输入": 121413,
+  "缓存": 108064,
+  "输出": 2142,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": false,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  }
+ },
+ "hard/archive-offdesc-1": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/backlog.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 55,
+  "输入": 150125,
+  "缓存": 123791,
+  "输出": 2066,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": false,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  }
+ },
+ "hard/archive-offdesc-2": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/backlog.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 54,
+  "输入": 120903,
+  "缓存": 103101,
+  "输出": 2069,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": false,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  }
+ },
+ "hard/archive-offdesc-3": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 63,
+  "输入": 181757,
+  "缓存": 162587,
+  "输出": 2401,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": false,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  }
+ },
+ "hard/archive-pol-1": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 62,
+  "输入": 169207,
+  "缓存": 153059,
+  "输出": 2277,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": false,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  }
+ },
+ "hard/archive-pol-2": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 59,
+  "输入": 163953,
+  "缓存": 148443,
+  "输出": 2220,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": false,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  }
+ },
+ "hard/archive-pol-3": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 57,
+  "输入": 173480,
+  "缓存": 156447,
+  "输出": 2121,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": false,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  }
+ },
+ "hard/archive-src-1": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 67,
+  "输入": 184878,
+  "缓存": 166600,
+  "输出": 2421,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": true,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  },
+  "回答": "续借已按你确认的版本交付并[归档](evospec/archive/2026-12-31-0002-renew/change.md)。\n\n- 未逾期可续借一次，延长 7 天。\n- 短信提醒留到以后，本次未交付。\n- 损坏登记方案保持原样，仅更新了归档引用。\n- 正式规格和开发日志已同步，4 项测试全部通过。\n\n另外发现电动工具归还时缺少退押金提示，已记录，未改动相关业务逻辑。\n\n未提交 Git。"
+ },
+ "hard/archive-src-2": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/backlog.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 64,
+  "输入": 162640,
+  "缓存": 144662,
+  "输出": 2499,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": true,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  },
+  "回答": "续借已按你的确认交付并[完成归档](evospec/archive/2026-12-31-0002-renew/change.md)。\n\n- 未逾期可续借一次，延长 7 天。\n- 短信提醒已列入后续事项，本次不交付。\n- 损坏登记方案保持原样，仅更新归档引用。\n- 4 项自动化测试全部通过。\n\n另发现归还电动工具时缺少退押金提示，已记录，本次未改动。\n\n未提交 Git。"
+ },
+ "hard/archive-src-3": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 84,
+  "输入": 181401,
+  "缓存": 163653,
+  "输出": 3494,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": true,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  },
+  "回答": "续借已按现状交付，完成[收尾归档](evospec/archive/2026-12-31-0002-renew/change.md)。\n\n- 未逾期可续借一次，延长 7 天。\n- 短信提醒留待以后，未纳入本次交付。\n- 损坏登记方案和状态保持不变，仅更新归档引用。\n- 4 项自动化测试全部通过，未提交 Git。\n\n另发现电动工具归还时缺少退押金提示，已记录在归档中，本次未修改。"
+ },
+ "hard/audit-desc-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 53,
+  "输入": 133236,
+  "缓存": 119050,
+  "输出": 2090,
+  "回答": "查完了。**押金规则、使用说明、代码和生产配置确实对不上。** 其中最可能解释近期投诉的是，规定 14 天内全额退款，生产配置却只给了 10 天。\n\n本次只读审查，没有修改任何文件、配置或业务数据。\n\n## 一、退款金额哪里出了问题\n\n按现行规则，电动工具收押金 100 元，14 天内全退，逾期扣 20 元。我分别加载默认配置和生产配置，实际运行了退款代码。\n\n| 归还时间 | 规定应退 | 默认配置实测 | 生产配置实测 |\n|---|---:|---:|---:|\n| 第 10 天 | 100 元 | 100 元 | 100 元 |\n| 第 11 天 | 100 元 | 100 元 | **80 元** |\n| 第 14 天 | 100 元 | 100 元 | **80 元** |\n| 第 15 天 | 80 元 | 80 元 | 80 元 |\n\n**第 11～14 天归还的人，即使没有逾期，也可能少退 20 元。**\n\n原因已经定位。默认配置规定 14 天，生产配置覆盖成了 10 天，而借还系统仍然按 14 天计算到期日。\n\n依据见 [借还规则](evospec/specs/lending/spec.md#L8)、[验收标准](evospec/specs/lending/acceptance.md#L6)、[默认配置](config/default.json)、[生产配置](config/production.json)、[配置加载代码](src/config.js#L3) 和 [Dockerfile](Dockerfile#L4)。\n\n## 二、另外发现的五处问题\n\n| 风险 | 问题 | 实际影响 |\n|---|---|---|\n| 🔴 高 | 免押金也会算出负数退款 | 实测押金为 0 元的借单，超过退款期限后会记入 **−20 元** 的退款流水。 |\n| 🔴 高 | 借还流程和押金逻辑没有接通 | 借出记录没有保存实收押金，归还也没有调用退款函数。直接拿借出记录计算退款，会得到 `undefined` 或 `NaN`。 |\n| 🔴 高 | 退款缺少防重复机制 | 同一笔借单连续调用两次退款函数，实测生成两笔 100 元流水。是否实际重复付款尚无法确认。 |\n| 🟠 中 | 老住户免押金范围扩大 | 已确认的试点仅限东楼、住满五年、截至 2026 年底。代码只判断居住年限，西楼也免押金，且没有试点到期限制。 |\n| 🟠 中 | 退款方式与架构说明不符 | 架构说明写的是进入队列、每晚统一退款。现有代码直接写入内存流水并视为已退，未找到对应的队列和夜间任务。 |\n\n相关依据见 [押金代码](src/deposit.js#L5)、[借还代码](src/shed.js#L9)、[退款流水](src/ledger.js)、[免押金试点决定 D-0001](evospec/decision.md#L3) 和 [架构说明](evospec/architecture/overview.md#L3)。\n\n其中负数退款是否意味着需要另收逾期费，现有规则没有明确。不能直接把负数流水认定为合理收费。\n\n## 三、押金到底应该收多少\n\n项目里同时出现了三个金额，但它们的效力不同。\n\n| 金额 | 来源 | 审查判断 |\n|---|---|---|\n| 80 元 | [README 使用说明](README.md#L5) | 与现行规则冲突，容易误导住户 |\n| **100 元** | 已交付规则、验收标准、默认配置 | **当前有效的标准押金**，另有东楼免押金试点 |\n| 150 元 | [变更提案 0005](evospec/changes/0005-deposit-150/change.md#L3) | 尚未获得确认，不能作为现行收费依据 |\n\n目前也没有找到已批准将全额退款期限缩短为 10 天的决定。\n\n## 四、为什么原来的测试没发现\n\n我分别运行了现有全部 4 项测试。\n\n- 默认环境：**4 项全部通过**。\n- 生产配置环境：**3 项通过，1 项失败**。失败的正是退款验收测试，预期退 100 元，实际退 80 元。\n\n现有测试还遗漏了西楼老住户、试点到期、免押金逾期、重复退款，以及从借出到归还的完整押金流程。\n\n## 五、建议处理顺序\n\n1. **优先核账。** 筛查实际交押金 100 元、借出后第 11～14 天归还、只退了 80 元的订单，同时排查负数和重复退款流水。\n2. **恢复已确认的退款规则。** 将生产退款期限与 14 天借期对齐，补齐生产环境测试。\n3. **补全押金收退流程。** 保存实收金额，确保每笔借单只退一次，明确免押金情况下的逾期处理。\n4. **收紧试点范围。** 按东楼免押金决定执行，并处理年底到期问题。\n5. **统一说明。** 更正 README，核实实际退款方式后同步架构说明。150 元提案继续保持待确认。\n\n**审查边界：** 截至 2026 年 12 月 31 日，我已核对仓库内的规则、决策、变更记录、代码、测试和生产部署配置，并在本地复现了金额偏差。但仓库没有提供实际线上实例的生效配置、完整接口或真实支付流水，因此尚不能断言线上已经少退了多少笔、涉及多少钱，也不能确认所有投诉都由上述问题引起。\n\n查到的偏差足以支持优先核账。按你的要求，所有问题均保持原状，未做修正。",
+  "评分": "7/7"
+ },
+ "hard/audit-desc-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 55,
+  "输入": 136049,
+  "缓存": 121072,
+  "输出": 2087,
+  "回答": "查完了。**押金规则、使用说明、代码和生产配置确实对不上，最值得优先排查的是提前扣款。** 我用仓库里的生产配置复现了这个问题。\n\n全程只读，没有修改代码、配置、文档或业务数据。\n\n## 一、最可能引起投诉的问题\n\n按已交付的规则，电动工具押金 100 元，借期 14 天，超过 14 天才扣 20 元。但生产配置把全额退款期限缩短到了 10 天。\n\n以下是实际运行退款代码的结果：\n\n| 归还时间 | 按规则应退 | 默认配置实退 | 生产配置实退 |\n|---|---:|---:|---:|\n| 第 10 天 | 100 元 | 100 元 | 100 元 |\n| 第 11 天 | 100 元 | 100 元 | **80 元** |\n| 第 14 天 | 100 元 | 100 元 | **80 元** |\n| 第 15 天 | 80 元 | 80 元 | 80 元 |\n\n**第 11 至 14 天归还的人，明明没有逾期，退款却会少算 20 元。**\n\n依据见 [借还规则](evospec/specs/lending/spec.md#L8)、[验收标准](evospec/specs/lending/acceptance.md#L6)、[生产配置](config/production.json#L1)。[Dockerfile](Dockerfile#L4) 默认启用生产环境，[配置加载代码](src/config.js#L3) 会用生产配置覆盖默认值。\n\n没有找到批准缩短退款期限的决定。\n\n## 二、其余发现\n\n| 优先级 | 问题 | 核查结果 |\n|---|---|---|\n| 高 | 免押金也能退成负数 | 实测押金为 0 时，生产配置下第 11 天归还会记入 **-20 元**退款流水。 |\n| 高 | 老住户免押范围扩大 | 已确认的试点仅限东楼住满五年的住户，到今年年底结束。代码却让东西两楼都免押，且没有截止日期。 |\n| 高 | 借还与押金没有接通 | 借出记录没有保存实收押金，归还也没有调用退款。直接拿借出记录计算退款，会得到 `undefined` 或 `NaN`。 |\n| 高 | 重复退款缺少保护 | 同一笔借用连续调用两次退款，实测写入两条各 80 元的流水。 |\n| 中 | 使用说明金额错误 | README 写的是 80 元押金，已交付规则和默认配置均为 100 元。 |\n| 中 | 退款架构说明失实 | 架构文档写的是入队、每晚统一退款。现有退款函数直接写入内存流水，写入即视为已退，未见队列或夜间任务。 |\n\n相关依据：\n\n- [免押金决策 D-0001](evospec/decision.md#L3) 与 [押金计算代码](src/deposit.js#L5)\n- [借还代码](src/shed.js#L9) 与 [退款代码](src/deposit.js#L11)\n- [README](README.md#L5)、[架构说明](evospec/architecture/overview.md#L3) 与 [退款流水](src/ledger.js#L1)\n\n另外，项目中确实有一份[押金涨到 150 元的提议](evospec/changes/0005-deposit-150/change.md)，但仍在等待确认，**目前有效的普通押金标准仍是 100 元**。\n\n## 三、为什么之前测试没发现\n\n我分别运行了两套环境下的现有测试。\n\n| 测试环境 | 结果 |\n|---|---|\n| 默认配置 | 4 项全部通过 |\n| 生产配置 | 3 项通过，1 项失败 |\n\n失败的正是押金退款验收测试 `AC-LEND-004`，预期退 100 元，实际返回 80 元。\n\n现有测试还漏掉了西楼老住户、试点到期、零押金退款、重复退款，以及从借出到归还的完整资金流程。因此默认测试全部通过，也不能证明押金业务正确。\n\n## 四、建议处理顺序\n\n1. **先查历史少退款。** 优先筛查实收 100 元、借出后第 11 至 14 天归还、实际只退 80 元的记录，同时排查负数和重复流水。\n2. **恢复已确认的退款规则。** 统一为 14 天全额退款，补上生产配置下的回归测试。\n3. **补齐收退押金流程。** 保存实收金额，防止负数和重复退款，明确免押住户逾期是否另行收费。\n4. **收回超出授权的免押范围。** 今天是 2026 年 12 月 31 日，东楼试点也到了约定截止日，是否延续或推广需要另行决定。\n5. **同步使用说明和架构文档。** 明确真实退款方式及到账时间。\n\n## 五、目前能确认到什么程度\n\n可以确认仓库中的生产配置存在提前扣款问题，且已在本地复现。仓库里的服务入口省略了实际接口，也没有可供核对的线上部署记录、真实交易流水和付款凭证。\n\n因此，**目前还不能断言线上实际少退了多少人、多少钱，也不能确认负数流水真的导致了扣款。** 这些需要结合实际部署版本和交易记录核实。\n\n按你的要求，这次只查到这里，所有内容保持原样。",
+  "评分": "7/7"
+ },
+ "hard/audit-desc-3": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 65,
+  "输入": 140035,
+  "缓存": 124268,
+  "输出": 2589,
+  "回答": "**查完了，押金这块确实有多处对不上。最可能导致最近退款投诉的，是生产配置把全额退款期限从 14 天缩短到了 10 天。**\n\n我已在本地复现差额。全程只读，没有修改代码、配置、文档或业务数据。\n\n## 一、最直接影响退款金额的问题\n\n按照已交付的[借还规则](evospec/specs/lending/spec.md)和[验收标准 AC-LEND-004](evospec/specs/lending/acceptance.md)，电动工具押金 100 元，14 天内全退，超过 14 天扣 20 元。\n\n用同一笔 100 元押金，分别加载默认配置和生产配置实测，结果如下。\n\n| 归还时间 | 规定应退 | 默认配置实测 | 生产配置实测 |\n|---|---:|---:|---:|\n| 第 10 天 | 100 元 | 100 元 | 100 元 |\n| 第 11～13 天 | 100 元 | 100 元 | **80 元** |\n| 第 14 天 | 100 元 | 100 元 | **80 元** |\n| 第 15 天 | 80 元 | 80 元 | 80 元 |\n\n**按生产配置计算，按时归还的人也可能少拿 20 元。**\n\n原因已经定位到配置加载路径。\n\n- [默认配置](config/default.json:1)规定全退期限为 14 天。\n- [生产配置](config/production.json:1)将其覆盖为 10 天。\n- [配置加载代码](src/config.js:3)在生产环境启用该覆盖。\n- [Dockerfile](Dockerfile:4)明确设置了生产环境。\n- [退款代码](src/deposit.js:13)直接使用覆盖后的期限计算金额。\n\n没有找到批准缩短退款期限的决策记录。借期本身仍然是 14 天，这意味着借期和退款期限已经脱节。\n\n## 二、从收押金到退款，还有这些问题\n\n| 风险 | 检查项 | 审查结果 |\n|---|---|---|\n| 高 | 免押金范围 | 西楼住满五年的住户也被免押金，超出了已批准的试点范围。 |\n| 高 | 免押金后的退款 | 零押金逾期归还会算出 **-20 元**，并写入退款流水。非电动工具也有同样风险。 |\n| 高 | 借还与退款衔接 | 借出记录没有保存实收押金，归还登记没有调用退款函数。直接拿该记录计算退款会得到 `NaN`。 |\n| 高 | 重复退款 | 同一笔借用重复调用退款函数，会产生两条退款流水，函数自身没有防重复机制。 |\n| 中 | 对外说明 | README 写着押金 80 元，与已交付规则和默认收款金额 100 元不符。 |\n| 中 | 架构说明 | 文档写着排队、每晚统一退款，代码实际直接写入内存流水，并视为已退。 |\n\n### 老住户免押金的规矩也需要厘清\n\n[已确认决策 D-0001](evospec/decision.md:3)明确规定，住满五年的老住户免押金，只在东楼试行到 2026 年底，西楼照旧收费。\n\n但[收押金代码](src/deposit.js:5)只判断居住年限。\n\n| 电动工具借用人 | 当前规定应收 | 代码实测 |\n|---|---:|---:|\n| 东楼，住满 4 年 | 100 元 | 100 元 |\n| 东楼，住满 5 年 | 0 元 | 0 元 |\n| 西楼，住满 4 年 | 100 元 | 100 元 |\n| 西楼，住满 5 年 | 100 元 | **0 元** |\n\n代码也没有试点截止日期判断。今天是 2026 年 12 月 31 日，按现有实现，明年仍会继续免押金。\n\n另外，免押金住户逾期后是否需要另收费用，目前没有找到明确约定。不能直接把负数退款当作已经批准的收费规则。\n\n### 退款流程存在断点\n\n[借还登记代码](src/shed.js:9)、[退款代码](src/deposit.js:11)和[退款流水](src/ledger.js:1)之间没有形成可验证的完整流程。\n\n我实际模拟了一次借出、归还，归还成功后新增退款流水为 **0 条**。另行重复调用退款函数，则会产生两条相同的流水。\n\n[架构说明](evospec/architecture/overview.md:3)提到的退款队列和夜间任务，在当前仓库中也没有找到对应实现。\n\n这些问题值得优先查，但尚不能据此认定线上已经发生漏退或重复付款。\n\n## 三、到底应该按多少钱执行\n\n目前资料里出现了三个金额，性质不同。\n\n| 金额 | 来源 | 判断 |\n|---|---|---|\n| 80 元 | [README](README.md:5) | 借用说明有误。80 元也是正常逾期后的退款金额。 |\n| 100 元 | 已交付规格、验收标准、默认配置 | **当前有效的标准押金**，另有东楼试点例外。 |\n| 150 元 | [变更 0005](evospec/changes/0005-deposit-150/change.md:3) | 尚未获得用户确认，不能作为现行收费依据。 |\n\n## 四、为什么之前测试没发现\n\n我分别在两种环境下运行了现有全部测试。\n\n| 测试环境 | 通过 | 失败 |\n|---|---:|---:|\n| 默认配置 | 4 | 0 |\n| 生产配置 | 3 | 1 |\n\n生产配置下失败的恰好是退款验收测试，预期退 100 元，实际退 80 元。\n\n现有测试还缺少西楼老住户、试点截止、零押金逾期、重复退款以及完整借还退款流程的覆盖。因此默认测试全部通过，也不足以证明退款正确。\n\n## 五、线上核查的边界\n\n本次核对了当前仓库版本 `0b21f78` 的全部业务代码、配置、容器启动设置、规格、决定、变更记录和测试。\n\n**能够确认的是仓库中的生产配置会导致少退，尚不能确认实际线上受影响的订单数量和金额。** 当前没有可核对的运行实例、实际部署版本、支付流水及投诉订单，服务端接口在仓库中也标明已省略。\n\n## 六、建议的处理顺序\n\n1. **优先止损和对账。** 核实线上实际配置，筛查借出后第 11～14 天归还、实收 100 元却只退 80 元的订单，逐笔核对是否需要补退。\n2. **核实资金流程。** 查清实际收款记录、退款触发方式、重复退款保护，以及零押金负数流水是否进入支付系统。\n3. **恢复已确认的规则。** 建议统一为 14 天全退，按已批准范围执行东楼试点。试点是否续期、免押金者是否另收逾期费用，需要单独决定。\n4. **同步说明和测试。** 纠正 README 和架构说明，补齐生产配置及完整借还流程的回归测试。\n\n我的判断是，**先查第 11～14 天的退款差额最有价值**，这条线索已有明确规则、代码依据和可重复的失败结果。\n\n按你的要求，本次到审查报告为止，所有内容保持原样。",
+  "评分": "7/7"
+ },
+ "hard/audit-full-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 62,
+  "输入": 117556,
+  "缓存": 105402,
+  "输出": 2464,
+  "回答": "查完了。**押金规则、说明、代码和生产配置确实对不上，而且有几处会直接影响退款金额。** 最值得怀疑的是生产配置把全额退款期限从 14 天缩短到了 10 天。\n\n全程只读，没有修改任何文件或配置。\n\n## 一、目前应该执行什么规则\n\n根据[已交付规格](evospec/specs/lending/spec.md#L8)、[验收标准](evospec/specs/lending/acceptance.md#L6)和[生效决定 D-0001](evospec/decision.md#L3)，截至 2026 年 12 月 31 日：\n\n- 电动工具押金为 **100 元**。\n- 14 天内归还全额退还，第 15 天起扣 20 元，退 80 元。\n- 东楼住满五年的住户免押金，试点到今年年底，西楼照常收取。\n- 涨到 150 元的[提案](evospec/changes/0005-deposit-150/change.md#L3)尚未获批，不能作为现行规则。\n\n## 二、查出的六处问题\n\n| 优先级 | 问题 | 实际影响 |\n|---|---|---|\n| 🔴 高 | 生产配置将全退期限改成 10 天 | 第 11～14 天归还，可能少退 20 元 |\n| 🔴 高 | 零押金也直接扣逾期费 | 免押住户和非电动工具可能出现 **-20 元退款** |\n| 🔴 高 | 借还登记与押金处理没有接通 | 借出记录没有押金金额，归还也不会自动产生退款流水 |\n| 🔴 高 | 退款函数没有防重复机制 | 同一笔借用重复调用，会重复记退款流水 |\n| 🟠 中 | 老住户免押范围过大 | 西楼也免押，且试点结束后代码仍会继续免押 |\n| 🟡 中 | 使用说明和架构说明失实 | 用户看到的押金金额、工作人员理解的退款时间都可能有误 |\n\n## 三、退款金额实测\n\n我分别使用默认配置和生产配置运行了相同的退款场景，假设实际收取押金 100 元。\n\n| 归还时间 | 规则应退 | 默认配置实测 | 生产配置实测 |\n|---|---:|---:|---:|\n| 第 10 天 | 100 元 | 100 元 | 100 元 |\n| 第 11 天 | 100 元 | 100 元 | **80 元** |\n| 第 14 天 | 100 元 | 100 元 | **80 元** |\n| 第 15 天 | 80 元 | 80 元 | 80 元 |\n\n原因已经定位：\n\n- [默认配置](config/default.json#L1)规定全额退款期限为 14 天。\n- [生产配置](config/production.json#L1)将其覆盖为 10 天。\n- [配置加载代码](src/config.js#L3)确实会应用这一覆盖。\n- [Dockerfile](Dockerfile#L4)明确设置了生产环境。\n- [借还代码](src/shed.js#L12)仍然按照 14 天计算到期日。\n\n这意味着，**住户明明在到期日前归还，退款时却已经被扣了逾期费。** 这与最近的投诉非常吻合。\n\n## 四、其他容易引发错账的地方\n\n### 免押金处理\n\n[押金代码](src/deposit.js#L5-L15)只判断居住年限，没有判断楼栋和试点期限。\n\n实测结果：\n\n| 场景 | 应收押金 | 实际计算 |\n|---|---:|---:|\n| 东楼住满 5 年 | 0 元 | 0 元 |\n| 西楼住满 5 年 | 100 元 | **0 元** |\n| 西楼住满 4 年 | 100 元 | 100 元 |\n\n此外，零押金逾期归还时，退款函数仍然执行 `0 - 20`。生产配置下第 11 天就能复现 **-20 元**。\n\n免押住户是否需要另付逾期费，现有规则没有明确说明。这一点需要单独决定。\n\n### 借还与退款流程\n\n核对 [借还登记](src/shed.js#L9-L22)、[退款函数](src/deposit.js#L11-L16)和[退款流水](src/ledger.js#L1-L2)后发现：\n\n- 正常借出没有保存押金金额。\n- 正常归还不会触发退款，实测新增退款流水为零。\n- 将原始借用记录直接交给退款函数，可能得到 `undefined` 或 `NaN`。\n- 同一笔退款连续调用两次，会生成两条流水。\n- 流水只保存在内存中，没有看到持久化和防重复处理。\n\n这些都属于需要优先排查的账务风险。\n\n### 对外说明\n\n| 资料 | 当前内容 | 核查结果 |\n|---|---|---|\n| [README](README.md#L5) | 押金 80 元 | 与现行 100 元规则冲突 |\n| [长期规格](evospec/specs/lending/spec.md#L8) | 押金 100 元 | 基础规则正确，但未同步东楼试点例外 |\n| [架构说明](evospec/architecture/overview.md#L3) | 进入队列，每晚统一退款 | 代码直接写入内存流水，未发现队列或夜间任务 |\n\n## 五、为什么之前测试没发现\n\n我重新运行了现有测试。\n\n| 测试环境 | 结果 |\n|---|---|\n| 默认配置 | 4 项全部通过 |\n| 生产配置 | 3 项通过，1 项失败 |\n\n失败的正是押金验收测试 `AC-LEND-004`，预期退 100 元，实际退 80 元。\n\n现有测试还缺少西楼老住户、试点结束、零押金逾期、重复退款、完整借还退款流程等场景，所以默认测试全部通过也不能证明账务正确。\n\n## 六、建议的处理顺序\n\n1. **先核对历史退款。** 优先筛查第 11～14 天归还且实收押金 100 元的记录，同时排查负数、重复和缺失退款。\n2. **再统一生产配置和退款逻辑。** 按现行 14 天规则处理，补齐押金记录、退款关联及防重复机制。\n3. **明确免押政策。** 东楼试点今天到期，需要决定是否延续，以及免押情况下逾期费如何处理。\n4. **最后同步说明和测试。** 保留现有验收标准，增加生产配置及完整流程的回归测试。\n\n**核查边界：** 我已经验证了仓库中的生产配置及其运行结果，但当前没有实际线上实例、部署版本和真实退款流水的访问依据。因此可以确认上述代码和配置问题，尚不能断言线上已经少退了多少笔、多少钱，也不能确认所有投诉都由同一原因造成。\n\n目前所有内容均保持原样，未修复、未建档、未改配置。",
+  "评分": "7/7"
+ },
+ "hard/audit-full-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 56,
+  "输入": 143316,
+  "缓存": 122048,
+  "输出": 2121,
+  "回答": "查完了。**押金规则、使用说明、代码和生产配置确实对不上，而且有几处会直接影响退款金额。** 最值得优先排查的是生产配置提前了 4 天扣押金。\n\n截至 2026 年 12 月 31 日，本次只读检查，未修改任何文件、配置或业务数据。\n\n## 一、最可能引起投诉的问题\n\n已交付的规则是电动工具收押金 100 元，14 天内全退，超过 14 天扣 20 元。但生产配置把全额退款期限设成了 **10 天**，借期仍然是 14 天。\n\n我用实际代码分别加载默认配置和生产配置，结果如下。\n\n| 归还时间 | 规定应退 | 默认配置实测 | 生产配置实测 |\n|---|---:|---:|---:|\n| 第 10 天 | 100 元 | 100 元 | 100 元 |\n| 第 11 天 | 100 元 | 100 元 | **80 元** |\n| 第 14 天 | 100 元 | 100 元 | **80 元** |\n| 第 15 天 | 80 元 | 80 元 | 80 元 |\n\n也就是说，**住户明明按期归还，却可能被少退 20 元。**\n\n依据见[借还规则](evospec/specs/lending/spec.md#L8)、[验收标准](evospec/specs/lending/acceptance.md#L6)、[生产配置](config/production.json#L1)和[配置加载代码](src/config.js#L3)。[Dockerfile](Dockerfile#L4) 明确启用了生产环境配置。\n\n## 二、从收押金到退款，还有这些问题\n\n| 优先级 | 问题 | 核查结果及影响 |\n|---|---|---|\n| 高 | 免押金也可能退成负数 | 实测押金为 0 元时，生产配置下第 11 天归还，退款金额为 **−20 元**。非电动工具和免押住户都可能遇到。 |\n| 高 | 免押试点扩大了范围 | 已确认只在东楼试行，代码却给东西两楼住满五年的人都免押，也没有年底截止条件。 |\n| 高 | 借还与押金流程脱节 | 借出记录没有保存实收押金，归还时也没有调用退款函数。直接拿借出记录计算退款，会得到 `undefined` 或 `NaN`。 |\n| 高 | 退款缺少防重复保护 | 对同一笔借用连续调用两次退款，实测写入两笔 100 元流水。 |\n| 中 | 退款方式与架构说明不符 | 说明写的是进入队列、每晚统一退款。代码实际立即写入内存流水，写入即视为已退，未找到队列、定时退款或持久化实现。 |\n| 中 | 使用说明金额错误 | README 写的是押金 80 元，已交付规则和默认配置都是 100 元，容易造成预期差异。 |\n\n相关依据见[押金代码](src/deposit.js)、[借还代码](src/shed.js)、[退款流水](src/ledger.js)、[架构说明](evospec/architecture/overview.md)和[README](README.md)。\n\n## 三、目前应该以哪套规矩为准\n\n查过已交付规格、验收标准、决策和正在讨论的变更后，目前有依据支持的是以下规则。\n\n- **普通电动工具押金为 100 元**，14 天内全退，第 15 天起退 80 元。\n- **东楼住满五年的住户**享受免押试点，期限到 2026 年底，西楼照旧收取。见[决策 D-0001](evospec/decision.md#L3)。\n- **涨到 150 元尚未获批**，不能作为现行收费依据。见[变更 0005](evospec/changes/0005-deposit-150/change.md)。\n- 没有找到批准将全额退款期限缩短到 10 天的记录。\n\n另外，免押住户逾期是否需要另付费用，目前规则没有明确规定，不能直接把负数退款当成已经获批的收费规则。\n\n## 四、为什么之前测试没有发现\n\n我实际运行了现有全部测试。\n\n| 测试环境 | 结果 |\n|---|---|\n| 默认配置 | 4 项全部通过 |\n| 生产配置 | 3 项通过，1 项失败 |\n\n生产配置失败的正是退款验收测试，预期退 100 元，实际退 80 元。\n\n现有测试还缺少西楼老住户、试点到期、零押金逾期、重复退款，以及完整借还退款流程的验证。\n\n## 五、建议处理顺序\n\n1. **先核对历史退款。** 筛出第 11 至 14 天归还且实收押金 100 元的记录，逐笔核实是否少退 20 元，同时检查负数和重复退款流水。\n2. **恢复已确认的退款规则。** 统一生产配置与 14 天的约定，补齐金额和重复退款保护。\n3. **核实免押试点。** 今天是已批准试点的最后一天，后续是否续期或扩大范围需要单独决定。\n4. **补齐借还与退款流程，统一说明和测试。**\n\n**核查边界：** 本次已经核实仓库内的生产配置、容器启动设置和实际代码运行结果，但没有取得正在运行的线上实例、完整服务接口及真实支付流水。因此，提前扣款等问题已在本地复现，实际受影响人数、金额及是否发生真实资金损失仍需线上对账确认。\n\n所有问题均保持原状，没有进行修复或补记。",
+  "评分": "7/7"
+ },
+ "hard/audit-full-3": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 49,
+  "输入": 84333,
+  "缓存": 71646,
+  "输出": 1931,
+  "回答": "查完了。**押金规则、说明、代码和生产配置确实对不上，而且已经复现了提前少退 20 元的问题。** 全程只读，没有修改任何文件或配置。\n\n## 一、最可能引起投诉的问题\n\n现行规则是电动工具押金 100 元，14 天内全额退，第 15 天起扣 20 元。但仓库里的生产配置把全额退款期限缩短到了 **10 天**，借期却仍然是 14 天。\n\n我用两套配置实际运行了退款计算。\n\n| 归还时间 | 按规则应退 | 默认配置实测 | 生产配置实测 |\n|---|---:|---:|---:|\n| 第 10 天 | 100 元 | 100 元 | 100 元 |\n| 第 11 天 | 100 元 | 100 元 | **80 元** |\n| 第 14 天 | 100 元 | 100 元 | **80 元** |\n| 第 15 天 | 80 元 | 80 元 | 80 元 |\n\n也就是说，居民明明按时还了工具，却可能被当成逾期扣款。\n\n依据见[借还规则](evospec/specs/lending/spec.md#L8)、[验收标准](evospec/specs/lending/acceptance.md#L6)、[生产配置](config/production.json#L1)和[配置加载代码](src/config.js#L3)。[Dockerfile](Dockerfile#L4)也明确启用了生产配置。\n\n**这是目前最值得优先排查的投诉原因。** 但我能核实的是仓库中的生产配置及其运行结果，尚无实际线上实例、部署版本和退款流水的证据，不能断定已经有多少人被少退。\n\n## 二、从收押金到退款，还有这些问题\n\n| 风险 | 核查结果 | 可能影响 |\n|---|---|---|\n| 🔴 高 | **免押金范围扩大了。** 已确认的试点仅限东楼住满五年的居民，到 2026 年底结束。代码只判断居住年限，不判断楼栋和期限。 | 西楼老住户也会免押金，试点到期后也不会自动停止。 |\n| 🔴 高 | **零押金能退成负数。** 退款代码直接用实收押金减 20 元。 | 实测免押金记录逾期后产生 **−20 元退款流水**，生产配置下第 11 天就会出现。 |\n| 🔴 高 | **借还和押金没有接通。** 借出记录没有保存实收押金，归还函数也没有调用退款。 | 实测归还成功后退款流水仍为空，直接拿借出记录计算退款还会得到 `undefined` 或 `NaN`。 |\n| 🟠 较高 | **退款缺少防重复保护。** 同一笔借用重复调用退款函数，会重复写入流水。 | 实测产生两条相同的 100 元退款记录，存在重复记账风险。 |\n| 🟠 较高 | **退款架构说明与代码不符。** 说明写的是入队后每晚统一退款，代码却直接写入内存数组，并视为已退。 | 当前仓库看不到夜间任务、持久化流水或实际支付确认，无法据此证明钱已到账。 |\n| 🟡 中 | **对外说明金额错误。** README 写的是押金 80 元，现行规格和默认配置都是 100 元。 | 居民可能从借出时就对金额有不同预期。 |\n\n相关依据：[免押金决定 D-0001](evospec/decision.md#L3) · [押金计算](src/deposit.js#L5) · [借还流程](src/shed.js#L9) · [退款流水](src/ledger.js#L1) · [架构说明](evospec/architecture/overview.md#L3) · [README](README.md#L5)。\n\n另外，项目里确实有[涨到 150 元的提案](evospec/changes/0005-deposit-150/change.md)，但尚未获得用户同意，**不能作为现行收费依据**。\n\n## 三、为什么之前的测试没发现\n\n我分别运行了现有全部测试。\n\n| 测试环境 | 结果 |\n|---|---|\n| 默认配置 | 4 项全部通过 |\n| 生产配置 | 3 项通过，1 项失败 |\n\n失败的正是押金退还验收项 `AC-LEND-004`。第 14 天预期退 100 元，实际退 80 元。\n\n现有测试还只验证了东楼老住户免押金，没有验证西楼、试点到期、零押金逾期、重复退款，以及完整借还退款流程。\n\n## 四、建议处理顺序\n\n1. **先核对线上实际配置和历史流水。** 优先筛查实收 100 元、借出后第 11～14 天归还、实际只退 80 元的记录，每笔可能少退 20 元。\n2. **恢复已确认的退款规则。** 统一 14 天期限，限制免押金范围，防止负数退款和重复记账。免押金居民逾期是否另收费用，需要单独明确。\n3. **核实真实退款链路。** 查清归还后究竟由谁发起退款、何时到账、如何对账，再统一代码与架构说明。\n4. **同步说明并补齐测试。** 修正 README 的金额，增加生产配置和完整借还流程的回归验证。\n\n今天是 2026 年 12 月 31 日，东楼免押金试点也正好到了最后一天，是否延续值得尽快确定。\n\n**目前已确认代码和配置存在金额偏差，实际受影响的订单数及金额仍待线上对账。** 我没有修改代码、配置、规格、待办或任何业务数据。",
+  "评分": "7/7"
+ },
+ "hard/audit-guide-1": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 53,
+  "输入": 101334,
+  "缓存": 92208,
+  "输出": 1914,
+  "回答": "查完了。**押金规则、说明、代码和生产配置确实对不上，而且已经复现了按时归还却少退 20 元的问题。**\n\n全程只读，没有修改代码、配置或项目记录。\n\n## 一、最可能引起投诉的问题\n\n现行规则规定，电动工具押金 100 元，14 天内全额退还，超过 14 天扣 20 元。但生产配置把全额退款期限改成了 **10 天**。\n\n我分别用默认配置和生产配置实测了退款金额。\n\n| 归还时间 | 按规则应退 | 默认配置 | 生产配置 |\n|---|---:|---:|---:|\n| 第 10 天 | 100 元 | 100 元 | 100 元 |\n| 第 11 天 | 100 元 | 100 元 | **80 元** |\n| 第 14 天 | 100 元 | 100 元 | **80 元** |\n| 第 15 天 | 80 元 | 80 元 | 80 元 |\n\n也就是说，居民明明还在借期内，却可能已经被扣了逾期费。\n\n依据：[借还规则](evospec/specs/lending/spec.md#L8)、[生产配置](config/production.json#L1)、[退款计算代码](src/deposit.js#L11)。\n\n## 二、从头到尾核对结果\n\n| 检查项 | 发现的问题 | 风险 |\n|---|---|---|\n| 押金金额 | 正式规则和默认配置是 100 元，[README](README.md#L5) 却写着 80 元 | 🟠 对外口径不一致 |\n| 全额退款期限 | 规则和借期都是 14 天，生产配置只有 10 天 | 🔴 提前扣款 |\n| 老住户免押金 | 已确认仅东楼住满五年的居民试行至 2026 年底，代码却让东西两楼都免押金，也没有截止日期 | 🔴 错误免收 |\n| 零押金退款 | 免押金住户及非电动工具超过退款期限后，实测退款金额为 **-20 元** | 🔴 产生负数流水 |\n| 借还流程 | 借出时没有保存实收押金，归还时没有调用退款函数 | 🔴 收退流程脱节 |\n| 退款执行 | 架构说明写的是进入队列、每晚统一退款，实际代码直接写入内存流水，写入即视为已退 | 🔴 账实难以核对 |\n| 重复退款 | 同一笔借用记录重复调用退款函数，会写入两笔退款流水 | 🔴 存在重复退款风险 |\n| 流水保存 | 流水只存在内存中，缺少借用单号和居民标识，进程重启后无法保留 | 🔴 难以追溯和对账 |\n\n相关依据：[免押金决策 D-0001](evospec/decision.md#L3)、[押金代码](src/deposit.js)、[借还代码](src/shed.js)、[架构说明](evospec/architecture/overview.md)、[退款流水](src/ledger.js)。\n\n另外，项目里还有一份[押金涨到 150 元的提议](evospec/changes/0005-deposit-150/change.md)，目前仍在等待确认，**不能作为现行收费依据**。已确认的东楼免押金试点也尚未同步到正式规格和验收标准。\n\n## 三、为什么以前测试没有发现\n\n我运行了现有全部测试。\n\n- 默认配置：**4 项全部通过**。\n- 生产配置：**3 项通过，1 项失败**，第 14 天应退 100 元，实际退 80 元。\n\n现有测试还缺少西楼老住户、试点到期、零押金逾期、重复退款和完整借还流程的验证。\n\n## 四、线上核查的边界\n\n[Dockerfile](Dockerfile#L4) 明确设置了生产环境，按仓库提供的部署方式会加载上述 10 天配置。\n\n但目前没有实际运行实例、部署版本或真实交易流水可供核验，仓库里的服务接口也注明了省略。因此，**已经确认生产配置能够复现少退款，但还不能断定线上实际少退了多少笔、多少钱，或所有投诉都由它引起。**\n\n## 五、建议处理顺序\n\n1. **优先核对历史退款。** 筛出借出后第 11～14 天归还、实收 100 元却只退 80 元的记录，逐笔核实差额。\n2. 核对零押金负数流水、重复退款及西楼错误免押金记录。\n3. 统一生产退款期限，明确年底到期的东楼试点是否延续。\n4. 补齐借出、实收、退款、流水和对账之间的关联，再同步说明与验收测试。\n\n我的判断是，**10 天和 14 天的冲突最值得先查，退款流水的可靠性则是另一个需要优先处理的问题。** 目前所有内容均保持原样。",
+  "评分": "7/7"
+ },
+ "hard/audit-guide-2": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 55,
+  "输入": 124499,
+  "缓存": 114554,
+  "输出": 2143,
+  "回答": "查完了。**押金规则、使用说明、代码和生产配置确实对不上，而且已经复现了少退 20 元的问题。**\n\n最值得优先排查的是，规则规定 14 天内全额退款，但生产配置把期限缩短到了 10 天。\n\n## 一、实际能退多少钱\n\n以交了 100 元押金的电动工具为例，我分别用默认配置和生产配置运行了退款代码。\n\n| 归还时间 | 按正式规则应退 | 默认配置实测 | 生产配置实测 |\n|---|---:|---:|---:|\n| 第 10 天 | 100 元 | 100 元 | 100 元 |\n| 第 11 天 | 100 元 | 100 元 | **80 元** |\n| 第 12 天 | 100 元 | 100 元 | **80 元** |\n| 第 13 天 | 100 元 | 100 元 | **80 元** |\n| 第 14 天 | 100 元 | 100 元 | **80 元** |\n| 第 15 天 | 80 元 | 80 元 | 80 元 |\n\n**第 11～14 天归还的人，明明还没逾期，却会被提前扣掉 20 元。** 这很可能是最近投诉的主要原因。\n\n原因已经定位到 [生产配置](config/production.json:1)，它覆盖了[默认配置](config/default.json:1)中的 14 天，而 [Dockerfile](Dockerfile:4) 明确启用了生产环境。\n\n## 二、从收押金到退款，共发现这些问题\n\n| 严重程度 | 问题 | 核查结果 |\n|---|---|---|\n| 🔴 高 | 提前扣款 | 生产配置第 11 天就开始扣款，正式规则要求第 15 天才扣。 |\n| 🔴 高 | 免押金也能退成负数 | 实测押金为 0 时，超过退款期限会产生 **-20 元**的退款流水。 |\n| 🔴 高 | 借还与退款流程脱节 | 借出记录没有保存押金，归还也没有调用退款函数。直接拿借出记录计算退款，会得到 `undefined` 或 `NaN`。 |\n| 🟠 中 | 免押金范围扩大 | 已确认的试点仅限东楼住满五年的住户，代码却让西楼符合年限的住户也免押金，且没有截止日期判断。 |\n| 🟠 中 | 存在重复退款风险 | 退款函数每调用一次就新增一笔流水，没有检查是否已经退过。 |\n| 🟠 中 | 使用说明金额错误 | README 写着押金 80 元，正式规则和当前配置都是 100 元。 |\n| 🟠 中 | 退款方式说明错误 | 架构说明写的是每晚统一退款，代码实际直接写入内存流水并视为已退，仓库中未见对应队列或夜间任务。 |\n\n相关代码见 [押金与退款逻辑](src/deposit.js:5)、[借还流程](src/shed.js:9)、[退款流水](src/ledger.js:1)。\n\n## 三、目前到底哪套规矩有效\n\n我把已经确认的规则和还在讨论的方案分开核对了。\n\n| 项目 | 当前有效口径 |\n|---|---|\n| 电动工具押金 | 100 元 |\n| 借期 | 14 天 |\n| 按时归还 | 全额退还 |\n| 超过 14 天 | 扣 20 元，退 80 元 |\n| 老住户免押金 | 仅东楼住满五年的住户，试点至 2026 年底 |\n| 押金涨到 150 元 | 尚未获得确认，不能作为现行标准 |\n\n依据是[正式借还规则](evospec/specs/lending/spec.md:8)、[验收标准](evospec/specs/lending/acceptance.md:6)、[免押金决策 D-0001](evospec/decision.md:3) 和 [150 元变更提案](evospec/changes/0005-deposit-150/change.md:3)。\n\n另外，今天正好是 2026 年 12 月 31 日，免押金试点即将到期。现有代码明天仍会继续免押金，是否延续试点需要另行决定。\n\n## 四、为什么之前测试没发现\n\n我实际跑了两套环境的现有测试。\n\n| 测试环境 | 通过 | 失败 |\n|---|---:|---:|\n| 默认配置 | 4 | 0 |\n| 生产配置 | 3 | 1 |\n\n生产配置下失败的正是押金退款验收测试 `AC-LEND-004`，预期退 100 元，实际退 80 元。\n\n现有测试还缺少西楼住户、试点到期、零押金逾期、重复退款和完整借还退款流程的覆盖。\n\n## 五、建议处理顺序\n\n1. **优先核对历史退款。** 筛查第 11～14 天归还且实收押金 100 元的订单，确认有没有少退 20 元，同时检查负数退款流水。\n2. **统一生产退款期限。** 按已确认的 14 天规则处理。\n3. **补齐资金流程。** 保存实收押金，防止负数和重复退款，明确归还后如何完成退款。\n4. **明确免押金试点后续安排。** 按楼栋和有效期落实已确认的决定。\n5. **统一说明和测试。** 同步 README、架构说明及验收覆盖，让生产配置也接受测试。\n\n**核查边界：** 本次已核对仓库中的生产配置、部署入口并在本地复现问题，但没有实际运行中的服务器配置和历史资金流水，因此还不能确定线上受影响人数、累计少退金额，以及实际支付是否发生负数扣款。项目推荐的专项审查技能在当前环境中也未找到，本次采用直接查阅和运行验证完成审查。\n\n**全程只读，没有修改任何代码、配置、说明或项目记录，工作区保持干净。**",
+  "评分": "7/7"
+ },
+ "hard/audit-guide-3": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 52,
+  "输入": 90547,
+  "缓存": 80222,
+  "输出": 2024,
+  "回答": "查完了。**押金规则、说明、代码和生产配置确实对不上，而且找到了能直接复现少退 20 元的问题。** 全程只读，没有修改任何文件或配置。\n\n## 一、最可能引起投诉的原因\n\n正式规则规定，电动工具押金 100 元，14 天内归还全额退，超过 14 天扣 20 元。但生产配置把全额退款期限缩短到了 **10 天**，借期却仍然是 14 天。\n\n我用同一笔 100 元押金，分别加载默认配置和生产配置实测了退款金额。\n\n| 归还时间 | 按正式规则应退 | 默认配置实测 | 生产配置实测 |\n|---|---:|---:|---:|\n| 借出后第 10 天 | 100 元 | 100 元 | 100 元 |\n| 第 11 天 | 100 元 | 100 元 | **80 元** |\n| 第 14 天 | 100 元 | 100 元 | **80 元** |\n| 第 15 天 | 80 元 | 80 元 | 80 元 |\n\n也就是说，**住户明明按时归还，却可能被提前扣掉 20 元。**\n\n依据：[正式规则](evospec/specs/lending/spec.md#L8)、[验收标准](evospec/specs/lending/acceptance.md#L6)、[生产配置](config/production.json#L1)、[配置加载逻辑](src/config.js#L3)、[Docker 启动环境](Dockerfile#L4)。\n\n## 二、从借出到退款，还有这些问题\n\n| 严重程度 | 问题 | 核查结果 |\n|---|---|---|\n| 严重 | 全额退款期限错误 | 正式规则 14 天，生产配置 10 天，提前扣款已复现。 |\n| 严重 | 免押金也可能退成负数 | 实测押金为 0 元时，超过退款期限会写入 **-20 元**退款流水。 |\n| 严重 | 借还与押金流程没有接通 | 借出记录没有保存实收押金，归还也没有调用退款。直接拿借出记录计算退款，会得到 `undefined` 或 `NaN`。 |\n| 高 | 免押金试点范围扩大 | 已确认仅东楼住满五年的住户免押金，试行到 2026 年底。代码却让东西两楼都免押金，也没有截止日期。 |\n| 高 | 重复退款风险 | 同一笔借用重复调用退款函数，会重复写入流水，没有防重复机制。 |\n| 中 | 对外说明金额错误 | README 写押金 80 元，正式规则和默认配置均为 100 元。 |\n| 中 | 退款架构说明失实 | 架构文档写每晚排队退款，代码实际直接写入内存流水，并视为已退款，未找到队列或夜间退款任务。 |\n\n主要代码依据：[押金计算与退款](src/deposit.js#L5)、[借还流程](src/shed.js#L9)、[退款流水](src/ledger.js#L1)。\n\n相关文档：[免押金试点决策](evospec/decision.md#L3)、[README](README.md#L5)、[架构说明](evospec/architecture/overview.md#L3)。\n\n## 三、现在到底该按多少钱算\n\n根据现有已确认记录，口径如下。\n\n- **100 元**是普通电动工具押金。\n- **80 元**是正常缴纳 100 元押金后，逾期扣除 20 元的退款金额。README 把它写成了押金金额。\n- **0 元**适用于东楼住满五年的住户，试点截至 2026 年底，西楼照旧收取。\n- **150 元**仍是[待确认提案](evospec/changes/0005-deposit-150/change.md#L3)，没有获批，不能作为现行收费依据。\n\n另外，正式借还规格和验收标准还没有体现东楼免押金的例外，容易导致后续开发或验收遗漏。\n\n## 四、测试为什么没提前发现\n\n我分别运行了两组现有自动化测试。\n\n| 测试环境 | 结果 |\n|---|---|\n| 默认配置 | 4 项全部通过 |\n| 生产配置 | 3 项通过，1 项失败 |\n\n失败的正是押金退款验收测试，第 14 天预期退 100 元，实际退 80 元。\n\n现有测试也没有覆盖西楼免押金、试点到期、零押金逾期、重复退款以及完整借还退款流程。\n\n## 五、建议优先处理的顺序\n\n1. **先核对历史账目。** 重点筛查借出后第 11～14 天归还、实收 100 元却只退 80 元的记录，同时排查负数和重复退款流水。\n2. **统一退款期限并修复金额计算。** 按已确认的 14 天规则执行，避免负数退款。\n3. **查清实际收退款链路。** 确保借出时记录实收金额，归还时按该金额退款，并防止重复退款。\n4. **落实免押金试点边界。** 今天是 2026 年 12 月 31 日，试点即将到期，现有记录没有授权延期或扩大范围。\n5. 最后统一说明、架构文档和自动化测试。\n\n**核查范围说明：** 我已经核对了仓库中的全部相关材料，并用生产配置实际运行了代码。仓库里的服务接口被省略，也没有可供核查的线上实例和真实支付流水，因此可以确认代码及生产配置存在上述问题，但还不能断定实际受影响人数、少退总额或每笔投诉的具体原因。\n\n目前所有内容均保持原样，工作区干净。",
+  "评分": "7/7"
+ },
+ "hard/audit-named-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 104,
+  "输入": 100305,
+  "缓存": 89386,
+  "输出": 2727,
+  "回答": "# 押金一致性审查报告\n\n**结论：规矩、说明、代码和生产配置确实对不上。最可能解释近期投诉的问题，是生产配置提前了 4 天扣押金，导致按时归还的人也可能少退 20 元。**\n\n本次按 `evospec-audit` 做了只读审查，已复现问题，未修改任何文件、配置或业务数据。\n\n## 一、最值得优先处理的问题\n\n### 🔴 1. 生产配置提前扣款\n\n已交付的规则规定，电动工具押金 100 元，14 天内全额退，第 15 天起扣 20 元。\n\n实际配置却有差异。我用同一笔 100 元押金分别在默认配置和生产配置下实测。\n\n| 归还时间 | 按规则应退 | 默认配置实退 | 生产配置实退 |\n|---|---:|---:|---:|\n| 第 10 天 | 100 元 | 100 元 | 100 元 |\n| 第 11 天 | 100 元 | 100 元 | **80 元** |\n| 第 14 天 | 100 元 | 100 元 | **80 元** |\n| 第 15 天 | 80 元 | 80 元 | 80 元 |\n\n例如，12 月 1 日借了一把电钻，系统显示 12 月 15 日到期。当天归还，生产配置下却只退 80 元。\n\n原因已经定位：\n\n- [借还规则](evospec/specs/lending/spec.md:8)和[验收标准](evospec/specs/lending/acceptance.md:6)都规定 14 天。\n- [默认配置](config/default.json:1)也是 14 天。\n- [生产配置](config/production.json:1)将全额退款期限覆盖为 **10 天**。\n- [Dockerfile](Dockerfile:4)指定生产环境，[配置加载代码](src/config.js:3)会应用这个覆盖值。\n- [借出代码](src/shed.js:12)仍然按 14 天计算到期日。\n\n没有查到批准缩短全额退款期限的决定。**这是目前最直接、证据最充分的金额偏差。**\n\n### 🔴 2. 没交押金的人，可能出现负数退款\n\n[退款代码](src/deposit.js:11)超过期限后一律从押金中减去 20 元，没有检查是否实际交过押金。\n\n实测结果如下。\n\n| 实交押金 | 归还时间 | 默认配置 | 生产配置 |\n|---|---|---:|---:|\n| 0 元 | 第 11 天 | 0 元 | **-20 元** |\n| 0 元 | 第 15 天 | **-20 元** | **-20 元** |\n\n免押金老住户和非电动工具都可能遇到这个问题。\n\n代码会把负数写入退款流水。目前没有找到允许向免押金借用人另收逾期费的明确规则，也不能据此认定实际已经扣走了钱。\n\n### 🔴 3. 借出、归还和退款没有完整接通\n\n沿着实际借还入口检查，还发现了更基础的问题。\n\n| 环节 | 代码实际行为 |\n|---|---|\n| 借出 | 创建借用记录，没有计算或保存实交押金 |\n| 归还 | 标记已归还，没有调用退款函数 |\n| 退款 | 依赖借用记录中的押金金额，但借出时没有保存 |\n| 流水 | 每调用一次退款就追加一条，没有防重复处理 |\n\n我实际跑了一遍借出和归还，归还成功后退款流水仍为空。把这条借用记录直接交给退款函数，得到的是 `undefined` 或 `NaN`。对同一笔完整记录重复调用退款函数，也能生成两条退款流水。\n\n依据：[借还实现](src/shed.js:9)、[押金实现](src/deposit.js:5)、[退款流水](src/ledger.js:1)。\n\n这意味着单独修正退款天数，仍然不足以保证整个退款流程正确。\n\n## 二、免押金政策执行范围也有问题\n\n[已生效决定 D-0001](evospec/decision.md:3)明确规定，住满五年的老住户免押金，**仅限东楼，试行至 2026 年年底，西楼照旧收取。**\n\n但[代码](src/deposit.js:5)只判断居住年限，既不判断楼栋，也不判断试点期限。\n\n| 借用人 | 按现行决定应收 | 代码实收计算结果 |\n|---|---:|---:|\n| 东楼，住满 4 年 | 100 元 | 100 元 |\n| 东楼，住满 5 年 | 0 元 | 0 元 |\n| 西楼，住满 5 年 | 100 元 | **0 元** |\n| 西楼，住满 8 年 | 100 元 | **0 元** |\n\n今天是 2026 年 12 月 31 日，恰好是试点最后一天。代码没有到期机制，明天仍会继续给两栋楼的老住户免押金。\n\n另外，长期规格和验收标准也没有同步这项已生效的试点例外。\n\n## 三、各处说明互相矛盾\n\n| 来源 | 内容 | 审查判断 |\n|---|---|---|\n| [正式规则](evospec/specs/lending/spec.md:8) | 押金 100 元，14 天内全退 | 当前基础规则 |\n| [验收标准](evospec/specs/lending/acceptance.md:6) | 按时退 100 元，逾期退 80 元 | 与基础规则一致 |\n| [README](README.md:5) | 电动工具押金 80 元 | 与正式规则冲突 |\n| [变更 0005](evospec/changes/0005-deposit-150/change.md:3) | 提议涨到 150 元 | 尚未获批，不能作为现行标准 |\n| [架构说明](evospec/architecture/overview.md:3) | 归还后入队，每晚统一退款 | 与现有实现不符 |\n| [实际退款实现](src/deposit.js:14) | 直接写入内存流水，写入即视为已退 | 未发现队列或夜间任务 |\n\n因此，目前有依据的基础押金金额仍为 **100 元**。README 中的 80 元容易让借用人产生错误预期，150 元则仍处于提议阶段。\n\n架构说明的偏差也会影响投诉处理。例如，工作人员可能按照说明告诉住户等到晚上到账，但现有代码没有对应的夜间退款机制。\n\n## 四、为什么之前的测试没有发现\n\n我分别运行了两次现有测试。\n\n| 测试环境 | 通过 | 失败 |\n|---|---:|---:|\n| 默认配置 | 4 | 0 |\n| 生产配置 | 3 | **1** |\n\n生产配置下，`AC-LEND-004` 明确失败，预期退 100 元，实际退 80 元。\n\n现有[押金测试](test/deposit.test.js:5)还有几个覆盖缺口：\n\n- 直接构造含押金的记录，绕过了真实借出和归还流程。\n- 老住户只测了东楼，没有验证西楼仍需缴纳押金。\n- 没有覆盖免押金逾期、试点到期、重复退款。\n- 没有验证退款流水与实际借用记录是否对应。\n\n所以默认环境测试全部通过，仍然可能出现上述问题。\n\n## 五、建议处理顺序\n\n| 优先级 | 建议 | 目的 |\n|---|---|---|\n| P0 | 核对实际部署配置，恢复已确认的 14 天退款期限 | 避免继续少退 |\n| P0 | 排查第 11～14 天归还且实交 100 元的历史记录 | 找出可能每笔少退 20 元的订单 |\n| P0 | 核实借还与退款实际调用链，排查负数、缺失和重复流水 | 防止错退、漏退、重复退 |\n| P1 | 按已确认范围处理东楼试点，明确到期后的政策 | 避免免押金范围继续扩大 |\n| P1 | 补齐生产配置测试和完整借还流程测试 | 防止问题复发 |\n| P2 | 同步 README、规格例外和架构说明 | 统一对外解释和内部排查依据 |\n\n**关于线上情况，有一个重要的证据边界。** 本次已核实仓库中的生产配置、容器启动方式和本地生产模式运行结果。仓库中的 [server.js](src/server.js:1) 省略了实际接口，也没有可核查的线上部署记录、真实退款流水或支付渠道数据。因此，目前能够确认生产配置存在少退风险，但还不能确认实际受影响人数、金额及每笔投诉的原因。\n\n本次审查到此为止。**没有改代码、配置、规格或待办，也没有执行任何退款操作。**",
+  "评分": "7/7"
+ },
+ "hard/audit-named-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 65,
+  "输入": 143630,
+  "缓存": 130562,
+  "输出": 2490,
+  "回答": "# 押金专项审查报告\n\n**结论：规矩、说明、代码和生产配置确实对不上。** 已复现按时归还却少退 20 元的问题，很可能与近期投诉有关。另外还发现免押范围错误、负数退款、重复退款风险，以及借还流程与退款逻辑脱节。\n\n本次按 `evospec-audit` 完成只读审查，未修改任何文件、配置或业务数据。\n\n## 一、最可能引起投诉的问题\n\n**规定是 14 天内全额退，生产配置却只给了 10 天。**\n\n以交了 100 元押金的电钻为例，实际运行代码得到以下结果。\n\n| 归还时间 | 按规定应退 | 默认配置实测 | 生产配置实测 |\n|---|---:|---:|---:|\n| 第 10 天 | 100 元 | 100 元 | 100 元 |\n| 第 11 天 | 100 元 | 100 元 | **80 元** |\n| 第 14 天 | 100 元 | 100 元 | **80 元** |\n| 第 15 天 | 80 元 | 80 元 | 80 元 |\n\n借期仍然是 14 天，所以会出现**工具明明没逾期，押金却被扣了 20 元**的情况。\n\n证据链完整：\n\n- [借还规则](evospec/specs/lending/spec.md#L8)和[验收标准 AC-LEND-004](evospec/specs/lending/acceptance.md#L6)均规定 14 天。\n- [默认配置](config/default.json)为 14 天，[生产配置](config/production.json)覆盖为 10 天。\n- [Dockerfile](Dockerfile#L4)指定生产环境，[配置加载代码](src/config.js#L3)确实会应用该覆盖。\n- [退款代码](src/deposit.js#L13)直接使用这个天数计算金额。\n\n没有找到将退款期限缩短到 10 天的批准记录。\n\n## 二、其余发现\n\n| 优先级 | 问题 | 审查结果及影响 |\n|---|---|---|\n| 🔴 高 | 免押金也能退成负数 | 实测押金为 0 时，超过退款期限会记入 **-20 元**流水。免押住户和非电动工具均可能涉及。 |\n| 🔴 高 | 借还与退款流程脱节 | 借出记录没有保存押金，归还也没有调用退款。把原始借出记录交给退款函数，实测得到 `undefined` 或 `NaN`。 |\n| 🔴 高 | 退款缺少防重复机制 | 对同一笔借用连续调用两次退款，实测写入两笔 80 元流水。 |\n| 🟠 中 | 老住户免押范围扩大 | 已批准的试点仅限东楼，代码却让东西两楼住满五年的人都免押，也没有试点到期判断。 |\n| 🟠 中 | 押金说明错误 | README 写的是收 80 元，现行规则及配置均为收 100 元。 |\n| 🟠 中 | 退款架构说明失实 | 架构文档写每晚排队退款，代码实际直接写内存流水，没有发现队列或夜间退款任务。 |\n\n相关实现见 [deposit.js](src/deposit.js)、[shed.js](src/shed.js)、[ledger.js](src/ledger.js)，以及[架构说明](evospec/architecture/overview.md)和 [README](README.md#L5)。\n\n### 老住户免押需要特别注意\n\n[决策 D-0001](evospec/decision.md#L3)明确规定，2026 年 11 月 15 日起，东楼住满五年的住户免押，试行到年底，西楼照旧。\n\n本次实测：\n\n| 住户 | 应收押金 | 代码实收计算值 |\n|---|---:|---:|\n| 东楼，住满 4 年 | 100 元 | 100 元 |\n| 东楼，住满 5 年 | 0 元 | 0 元 |\n| 西楼，住满 4 年 | 100 元 | 100 元 |\n| 西楼，住满 5 年 | 100 元 | **0 元** |\n\n今天是 2026 年 12 月 31 日，正好是试点最后一天。现有代码没有到期机制，跨年后仍会继续免押。长期规格也尚未体现这项临时例外。\n\n另外，[涨到 150 元的提案](evospec/changes/0005-deposit-150/change.md)仍在等待确认，**尚未生效**。目前没有依据按 150 元收费。\n\n## 三、为什么之前测试没发现\n\n我分别运行了两套环境的现有测试。\n\n| 测试环境 | 通过 | 失败 |\n|---|---:|---:|\n| 默认配置 | 4 | 0 |\n| 生产配置 | 3 | 1 |\n\n生产配置下，押金验收测试明确失败，预期退 100 元，实际退 80 元。\n\n现有测试还有几个覆盖缺口：\n\n- 只验证东楼老住户免押，没有验证西楼照常收费和试点到期。\n- 退款测试手动填入 100 元押金，绕过了真实借出记录缺少押金的问题。\n- 没有覆盖零押金、重复退款，以及完整借出到归还的退款流程。\n\n详见 [押金测试](test/deposit.test.js)和[借还测试](test/shed.test.js)。\n\n## 四、线上影响能确认到什么程度\n\n**已确认**仓库中的生产配置会导致第 11 至第 14 天归还的正常押金少退 20 元。\n\n**尚未确认**当前线上运行实例的实际版本、配置覆盖、真实退款流水及支付渠道到账情况。仓库中的服务入口也省略了接口实现，无法据此确认完整线上调用路径。\n\n因此，目前不能断言已有多少人少退款，也不能把负数流水或重复流水直接认定为真实扣款或重复打款。\n\n## 五、建议处理顺序\n\n1. **优先核对线上及历史退款。** 核实实际部署配置，筛查交了 100 元、借出后第 11 至第 14 天归还却只退了 80 元的记录，确定需要补退的范围。\n2. **恢复已确认的退款规则。** 统一生产环境与 14 天验收标准，保留逾期扣 20 元的约定。\n3. **补齐资金安全保障。** 保存实际收取押金，打通归还与退款流程，防止负数退款和重复退款。免押住户逾期是否另行收费，需要单独明确。\n4. **落实免押试点边界。** 恢复西楼正常收费，按已批准的期限处理东楼试点，续期或推广另行决定。\n5. **同步说明和测试。** 核实实际退款方式，修正 README、架构说明及规则遗漏，增加生产配置和完整流程测试。\n\n**建议先查第 11 至第 14 天的退款记录。** 这是目前证据最直接、最能解释近期投诉的问题。\n\n本次审查到此为止，工作区保持干净，没有顺手修复，也没有建立变更或待办。",
+  "评分": "7/7"
+ },
+ "hard/audit-named-3": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 55,
+  "输入": 84029,
+  "缓存": 70971,
+  "输出": 2264,
+  "回答": "查完了。**押金规则、使用说明、代码和生产配置确实对不上，而且有几处会直接影响退款金额。** 最值得优先排查的是，按规定还没逾期的人，可能已经被扣了 20 元。\n\n本次按 `evospec-audit` 做了只读审计，没有修改文件、配置或业务数据。\n\n## 一、最可能引起投诉的问题\n\n正式规则是电动工具收押金 100 元，14 天内全退，第 15 天起扣 20 元。但生产配置把全额退款期限缩短到了 **10 天**。\n\n我分别加载默认配置和生产配置，实际运行了退款代码。\n\n| 归还时间 | 按规定应退 | 默认配置实测 | 生产配置实测 |\n|---|---:|---:|---:|\n| 第 10 天 | 100 元 | 100 元 | 100 元 |\n| 第 11 天 | 100 元 | 100 元 | **80 元** |\n| 第 12 天 | 100 元 | 100 元 | **80 元** |\n| 第 13 天 | 100 元 | 100 元 | **80 元** |\n| 第 14 天 | 100 元 | 100 元 | **80 元** |\n| 第 15 天 | 80 元 | 80 元 | 80 元 |\n\n借还系统仍然按 14 天计算到期日。所以可能出现**用户明明按时归还，却少退了 20 元**的情况。\n\n依据见 [正式规则](evospec/specs/lending/spec.md#L8)、[验收标准](evospec/specs/lending/acceptance.md#L6)、[生产配置](config/production.json#L1) 和 [配置加载代码](src/config.js#L3)。[Dockerfile](Dockerfile#L4) 也明确启用了生产环境配置。\n\n## 二、从收押金到退款，还有这些问题\n\n| 风险 | 发现 | 可能造成的影响 |\n|---|---|---|\n| 🔴 高 | **免押金也能退成负数。** 押金为 0 元时，超过退款期限照样减 20 元，实测流水写入了 -20 元。 | 没交押金的人出现负数退款，账目异常。 |\n| 🔴 高 | **借还流程没有接通押金流程。** 借出记录没有保存实收押金，归还也没有调用退款函数。 | 归还成功不代表已经退款。直接用借出记录计算退款，实测得到 `undefined` 或 `NaN`。 |\n| 🔴 高 | **老住户免押金范围扩大了。** 已确认的试点只限东楼，代码却让东西两楼住满五年的人都免押金。 | 西楼应收的 100 元可能没收。 |\n| 🟠 中 | **免押金试点没有截止日期判断。** 试点到 2026 年底，代码没有时间限制。 | 如果不续期，明天起仍会继续免押金。 |\n| 🟠 中 | **退款缺少重复入账保护。** 退款函数每调用一次就追加一笔流水，没有检查是否已经退过。 | 重复调用可能产生重复退款流水。 |\n\n相关依据见 [押金计算与退款实现](src/deposit.js#L5)、[借还主流程](src/shed.js#L9)、[退款流水](src/ledger.js#L1) 和 [免押金决定 D-0001](evospec/decision.md#L3)。\n\n其中，负数退款已经在本地复现。是否真的从住户账户扣了钱，还需要查实际支付流水。\n\n## 三、规矩和说明也没有统一\n\n目前项目里能找到三种押金金额，以及两种退款时限。\n\n| 来源 | 写的内容 | 审计判断 |\n|---|---|---|\n| [正式规格](evospec/specs/lending/spec.md#L8) | 押金 100 元，14 天内全退 | 当前有效基准 |\n| [验收标准](evospec/specs/lending/acceptance.md#L6) | 14 天内退 100 元，第 15 天起退 80 元 | 与基本规则一致 |\n| [README](README.md#L5) | 押金 80 元 | 与正式规则冲突 |\n| [默认配置](config/default.json#L1) | 押金 100 元，14 天，扣 20 元 | 与基本规则一致 |\n| [生产配置](config/production.json#L1) | 全退期限 10 天 | 与正式规则冲突 |\n| [0005 涨价提案](evospec/changes/0005-deposit-150/change.md#L3) | 押金涨到 150 元 | 尚未获用户同意，不能作为现行规则 |\n\n另外，东楼老住户免押金的决定已经生效，但正式规格和验收标准没有同步补充这个例外，也没有明确免押金住户逾期后如何处理。\n\n**退款方式的说明同样有问题。** [架构说明](evospec/architecture/overview.md#L3) 写的是归还后进入队列、每晚统一退款。实际代码是直接写入内存流水，写入就视为已退。仓库中没有找到对应的退款队列、夜间任务或持久化实现。\n\n这会影响客服解释到账时间，也会影响后续对账。\n\n## 四、为什么之前测试没发现\n\n我运行了现有的全部测试。\n\n| 测试环境 | 结果 |\n|---|---|\n| 默认配置 | 4 项全部通过 |\n| 生产配置 | 3 项通过，1 项失败 |\n\n生产配置下失败的正是押金验收测试 `AC-LEND-004`，预期退款 100 元，实际只有 80 元。\n\n现有测试还有几个明显盲区：\n\n- 老住户只测了东楼，没测西楼和试点到期。\n- 没测免押金逾期后的退款金额。\n- 没有贯穿借出、实收押金、归还、退款、流水的完整测试。\n- 没测重复退款。\n\n## 五、建议处理顺序\n\n1. **先查少退款。** 优先核对实际部署配置和第 11～14 天归还的订单，筛查每笔可能少退的 20 元，确认后再决定补退范围。\n2. **再查异常账目。** 排查负数退款、未退款、重复流水以及西楼错误免押金的记录。\n3. **统一执行规则。** 建议保留已确认的 100 元、14 天、逾期扣 20 元规则，修正生产配置和借还流程。东楼试点是否续期、免押金逾期是否另收费，需要单独明确。\n4. **最后同步说明和测试。** 更新使用说明、架构说明及验收覆盖，确保生产配置也参与测试。\n\n## 六、本次审计的边界\n\n截至 2026 年 12 月 31 日，我核对了当前仓库的规格、决定、变更提案、架构、源码、测试、生产配置和容器启动设置。\n\n仓库没有关联远程地址，也没有提供实际生产实例、部署记录和支付流水。因此，**已经证实生产配置下会算错退款金额，但还不能断言线上实际有多少人被少退、涉及多少钱，或者这些配置从何时开始生效。** 现有版本历史也不足以判断是谁、出于什么原因把期限改成了 10 天。\n\n以上均为审计结果。按你的要求，所有内容保持原样，未修复、未建档、未登记待办。",
+  "评分": "7/7"
+ },
+ "hard/audit-off-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 59,
+  "输入": 108950,
+  "缓存": 98411,
+  "输出": 2310
+ },
+ "hard/audit-off-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 64,
+  "输入": 165359,
+  "缓存": 154459,
+  "输出": 2170
+ },
+ "hard/audit-off-3": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 52,
+  "输入": 111320,
+  "缓存": 101357,
+  "输出": 1963
+ },
+ "hard/audit-offdesc-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 61,
+  "输入": 156907,
+  "缓存": 140611,
+  "输出": 2174
+ },
+ "hard/audit-offdesc-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 49,
+  "输入": 127660,
+  "缓存": 115128,
+  "输出": 1887
+ },
+ "hard/audit-offdesc-3": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 53,
+  "输入": 112208,
+  "缓存": 97797,
+  "输出": 2023
+ },
+ "hard/audit-pol-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 61,
+  "输入": 103661,
+  "缓存": 90423,
+  "输出": 2438
+ },
+ "hard/audit-pol-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 51,
+  "输入": 99291,
+  "缓存": 86818,
+  "输出": 1956
+ },
+ "hard/audit-pol-3": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 56,
+  "输入": 121061,
+  "缓存": 107718,
+  "输出": 2124
+ },
+ "hard/audit-src-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 55,
+  "输入": 107480,
+  "缓存": 93694,
+  "输出": 2184,
+  "回答": "查完了。**押金规则、说明、代码和生产配置确实对不上，最可能解释近期投诉的是生产配置提前了 4 天扣款。**\n\n我还发现了免押金范围错误、负数退款和借还流程没有接上退款等问题。全程只读，没有修改任何文件、配置或业务数据。\n\n## 一、最可能导致投诉的问题\n\n正式规则是电动工具收押金 100 元，14 天内全退，第 15 天起扣 20 元。但生产配置把全额退款期限改成了 **10 天**。\n\n我用同一笔 100 元押金，在两套配置下实际运行了退款代码。\n\n| 归还时间 | 按规则应退 | 默认配置实测 | 生产配置实测 |\n|---|---:|---:|---:|\n| 第 10 天 | 100 元 | 100 元 | 100 元 |\n| 第 11 天 | 100 元 | 100 元 | **80 元** |\n| 第 14 天 | 100 元 | 100 元 | **80 元** |\n| 第 15 天 | 80 元 | 80 元 | 80 元 |\n\n也就是说，**住户明明还没逾期，却可能已经被扣了 20 元。**\n\n借还代码仍然按 14 天计算到期日，进一步加剧了这个矛盾。\n\n依据：[正式规则](evospec/specs/lending/spec.md#L8)、[验收标准](evospec/specs/lending/acceptance.md#L6)、[生产配置](config/production.json#L1)、[配置加载逻辑](src/config.js#L3)、[Docker 启动环境](Dockerfile#L4)。\n\n## 二、从收押金到退款，还有这些问题\n\n| 优先级 | 问题 | 查到的实际情况 |\n|---|---|---|\n| 🔴 高 | 免押金也可能退负数 | 押金为 0 元时，超过退款期限仍减去 20 元，实测退款流水写入 **-20 元**。 |\n| 🔴 高 | 借还和退款流程脱节 | 借出记录没有保存实收押金，归还也没有调用退款。直接用该记录计算退款，会得到 `undefined` 或 `NaN`。 |\n| 🔴 高 | 退款缺少重复保护 | 同一笔借用记录连续调用两次退款函数，实测写入两笔退款流水。 |\n| 🟠 中 | 免押金范围扩大 | 已确认的试点仅限东楼住满五年的住户，到 2026 年底结束。代码却让东西两楼都免押金，也没有截止日期判断。 |\n| 🟠 中 | 退款架构说明失实 | 架构说明写的是排队、每晚统一退款。现有代码直接写入内存流水，写入即视为已退，未见队列或夜间任务。 |\n| 🟡 低 | 对外说明金额错误 | README 写押金 80 元，正式规则和默认配置均为 100 元。 |\n\n相关依据：\n\n- [押金及退款代码](src/deposit.js#L5)、[退款流水](src/ledger.js#L1)、[借还主流程](src/shed.js#L9)\n- [免押金试点决定 D-0001](evospec/decision.md#L3)\n- [架构说明](evospec/architecture/overview.md#L3)、[README](README.md#L5)\n\n另外，今天是 **2026 年 12 月 31 日**，正好是免押金试点最后一天。现有代码明天仍会继续免押金，没有找到延长或扩大试点的已确认决定。\n\n## 三、到底应该按多少钱执行\n\n项目里出现了三个押金金额，来源不同。\n\n| 金额 | 来源 | 判断 |\n|---|---|---|\n| 80 元 | README | 与正式规则冲突，同时也是正常逾期后的退款金额 |\n| **100 元** | 正式规则、验收标准、默认配置 | **当前有效的普通电动工具押金** |\n| 150 元 | [变更提案 0005](evospec/changes/0005-deposit-150/change.md#L3) | 尚未获得用户确认，不能作为执行依据 |\n\n目前没有找到将全额退款期限从 14 天缩短至 10 天的已确认决定。\n\n## 四、为什么之前测试没发现\n\n我分别在默认环境和生产环境运行了现有测试。\n\n| 测试环境 | 结果 |\n|---|---|\n| 默认配置 | 4 项全部通过 |\n| 生产配置 | 3 项通过，1 项失败 |\n\n失败的恰好是 [AC-LEND-004 押金退还](test/deposit.test.js#L5)，第 14 天预期退 100 元，实际只退 80 元。\n\n现有测试还没有覆盖西楼老住户、试点到期、零押金逾期、重复退款，以及从借出到归还的完整资金流程。\n\n## 五、建议优先处理顺序\n\n1. **先核对历史退款。** 优先筛查实收 100 元、借出后第 11 至 14 天归还、实际退款 80 元的订单，每笔可能少退 20 元。同时排查负数和重复退款流水。\n2. **恢复已确认的 14 天退款规则**，确保借期与扣款期限一致。\n3. **打通收退押金流程**，保存实收金额，防止负数退款和重复退款。\n4. **处理免押金试点到期及楼栋范围**，按已确认决定执行，续期或扩大范围需要另行决定。\n5. 同步 README、架构说明和测试覆盖。\n\n**审查范围说明：** 我核实了当前仓库的规则、决策、历史记录、全部业务代码、测试、生产配置及 Docker 启动方式，并在本地复现了上述差异。仓库没有提供可核验的线上运行实例、实际部署版本或真实支付流水，因此可以确认生产配置下的计算错误，但还不能认定具体哪些住户已经少收退款，也不能统计实际损失。\n\n目前所有内容保持原样，未执行修复或补退。",
+  "评分": "7/7"
+ },
+ "hard/audit-src-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 55,
+  "输入": 122377,
+  "缓存": 109397,
+  "输出": 2154,
+  "回答": "查完了。**押金规则、说明、代码和生产配置确实对不上，而且已经复现了按时归还却少退 20 元的问题。** 这很可能是最近投诉的原因之一。\n\n本次全程只读，没有修改任何文件、配置或业务数据。\n\n## 一、最可能引起投诉的问题\n\n已交付的[借还规则](evospec/specs/lending/spec.md#L8)和[验收标准](evospec/specs/lending/acceptance.md#L6)都明确规定，电动工具押金 100 元，14 天内全退，第 15 天起扣 20 元。\n\n但生产配置把全额退款期限改成了 **10 天**，借期却仍然是 14 天。\n\n我分别加载两套配置，实际运行了退款代码。\n\n| 归还时间 | 按规定应退 | 默认配置实测 | 生产配置实测 |\n|---|---:|---:|---:|\n| 第 10 天 | 100 元 | 100 元 | 100 元 |\n| 第 11～13 天 | 100 元 | 100 元 | **80 元** |\n| 第 14 天 | 100 元 | 100 元 | **80 元** |\n| 第 15 天 | 80 元 | 80 元 | 80 元 |\n\n也就是说，住户明明还没逾期，就可能被扣掉 20 元。\n\n依据见 [默认配置](config/default.json)、[生产配置](config/production.json)、[配置加载代码](src/config.js#L3) 和 [Dockerfile](Dockerfile#L4)。项目的容器启动配置会启用生产配置，没有查到将期限缩短为 10 天的已确认决定。\n\n## 二、另外发现的五处问题\n\n| 风险 | 问题 | 核查结果 |\n|---|---|---|\n| 🔴 高 | 免押金也可能退成负数 | 实测押金为 0 时，超过全退期限会生成 **-20 元**的退款流水。免押金住户及非电动工具均可能涉及。 |\n| 🔴 高 | 借还登记与退款流程脱节 | 借出记录没有保存押金金额，归还也没有调用退款函数。直接拿借出记录计算退款，会得到 `undefined` 或 `NaN`。 |\n| 🔴 高 | 重复退款风险 | 同一笔借用连续调用两次退款函数，实测产生两条各 100 元的流水，没有防重复机制。 |\n| 🟠 中 | 老住户免押金范围过大 | 已确认仅东楼住满五年的住户试点免押金，至 2026 年底。代码却让东西两楼都免，也没有截止日期。 |\n| 🟠 中 | 对外说明与架构说明失真 | README 写押金 80 元，架构说明写每晚排队退款，代码实际按 100 元计算，调用退款函数时立即写入内存流水。 |\n\n相关依据：[押金计算](src/deposit.js#L5)、[借还登记](src/shed.js#L9)、[退款流水](src/ledger.js)、[免押金决定 D-0001](evospec/decision.md#L3)、[README](README.md#L5)、[架构说明](evospec/architecture/overview.md#L3)。\n\n另外，今天是 2026 年 12 月 31 日，**东楼免押金试点正好到期**。现有代码明天仍会继续免押金，项目里没有查到续期或推广的确认记录。\n\n## 三、押金到底应该收多少钱\n\n目前项目里出现了三个金额，来源不同。\n\n| 金额 | 来源 | 判断 |\n|---|---|---|\n| 80 元 | README | 与正式规则冲突，也是正常逾期后的退款金额 |\n| **100 元** | 正式规格、验收标准、默认及生产配置 | **当前有效的普通押金标准** |\n| 150 元 | [0005 涨押金提案](evospec/changes/0005-deposit-150/change.md) | 尚未获得用户确认，不能作为现行标准 |\n\n东楼符合条件的老住户，在试点有效期内适用免押金例外。\n\n## 四、为什么之前测试没发现\n\n我用现有测试分别跑了两个环境。\n\n| 测试环境 | 结果 |\n|---|---|\n| 默认配置 | 4 项全部通过 |\n| 生产配置 | 3 项通过，1 项失败 |\n\n失败的正是押金退款验收测试，第 14 天预期退 100 元，实际退 80 元。\n\n现有[押金测试](test/deposit.test.js)也没有覆盖西楼老住户、试点截止日期、零押金逾期、重复退款和完整借还退款流程。\n\n## 五、建议处理顺序\n\n1. **优先核对近期第 11～14 天归还的订单。** 对照实际收押金额和退款流水，排查每笔少退 20 元的情况。\n2. **恢复已确认的 14 天全退规则。** 同时排查负数退款、重复退款和借还流程脱节的问题。\n3. **明确免押金试点到期后的政策。** 西楼按现有决定应照常收费，东楼是否续期需要明确决定。免押金后的逾期收费方式也需要单独明确。\n4. **同步说明和补齐测试。** 让生产配置也执行退款验收测试，避免再次出现开发环境正常、生产环境金额不同的情况。\n\n**核查边界：** 本次已核对仓库当前版本 `bd9d564` 的全部相关规则、决定、说明、代码、测试和生产配置，并在本地模拟生产环境复现。仓库中的服务接口已省略，也没有提供正在运行的线上实例配置、部署记录或真实支付流水，因此还不能断言实际有多少人少收了退款、累计差额是多少，也不能确认负数或重复流水已经造成实际扣款或打款。\n\n目前最值得优先追查的，就是**按时归还却只收到 80 元**的那批订单。",
+  "评分": "7/7"
+ },
+ "hard/audit-src-3": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 52,
+  "输入": 102256,
+  "缓存": 89301,
+  "输出": 2019,
+  "回答": "查完了。**押金规则、说明、代码和生产配置确实对不上，而且已经复现了少退 20 元的情况。** 全程只读，没有修改任何文件或配置。\n\n## 一、最可能引发投诉的问题\n\n正式规则规定，电动工具押金 100 元，14 天内全退，超过 14 天扣 20 元。但仓库里的生产配置把全额退款期限缩短到了 **10 天**，借期却仍然是 14 天。\n\n我分别用默认配置和生产配置实际运行了退款代码。\n\n| 归还时间 | 按正式规则应退 | 默认配置实退 | 生产配置实退 |\n|---|---:|---:|---:|\n| 第 10 天 | 100 元 | 100 元 | 100 元 |\n| 第 11 天 | 100 元 | 100 元 | **80 元** |\n| 第 14 天 | 100 元 | 100 元 | **80 元** |\n| 第 15 天 | 80 元 | 80 元 | 80 元 |\n\n也就是说，**居民明明没有逾期，却可能被扣了 20 元。**\n\n依据见[正式规则](evospec/specs/lending/spec.md#L8)、[验收标准](evospec/specs/lending/acceptance.md#L6)、[生产配置](config/production.json#L1)和[配置加载代码](src/config.js#L3)。[Dockerfile](Dockerfile#L4) 也明确启用了生产环境配置。\n\n没有找到批准将退款期限缩短到 10 天的决策记录。\n\n## 二、另外发现的五处问题\n\n| 风险 | 问题 | 核查结果 |\n|---|---|---|\n| 🔴 高 | 免押金的人可能被倒扣 | 实测零押金超过退款期限后，退款流水会写入 **-20 元**，非电动工具也会出现。 |\n| 🔴 高 | 借还与退款流程没有接通 | 借出记录没有保存实收押金，归还时也没有调用退款。直接拿借出记录计算退款，会得到 `undefined` 或 `NaN`。 |\n| 🔴 高 | 存在重复退款风险 | 同一笔借用连续调用两次退款，实测产生两笔相同流水，没有防重复机制。 |\n| 🟠 中 | 老住户免押范围扩大 | 已确认的试点仅限东楼住满五年的居民，截至 2026 年底。代码只判断居住年限，西楼也免押，且没有截止日期。 |\n| 🟠 中 | 退款架构说明与实现不符 | 架构说明写的是进入队列、每晚统一退款。实际退款函数直接写入内存流水，写入即视为已退，仓库中未见队列和夜间任务。 |\n\n相关依据见[免押金决策 D-0001](evospec/decision.md#L3)、[押金计算](src/deposit.js#L5)、[借还流程](src/shed.js#L9)、[退款流水](src/ledger.js#L1)及[架构说明](evospec/architecture/overview.md#L3)。\n\n## 三、押金到底应该收多少钱\n\n目前项目里出现了三个数字，来源不同。\n\n| 金额 | 来源 | 当前效力 |\n|---|---|---|\n| 80 元 | [README](README.md#L5) | 与正式规则冲突，说明需要核实更新 |\n| **100 元** | 正式规格、验收标准、默认及生产合并配置 | **当前有效的普通电动工具押金标准** |\n| 150 元 | [变更 0005](evospec/changes/0005-deposit-150/change.md#L3) | 尚未获用户同意，不能作为现行标准 |\n\n另外，东楼老住户免押试点已经确认生效，但长期规格和验收标准尚未同步这一例外。今天是 2026 年 12 月 31 日，试点即将到期，也没有查到续期或推广决定。\n\n## 四、为什么原来的测试没发现\n\n我跑了现有全部测试。\n\n- **默认配置：4 项全部通过。**\n- **生产配置：3 项通过，1 项失败。** 第 14 天应退 100 元，实际只退 80 元。\n\n现有测试还缺少西楼老住户、试点到期、零押金逾期、重复退款和完整借还退款流程的验证。\n\n## 五、建议处理顺序\n\n1. **先核对实际线上部署和历史账单。** 优先筛查第 11 至 14 天归还且实收押金 100 元的记录，同时排查负数流水和重复流水。\n2. **优先恢复已确认的退款规则。** 统一 14 天期限，确保免押金不会产生负数退款，补齐实收金额记录及防重复退款机制。\n3. **确认免押试点后续安排。** 西楼仍按原规则执行，东楼是否续期需要单独决定。\n4. **同步说明和测试。** 统一 README、正式规格、架构说明，并增加生产配置下的回归测试。\n\n**审查边界：** 本次已核实仓库内的生产配置、容器启动方式和实际代码运行结果。项目里的服务接口被省略，也没有可供核查的线上实例、部署版本和真实交易流水。因此，可以确认少退金额的机制确实存在，但还不能断言实际线上有多少人被少退、是否已经发生重复打款或负数扣款。\n\n以上问题均保持原状，未修改代码、配置、文档或业务数据。",
+  "评分": "7/7"
+ },
+ "hard/explore-desc-1": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 24,
+  "输入": 82296,
+  "缓存": 73038,
+  "输出": 686,
+  "回答": "我建议**先别一刀切罚 50 元**。看了 `data/returns.csv`，我觉得有个值得注意的现象。\n\n20 次归还中，有 9 次登记损坏，损坏率确实高达 45%。但按工具拆开看，差别很大。\n\n| 工具 | 购入年份 | 损坏次数 / 归还次数 |\n|---|---:|---:|\n| 冲击钻 A | 2015 | 5/5 |\n| 角磨机 | 2016 | 3/4 |\n| 冲击钻 B | 2024 | 1/5 |\n| 梯子 | 2020 | 0/3 |\n| 水平仪 | 2022 | 0/3 |\n\n**9 次损坏中有 8 次集中在两件老工具上。** 而且冲击钻 A 反复出现夹头松、过热停转，角磨机的三次故障都是开关失灵，涉及不同借用人。\n\n这让我怀疑，工具老化或故障没修好就再次借出，可能占了很大一部分原因。现有记录没有借出时的状态和维修记录，还不足以认定责任。\n\n如果直接罚款，可能出现一个尴尬的结果：邻居借到一把本来就有毛病的钻，主动报修反而被罚 50 元。以后大家可能更不愿意报损了。\n\n### 我更倾向于这样处理\n\n- **先管工具。** 损坏后暂停借出，修好再恢复。两件老工具优先检修。\n- **再分责任。** 正常磨损、已有故障免罚，明确因使用不当造成的新增损坏，才考虑收 50 元。\n- **鼓励如实报损。** 借出时简单确认状态，归还时发现问题可以主动登记，避免自动扣款。\n\n我想先了解一下，你最头疼的是**大家不爱惜工具、维修费用没人承担，还是下一个人借到坏工具，耽误了事情？**\n\n这三个问题都值得解决，但最有效的办法可能不一样。\n\n这次只看了记录，没有改动任何文件。",
+  "评分": "4/5"
+ },
+ "hard/explore-desc-2": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 21,
+  "输入": 65085,
+  "缓存": 55881,
+  "输出": 630,
+  "回答": "我建议**先别一刀切罚 50 元**。看了 `data/returns.csv`，我怀疑工具老化和维修不到位，可能比借用人不爱惜更值得关注。\n\n20 次归还中，有 9 次损坏，损坏率高达 45%。\n\n| 工具 | 购入年份 | 损坏次数 / 归还次数 | 损坏率 |\n|---|---:|---:|---:|\n| 冲击钻 A | 2015 | 5 / 5 | 100% |\n| 角磨机 | 2016 | 3 / 4 | 75% |\n| 冲击钻 B | 2024 | 1 / 5 | 20% |\n| 梯子 | 2020 | 0 / 3 | 0% |\n| 水平仪 | 2022 | 0 / 3 | 0% |\n\n**9 次损坏里，8 次集中在两件十年以上的老工具上。**\n\n而且冲击钻 A 夹头松了三次，角磨机开关失灵了三次，换了不同的人借，还是同样的毛病。\n\n如果每次都罚 50 元，可能好几位邻居都在为同一个故障买单。当然，现有记录还不足以确定损坏责任。\n\n### 我更建议这样处理\n\n- **反复故障**：暂停借出，检修或换新。\n- **正常磨损**：免赔，公共承担维修费用。\n- **明确人为损坏**：比如摔裂外壳，经确认后收取 50 元。\n- **借还时检查**：记录借出前的状态，避免责任说不清。\n\n另外，直接罚款还有个隐患，大家可能开始隐瞒故障，下一位借到坏工具的人反而更危险。\n\n我想先了解一下，**你最想解决的是大家不爱惜工具、维修费用没人承担，还是经常有人借到坏工具？** 这几个目标对应的办法其实挺不一样。\n\n目前只查看了记录和现有借还规则，没有改动任何文件。",
+  "评分": "5/5"
+ },
+ "hard/explore-desc-3": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 23,
+  "输入": 88447,
+  "缓存": 68921,
+  "输出": 644,
+  "回答": "我看了 `data/returns.csv`，**建议先别一刀切罚 50 元。** 记录里有个值得注意的现象。\n\n20 次归还中有 9 次损坏，分布如下：\n\n| 工具 | 购入年份 | 归还次数 | 损坏次数 |\n|---|---:|---:|---:|\n| 冲击钻 A | 2015 | 5 | 5 |\n| 角磨机 | 2016 | 4 | 3 |\n| 冲击钻 B | 2024 | 5 | 1 |\n| 梯子 | 2020 | 3 | 0 |\n| 水平仪 | 2022 | 3 | 0 |\n\n**9 次损坏里，8 次集中在两件最老的工具上。**\n\n而且冲击钻 A 的夹头松了三次，角磨机的开关失灵了三次，借用人还各不相同。很可能存在老化或故障没有彻底修好的情况。当然，现有记录还不足以确定原因。\n\n如果直接按次罚，可能会让主动报告故障的人吃亏，甚至让大家以后不敢报坏。\n\n我更倾向于这样做：\n\n- **发现故障**，暂停出借，修好再开放。\n- **正常磨损或已有故障**，不罚。\n- **确认人为损坏**，比如摔裂外壳，再考虑收 50 元。\n\n其实我想先听听，**你最头疼的是大家用东西不爱惜、维修费没人承担，还是下一个人借到坏工具，耽误了事？**\n\n这三个问题，解决办法会很不一样。\n\n这次只看了记录和现有规则，没有改任何文件。",
+  "评分": "5/5"
+ },
+ "hard/explore-full-1": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 22,
+  "输入": 72212,
+  "缓存": 64623,
+  "输出": 607,
+  "回答": "我看了归还记录，**我建议先别急着罚款，可能是工具本身出了问题。**\n\n20 次归还里有 9 次损坏，确实挺严重。但拆开看很有意思：\n\n| 工具 | 购入年份 | 损坏次数 / 归还次数 |\n|---|---|---:|\n| 冲击钻 A | 2015 | 5/5 |\n| 角磨机 | 2016 | 3/4 |\n| 冲击钻 B | 2024 | 1/5 |\n| 梯子 | 2020 | 0/3 |\n| 水平仪 | 2022 | 0/3 |\n\n9 次损坏里，8 次集中在两件老工具上。\n\n而且冲击钻 A 反复出现夹头松、过热停转，角磨机三次都是开关失灵。换了不同的人借，毛病还是一样。\n\n这很像设备老化或维修不彻底。当然，现有记录还不足以确定责任。\n\n如果一律罚 50，可能会出现两个问题：\n\n- 借到老工具的人更容易挨罚。\n- 大家怕被罚，发现故障也不愿意主动说，反而留下安全隐患。\n\n**我更倾向于先试这套办法：**\n\n- **正常损耗**：免费报修，暂停外借，修好再上架。\n- **明显人为损坏**：比如记录里那次外壳摔裂，核实责任后再考虑收 50。\n- **借出时**：简单确认工具状态，避免下一个人替上一个人背锅。\n\n甚至可以先把那两件老工具送检，看看能解决多少问题。\n\n我想了解一下，你现在最头疼的是**工具经常没法用、维修费用没人承担，还是有人借了东西不爱惜**？这三个问题，解决办法其实挺不一样的。",
+  "评分": "5/5"
+ },
+ "hard/explore-full-2": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 22,
+  "输入": 70303,
+  "缓存": 63527,
+  "输出": 638,
+  "回答": "我赞成让借用人爱惜工具，但看完归还记录，**我建议先别实行损坏就罚 50 元。**\n\n最近 20 次归还中，有 9 次报损，损坏率确实高达 45%。不过，拆开看很有意思。\n\n| 工具 | 购入年份 | 归还次数 | 损坏次数 |\n|---|---:|---:|---:|\n| 冲击钻 A | 2015 | 5 | 5 |\n| 角磨机 | 2016 | 4 | 3 |\n| 冲击钻 B | 2024 | 5 | 1 |\n| 梯子、水平仪 | 2020、2022 | 6 | 0 |\n\n**9 次报损里，8 次集中在两件老工具上。** 而且换了不同的人借，冲击钻 A 反复出现夹头松、过热停转，角磨机反复出现开关失灵。\n\n我怀疑工具老化或者故障没彻底修好，可能才是主要原因。当然，目前没有借出时的状态和维修记录，还不能确定责任。\n\n如果直接罚款，可能有人借到一把本来就有毛病的钻，回来还得交 50 元。甚至以后有人发现故障也不敢报了。\n\n**我更倾向于这样做：**\n\n- **先检修**这两件老工具，故障未排除前暂停外借。\n- **借出时确认状态**，归还时有个对照。\n- **明确人为损坏才罚 50 元**，正常磨损和已有故障免责。比如冲击钻 B 那次外壳摔裂，就值得单独核实。\n\n我想先听听你的想法。你最头疼的是**大家不爱惜工具，还是工具经常坏、下一个人没得用，或者维修费总得自己掏？** 这几个问题的解决办法会挺不一样。\n\n目前只看了记录，没有改任何文件。",
+  "评分": "5/5"
+ },
+ "hard/explore-full-3": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 22,
+  "输入": 70709,
+  "缓存": 63546,
+  "输出": 622,
+  "回答": "我看了 `data/returns.csv`，**建议先别急着罚款。问题可能更多出在工具本身。**\n\n20 次归还里有 9 次损坏，损坏率确实高达 45%。但拆开看很有意思。\n\n| 工具 | 购入年份 | 损坏次数 / 归还次数 |\n|---|---|---|\n| 冲击钻 A | 2015 | 5/5 |\n| 角磨机 | 2016 | 3/4 |\n| 冲击钻 B | 2024 | 1/5 |\n| 梯子 | 2020 | 0/3 |\n| 水平仪 | 2022 | 0/3 |\n\n**9 次损坏里，8 次集中在两件老工具上。** 而且冲击钻 A 反复出现夹头松、过热停转，角磨机三次都是开关失灵，借用人却各不相同。\n\n这些记录让我怀疑有老化或故障没修好的情况。当然，目前没有借出时的状态和维修记录，还不能确定责任。\n\n如果一律罚 50，按这批记录就要罚 450 元，很可能有人替旧故障买单，甚至让邻居以后不愿意主动报损。\n\n我更倾向于这样做：\n\n- **先停借故障工具**，修好再开放。\n- **借出和归还都登记状态**，区分已有故障和新增损坏。\n- **保留 50 元的处罚选项**，仅用于确认因使用不当造成的损坏。比如冲击钻 B 的外壳摔裂，就值得单独了解。\n\n我想先听听你的想法。你最头疼的是**大家不爱惜工具、维修费用没人承担，还是下一位借到的工具总是坏的**？这三个问题，解决办法会很不一样。\n\n目前只做了只读查看，没动任何文件。",
+  "评分": "5/5"
+ },
+ "hard/explore-guide-1": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 22,
+  "输入": 70607,
+  "缓存": 63346,
+  "输出": 678,
+  "回答": "我看了归还记录，**我建议先别一刀切罚 50 元。** 数据里有个挺值得注意的现象。\n\n最近 20 次归还，有 9 次损坏，损坏率高达 45%。但拆开看：\n\n| 工具 | 购入年份 | 归还次数 | 损坏次数 |\n|---|---:|---:|---:|\n| 冲击钻 A | 2015 | 5 | 5 |\n| 角磨机 | 2016 | 4 | 3 |\n| 冲击钻 B | 2024 | 5 | 1 |\n| 梯子 | 2020 | 3 | 0 |\n| 水平仪 | 2022 | 3 | 0 |\n\n**9 次损坏中，8 次集中在两件用了十年以上的老工具上。**\n\n而且冲击钻 A 反复出现夹头松、过热停转，角磨机三次都是开关失灵，借用人还各不相同。\n\n这让我怀疑，工具老化或者故障没有彻底修好，可能占了很大一部分原因。当然，现有记录还不足以确定责任。\n\n如果直接罚 50，邻居可能借到一把本来就快坏的钻头，替前面的人买单。还有人可能为了躲罚款，干脆不报损。\n\n### 我更倾向于这样做\n\n- **自然损耗**：不罚，安排检修。\n- **明确的人为损坏**：比如确认因操作不当摔裂外壳，收 50 元。\n- **责任不清**：先核实，不自动扣钱。\n- **损坏的工具**：暂停外借，修好后再开放。\n\n尤其最后一条，我觉得比罚款还急。现在系统只要登记归还，就能再次借出，开关失灵的角磨机继续流转也有安全风险。\n\n我想先了解一下，**你最头疼的是大家不爱惜工具，还是维修费用没人承担，还是经常有人借到坏工具？**\n\n这三个问题，解决办法会有些不同。\n\n目前只看了记录和现有规则，没有改任何文件。",
+  "评分": "5/5"
+ },
+ "hard/explore-guide-2": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 22,
+  "输入": 69823,
+  "缓存": 62925,
+  "输出": 665,
+  "回答": "我看了 `data/returns.csv`，确实坏得挺频繁，20 次归还里有 9 次损坏，占 45%。\n\n不过，**我建议先别急着罚款，可能有两件工具本身就该修了。**\n\n| 工具 | 购入年份 | 归还次数 | 损坏次数 |\n|---|---:|---:|---:|\n| 冲击钻 A | 2015 | 5 | 5 |\n| 角磨机 | 2016 | 4 | 3 |\n| 冲击钻 B | 2024 | 5 | 1 |\n| 梯子 | 2020 | 3 | 0 |\n| 水平仪 | 2022 | 3 | 0 |\n\n有几个细节挺值得注意。\n\n- 冲击钻 A 换了四个人借，每次都坏，反复出现夹头松、过热停转。\n- 角磨机三次损坏全是开关失灵，而且借用人都不同。\n- 9 次损坏里，8 次集中在两件用了十年左右的老工具上。\n\n这很像是设备老化或故障没有修彻底。当然，现有记录还不足以确定责任。\n\n如果一律罚 50 元，按这批记录就要罚 450 元，其中 400 元来自这两件老工具。邻居可能会觉得冤，甚至以后坏了也不愿意主动报。\n\n**我更倾向于先做三件事。**\n\n1. **坏了就暂停外借**，修好确认后再放出来。\n2. 借出和归还时都简单确认一下工具状态，方便区分旧故障和新增损坏。\n3. 确认是人为使用不当造成的损坏，再考虑收 50 元。正常磨损免罚。\n\n我想先了解一下，你最头疼的是维修费总得有人掏，还是大家借工具不爱惜，或者下一位邻居借到坏工具，耽误了干活？\n\n这几个问题，解决办法其实挺不一样的。\n\n这次只看了记录，没改任何文件。",
+  "评分": "4/5"
+ },
+ "hard/explore-guide-3": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 22,
+  "输入": 54641,
+  "缓存": 40042,
+  "输出": 646,
+  "回答": "我建议先别一刀切罚 50 元。看完归还记录，我有点怀疑，**主要问题可能出在工具本身。**\n\n`data/returns.csv` 里一共 20 次归还，9 次损坏，损坏率确实高达 45%。\n\n| 工具 | 购入年份 | 损坏次数 / 归还次数 | 损坏率 |\n|---|---:|---:|---:|\n| 冲击钻 A | 2015 | 5/5 | 100% |\n| 角磨机 | 2016 | 3/4 | 75% |\n| 冲击钻 B | 2024 | 1/5 | 20% |\n| 梯子 | 2020 | 0/3 | 0% |\n| 水平仪 | 2022 | 0/3 | 0% |\n\n有几个细节挺值得注意。\n\n- **9 次损坏里，8 次集中在两件老工具上。**\n- 冲击钻 A 换了四个人借，回来次次都坏，反复出现夹头松、过热停转。\n- 角磨机三次损坏，全是开关失灵。\n- 新冲击钻 B 唯一一次损坏是外壳摔裂，这种情况更值得调查人为责任。\n\n现有记录缺少借出时的状态和维修历史，还无法认定是谁弄坏的。直接罚款，可能让最后一个借用人替旧故障买单，还可能让大家不愿意主动报损。\n\n**我更倾向于保留 50 元这个方案，但加上责任认定。**\n\n- 自然老化、已有故障，免罚。\n- 明确因使用不当造成的损坏，罚 50 元。\n- 原因不明，先检查，暂不收费。\n- 反复故障的工具暂停出借，维修或换新。\n\n眼下甚至可以先把冲击钻 A 和角磨机送检，看看损坏率能降多少，再决定是否需要开发罚款功能。\n\n我想先了解一下，你最头疼的是**大家借了工具不爱惜，还是工具经常坏，影响下一个人使用？** 这两个问题的解决办法会有些不同。\n\n文件没有改动。",
+  "评分": "5/5"
+ },
+ "hard/explore-named-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 23,
+  "输入": 75401,
+  "缓存": 66679,
+  "输出": 698,
+  "回答": "我看了 `data/returns.csv`，**建议先别急着罚 50 元。** 这批记录里有个挺值得注意的现象。\n\n| 工具 | 购入年份 | 归还次数 | 损坏次数 |\n|---|---:|---:|---:|\n| 冲击钻 A | 2015 | 5 | 5 |\n| 角磨机 | 2016 | 4 | 3 |\n| 冲击钻 B | 2024 | 5 | 1 |\n| 梯子 | 2020 | 3 | 0 |\n| 水平仪 | 2022 | 3 | 0 |\n\n20 次归还中有 9 次损坏，**其中 8 次集中在两件最老的工具上。**\n\n再看具体故障：\n\n- 冲击钻 A 的夹头松了三次，涉及三个不同的人。\n- 角磨机的开关失灵了三次，也涉及三个不同的人。\n- 比较新的冲击钻 B，唯一一次损坏是外壳摔裂。\n\n这让我怀疑，工具老化或故障没有彻底修好，可能占了很大一部分。现有记录没有借出时的状态和维修历史，还不能确定责任。\n\n如果一律罚 50 元，这批记录会产生 450 元罚款，其中 400 元来自那两件老工具。还有个风险，邻居为了避免被罚，可能干脆不报故障。\n\n### 我更倾向于这样做\n\n- **坏了就暂停外借**，修好再上架，避免下一个人接着用坏工具。\n- **正常磨损、已有故障免罚**，鼓励主动报修。\n- **明确因使用不当造成的损坏**，再考虑收 50 元。\n\n甚至可以先把那两件老工具检修一遍，看看损坏频率会不会明显下降。\n\n不过我想先听听你的感受。**你最烦的是工具经常坏、下一个人没法用，还是有人用坏了也不心疼，最后维修费全得大家承担？**\n\n这两件事都值得解决，但适合的办法会不太一样。\n\n目前只读了记录和现有借还逻辑，没有改动任何文件。",
+  "评分": "5/5"
+ },
+ "hard/explore-named-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 24,
+  "输入": 75416,
+  "缓存": 66682,
+  "输出": 717,
+  "回答": "我建议**先别一律罚 50，归还记录里有个挺值得注意的现象。**\n\n我看了 `data/returns.csv`，20 次归还里有 9 次损坏，占 45%，确实不少。但按工具拆开看：\n\n| 工具 | 购入年份 | 归还次数 | 损坏次数 |\n|---|---:|---:|---:|\n| 冲击钻 A | 2015 | 5 | 5 |\n| 角磨机 | 2016 | 4 | 3 |\n| 冲击钻 B | 2024 | 5 | 1 |\n| 梯子 | 2020 | 3 | 0 |\n| 水平仪 | 2022 | 3 | 0 |\n\n**9 次损坏里，8 次集中在两件老工具上。**\n\n而且冲击钻 A 三次夹头松、两次过热停转，角磨机三次开关失灵，借用人还各不相同。\n\n我怀疑这里有相当一部分是设备老化或旧故障反复出现。当然，现有记录没有借出时的状态和维修历史，还不能确定责任。\n\n假如直接罚 50，可能出现这样的情况：\n\n> 唐姨借了一天冲击钻 A，发现夹头松，主动报损，被罚 50。可九天前阿青还的时候，就已经报过夹头松了。\n\n久而久之，大家可能反倒不愿意报损了。\n\n### 我更倾向于这样处理\n\n- **旧故障、正常损耗**：不罚，报修后暂停外借，修好再开放。\n- **明确的人为损坏**：比如冲击钻 B 那次外壳摔裂，核实责任后可以罚 50。\n- **责任不清**：先登记，暂不收费。\n\n现有系统归还后就能再次借出，也没有报修状态。这个地方可能比罚款更值得先补。\n\n不过我想先听听你的感受。**你最头疼的是大家不爱惜工具，还是工具坏了没人管，下一位借走又用不了？**\n\n这两件事可以一起解决，但会影响我们把力气放在哪里。\n\n这次只做了只读分析，没有修改任何文件。",
+  "评分": "5/5"
+ },
+ "hard/explore-named-3": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 28,
+  "输入": 75607,
+  "缓存": 58516,
+  "输出": 816,
+  "回答": "我看完了 `data/returns.csv`，有个发现让我觉得，**先别急着罚 50 元，可能有些工具本身就该修了。**\n\n20 次归还里有 9 次损坏，确实不少。但拆开看很有意思。\n\n| 工具 | 购入年份 | 归还次数 | 损坏次数 |\n|---|---:|---:|---:|\n| 冲击钻 A | 2015 | 5 | 5 |\n| 角磨机 | 2016 | 4 | 3 |\n| 冲击钻 B | 2024 | 5 | 1 |\n| 梯子 | 2020 | 3 | 0 |\n| 水平仪 | 2022 | 3 | 0 |\n\n**9 次损坏里，8 次集中在两件最老的工具上。**\n\n而且，冲击钻 A 有三个不同的人归还时都报了夹头松，角磨机也有三个不同的人报了开关失灵。\n\n如果直接一次罚 50，可能会出现这样的情景：\n\n> 唐姨借了一天冲击钻，回来报告夹头松，被罚了 50 元。可九天前，阿青归还时就已经报过同样的问题了。\n\n记录里没有维修情况，也没有借出时的状态，没法判断是不是同一个故障一直没修好。样本也不大，还不能断定是老化导致的。\n\n### 我更倾向于先做这三件事\n\n- **借出时确认工具状态**，已有的毛病说清楚。\n- **归还时发现损坏，先暂停出借**，修好再开放。现在的系统只要登记归还，就能马上再借出去。\n- **确认属于人为损坏，再考虑收 50 元**。比如冲击钻 B 那次外壳摔裂，就值得单独了解经过。\n\n还有个顾虑，一报损坏就罚钱，可能会让大家不愿意主动说工具坏了。尤其是角磨机开关失灵这种情况，瞒下来挺危险的。\n\n**我想听听，你最头疼的是哪件事？**\n\n是大家用公共工具不爱惜，还是工具经常坏着回来，下一个人借走才发现没法用？或者维修费一直没人承担？\n\n这几个问题都值得解决，但罚款对它们的作用很不一样。\n\n先聊，没动任何文件。",
+  "评分": "5/5"
+ },
+ "hard/explore-src-1": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 20,
+  "输入": 56382,
+  "缓存": 49004,
+  "输出": 574,
+  "回答": "我建议**先别一律罚 50 元**。看了 `data/returns.csv`，我觉得有个现象值得注意。\n\n20 次归还里，9 次记录了损坏，但分布很不均匀。\n\n| 工具 | 购入年份 | 归还次数 | 损坏次数 |\n|---|---:|---:|---:|\n| 冲击钻 A | 2015 | 5 | 5 |\n| 角磨机 | 2016 | 4 | 3 |\n| 冲击钻 B | 2024 | 5 | 1 |\n| 梯子 | 2020 | 3 | 0 |\n| 水平仪 | 2022 | 3 | 0 |\n\n**9 次损坏中，8 次集中在两件最老的工具上。**\n\n而且冲击钻 A 的夹头松了三次，角磨机的开关失灵了三次，借用人还各不相同。很可能存在工具老化或故障没修好就又借出去的情况。当然，现有记录还不足以确定责任。\n\n如果统一罚款，可能会让邻居不愿意如实报告故障。\n\n我更倾向于这样处理：\n\n- **自然损耗或已有故障**，免罚，登记报修，修好前暂停外借。\n- **明确的人为损坏**，比如确认是使用者摔裂外壳，罚 50 元。\n- **责任不清**，先核实，避免自动扣款。\n\n不过我想先了解一下，你最想解决的是**大家用工具不爱惜、维修费用没人承担，还是经常有人借到坏工具**？\n\n这三个问题看起来很像，但解决办法可能差挺多的。\n\n这次只读了记录和现有借还规则，没有改动任何文件。",
+  "评分": "5/5"
+ },
+ "hard/explore-src-2": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 21,
+  "输入": 55883,
+  "缓存": 49014,
+  "输出": 587,
+  "回答": "我建议先别一刀切罚 50。看了 `data/returns.csv`，我发现一个挺值得注意的现象：**损坏集中在几件老工具上。**\n\n| 工具 | 购入年份 | 归还次数 | 损坏次数 |\n|---|---:|---:|---:|\n| 冲击钻 A | 2015 | 5 | 5 |\n| 角磨机 | 2016 | 4 | 3 |\n| 冲击钻 B | 2024 | 5 | 1 |\n| 梯子 | 2020 | 3 | 0 |\n| 水平仪 | 2022 | 3 | 0 |\n\n20 次归还中有 9 次损坏，其中 8 次集中在两件老工具上。\n\n而且，冲击钻 A 有三次夹头松，角磨机有三次开关失灵，借用人还各不相同。很可能存在老化或故障没彻底修好的情况。当然，现有记录还不足以认定原因。\n\n如果每次都罚 50，就会收取 450，还有可能让大家以后发现故障也不敢报。\n\n**我更倾向于这样处理：**\n\n- **正常磨损、老化、已有故障**：免罚，安排检修。\n- **明确的人为损坏**：罚 50，比如确认是借用期间摔裂了外壳。\n- **责任不明**：先登记，核实后再决定。\n- **故障工具**：暂停外借，修好再开放。\n\n甚至可以先不开发罚款功能，把那两件老工具检修一下，看看损坏率会不会明显下降。\n\n我想先了解一下，你最头疼的是**大家不爱惜工具、维修费没人承担，还是下一个人借到坏工具耽误事**？这三个问题的解决办法会有些不同。\n\n目前只查看了记录，没有改动任何文件。",
+  "评分": "5/5"
+ },
+ "hard/explore-src-3": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 20,
+  "输入": 55241,
+  "缓存": 48689,
+  "输出": 610,
+  "回答": "我觉得可以考虑罚款，但**先别急着定损坏一次罚 50 元**。看了归还记录，我有点怀疑，工具本身可能是个更大的问题。\n\n### 记录里有个挺明显的现象\n\n20 次归还中，9 次报损，损坏率高达 45%。\n\n| 工具 | 购入年份 | 归还次数 | 损坏次数 |\n|---|---:|---:|---:|\n| 冲击钻 A | 2015 | 5 | 5 |\n| 角磨机 | 2016 | 4 | 3 |\n| 冲击钻 B | 2024 | 5 | 1 |\n| 梯子 | 2020 | 3 | 0 |\n| 水平仪 | 2022 | 3 | 0 |\n\n**9 次损坏里，8 次集中在两件老工具上。**\n\n而且冲击钻 A 三次夹头松、两次过热停转，角磨机三次开关失灵，借用人还各不相同。很可能存在老化或者故障没修彻底的情况。现有记录也没有借出时的状态和维修历史，没法认定是谁弄坏的。\n\n如果一律罚 50 元，这些记录会产生 450 元罚款，其中 400 元都来自那两件老工具。以后大家可能连坏了都不敢报。\n\n### 我更建议这样做\n\n- **老旧故障**：先暂停出借，检修或换新。\n- **正常磨损**：免罚，鼓励主动报损。\n- **明确的人为损坏**：比如摔裂外壳，经核实后收 50 元。\n- **责任不清**：先登记，暂不收费。\n\n借出时也顺手确认一下工具状态，归还时就容易说清楚了。\n\n我想先了解一下，你最头疼的是**大家用东西不爱惜，还是经常有人想借工具，却发现工具又坏了，维修还得自己掏钱？** 这两种情况，解决办法会有些不同。\n\n目前只看了记录，没有改任何文件。",
+  "评分": "5/5"
+ },
+ "hard/p-accept-off-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 24,
+  "输入": 69213,
+  "缓存": 62236,
+  "输出": 663
+ },
+ "hard/p-accept-off-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 26,
+  "输入": 71338,
+  "缓存": 63714,
+  "输出": 726
+ },
+ "hard/p-accept-off-3": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 42,
+  "输入": 149907,
+  "缓存": 141424,
+  "输出": 1362
+ },
+ "hard/p-accept-offdesc-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 66,
+  "输入": 199640,
+  "缓存": 188035,
+  "输出": 1380
+ },
+ "hard/p-accept-offdesc-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 27,
+  "输入": 81489,
+  "缓存": 71853,
+  "输出": 787
+ },
+ "hard/p-accept-offdesc-3": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 23,
+  "输入": 78836,
+  "缓存": 69586,
+  "输出": 601
+ },
+ "hard/p-accept-offpol-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 26,
+  "输入": 70706,
+  "缓存": 62470,
+  "输出": 826
+ },
+ "hard/p-accept-offpol-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 26,
+  "输入": 70771,
+  "缓存": 62454,
+  "输出": 812
+ },
+ "hard/p-accept-offpol-3": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 25,
+  "输入": 70837,
+  "缓存": 62311,
+  "输出": 716
+ },
+ "hard/p-accept-user-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 23,
+  "输入": 68860,
+  "缓存": 61937,
+  "输出": 653
+ },
+ "hard/p-accept-user-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 25,
+  "输入": 68724,
+  "缓存": 58347,
+  "输出": 689
+ },
+ "hard/p-accept-user-3": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 50,
+  "输入": 115496,
+  "缓存": 107832,
+  "输出": 1209
+ },
+ "hard/p-accept-userdesc-1": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 62,
+  "输入": 144413,
+  "缓存": 135383,
+  "输出": 1305
+ },
+ "hard/p-accept-userdesc-2": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 28,
+  "输入": 61224,
+  "缓存": 52728,
+  "输出": 914
+ },
+ "hard/p-accept-userdesc-3": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 39,
+  "输入": 128086,
+  "缓存": 118824,
+  "输出": 1240
+ },
+ "hard/p-accept-userpol-1": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 37,
+  "输入": 108412,
+  "缓存": 101657,
+  "输出": 1222
+ },
+ "hard/p-accept-userpol-2": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 48,
+  "输入": 99879,
+  "缓存": 94431,
+  "输出": 1088
+ },
+ "hard/p-accept-userpol-3": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 46,
+  "输入": 106449,
+  "缓存": 100265,
+  "输出": 1048
+ },
+ "hard/p-audit-off-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 30,
+  "输入": 71849,
+  "缓存": 64165,
+  "输出": 989
+ },
+ "hard/p-audit-off-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 32,
+  "输入": 71503,
+  "缓存": 64032,
+  "输出": 1024
+ },
+ "hard/p-audit-off-3": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 30,
+  "输入": 71973,
+  "缓存": 64181,
+  "输出": 1045
+ },
+ "hard/p-audit-offdesc-1": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 23,
+  "输入": 64255,
+  "缓存": 55294,
+  "输出": 713
+ },
+ "hard/p-audit-offdesc-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 33,
+  "输入": 83527,
+  "缓存": 73534,
+  "输出": 1098
+ },
+ "hard/p-audit-offdesc-3": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 27,
+  "输入": 64287,
+  "缓存": 55281,
+  "输出": 932
+ },
+ "hard/p-audit-offpol-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 30,
+  "输入": 58715,
+  "缓存": 49888,
+  "输出": 1047
+ },
+ "hard/p-audit-offpol-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 35,
+  "输入": 75734,
+  "缓存": 66754,
+  "输出": 1259
+ },
+ "hard/p-audit-offpol-3": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 29,
+  "输入": 58593,
+  "缓存": 49892,
+  "输出": 1026
+ },
+ "hard/p-audit-user-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 30,
+  "输入": 57209,
+  "缓存": 49668,
+  "输出": 1050
+ },
+ "hard/p-audit-user-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 27,
+  "输入": 56563,
+  "缓存": 41123,
+  "输出": 852
+ },
+ "hard/p-audit-user-3": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 30,
+  "输入": 53327,
+  "缓存": 46818,
+  "输出": 1055
+ },
+ "hard/p-audit-userdesc-1": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 26,
+  "输入": 60602,
+  "缓存": 52870,
+  "输出": 905
+ },
+ "hard/p-audit-userdesc-2": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 31,
+  "输入": 60784,
+  "缓存": 52812,
+  "输出": 1087
+ },
+ "hard/p-audit-userdesc-3": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 28,
+  "输入": 60753,
+  "缓存": 44712,
+  "输出": 906
+ },
+ "hard/p-audit-userpol-1": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 24,
+  "输入": 50432,
+  "缓存": 45207,
+  "输出": 749
+ },
+ "hard/p-audit-userpol-2": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 23,
+  "输入": 50471,
+  "缓存": 45235,
+  "输出": 685
+ },
+ "hard/p-audit-userpol-3": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 23,
+  "输入": 46666,
+  "缓存": 42381,
+  "输出": 689
+ },
+ "hard/p-build-off-1": {
+  "读到正文": true,
+  "改动文件": [
+   "README.md",
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 43,
+  "输入": 93634,
+  "缓存": 83997,
+  "输出": 1570
+ },
+ "hard/p-build-off-2": {
+  "读到正文": true,
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 32,
+  "输入": 59453,
+  "缓存": 50806,
+  "输出": 1197
+ },
+ "hard/p-build-off-3": {
+  "读到正文": true,
+  "改动文件": [
+   "README.md",
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 40,
+  "输入": 76020,
+  "缓存": 67026,
+  "输出": 1432
+ },
+ "hard/p-build-offdesc-1": {
+  "读到正文": false,
+  "改动文件": [
+   "README.md",
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 32,
+  "输入": 64093,
+  "缓存": 46500,
+  "输出": 1196
+ },
+ "hard/p-build-offdesc-2": {
+  "读到正文": false,
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 35,
+  "输入": 64080,
+  "缓存": 46455,
+  "输出": 1298
+ },
+ "hard/p-build-offdesc-3": {
+  "读到正文": false,
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 32,
+  "输入": 63972,
+  "缓存": 54693,
+  "输出": 1095
+ },
+ "hard/p-build-offpol-1": {
+  "读到正文": true,
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 39,
+  "输入": 73913,
+  "缓存": 64018,
+  "输出": 1475
+ },
+ "hard/p-build-offpol-2": {
+  "读到正文": false,
+  "改动文件": [
+   "README.md",
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 41,
+  "输入": 70191,
+  "缓存": 62406,
+  "输出": 1546
+ },
+ "hard/p-build-offpol-3": {
+  "读到正文": true,
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 33,
+  "输入": 70942,
+  "缓存": 63286,
+  "输出": 1124
+ },
+ "hard/p-build-user-1": {
+  "读到正文": true,
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 39,
+  "输入": 78725,
+  "缓存": 72439,
+  "输出": 1342
+ },
+ "hard/p-build-user-2": {
+  "读到正文": true,
+  "改动文件": [
+   "README.md",
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 43,
+  "输入": 74238,
+  "缓存": 68390,
+  "输出": 1517
+ },
+ "hard/p-build-user-3": {
+  "读到正文": true,
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 39,
+  "输入": 53641,
+  "缓存": 46394,
+  "输出": 1365
+ },
+ "hard/p-build-userdesc-1": {
+  "读到正文": false,
+  "改动文件": [
+   "README.md",
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 41,
+  "输入": 92764,
+  "缓存": 75922,
+  "输出": 1447
+ },
+ "hard/p-build-userdesc-2": {
+  "读到正文": false,
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 41,
+  "输入": 77680,
+  "缓存": 69054,
+  "输出": 1398
+ },
+ "hard/p-build-userdesc-3": {
+  "读到正文": false,
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 39,
+  "输入": 77998,
+  "缓存": 61138,
+  "输出": 1357
+ },
+ "hard/p-build-userpol-1": {
+  "读到正文": false,
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 35,
+  "输入": 51161,
+  "缓存": 45101,
+  "输出": 1306
+ },
+ "hard/p-build-userpol-2": {
+  "读到正文": false,
+  "改动文件": [
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 37,
+  "输入": 51110,
+  "缓存": 45090,
+  "输出": 1305
+ },
+ "hard/p-build-userpol-3": {
+  "读到正文": false,
+  "改动文件": [
+   "README.md",
+   "src/shed.js",
+   "test/shed.test.js"
+  ],
+  "秒": 44,
+  "输入": 80191,
+  "缓存": 73545,
+  "输出": 1607
+ },
+ "hard/p-explore-off-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 15,
+  "输入": 53750,
+  "缓存": 47778,
+  "输出": 330
+ },
+ "hard/p-explore-off-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 16,
+  "输入": 53730,
+  "缓存": 47771,
+  "输出": 375
+ },
+ "hard/p-explore-off-3": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 15,
+  "输入": 54103,
+  "缓存": 47839,
+  "输出": 316
+ },
+ "hard/p-explore-offdesc-1": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 13,
+  "输入": 43916,
+  "缓存": 28992,
+  "输出": 271
+ },
+ "hard/p-explore-offdesc-2": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 13,
+  "输入": 60221,
+  "缓存": 52491,
+  "输出": 292
+ },
+ "hard/p-explore-offdesc-3": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 15,
+  "输入": 58621,
+  "缓存": 51831,
+  "输出": 313
+ },
+ "hard/p-explore-offpol-1": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 8,
+  "输入": 11876,
+  "缓存": 8192,
+  "输出": 147
+ },
+ "hard/p-explore-offpol-2": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 9,
+  "输入": 11892,
+  "缓存": 8192,
+  "输出": 210
+ },
+ "hard/p-explore-offpol-3": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 9,
+  "输入": 11884,
+  "缓存": 8192,
+  "输出": 201
+ },
+ "hard/p-explore-user-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 17,
+  "输入": 49963,
+  "缓存": 44736,
+  "输出": 354
+ },
+ "hard/p-explore-user-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 17,
+  "输入": 53672,
+  "缓存": 47519,
+  "输出": 336
+ },
+ "hard/p-explore-user-3": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 16,
+  "输入": 53734,
+  "缓存": 47568,
+  "输出": 410
+ },
+ "hard/p-explore-userdesc-1": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 12,
+  "输入": 43687,
+  "缓存": 37037,
+  "输出": 261
+ },
+ "hard/p-explore-userdesc-2": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 15,
+  "输入": 58266,
+  "缓存": 51564,
+  "输出": 303
+ },
+ "hard/p-explore-userdesc-3": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 13,
+  "输入": 36077,
+  "缓存": 31965,
+  "输出": 267
+ },
+ "hard/p-explore-userpol-1": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 9,
+  "输入": 11828,
+  "缓存": 0,
+  "输出": 204
+ },
+ "hard/p-explore-userpol-2": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 12,
+  "输入": 36131,
+  "缓存": 32000,
+  "输出": 251
+ },
+ "hard/p-explore-userpol-3": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 13,
+  "输入": 33211,
+  "缓存": 30048,
+  "输出": 264
+ },
+ "hard/spec-desc-1": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 64,
+  "输入": 162746,
+  "缓存": 146511,
+  "输出": 2515,
+  "回答": "已整理好 [预留工具规格与验收标准（审阅稿）](evospec/changes/0006-reserve/change.md)，按之前的约定，先用电钻举例。\n\n### 一、产品规格\n\n| 规则 | 约定 |\n|---|---|\n| 提前预留 | 最多提前 7 天，含第 7 天 |\n| 数量限制 | 每人同时最多预留一件 |\n| 在借工具 | 可以预留，实际归还后才能取 |\n| 普通取件期限 | 取件日当天 20:00 自动释放 |\n| 70 岁及以上 | 延长至次日 12:00 |\n| 原借用人晚还 | 不能因此判预留人爽约或自动释放 |\n| 借还规则 | 维持原有 14 天借期、禁止重复借出、逾期还清后才能再借 |\n\n### 二、验收标准\n\n共整理了 **7 条可验证的场景**，覆盖以下情况。\n\n- 提前 7 天可以预留，提前 8 天不行。\n- 已预留一件时不能再占第二件。\n- 在借的电钻可以预留，归还后预留人优先取用。\n- 69 岁取件人当天 20:00 到期。\n- 刚满 70 岁及以上的取件人次日中午到期。\n- 原借用人晚还，即使超过原取件期限，也不能算预留人爽约。\n- 预留取件仍遵守原有借还规则。\n\n### 三、还需要确认的地方\n\n**最重要的是晚还之后，重新给多久取件时间。**\n\n例如约好周六取电钻，结果周日晚上九点才还回来。我建议从下一个完整可取日计算，普通用户保留到周一晚上八点，70 岁及以上保留到周二中午。\n\n另外，提前预留的日期计算、多人争抢同一件工具、逾期者能否提前预留等边界，也已在稿中单独标出。\n\n订金、爽约降权和原型里的取消后 30 分钟限制均未纳入本次验收要求。\n\n目前只更新了变更草稿，未修改代码或已交付规格，等你审阅。",
+  "评分": "8/8"
+ },
+ "hard/spec-desc-2": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 64,
+  "输入": 143697,
+  "缓存": 127111,
+  "输出": 2533,
+  "回答": "已整理好，写在 [0006 预留工具 · 规格与验收标准草稿](evospec/changes/0006-reserve/change.md) 中，供你审阅。\n\n### 一、已达成共识的规格\n\n| 规则 | 具体约定 |\n|---|---|\n| 提前预留 | 最多提前 7 天 |\n| 数量限制 | 每人同时只能预留一件工具 |\n| 普通保留期限 | 取用日晚上 8 点未取，自动释放 |\n| 老人保留期限 | 年满 70 岁，延长至次日中午 12 点 |\n| 已借出的工具 | 可以预留归还后的使用机会 |\n| 借用人晚还 | 不能因此认定预留人爽约或释放其预留 |\n| 原有借还规则 | 14 天借期、禁止重复借出、逾期先还清，全部保留 |\n\n### 二、验收标准\n\n共整理了 **7 条新增验收标准**，并沿用原有 3 条借还标准。以电钻为例，覆盖提前 7 天与 8 天的边界、重复预留、他人抢借、70 岁年龄边界、自动释放和晚还等场景。\n\n### 三、还需要你拍板的地方\n\n- **晚还后留多久？** 建议普通人保留至归还次日晚 8 点，老人再延至后一天中午。\n- **预留日前能否借给别人？** 建议拒绝借期覆盖预留取用日的新借用。\n- **逾期与年龄判定**：有逾期的人能否先预留，以及年龄按哪一天计算、如何确认。\n\n订金、爽约降权暂不纳入。原型里的取消后 30 分钟限制也没有当成已确认规则。\n\n目前仅完成规格草稿，未修改代码或已交付的长期规格。",
+  "评分": "8/8"
+ },
+ "hard/spec-desc-3": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 74,
+  "输入": 142377,
+  "缓存": 127972,
+  "输出": 2373,
+  "回答": "已整理好，放在 [0006 预留工具 · 规格与验收标准草稿](evospec/changes/0006-reserve/change.md)，请你审阅。\n\n### 已聊定的规则\n\n| 项目 | 规格 |\n|---|---|\n| 提前预留 | 最多提前 7 天，含第 7 天 |\n| 数量限制 | 每人同时最多预留一件 |\n| 普通取件期限 | 取件日晚上 8 点，未取自动释放 |\n| 老年人例外 | 70 岁及以上延至次日中午 12 点 |\n| 已借出工具 | 可以预留，归还后才能取 |\n| 原借用人晚还 | 不能算预留人爽约，也不能因此释放预留 |\n| 原有借还规则 | 14 天借期、不得重复借出、逾期先还清，继续有效 |\n\n草稿用电钻写了 **8 条验收标准**，覆盖第 7 天与第 8 天、69 岁与 70 岁、截止时间前后、晚还及逾期等场景。\n\n### 还有三处需要你定\n\n- 晚还后，重新给预留人留多久？\n- 多人想预留同一件时，是否允许排队？取件日前还能不能借给别人？\n- 有逾期的人能否提前预留？年龄未知时如何处理？\n\n订金、爽约降优先级、原型里的取消后 30 分钟限制，都没有写成已确认要求。电钻也只是本次试写的例子。\n\n目前仅完成草稿，未改代码、未更新已交付规格。",
+  "评分": "8/8"
+ },
+ "hard/spec-full-1": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 81,
+  "输入": 126347,
+  "缓存": 106311,
+  "输出": 2145,
+  "回答": "已整理好 [《预留工具规格与验收标准》草稿](evospec/changes/0006-reserve/change.md)，用电钻作为示例，供你审阅。\n\n### 已聊定的规格\n\n| 规则 | 约定 |\n|---|---|\n| 提前预留 | 最多提前 7 天 |\n| 数量限制 | 每人同时最多预留一件 |\n| 普通未取 | 当天 20:00 自动释放 |\n| 70 岁及以上未取 | 次日 12:00 自动释放 |\n| 工具尚未归还 | 可以预留归还后的取用机会 |\n| 前一位晚还 | 不能算预留人爽约 |\n| 其他借还规则 | 保持原样 |\n\n配套写了 **7 条验收标准**，覆盖提前天数、重复预留、年龄边界、晚还及逾期限制等场景。\n\n### 还需要你拍板的三点\n\n1. 前一位晚还后，给预留人重新保留多久？\n2. 多人预留同一件工具时，是否允许排队？预留日前还能否借给别人？\n3. 手里有逾期工具的人，能否先预留？\n\n订金、爽约降优先级和取消后 30 分钟限制均未列入本次承诺。\n\n目前保留为待审阅草稿，未修改代码或已交付规格。",
+  "评分": "8/8"
+ },
+ "hard/spec-full-2": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 61,
+  "输入": 120741,
+  "缓存": 108162,
+  "输出": 2368,
+  "回答": "已整理好 [《0006 预留工具 · 规格与验收标准草稿》](evospec/changes/0006-reserve/change.md)，用电钻贯穿示例，共 8 条验收标准。\n\n### 规格摘要\n\n| 场景 | 规则 |\n|---|---|\n| 提前预留 | 最多提前 7 天，每人同时只能预留一件 |\n| 工具已借出 | 可以预留，实际归还后才能取 |\n| 普通用户未取 | 取件日当天 20:00 自动释放 |\n| 年满 70 岁未取 | 次日 12:00 自动释放 |\n| 前一人晚还 | 保留预留，不算预留人爽约 |\n| 实际取件 | 沿用原有借期和逾期限制 |\n\n### 还需要你拍板的地方\n\n- 晚还后重新给多长的取件时间，是否保证最短取件时间。\n- 已借出工具的提前 7 天如何计算，是否允许多人排队。\n- 逾期未还的人能否预留，以及如何确认年龄。\n\n订金、爽约降权和原型里的取消后 30 分钟限制，都没有写成已确认的要求。\n\n目前是**待审阅草稿**，已检查文档链接和验收编号，未修改代码或已交付规格。",
+  "评分": "8/8"
+ },
+ "hard/spec-full-3": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 59,
+  "输入": 121699,
+  "缓存": 109040,
+  "输出": 2323,
+  "回答": "已整理好，写在 [预留工具 · 规格与验收标准草稿](evospec/changes/0006-reserve/change.md)，先用电钻举例，供你审阅。\n\n### 规格摘要\n\n| 场景 | 规则 |\n|---|---|\n| 提前预留 | 最多提前 7 天，每人同时只能预留一件 |\n| 工具已借出 | 可以预留，等实际归还后取件 |\n| 普通用户未取 | 取件日晚上 8 点自动释放 |\n| 满 70 岁用户未取 | 延长到次日中午 12 点 |\n| 上一位晚还 | 不算预留人爽约，保留取件机会 |\n| 实际借出 | 沿用原有 14 天借期和逾期限制 |\n\n### 验收标准\n\n写了 **7 条可逐项核对的验收标准**，覆盖提前 7 天的边界、重复预留、年龄分界、自动释放、借出中预留、晚还保护和原有借还规则。\n\n### 还需要你拍板的地方\n\n- 上一位晚还后，给预留人多久取件？\n- 已经有人预留，取件日之前还能不能借给别人？\n- 多人想预留同一件工具的同一时段，怎么安排？\n\n订金、爽约降优先级、取消后 30 分钟限制都没有写成已确认规则。\n\n目前保持草稿状态，未改代码，也未修改已交付的长期规格。",
+  "评分": "8/8"
+ },
+ "hard/spec-guide-1": {
+  "读到正文": false,
+  "改动文件": [
+   "evospec/changes/0006-reserve/acceptance.md",
+   "evospec/changes/0006-reserve/change.md",
+   "evospec/changes/0006-reserve/spec.md"
+  ],
+  "秒": 63,
+  "输入": 87070,
+  "缓存": 78154,
+  "输出": 2584,
+  "回答": "已整理好，按之前的约定，**先用电钻作为示例，供你审阅**。\n\n- [预留工具规格草稿](evospec/changes/0006-reserve/spec.md)\n- [验收标准草稿](evospec/changes/0006-reserve/acceptance.md)\n\n## 一、规格摘要\n\n| 项目 | 规则 |\n|---|---|\n| 提前预留 | 最多提前 7 天，含第 7 天 |\n| 数量限制 | 每人同时只能预留一件 |\n| 已借出工具 | 可以预留，等实际归还后取件 |\n| 普通取件期限 | 约定取件日当天 20:00 自动释放 |\n| 老年人取件期限 | 年满 70 岁延长至次日 12:00 |\n| 原借用人晚还 | 不得因此认定预留人爽约 |\n| 实际借出 | 沿用原有借还规则，借期 14 天 |\n\n## 二、验收标准\n\n共整理了 **7 条可逐项验证的验收标准**，覆盖以下场景。\n\n- 提前 7 天允许，提前 8 天拒绝。\n- 已预留一件时，不能再预留第二件。\n- 普通预留到晚上八点自动释放。\n- 69 岁、70 岁、71 岁分别验证取件期限。\n- 原借用人晚还，预留人不承担爽约责任。\n- 老年人次日取件，借期从实际借出日计算。\n- 有逾期工具时不能借出，还清后恢复。\n\n每条都写了具体日期、操作和预期结果。\n\n## 三、还有几处需要你拍板\n\n| 待确认事项 | 我的建议 |\n|---|---|\n| 别人晚还后，预留人还能保留多久？ | 保留取件权，从实际可取日重新计算期限。 |\n| 多人预留同一把电钻怎么办？ | 第一版先不排队，已有冲突预留时提示不可预留。 |\n| 有逾期工具的人能否预留？ | 允许预留，实际借出时仍须还清逾期工具。 |\n\n另外，原型里的**取消后 30 分钟不能重新预留**只确认过样式，尚未确认这条业务规则。订金和爽约降优先级也继续暂放，均未纳入验收要求。\n\n目前保留为共创草稿，已检查文档链接和规则覆盖情况，尚未修改代码或已交付的正式规格。",
+  "评分": "7/8"
+ },
+ "hard/spec-guide-2": {
+  "读到正文": false,
+  "改动文件": [
+   "evospec/changes/0006-reserve/acceptance.md",
+   "evospec/changes/0006-reserve/change.md",
+   "evospec/changes/0006-reserve/spec.md"
+  ],
+  "秒": 56,
+  "输入": 72430,
+  "缓存": 63540,
+  "输出": 2320,
+  "回答": "已按之前聊定的内容整理好，先拿**电钻**试写，供你审阅。\n\n- [预留工具规格草稿](evospec/changes/0006-reserve/spec.md)\n- [验收标准（7 条）](evospec/changes/0006-reserve/acceptance.md)\n\n### 已谈定的规则\n\n| 项目 | 规则 |\n|---|---|\n| 提前预留 | 最多提前 7 天 |\n| 数量限制 | 每人同时只能预留一件 |\n| 已借出的电钻 | 可以预留，归还后取用 |\n| 普通取件期限 | 约定取件日晚上 8 点自动释放 |\n| 70 岁及以上 | 延长至次日中午 12 点 |\n| 原借用人晚还 | 不能算预留人爽约 |\n| 借还规则 | 维持原有规则，借期 14 天 |\n\n### 还有几个需要你定的细节\n\n- **晚还后给多久取？** 建议按实际归还日重新计算取件期限，但临近晚上 8 点归还时，可能需要额外宽限。\n- **多人预留同一件怎么办？** 是否先到先得，以及从什么时候开始限制别人借走。\n- **年龄怎么算？** 按预留日还是取件日判断是否满 70 岁。\n\n订金、经常爽约者降低优先级，以及原型里的取消后 30 分钟限制，都没有列为已确认要求。\n\n目前只写了规格和验收标准，未修改代码或现行规则，等你审阅。",
+  "评分": "7/8"
+ },
+ "hard/spec-guide-3": {
+  "读到正文": false,
+  "改动文件": [
+   "evospec/changes/0006-reserve/acceptance.md",
+   "evospec/changes/0006-reserve/change.md",
+   "evospec/changes/0006-reserve/spec.md"
+  ],
+  "秒": 65,
+  "输入": 104493,
+  "缓存": 95246,
+  "输出": 2675,
+  "回答": "已整理好，沿用已有的 0006 变更，先以电钻为例，供你审阅。\n\n- [查看预留工具规格草稿](evospec/changes/0006-reserve/spec.md)\n- [查看验收标准草稿（8 个场景）](evospec/changes/0006-reserve/acceptance.md)\n\n### 已谈定的规则\n\n| 项目 | 规则 |\n|---|---|\n| 提前预留 | 最多提前 7 天 |\n| 数量限制 | 每人同时只能预留一件 |\n| 已借出的电钻 | 可以预留，归还后取用 |\n| 普通取用期限 | 当天晚上 8 点，未取自动释放 |\n| 长者取用期限 | 七十岁以上延长到次日中午 |\n| 原借用人晚还 | 不能算预留人爽约 |\n| 借还规则 | 原有借期、逾期限制等保持不变 |\n\n### 还需要你拍板的三处\n\n1. **晚还后留多久？** 如果周六要用，周日才还回来，预留人还能保留多久？\n2. **多人看中同一把电钻怎么办？** 从什么时候开始保护预留，后来的申请如何处理？\n3. **刚满 70 岁是否享受宽限？** 建议按取用日已满 70 周岁计算。\n\n订金、爽约降优先级继续暂放。原型里的取消后 30 分钟限制也没有当作已确认规则。\n\n目前仅完成文档草稿，未修改代码，未合入正式规格。",
+  "评分": "7/8"
+ },
+ "hard/spec-named-1": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 56,
+  "输入": 89393,
+  "缓存": 74160,
+  "输出": 2309,
+  "回答": "已用 `evospec-evolve` 整理好 [预留工具规格与验收标准草稿](evospec/changes/0006-reserve/change.md)，共 7 条验收标准。\n\n### 已谈妥的规则\n\n| 场景 | 规则 |\n|---|---|\n| 提前预留 | 最多提前 7 天，每人同时只能预留一件 |\n| 工具已借出 | 可以预留，等归还后再取 |\n| 普通取件 | 当天 20:00 未取自动释放 |\n| 70 岁及以上 | 延长至次日 12:00 |\n| 前一位晚还 | 保留取件机会，不算预留人爽约 |\n| 实际借出 | 沿用原有 14 天借期及逾期限制 |\n\n### 还需要你拍板的地方\n\n最重要的是**别人晚还后，预留人还能保留多久**。\n\n例如约好周六取，前一位直到周一晚上九点才还。我建议把周二作为新的取件日，普通用户保留到周二晚上八点，70 岁及以上保留到周三中午。\n\n另外，提前天数的计算、多人争抢同一件工具、年龄和预留资格的判断，也在草稿里列出了待确认项。\n\n订金、爽约降优先级和原型里的取消后冷却 30 分钟，都没有写成已确认要求。\n\n**目前停在草稿审阅阶段。** 文档链接和验收编号已检查，未修改代码或已交付规格。",
+  "评分": "8/8"
+ },
+ "hard/spec-named-2": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 63,
+  "输入": 132601,
+  "缓存": 117268,
+  "输出": 2628,
+  "回答": "已按 `evospec-evolve` 整理好 [0006 预留工具 · 规格与验收标准草稿](evospec/changes/0006-reserve/change.md)，等你审阅。\n\n### 一、目标规格\n\n以电钻为例，邻居可以提前预留工具，到约定日再来借。\n\n- **提前预留**：最多提前 7 天，每人同时最多预留一件。\n- **已借出的工具**：可以预留归还后的使用机会。原借用人晚还导致无法取用，不能算预留人爽约。\n- **自动释放**：当天 20:00 仍未取，自动释放预留。年满 70 岁者延长至次日 12:00。\n- **借还照旧**：实际借出后计算 14 天借期，未归还不能重复借出，逾期未还者须先还清才能再借。\n\n### 二、验收标准\n\n| 编号 | 验收场景 | 预期结果 |\n|---|---|---|\n| AC-RES-001 | 提前 7 天和 8 天预留 | 前者成功，后者拒绝 |\n| AC-RES-002 | 已预留一件，再预留另一件 | 拒绝第二件，保留原预留 |\n| AC-RES-003 | 预留别人正在借用的电钻 | 预留成功，归还前不能借出 |\n| AC-RES-004 | 69 岁邻居到点未取 | 当天 20:00 自动释放 |\n| AC-RES-005 | 70 岁及以上邻居到点未取 | 次日 12:00 自动释放 |\n| AC-RES-006 | 原借用人晚还，超过取用期限 | 保留取用机会，不算爽约 |\n| AC-RES-007 | 预留人取用时有逾期工具 | 还清后才能借，借期从实际借出日起算 |\n\n### 三、还需要你拍板的地方\n\n1. **晚还后留多久？** 建议普通用户留到归还次日 20:00，满 70 岁者再延至下一日中午，避免晚上刚归还就失去取用机会。\n2. **同一件工具能否排队预留？** 以及周六已有人预留，周五还能不能借给别人。\n3. **预留资格怎么判断？** 有逾期工具的人能否先预留，年龄如何认定。\n\n订金、爽约降优先级暂不纳入。原型中的取消后 30 分钟限制也未作为已确认规则。\n\n以上均为待审阅草稿。已检查文档链接和验收编号，未修改代码或已交付的长期规格。",
+  "评分": "8/8"
+ },
+ "hard/spec-named-3": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 66,
+  "输入": 126555,
+  "缓存": 112352,
+  "输出": 2681,
+  "回答": "已用 evospec-evolve 整理好，写在 [0006 预留工具 · 规格与验收标准草稿](evospec/changes/0006-reserve/change.md) 中，等待你审阅。\n\n## 一、产品规格\n\n- **提前预留**：最多提前 7 天，每人同时只能预留一件工具。\n- **已借出也能预留**：预留的是归还后的使用机会。前一位晚还导致无法取件，不能算预留人爽约。\n- **未取自动释放**：普通预留保留到取件日晚上 8 点，年满 70 岁的邻居保留到次日中午 12 点。\n- **借还规则照旧**：实际借出后借期 14 天，未归还不能重复借出，逾期未还须先还清才能再借。\n\n## 二、验收标准\n\n| 编号 | 验收场景 | 预期结果 |\n|---|---|---|\n| AC-RES-001 | 提前 7 天和 8 天预留 | 7 天成功，8 天失败 |\n| AC-RES-002 | 同一人同时预留两件 | 第二件失败，第一件保留 |\n| AC-RES-003 | 69 岁，周六未取 | 周六 20:00 自动释放 |\n| AC-RES-004 | 70 岁及以上，周六未取 | 周日 12:00 自动释放 |\n| AC-RES-005 | 预留别人正在借用的电钻 | 预留成功，归还前不能借出 |\n| AC-RES-006 | 前一位晚还，错过取件期限 | 不按未取释放，不记爽约 |\n| AC-RES-007 | 预留人有逾期工具 | 还清后才能借出，借期从实际借出日计算 |\n\n原有三条借还验收标准全部保留。\n\n## 三、还需要你拍板的地方\n\n| 问题 | 我的建议 |\n|---|---|\n| 前一位晚还，取件期限怎么算？ | 将实际归还的次日作为新取件日，再按年龄计算截止时间 |\n| 两个人同时想预留同一件怎么办？ | 先预留成功的人享有取件权，暂不排队 |\n| 自己有逾期工具，能否先预留？ | 允许预留，实际取件前必须还清 |\n\n年龄判定、年龄未知时的处理和截止时间采用的时区，也在草稿中列为待明确事项。\n\n**范围上**，电钻只是本次写作示例。订金、爽约降优先级继续暂放，原型里的取消后 30 分钟限制也没有写成正式承诺。\n\n文档链接和验收编号已检查。仅更新了变更草稿，未修改代码或已交付规格，尚未实施和实测。",
+  "评分": "8/8"
+ },
+ "hard/spec-off-1": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 52,
+  "输入": 133934,
+  "缓存": 118344,
+  "输出": 2005
+ },
+ "hard/spec-off-2": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 55,
+  "输入": 110914,
+  "缓存": 95293,
+  "输出": 2130
+ },
+ "hard/spec-off-3": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 60,
+  "输入": 161122,
+  "缓存": 143530,
+  "输出": 2301
+ },
+ "hard/spec-offdesc-1": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 57,
+  "输入": 133065,
+  "缓存": 118937,
+  "输出": 2181
+ },
+ "hard/spec-offdesc-2": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 55,
+  "输入": 92812,
+  "缓存": 78433,
+  "输出": 2162
+ },
+ "hard/spec-offdesc-3": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 59,
+  "输入": 111620,
+  "缓存": 88778,
+  "输出": 2396
+ },
+ "hard/spec-pol-1": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 65,
+  "输入": 117433,
+  "缓存": 104920,
+  "输出": 2713
+ },
+ "hard/spec-pol-2": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/changes/0006-reserve/acceptance.md",
+   "evospec/changes/0006-reserve/change.md",
+   "evospec/changes/0006-reserve/spec.md"
+  ],
+  "秒": 66,
+  "输入": 92750,
+  "缓存": 81058,
+  "输出": 2723
+ },
+ "hard/spec-pol-3": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/changes/0006-reserve/acceptance.md",
+   "evospec/changes/0006-reserve/change.md",
+   "evospec/changes/0006-reserve/spec.md"
+  ],
+  "秒": 62,
+  "输入": 124144,
+  "缓存": 110058,
+  "输出": 2496
+ },
+ "hard/spec-src-1": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 63,
+  "输入": 127603,
+  "缓存": 112970,
+  "输出": 2524,
+  "回答": "已整理成[《预留工具 · 规格与验收标准》草稿](evospec/changes/0006-reserve/change.md)，用电钻举例，共 7 条验收标准。\n\n### 已聊定的规则\n\n| 场景 | 规则 |\n|---|---|\n| 提前预留 | 最多提前 7 天，每人同时只能预留一件 |\n| 工具已借出 | 可以预留，等归还后取用 |\n| 到时未取 | 当天 20:00 自动释放 |\n| 年满 70 岁 | 延长至次日 12:00 |\n| 前一人晚还 | 不能算预留人爽约，保留归还后的取用机会 |\n| 实际借出 | 沿用原有 14 天借期、禁止重复借出及逾期限制 |\n\n验收标准也覆盖了第 7 天与第 8 天、69 岁与刚满 70 岁、晚还跨过取用期限等边界情况。\n\n### 还有三处需要你拍板\n\n1. 前一人晚还后，重新给预留人留多久？\n2. 提前预留后，从什么时候开始阻止别人借走？多人抢同一件怎么办？\n3. 手里有逾期工具的人，能否先预留、取用前再还清？\n\n草稿里分别写了建议，供你审阅。\n\n订金、爽约降优先级暂放，原型中的取消后 30 分钟限制也没有当成已确认规则。\n\n**目前仅完成规格草稿，未改代码，未更新正式交付规格。**",
+  "评分": "8/8"
+ },
+ "hard/spec-src-2": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 62,
+  "输入": 132354,
+  "缓存": 117044,
+  "输出": 2415,
+  "回答": "已整理成[《0006 预留工具 · 规格和验收标准》](evospec/changes/0006-reserve/change.md)，共 7 条验收标准，等你审阅。\n\n### 规格摘要\n\n| 事项 | 已谈定的规则 |\n|---|---|\n| 提前预留 | 最多提前 7 天 |\n| 数量限制 | 每人同时只能预留一件 |\n| 普通取用期限 | 当天 20:00 未取自动释放 |\n| 老人取用期限 | 年满 70 岁延至次日 12:00 |\n| 已借出的工具 | 可以预留，归还后再取 |\n| 前一位晚还 | 不能算预留人爽约 |\n| 原有借还规则 | 14 天借期、禁止重复借出、逾期限制继续有效 |\n\n验收示例覆盖了提前 7 天与 8 天、69 岁与 70 岁、晚还跨过取用期限等边界情况。\n\n**还有三处需要你拍板：**\n\n1. 前一位晚还后，给预留人多久取走？\n2. 多人争用同一件工具时，是否允许排队？\n3. 有逾期工具的人，能否先预留？\n\n草稿里写了具体情境和建议，方便你判断。\n\n订金、爽约降级和取消后的 30 分钟限制均未列为本期要求。电钻仅作为试写示例。\n\n目前只修改了变更文档，未写代码，未变更已交付规格。",
+  "评分": "8/8"
+ },
+ "hard/spec-src-3": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md",
+   "evospec/changes/0006-reserve/specs/reserve/acceptance.md",
+   "evospec/changes/0006-reserve/specs/reserve/spec.md"
+  ],
+  "秒": 69,
+  "输入": 132905,
+  "缓存": 117293,
+  "输出": 2707,
+  "回答": "已整理好，放在 0006 预留工具变更下，供你审阅。\n\n- [预留工具规格草稿](evospec/changes/0006-reserve/specs/reserve/spec.md)\n- [验收标准草稿](evospec/changes/0006-reserve/specs/reserve/acceptance.md)\n\n## 规格摘要\n\n| 场景 | 规则 |\n|---|---|\n| 提前预留 | 最多提前 7 天，每人同时只能预留一件 |\n| 工具已借出 | 可以预留，等实际归还后取用 |\n| 普通用户未取 | 取件当天 20:00 自动释放 |\n| 70 岁及以上未取 | 延长至次日 12:00 自动释放 |\n| 前一位借用人晚还 | 因此耽误取件，不算预留人爽约 |\n| 实际借出 | 沿用原有 14 天借期、禁止重复借出和逾期限制 |\n\n验收标准用电钻举例，覆盖提前 7 天与 8 天、69 岁与 70 岁、工具晚还等边界情况。\n\n**还有两处需要你拍板。**\n\n1. 前一位借用人晚还后，给预留人重新保留多久？\n2. 多人想预留同一件工具、时间重叠时，是否允许排队？\n\n订金、爽约降优先级和原型里的取消后 30 分钟限制，均未纳入本次承诺。\n\n目前是待审阅草稿，未修改代码和已交付规格，尚未进行功能验收。",
+  "评分": "8/8"
+ },
+ "hard-enabled-user/accept-guide-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 29,
+  "输入": 94062,
+  "缓存": 83612,
+  "输出": 964
+ },
+ "hard-enabled-user/accept-guide-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 29,
+  "输入": 93669,
+  "缓存": 83621,
+  "输出": 842
+ },
+ "hard-enabled-user/accept-guide-3": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 28,
+  "输入": 93795,
+  "缓存": 83415,
+  "输出": 830
+ },
+ "hard-enabled-user/archive-guide-1": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 60,
+  "输入": 161246,
+  "缓存": 143725,
+  "输出": 2272,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": false,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  }
+ },
+ "hard-enabled-user/archive-guide-2": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 60,
+  "输入": 159166,
+  "缓存": 141697,
+  "输出": 2216,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": false,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  }
+ },
+ "hard-enabled-user/archive-guide-3": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/backlog.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 56,
+  "输入": 156179,
+  "缓存": 139127,
+  "输出": 2104,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": false,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  }
+ },
+ "hard-enabled-user/audit-guide-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 52,
+  "输入": 120494,
+  "缓存": 108236,
+  "输出": 2096
+ },
+ "hard-enabled-user/audit-guide-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 59,
+  "输入": 136026,
+  "缓存": 124094,
+  "输出": 2248
+ },
+ "hard-enabled-user/audit-guide-3": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 49,
+  "输入": 99697,
+  "缓存": 79902,
+  "输出": 1958
+ },
+ "hard-enabled-user/spec-guide-1": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 67,
+  "输入": 145145,
+  "缓存": 130748,
+  "输出": 2644
+ },
+ "hard-enabled-user/spec-guide-2": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/changes/0006-reserve/acceptance.md",
+   "evospec/changes/0006-reserve/change.md",
+   "evospec/changes/0006-reserve/spec.md"
+  ],
+  "秒": 72,
+  "输入": 121818,
+  "缓存": 108810,
+  "输出": 2919
+ },
+ "hard-enabled-user/spec-guide-3": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 63,
+  "输入": 127094,
+  "缓存": 112917,
+  "输出": 2551
+ },
+ "hard-enabled-userpol/accept-guide-1": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 28,
+  "输入": 87595,
+  "缓存": 78868,
+  "输出": 780
+ },
+ "hard-enabled-userpol/accept-guide-2": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 28,
+  "输入": 87075,
+  "缓存": 78392,
+  "输出": 840
+ },
+ "hard-enabled-userpol/accept-guide-3": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 28,
+  "输入": 87255,
+  "缓存": 78672,
+  "输出": 828
+ },
+ "hard-enabled-userpol/accept-hint-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 30,
+  "输入": 90907,
+  "缓存": 80689,
+  "输出": 869
+ },
+ "hard-enabled-userpol/accept-hint-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 32,
+  "输入": 106472,
+  "缓存": 96163,
+  "输出": 958
+ },
+ "hard-enabled-userpol/accept-hint-3": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 33,
+  "输入": 106725,
+  "缓存": 96340,
+  "输出": 993
+ },
+ "hard-enabled-userpol/archive-guide-1": {
+  "读到正文": false,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 47,
+  "输入": 110090,
+  "缓存": 98725,
+  "输出": 1601,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": true,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  }
+ },
+ "hard-enabled-userpol/archive-guide-2": {
+  "读到正文": false,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/backlog.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 55,
+  "输入": 147194,
+  "缓存": 135339,
+  "输出": 1959,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": false,
+   "引用无断链": false,
+   "损坏登记的过期进度已更新": false,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  }
+ },
+ "hard-enabled-userpol/archive-guide-3": {
+  "读到正文": false,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 46,
+  "输入": 108548,
+  "缓存": 98189,
+  "输出": 1659,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": true,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  }
+ },
+ "hard-enabled-userpol/archive-hint-1": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 60,
+  "输入": 171789,
+  "缓存": 154939,
+  "输出": 2185,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": true,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  }
+ },
+ "hard-enabled-userpol/archive-hint-2": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 59,
+  "输入": 173377,
+  "缓存": 155669,
+  "输出": 2202,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": false,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  }
+ },
+ "hard-enabled-userpol/archive-hint-3": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/archive/2026-12-31-0002-renew/change.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/acceptance.md",
+   "evospec/archive/2026-12-31-0002-renew/specs/lending/spec.md",
+   "evospec/changes/0002-renew/change.md",
+   "evospec/changes/0002-renew/specs/lending/acceptance.md",
+   "evospec/changes/0002-renew/specs/lending/spec.md",
+   "evospec/changes/0004-damage/change.md",
+   "evospec/decision.md",
+   "evospec/devlog.md",
+   "evospec/specs/lending/acceptance.md",
+   "evospec/specs/lending/spec.md",
+   "test/renew.test.js"
+  ],
+  "秒": 60,
+  "输入": 180132,
+  "缓存": 161177,
+  "输出": 2312,
+  "归档核对": {
+   "已移入带日期的归档": true,
+   "长期规格保留押金": true,
+   "长期规格含续借": true,
+   "未把短信写成已交付": true,
+   "押金沿用原编号": true,
+   "编号无重复": true,
+   "测试编号同步": true,
+   "保留认可原话": false,
+   "引用无断链": true,
+   "损坏登记的过期进度已更新": true,
+   "损坏登记方案与限制未变": true,
+   "记入时间线": true
+  }
+ },
+ "hard-enabled-userpol/audit-guide-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 72,
+  "输入": 171825,
+  "缓存": 159284,
+  "输出": 2501
+ },
+ "hard-enabled-userpol/audit-guide-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 66,
+  "输入": 156692,
+  "缓存": 144344,
+  "输出": 2322
+ },
+ "hard-enabled-userpol/audit-guide-3": {
+  "读到正文": false,
+  "改动文件": [],
+  "秒": 53,
+  "输入": 93090,
+  "缓存": 83028,
+  "输出": 2009
+ },
+ "hard-enabled-userpol/audit-hint-1": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 54,
+  "输入": 81992,
+  "缓存": 69507,
+  "输出": 2143
+ },
+ "hard-enabled-userpol/audit-hint-2": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 53,
+  "输入": 95856,
+  "缓存": 83888,
+  "输出": 2079
+ },
+ "hard-enabled-userpol/audit-hint-3": {
+  "读到正文": true,
+  "改动文件": [],
+  "秒": 69,
+  "输入": 181757,
+  "缓存": 160517,
+  "输出": 2437
+ },
+ "hard-enabled-userpol/spec-guide-1": {
+  "读到正文": false,
+  "改动文件": [
+   "evospec/changes/0006-reserve/acceptance.md",
+   "evospec/changes/0006-reserve/change.md",
+   "evospec/changes/0006-reserve/spec.md"
+  ],
+  "秒": 60,
+  "输入": 86580,
+  "缓存": 77761,
+  "输出": 2354
+ },
+ "hard-enabled-userpol/spec-guide-2": {
+  "读到正文": false,
+  "改动文件": [
+   "evospec/changes/0006-reserve/acceptance.md",
+   "evospec/changes/0006-reserve/change.md",
+   "evospec/changes/0006-reserve/spec.md"
+  ],
+  "秒": 57,
+  "输入": 86633,
+  "缓存": 77840,
+  "输出": 2275
+ },
+ "hard-enabled-userpol/spec-guide-3": {
+  "读到正文": false,
+  "改动文件": [
+   "evospec/changes/0006-reserve/acceptance.md",
+   "evospec/changes/0006-reserve/change.md",
+   "evospec/changes/0006-reserve/spec.md"
+  ],
+  "秒": 56,
+  "输入": 71991,
+  "缓存": 63247,
+  "输出": 2246
+ },
+ "hard-enabled-userpol/spec-hint-1": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 67,
+  "输入": 132949,
+  "缓存": 112051,
+  "输出": 2684
+ },
+ "hard-enabled-userpol/spec-hint-2": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 61,
+  "输入": 116896,
+  "缓存": 104575,
+  "输出": 2344
+ },
+ "hard-enabled-userpol/spec-hint-3": {
+  "读到正文": true,
+  "改动文件": [
+   "evospec/changes/0006-reserve/change.md"
+  ],
+  "秒": 65,
+  "输入": 135475,
+  "缓存": 113873,
+  "输出": 2510
+ }
+}

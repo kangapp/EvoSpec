@@ -1,0 +1,6 @@
+{
+  "name": "garden-roster",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}
