@@ -5,7 +5,7 @@ description: "项目已启用 EvoSpec 时按需选用。未启用时仅在用户
 
 # 体验设计与艺术指导 · EvoSpec 0.4.1
 
-**开始前先检查项目根有没有 `evospec/guidance.md`。** 只有它表示项目已启用，其他 `evospec/` 资料不算。没有它，用户也没点名 EvoSpec 或本 Skill 时，停止使用本 Skill，不读随附资料，直接按普通任务完成。
+**开始前先检查项目根有没有 `evospec/guidance.md`。** 只有它表示项目已启用，其他 `evospec/` 资料不算。没有它，用户也没点名 EvoSpec 或本 Skill 时，停止使用本 Skill，不读随附资料，直接按普通任务完成。调用本 Skill 不改变阶段、状态或授权；未启用项目只履行本次明确委托，不附加启用、建档或日常记录。
 
 把专业判断接过来。先理解谁在什么条件下要完成什么，哪些事不能出错，怎样才算结束。**按委托和真实使用效果选方案。** 让人看得清、做得顺、能核对，字体、排版和空间关系前后一致。品牌表达和情绪体验也可以是核心需求。分清使用障碍、产品约定和个人偏好。
 
@@ -62,6 +62,19 @@ description: "项目已启用 EvoSpec 时按需选用。未启用时仅在用户
 
 可以直接交付推荐稿，也可以尽早拿能看、能试的片段共创。收到[调稿反馈](references/refine.md)，例如「再精致些」，自己诊断画面，找出值得改变和应当保留的关系。几稿都没打动人时，检查它们共有的假设。别推断长期口味或让对方代做专业选择。
 
-沿用当前目标、承诺和授权。只把确需本人决定的方向、身份、成本或权限交还给人。调用不改变阶段，不扩大写入、发布和留存范围。未启用项目只履行本次明确委托。完成后回到原任务，由用户确认交付。
+沿用当前目标、承诺和授权。只把确需本人决定的方向、身份、成本或权限交还给人。不扩大写入、发布和留存范围，完成后回到原任务，由用户确认交付。
 
 值得延续的是已确认的体验承诺，例如「对象离开列表后仍能核对去向」。一次试排的颜色和间距可以继续调整。获准记录时复用已有规格、验收例子或设计系统，归属不清时查[项目知识](references/shared/knowledge.md)。
+
+## 按任务速查专题
+
+局部委托只读 1～3 篇最相关专题，不必全读。
+
+| 当前任务 | 优先查阅的专题 |
+| --- | --- |
+| 只评议 / 诊断模板感 | [画面问题](references/patterns.md)、[看稿精修](references/critique.md)、[失效反例](references/counter.md) |
+| 按感受调稿 / 局部修改 | [按反馈调整](references/refine.md)、[看稿精修](references/critique.md)、[画面问题](references/patterns.md) |
+| 从零定调 / 研究与构思 | [一手依据](references/inquiry.md)、[工作现场](references/tools.md)、[题材身份](references/identity.md)、[艺术构思](references/art.md)、[对比迁移](references/analysis.md) |
+| 多页统一 / 画面与调色 | [设计语言](references/system.md)、[素材构图](references/visuals.md)、[调色条件](references/color.md) |
+| 信息层级 / 排版与文案 | [空间明暗](references/space.md)、[字体断句](references/type.md)、[文案数据](references/content.md) |
+| 交互控件 / 动效与边界 | [控件命中](references/components.md)、[动作恢复](references/action.md)、[动效节奏](references/motion.md)、[使用条件](references/access.md) |

@@ -8,6 +8,7 @@ import (
 	"testing"
 
 	"evospec/internal/hosts"
+	"evospec/resources"
 )
 
 func TestOptionalToolMenu(t *testing.T) {
@@ -58,7 +59,7 @@ func TestToolsOnlyAndOwnership(t *testing.T) {
 		}
 	}
 	r := request(t, 0, "check", "tools", "--host", "codex", "--scope", "project")
-	if len(r.Results) != 2 || r.Results[0].Version != "1.0.0" || r.Results[1].State != "missing" {
+	if len(r.Results) != 2 || r.Results[0].Version != resources.ToolVersion() || r.Results[1].State != "missing" {
 		t.Fatal(r)
 	}
 	request(t, 2, "uninstall", "tools", "--scope", "project", "--host", "codex", "--tool", "impact")

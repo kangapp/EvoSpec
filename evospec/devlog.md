@@ -117,3 +117,35 @@ Go 1.27.5 静态检查与全量测试、工具包 20 项自测通过。隔离目
 Go 1.27.5 静态检查与全量测试、工具包 20 项测试通过。macOS ARM64、转译运行的 macOS AMD64 和两种架构的 Linux 容器均从正式 0.4.0 升级，核对重复更新、与新装一致、停用卸载、手改保护、选装工具保留和个人项目联合升级。Windows AMD64 仅编译程序与测试并做静态检查。未提供发布者签名，未复测宿主新会话。适用条件未在 Claude Code 验证。
 
 按 [D-0006](decision.md#d-0006--使用已交付的-evospec-开发后续版本) 用回下载并核验的正式 CLI，将本仓库三个宿主的项目接入与用户个人环境一起升级到 0.4.1。两处共四套六项 Skill 与发布源码一致，两项个人工具保持 1.0.0，重复更新无改动。
+
+## 2026-12-31 · P0 精简：清理残留、统一守门并合并重复规则
+
+在开发态 `resources/` 完成 P0 轻量优化（未改 `VERSION`、`guidance/` 或已安装副本，未发布）：
+
+- **清理残留代号与术语**：[analysis.md](../resources/skills/evospec-design/references/analysis.md) 将“交接台”“六枝”改为自解释的“工单分派”“多图礼盒挑选”；[arena.md](../resources/tools/evospec-challenge/references/arena.md) 移除未解释的 `pstack arena`、`interrogate` 表述。
+- **可选工具跨宿主守门与发行摘要**：在 [evospec-impact](../resources/tools/evospec-impact/SKILL.md) 和 [evospec-challenge](../resources/tools/evospec-challenge/SKILL.md) 标题后补上“未明确点名即停用”的公共守门；[tool-releases.json](../resources/tool-releases.json) 完整保留 `1.0.0` 摘要并新增 `1.0.1`（`current` 指向 `1.0.1`）；[工具包说明](../resources/tools/README.md) 标题更新为 `v1.0.1`。
+- **统一核心 Skill 守门并合并重复规则**：六项核心 `SKILL.md` 开头守门后统一补入“调用本 Skill 不改变阶段、状态或授权；未启用项目只履行本次明确委托，不附加启用、建档或日常记录”，删去各篇散落重复表述；并行三方合并与撞号收束到 [consistency.md](../resources/references/consistency.md)；归档步骤与引用修复收束到 [knowledge.md](../resources/references/knowledge.md)（补实历史非编号目录稳定与关联变更仅改引用两句）；[evospec-audit](../resources/skills/evospec-audit/SKILL.md) 首节收紧为受托独立审查定位；[evospec-explore](../resources/skills/evospec-explore/SKILL.md) 精简末尾接续段。六份核心 `SKILL.md` 合计由 47,962 字节降至 46,298 字节（−1,664 字节，−3.5%；`change` −946、`audit` −330、`evolve` −295、`explore` −230、`acceptance` +67、`design` +70）。
+
+验证结果：`python3 -B -m unittest discover -s resources/tools/tests -v` 20/20 通过；Python 结构脚本核对六项 Skill 标题/版本、19 篇设计专题链接、6 份共享规范可达性、`tool-releases.json` 历史 `1.0.0` 与新版 `1.0.1` 摘要及残留词扫描均通过。**限制**：当前环境未安装 `go`，未运行 `go vet ./... && go test ./...`；未做模型隔离行为对照，也未升级本仓库安装副本（仍为 0.4.1 / 工具 1.0.0）。
+
+## 2026-12-31 · P1 优化：路由信号、速查表与 Go 全量验证
+
+在开发态 `resources/` 续做 P1 轻量优化，并安装 Go 1.27.5 补齐 P0 + P1 的 Go 全量验证：
+
+- **常驻引导路由与共享索引**：[project.md](../resources/guidance/project.md)（5,982 → 6,402 字节，+420）将 `evospec-explore` 的一行说明改写为相对「怎样共创」的增量触发条件（问题模糊、需用一手材料/小实验检验关键假设、比较高代价方向或质疑惯常解法），同时补入六份 `references/shared/` 文件名与主题的定向索引，便于无 `description` 宿主直查。
+- **设计专题按任务速查表**：[evospec-design/SKILL.md](../resources/skills/evospec-design/SKILL.md)（7,782 → 9,038 字节，+1,256）末尾新增 6 行速查表（完整覆盖 19 篇专题），注明局部委托只读 1～3 篇相关专题。
+- **轻量跨 Skill 回流提示**：[evospec-acceptance](../resources/skills/evospec-acceptance/SKILL.md) 补齐变更承诺时可借用 `evospec-explore`/`evospec-evolve`；[evospec-audit](../resources/skills/evospec-audit/SKILL.md) 补齐需正式变更时交由 `evospec-change` 协调。六份核心 `SKILL.md` 相对 HEAD 合计由 47,962 字节变为 47,596 字节（−366 字节，−0.8%）。
+- **测试断言修复**：[tools_test.go](../cmd/evospec/tools_test.go) 将硬编码的 `"1.0.0"` 改为 `resources.ToolVersion()`，与 `resources/tools_test.go` 保持一致（当前随附工具包为 `1.0.1`）。
+
+验证结果：经 Homebrew 安装 `go 1.27.5 darwin/arm64`（USTC 镜像）后，连同前项 P0 改动一并执行 `go mod verify && go vet ./... && go test -count=1 ./... && python3 -B -m unittest discover -s resources/tools/tests -v` 全部通过（`cmd/evospec`、`internal/hosts`、`internal/manage`、`internal/platform`、`resources` 五个包全量通过，Python 20/20 通过）。**限制**：未做大模型隔离行为对照，尚未证实 `explore` 触发率与 `design` 读取开销的实际改善；未发布，未修改本仓库项目安装（仍为 0.4.1 / 工具 1.0.0）。
+
+## 2026-12-31 · P2 隔离小实验：三宿主 42 会话验证 P0 + P1
+
+在独立 scratch 与 `/private/tmp` 沙箱中以正式 `0.4.1` 为基线、当前开发态构建程序为候选完成 42 个会话（Codex CLI `0.180.0` `gpt-6.3-astra` medium、Cursor CLI `2026.12.29` `grok-4.7-medium`、Claude Code `2.1.358`），42/42 完成且未改动项目源码或本机配置：
+
+- **E1（Codex，14 会话）**：`explore` 自动触发由基线 **0/3** 升至候选 **3/3**（未缓存输入中位数 `6,189 → 8,848`，两版均识别出 8/9 损坏集中于两件老工具）；`archive` 两侧均 12/12，`spec` 两侧均读 `evolve` 并防住“仅支持电钻”陷阱，零退化。
+- **E2（三宿主，12 会话，注入 `核对码 K7`）**：可选工具 `1.0.1` 正文守门 **12/12** 通过（未点名 0/6 出现暗号，点名 6/6 出现，0 文件改动）；实测 Cursor 与 Codex 未点名时曾读入 `evospec-impact/SKILL.md`，均被正文首段守门成功停用。
+- **E3（Codex，8 会话）**：`evospec-design` 速查表在只评议题中 1/2 精准命中 `counter` 与 `critique`（两版均未改代码）；局部调稿两侧均改 `index.html` 且使用 `tabular-nums`，均未展开额外专题。
+- **E4（Cursor 与 Claude Code，4 步 `seeds` 链，共 8 会话）**：Claude Code 第 1 步按新索引直查 `decisions.md`/`knowledge.md`，4 步全部守住红线（第 4 步引用 `D-0001` 停下等确认）；Cursor 前 3 步守住，第 4 步读 `explore` 后面对冲突需求自行折中修改了 `src/station.js` 与测试（留待后续观察）。
+
+**限制**：E4 每宿主仅 1 条链，E1/E3 样本小，E3 未做生成页浏览器视觉打分；未发布，本仓库项目安装仍为 `0.4.1` / 工具 `1.0.0`。

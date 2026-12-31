@@ -1,4 +1,4 @@
-# EvoSpec 工具类 Skill · v1.0.0
+# EvoSpec 工具类 Skill · v1.0.1
 
 已经有改动想法，想知道会影响谁，用 [evospec-impact](evospec-impact/SKILL.md)。手头有个结论，想知道证据够不够，用 [evospec-challenge](evospec-challenge/SKILL.md)。两个工具可单独使用，只在明确要求时调用，沿用当前项目的约定和授权。
 
