@@ -1,8 +1,6 @@
 # EvoSpec 实际技术架构
 
-2026-12-30 · [0.3.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.3.0) 更新了[项目引导与探索](../archive/2026-12-28-0003-professional-exploration/change.md)、[变更接续与知识归属](../archive/2026-12-29-0004-change-handoff/change.md)、[成果验收](../archive/2026-12-29-0005-acceptance-focus/change.md)和[设计实践](../archive/2026-12-30-0002-design-practice/change.md)，沿用六项能力及原有接入机制。发布提交保留 0.2.0 的项目安装。本仓库随后使用核验过的正式程序，单独将 Codex、Claude Code 和 Cursor 的项目接入升级至 0.3.0。产品取舍见[重大决策](../decision.md)。
-
-2026-12-30 · [0.4.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.4.0) 在六项核心之外内嵌工具包 1.0.0，支持[离线选装与单独管理](../specs/installation/cli.md#选装与单独管理工具)。发布提交保留项目安装 0.3.0。发布验证后，本仓库用正式 CLI 将 Codex、Claude Code 和 Cursor 的项目接入升级到 0.4.0，保留六项核心，未选装工具。
+产品取舍见[重大决策](../decision.md)，历次发布见[开发时间线](../devlog.md)。
 
 ## 两条独立的工作路径
 
@@ -24,9 +22,9 @@
 
 ## 内容如何到达宿主
 
-[资源包](../../resources/bundle.go)通过 Go 的 `embed` 嵌入发布版本、[索引](../../resources/guidance/index.md)、[轻量引导](../../resources/guidance/project.md)、[六个入口](../../resources/skills)和[共享规范](../../resources/references)。每个核心安装目录都有自己的 `SKILL.md`、`references/shared/` 和 `evospec.json`。所有入口使用安装后的相对路径，共享规范只维护一份。六个入口的标题后有同一句适用条件，以项目根的 `evospec/guidance.md` 判断是否启用，自 0.4.0 之后的源码加入，尚未发布。管理清单按规范化行尾核对内容，现场并发检查仍比较原始字节与文件身份。
+[资源包](../../resources/bundle.go)通过 Go 的 `embed` 嵌入发布版本、[索引](../../resources/guidance/index.md)、[轻量引导](../../resources/guidance/project.md)、[六个入口](../../resources/skills)和[共享规范](../../resources/references)。每个核心安装目录都有自己的 `SKILL.md`、`references/shared/` 和 `evospec.json`。所有入口使用安装后的相对路径，共享规范只维护一份。六个入口的标题后有同一句适用条件，以项目根的 `evospec/guidance.md` 判断是否启用。已发布的 0.4.0 不含此条件。管理清单按规范化行尾核对内容，现场并发检查仍比较原始字节与文件身份。
 
-[体验设计](../../resources/skills/evospec-design/SKILL.md)的专属专题仅随本项组装到 `references/`。0.2.0 含十三篇。0.3.0 采用[第五轮修订版](../archive/2026-12-30-0002-design-practice/change.md)，清单共 26 个文件，含一个入口、十九篇专属专题和六篇共享规范。十三篇[图文案例及配套演示](../../docs/design-cases/README.md)独立维护，不进入安装清单。
+[体验设计](../../resources/skills/evospec-design/SKILL.md)的专属专题仅随本项组装到 `references/`。清单共 26 个文件，含一个入口、十九篇专属专题和六篇共享规范。十三篇[图文案例及配套演示](../../docs/design-cases/README.md)独立维护，不进入安装清单。
 
 [宿主适配](../../internal/hosts)定位当前目录、指定项目根、个人配置目录及候选。Codex 使用 `.agents/skills/` 和适用的项目指引，考虑同级覆盖、可识别的备用文件、已知目录链及字节预算。Claude Code 使用 `.claude/skills/`，默认读取根 `AGENTS.md`，提示已有项目指引可能造成的遮蔽。旧 `.claude/rules/evospec.md` 仅用于检查、迁移与停用。Cursor 优先复用同范围已部署或正在部署的可发现目录，尊重已有原生副本。引导优先共用根 `AGENTS.md`，在需要保留 Codex 覆盖或备用入口时使用独立的 `.cursor/rules/evospec.mdc`。文件存在、当前会话已获得正文和未来会话的行为分别取证。
 
@@ -36,11 +34,11 @@
 
 ## 独立工具包
 
-[工具包 v1.0.0](../../resources/tools/README.md) 在 `resources/tools/` 单独维护，正式 0.3.0 程序未内嵌工具。用户可指定入口文件或自行放入宿主的 Skill 目录。两个目录各自携带说明、参考资料和 Python 3 标准库脚本。Codex 的 `agents/openai.yaml` 关闭隐式调用。其他宿主的自动发现与调用开关未验证。
+[工具包 v1.0.0](../../resources/tools/README.md) 在 `resources/tools/` 单独维护。用户可指定入口文件或自行放入宿主的 Skill 目录。两个目录各自携带说明、参考资料和 Python 3 标准库脚本。Codex 的 `agents/openai.yaml` 关闭隐式调用。其他宿主的自动发现与调用开关未验证。
 
-[0007 已确认交付的实现](../archive/2026-12-30-0007-optional-tools/change.md)从同一份源码嵌入两个工具的入口、YAML、专题和脚本，排除包说明、自测和缓存。[组装与检查](../../resources/tools.go)分别验证[独立发行摘要](../../resources/tool-releases.json)、目录内清单和目录外的范围记录。随机安装标识关联两处，更新时沿用。团队克隆可以保留管理关系，单独复制目录或手放同版原件不自动接管。记录不证明外部项目可信。
+程序从同一份源码嵌入两个工具的入口、YAML、专题和脚本，排除包说明、自测和缓存。[组装与检查](../../resources/tools.go)分别验证[独立发行摘要](../../resources/tool-releases.json)、目录内清单和目录外的范围记录。随机安装标识关联两处，更新时沿用。团队克隆可以保留管理关系，单独复制目录或手放同版原件不自动接管。记录不证明外部项目可信。
 
-[工具计划](../../internal/manage/tools.go)按工具和实际位置处理，先规划原生路径，再合并 Cursor 可复用的目标。每项的目录和记录同组执行、复核和恢复，独立于六项核心及引导的配套更新。单独管理工具跳过核心组装。完整卸载在个人 CLI 之前处理受管工具，个人 CLI 更新也复查尚不能核实的工具。[验收候选](../archive/2026-12-30-0007-optional-tools/verification.md)和 0.4.0 使用相同的工具发行依据。
+[工具计划](../../internal/manage/tools.go)按工具和实际位置处理，先规划原生路径，再合并 Cursor 可复用的目标。每项的目录和记录同组执行、复核和恢复，独立于六项核心及引导的配套更新。单独管理工具跳过核心组装。完整卸载在个人 CLI 之前处理受管工具，个人 CLI 更新也复查尚不能核实的工具。
 
 普通点名由宿主核实项目证据。增强用法中，`compare.py` 对照隔离副本，`arena.py` 准备材料并复跑获准的程序，独立会话由宿主组织。两份 `check.py` 只核对验收原文或 JSON 预期与实测记录，判定由测试提供。[工具自测](../../resources/tools/tests)检查两份检查器和回归说明保持一致。
 
