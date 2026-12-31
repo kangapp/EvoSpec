@@ -3,7 +3,7 @@ name: evospec-explore
 description: "探索需求与愿景，用专业见解启发构思、验证假设、比较取舍。可独立探索、参与正式共创或解决局部问题。已启用 EvoSpec 时按需使用，未启用时仅限明确委托 EvoSpec 或本 Skill。普通问答与简单澄清无需引入。"
 ---
 
-# 探索共创 · EvoSpec 0.4.0
+# 探索共创 · EvoSpec 0.4.1
 
 **开始前先检查项目根有没有 `evospec/guidance.md`。** 只有它表示项目已启用，其他 `evospec/` 资料不算。没有它，用户也没点名 EvoSpec 或本 Skill 时，停止使用本 Skill，不读随附资料，直接按普通任务完成。
 

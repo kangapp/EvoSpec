@@ -3,7 +3,7 @@ name: evospec-evolve
 description: "在已启用 EvoSpec 的项目中按需使用，或在用户明确要求使用 EvoSpec 或本 Skill 时使用。把共识写成可实现、可验收的产品规格与标准，补建既有交付，随迭代修订目标并整合并行变化。只读查阅、引用或按明确规则简单同步无需引入。"
 ---
 
-# 规格演化 · EvoSpec 0.4.0
+# 规格演化 · EvoSpec 0.4.1
 
 **开始前先检查项目根有没有 `evospec/guidance.md`。** 只有它表示项目已启用，其他 `evospec/` 资料不算。没有它，用户也没点名 EvoSpec 或本 Skill 时，停止使用本 Skill，不读随附资料，直接按普通任务完成。
 

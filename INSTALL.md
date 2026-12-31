@@ -4,13 +4,13 @@
 
 EvoSpec 包含一组核心 Skill、共享规范、项目引导和用于安装管理的 CLI。你的目标是让用户在期望的项目中顺畅地使用 EvoSpec。根据用户意图和实际环境自主完成检查、获取、安装与验证，只在需要用户参与的地方停下来。
 
-> **[EvoSpec 0.4.0](https://github.com/kangapp/EvoSpec/releases/tag/v0.4.0)**　优先复用来源可信、版本兼容的程序。需要下载时按[使用正式发布程序](#使用正式发布程序)核验。本版未提供发布者签名，平台实测范围见[安装与管理](docs/management.md#获取和核对)。
+> **[EvoSpec 0.4.1](https://github.com/kangapp/EvoSpec/releases/tag/v0.4.1)**　优先复用来源可信、版本兼容的程序。需要下载时按[使用正式发布程序](#使用正式发布程序)核验。本版未提供发布者签名，平台实测范围见[安装与管理](docs/management.md#获取和核对)。
 
 ## 理解安装需求
 
 首次安装时，先用一句话说明 EvoSpec 可以帮用户从想法走到交付，并在下一次开发中沿用已有共识。说清当前 AI 工具和目标项目，避免直接展示一长串命令。
 
-按实际版本介绍整组能力。0.4.0 延续 0.3.0 的六项能力。AI 按需选用六项核心，用户无需逐个勾选。0.4.0 另内嵌工具包 1.0.0，允许离线选装。
+按实际版本介绍整组能力。0.4.1 延续六项能力。AI 按需选用六项核心，用户无需逐个勾选。程序另内嵌工具包 1.0.0，允许离线选装。
 
 **按需选装。** 普通安装不选工具，也不用增加必答步骤。明确要求顺便安装影响分析或检验判断时，在 `enable` 或 `install` 后分别附加 `--tool impact` 或 `--tool challenge`。只装工具用 `install tools`，不要顺带启用项目或安装个人 CLI。按[可选工具说明](docs/management.md#可选工具)预览、执行并用 `check tools --json` 核实归属。安装不授权调用。
 
@@ -68,7 +68,7 @@ EvoSpec 包含一组核心 Skill、共享规范、项目引导和用于安装管
 在独立临时目录中获取[官方仓库](https://github.com/kangapp/EvoSpec)的源码，核实来源与实际提交。示例固定到本版，用户指定其他版本时改用相应标签。首次构建需要下载依赖，保留模块校验。以下命令适用于 macOS 和 Linux，Windows 将输出文件改为 `./dist/evospec.exe`。
 
 ```sh
-git clone --depth 1 --branch v0.4.0 https://github.com/kangapp/EvoSpec.git
+git clone --depth 1 --branch v0.4.1 https://github.com/kangapp/EvoSpec.git
 cd EvoSpec
 git remote get-url origin
 git rev-parse HEAD
@@ -80,7 +80,7 @@ go build -mod=readonly -trimpath -buildvcs=false -o ./dist/evospec ./cmd/evospec
 
 ### 使用正式发布程序
 
-默认从 [kangapp/EvoSpec 的 GitHub Releases](https://github.com/kangapp/EvoSpec/releases) 选择主程序的最新稳定版（标签形如 `v0.4.0`，排除 `tools-v` 开头的独立工具包），或遵循用户指定的版本。
+默认从 [kangapp/EvoSpec 的 GitHub Releases](https://github.com/kangapp/EvoSpec/releases) 选择主程序的最新稳定版（标签形如 `v0.4.1`，排除 `tools-v` 开头的独立工具包），或遵循用户指定的版本。
 
 | 运行环境 | 文件名称 |
 | --- | --- |
@@ -96,12 +96,12 @@ go build -mod=readonly -trimpath -buildvcs=false -o ./dist/evospec ./cmd/evospec
 
 ## 升级已有安装
 
-先用核验过的目标程序在项目根目录运行 `check --json`，分别核对 CLI、Skill 和引导。0.4.0 可直接升级正式 0.3.0。更早版本先按[分步升级说明](docs/management.md#更早版本)迁移至 0.3.0。同号异稿或来源不明的资源保留原件。
+先用核验过的目标程序在项目根目录运行 `check --json`，分别核对 CLI、Skill 和引导。0.4.1 可直接升级正式 0.4.0。更早版本先按[分步升级说明](docs/management.md#更早版本)迁移至 0.4.0。同号异稿或来源不明的资源保留原件。
 
-从完整的 0.3.0 升级后仍有六项能力。升级不补装可选工具，也不接管手动副本。旧脚本若只卸项目核心，请将 `uninstall --scope project` 改为 `uninstall skills --scope project`。如果原版应有的能力缺失，需单独确认是否恢复。按[已授权范围](docs/management.md#从-030-升级)预览，确认后用相同参数去掉 `--dry-run` 执行。
+从完整的 0.4.0 升级后仍有六项能力。升级不补装可选工具，也不接管手动副本。0.3.0 及更早版本的旧脚本若只卸项目核心，请将 `uninstall --scope project` 改为 `uninstall skills --scope project`。如果原版应有的能力缺失，需单独确认是否恢复。按[已授权范围](docs/management.md#从-040-升级)预览，确认后用相同参数去掉 `--dry-run` 执行。
 
 - 只更新个人环境用 `update --dry-run --json`，只更新当前项目用 `update --scope project --dry-run --json`。
-- 0.3.0 的项目引导和关联 Skill 需配套升级。项目使用个人 Skill 时，只有用户同意同时更新个人和项目，才用 `update --scope user --scope project --dry-run --json`。说明个人 Skill 也供其他项目使用。
+- 0.4.0 的项目引导和关联 Skill 需配套升级。项目使用个人 Skill 时，只有用户同意同时更新个人和项目，才用 `update --scope user --scope project --dry-run --json`。说明个人 Skill 也供其他项目使用。
 - 遇到 `DEPENDENCY_BLOCKED`，先核实保留项与授权，不能自行扩大范围。`partial` 可能仅更新了个人 CLI。执行后再次运行 `check --json`，按实际结果说明哪些资源仍是旧版。
 
 ## 安装与启用
