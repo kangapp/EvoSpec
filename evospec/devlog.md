@@ -122,7 +122,7 @@ Go 1.27.5 静态检查与全量测试、工具包 20 项测试通过。macOS ARM
 
 在开发态 `resources/` 完成 P0 轻量优化（未改 `VERSION`、`guidance/` 或已安装副本，未发布）：
 
-- **清理残留代号与术语**：[analysis.md](../resources/skills/evospec-design/references/analysis.md) 将“交接台”“六枝”改为自解释的“工单分派”“多图礼盒挑选”；[arena.md](../resources/tools/evospec-challenge/references/arena.md) 移除未解释的 `pstack arena`、`interrogate` 表述。
+- **清理残留代号与术语**：[analysis.md（已并入 concept.md）](../resources/skills/evospec-design/references/concept.md) 将“交接台”“六枝”改为自解释的“工单分派”“多图礼盒挑选”；[arena.md](../resources/tools/evospec-challenge/references/arena.md) 移除未解释的 `pstack arena`、`interrogate` 表述。
 - **可选工具跨宿主守门与发行摘要**：在 [evospec-impact](../resources/tools/evospec-impact/SKILL.md) 和 [evospec-challenge](../resources/tools/evospec-challenge/SKILL.md) 标题后补上“未明确点名即停用”的公共守门；[tool-releases.json](../resources/tool-releases.json) 完整保留 `1.0.0` 摘要并新增 `1.0.1`（`current` 指向 `1.0.1`）；[工具包说明](../resources/tools/README.md) 标题更新为 `v1.0.1`。
 - **统一核心 Skill 守门并合并重复规则**：六项核心 `SKILL.md` 开头守门后统一补入“调用本 Skill 不改变阶段、状态或授权；未启用项目只履行本次明确委托，不附加启用、建档或日常记录”，删去各篇散落重复表述；并行三方合并与撞号收束到 [consistency.md](../resources/references/consistency.md)；归档步骤与引用修复收束到 [knowledge.md](../resources/references/knowledge.md)（补实历史非编号目录稳定与关联变更仅改引用两句）；[evospec-audit](../resources/skills/evospec-audit/SKILL.md) 首节收紧为受托独立审查定位；[evospec-explore](../resources/skills/evospec-explore/SKILL.md) 精简末尾接续段。六份核心 `SKILL.md` 合计由 47,962 字节降至 46,298 字节（−1,664 字节，−3.5%；`change` −946、`audit` −330、`evolve` −295、`explore` −230、`acceptance` +67、`design` +70）。
 
@@ -165,3 +165,9 @@ Go 1.27.5 静态检查与全量测试、工具包 20 项测试通过。macOS ARM
 - **Codex `design-refine` 引路（2 会话）**：1/2 按需读入 `space.md`（此前 0/4），1/2 未读额外专题。
 
 **限制**：复测未覆盖 `seeds` 完整多轮链与更多模型；未发布、未提交 Git，本仓库安装副本仍为 `0.4.1` / 工具 `1.0.0`。
+
+## 2027-01-01 · 0009 体验设计 8 篇高内聚重构交付完成
+
+用户确认交付[0009-r2 体验设计重构](archive/2027-01-01-0009-design-consolidation/change.md)。将 `evospec-design` 从 19 篇碎片专题（含入口 20 文件、84,316 B）整合为 8 篇高内聚专题（含入口 9 文件、37,421 B，-55.6%），重构入口按四类委托分流，并加入同屏构图启发与三帧最小实证。已同步[设计方法](specs/workflow/skills.md#体验设计的取舍)、[AC-DES-003](specs/workflow/acceptance.md)与[实际架构](architecture/overview.md#内容如何到达宿主)（清单由 26 项减为 15 项）。
+
+隔离对照（Codex CLI `gpt-6.3-astra` medium，Playwright Chromium `1280×800`/`375×812`/`320×568` 实测看图）：首轮 4 场景 × 4 组（`0.4.1` / `0009-r1` / `oil-ui` `38950fa` / `unslop` `86c7e48`）16 会话中，`0009-r1` 3 题最快、未缓存输入最低且零超时；第二轮增强 `0009-r2` 复测 S1（山涧茶寮）与 S2（工单分派台），分别落地“左茶单 + 右常驻清单”与“左队列 + 右详情与负荷卡”，均零溢出、零 JS 报错、启用 `tabular-nums` 且未缓存输入比 `oil-ui` 省 19%～29%。**限制**：单模型小样本，未测真机触摸与真人反馈；S2 `r2` 手机端将首条详情展开在队列第 1、2 条之间略逊于二级切换；未发布、未提交 Git，本仓库安装副本仍为 `0.4.1` / 工具 `1.0.0`。

@@ -324,7 +324,7 @@ func TestDesignSkillUpgrade(t *testing.T) {
 					t.Fatal(r)
 				}
 				expect(t, Prepare(o).Execute(), "success", true)
-				read(t, filepath.Join(design, "references", "art.md"))
+				read(t, filepath.Join(design, "references", "concept.md"))
 				expect(t, Prepare(o).Execute(), "success", false)
 			case "old-missing", "new-missing":
 				if scenario == "old-missing" {

@@ -24,7 +24,7 @@
 
 [资源包](../../resources/bundle.go)通过 Go 的 `embed` 嵌入发布版本、[索引](../../resources/guidance/index.md)、[轻量引导](../../resources/guidance/project.md)、[六个入口](../../resources/skills)和[共享规范](../../resources/references)。每个核心安装目录都有自己的 `SKILL.md`、`references/shared/` 和 `evospec.json`。所有入口使用安装后的相对路径，共享规范只维护一份。六个入口的标题后有同一句适用条件，以项目根的 `evospec/guidance.md` 判断是否启用。管理清单按规范化行尾核对内容，现场并发检查仍比较原始字节与文件身份。
 
-[体验设计](../../resources/skills/evospec-design/SKILL.md)的专属专题仅随本项组装到 `references/`。清单共 26 个文件，含一个入口、十九篇专属专题和六篇共享规范。十三篇[图文案例及配套演示](../../docs/design-cases/README.md)独立维护，不进入安装清单。
+[体验设计](../../resources/skills/evospec-design/SKILL.md)的专属专题仅随本项组装到 `references/`。清单共 15 个文件，含一个入口、八篇专属专题和六篇共享规范。十三篇[图文案例及配套演示](../../docs/design-cases/README.md)独立维护，不进入安装清单。
 
 [宿主适配](../../internal/hosts)定位当前目录、指定项目根、个人配置目录及候选。Codex 使用 `.agents/skills/` 和适用的项目指引，考虑同级覆盖、可识别的备用文件、已知目录链及字节预算。Claude Code 使用 `.claude/skills/`，默认读取根 `AGENTS.md`，提示已有项目指引可能造成的遮蔽。旧 `.claude/rules/evospec.md` 仅用于检查、迁移与停用。Cursor 优先复用同范围已部署或正在部署的可发现目录，尊重已有原生副本。引导优先共用根 `AGENTS.md`，在需要保留 Codex 覆盖或备用入口时使用独立的 `.cursor/rules/evospec.mdc`。文件存在、当前会话已获得正文和未来会话的行为分别取证。
 

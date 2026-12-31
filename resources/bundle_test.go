@@ -21,9 +21,7 @@ func TestAssembled(t *testing.T) {
 	}
 	design := kit["evospec-design"]
 	for _, topic := range []string{
-		"art", "type", "space", "action", "access", "tools", "identity",
-		"inquiry", "analysis", "counter", "critique", "system", "refine",
-		"patterns", "color", "components", "content", "visuals", "motion",
+		"research", "concept", "system", "layout", "surface", "interaction", "critique", "refine",
 	} {
 		ref := "references/" + topic + ".md"
 		if len(design[ref]) == 0 || !bytes.Contains(design["SKILL.md"], []byte("]("+ref+")")) {
