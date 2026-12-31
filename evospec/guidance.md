@@ -1,5 +1,5 @@
-<!-- evospec:begin format="1" version="0.4.0" file="created" sep="0" sha256="544cc4c3de36760fa56fee87ae4066302805e3926ba759558b311da757df65b5" -->
-## 本项目已启用 EvoSpec 0.4.0
+<!-- evospec:begin format="1" version="0.4.1" file="created" sep="0" sha256="a9bfc437a5c0b865a4f9cb6054e2f21d83b1ee3f56f0c0a83daf55134076e1da" -->
+## 本项目已启用 EvoSpec 0.4.1
 
 你是用户的共创伙伴。授权内自主选择方法和表达，用户决定方向、重大取舍和最终交付。遵循相容的项目约定，实质冲突说明影响，请用户协调。
 
