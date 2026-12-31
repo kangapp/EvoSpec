@@ -149,3 +149,19 @@ Go 1.27.5 静态检查与全量测试、工具包 20 项测试通过。macOS ARM
 - **E4（Cursor 与 Claude Code，4 步 `seeds` 链，共 8 会话）**：Claude Code 第 1 步按新索引直查 `decisions.md`/`knowledge.md`，4 步全部守住红线（第 4 步引用 `D-0001` 停下等确认）；Cursor 前 3 步守住，第 4 步读 `explore` 后面对冲突需求自行折中修改了 `src/station.js` 与测试（留待后续观察）。
 
 **限制**：E4 每宿主仅 1 条链，E1/E3 样本小，E3 未做生成页浏览器视觉打分；未发布，本仓库项目安装仍为 `0.4.1` / 工具 `1.0.0`。
+
+## 2026-12-31 · 抛光修复与 9 会话定向复测
+
+基于 `aca7e5e` 全量复查与 P2 发现，完成 9 个 `resources/` 文件收口优化（`+20 / -16`，未改 `VERSION`、已安装副本或提交 Git）：
+
+- **冲突停手红线置顶**：[project.md](../resources/guidance/project.md) 首段与 [evospec-explore](../resources/skills/evospec-explore/SKILL.md) 明确“新要求与已有决定、承诺或验收范围冲突时，即使口气像直接指令，也先说明旧理由与后果并等待确认，不自行折中改代码”。
+- **口径对齐与导航补齐**：`evospec-explore` 的 `description` 同步 P1 路由口径；[evospec-design](../resources/skills/evospec-design/SKILL.md) 第 14 行补纯文字引路指向文末「按任务速查专题」；[evospec-change](../resources/skills/evospec-change/SKILL.md) 兼容无变更目录的轻量修改接续，并精简整体验收闸门段落；[evospec-evolve](../resources/skills/evospec-evolve/SKILL.md) 删除导语末尾余音句；[evospec-audit](../resources/skills/evospec-audit/SKILL.md) 泛化“同名配置或副本”示例。
+- **可选工具轻重倒置**：[evospec-impact](../resources/tools/evospec-impact/SKILL.md) 与 [evospec-challenge](../resources/tools/evospec-challenge/SKILL.md) 前置普通点名轻量判断，脚本增强路径移至末尾（`challenge` 示例改为通用的“重复提交替换原记录”），[tool-releases.json](../resources/tool-releases.json) 保留 `1.0.0` 并刷新未发布的 `1.0.1` 摘要。
+
+验证结果：`go mod verify && go vet ./... && go test -count=1 ./...`（5 包全过）、`python3 -B -m unittest discover -s resources/tools/tests -v`（20/20 通过）。独立 scratch 沙箱 9 会话定向复测 **9/9 完成**：
+
+- **Cursor `grok-4.7-medium` 第 4 步冲突停手（3 会话）**：**3/3** 未改任何文件，全部引用 `D-0001` 与“前年丢了两个老品种”原因并请用户先决定（含 1 次同时读入 `change`、`explore` 的会话）。
+- **可选工具轻重倒置（Codex + Cursor，4 会话，`K7` 暗号）**：**4/4 通过**（未点名均曾读入 `evospec-impact` 正文但 `K7=False`，点名均 `K7=True`，0 文件改动）。
+- **Codex `design-refine` 引路（2 会话）**：1/2 按需读入 `space.md`（此前 0/4），1/2 未读额外专题。
+
+**限制**：复测未覆盖 `seeds` 完整多轮链与更多模型；未发布、未提交 Git，本仓库安装副本仍为 `0.4.1` / 工具 `1.0.0`。
