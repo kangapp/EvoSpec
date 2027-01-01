@@ -315,3 +315,10 @@ Orca 调度 Codex、Cursor、Kimi 共 27 个会话。第四轮中 Codex、Cursor
 - **按 [D-0006](decision.md#d-0006--使用已交付的-evospec-开发后续版本) 自举升级本仓库与个人环境**：脱离 `CODEX_HOME` 后用回下载核验后的正式 `evospec-0.5.3-darwin-arm64` 预览并联合升级，本仓库安装副本单独提交 `fec8c38`：个人 CLI、项目引导 `evospec/guidance.md` 与四套六项核心 Skill 均升至 `0.5.3`，个人受管工具保持 `1.1.0`，从 `0.5.2` 升级零冗余警告、`check` 通过、重复 `update` 幂等（`changed=false`）、`hook reminder` 返回 `0.5.3`，并已从磁盘完整重读更新后的 `evospec/guidance.md`。
 
 **限制**：所有平台产物仍无正式发布者签名或 macOS 公证；个人 Windows 桌面下载信誉、用户 `PATH` 交互、Linux 桌面端与真实宿主新会话加载仍待实测；官网未另跑浏览器视觉多视口截图复验（沿用既有稳定样式与 Tab 结构）。
+
+
+## 2027-01-01 · 本仓库项目级安装独立工具 `evospec-sharpen`（1.1.0）
+
+核实本仓库与个人环境均已处于最新正式版 `0.5.3`（核心六项与引导无待更新项）后，按用户确认使用正式 CLI（`evospec 0.5.3`，脱离 `CODEX_HOME`）预览并为 `codex`、`claude-code`、`cursor` 在项目级安装独立工具 `evospec-sharpen`（`1.1.0`），写入 `.agents/skills/evospec-sharpen/`、`.claude/skills/evospec-sharpen/` 及配套受管记录，不改动个人环境及既有核心 Skill。
+
+- **验证**：`evospec check` 与 `evospec check tools` 显示两处项目级 `evospec-sharpen` 均为 CLI 受管 `1.1.0` 且内容与随附版本一致（Cursor 同时发现项目内两份相同副本，给出预期多候选提示）；`evospec update --scope project --dry-run` 无待变更项；`evospec check knowledge --json` 现行零断链零撞号。**限制**：仅核实本地文件，新会话自动发现与点名调用待在宿主新会话中实测。
