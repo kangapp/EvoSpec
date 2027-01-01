@@ -74,7 +74,7 @@ record=$(awk -v os="$platform" -v version="${tag#v}" '
         if (NF == 2 && length($1) == 64 && $1 ~ /^[0-9a-fA-F]+$/) record = tolower($1) " " $2
     }
     END { if (count != 1 || record == "") exit 1; print record }
-' "$tmp/sums") || fail "SHA256SUMS 缺少唯一有效的平台文件记录"
+' "$tmp/sums") || fail "SHA256SUMS 缺少唯一有效的平台文件记录（若未指定版本，请传 --version vX.Y.Z 指向主程序发布页）"
 name=${record#* }
 expected=${record%% *}
 download "$name" "$tmp/bin"

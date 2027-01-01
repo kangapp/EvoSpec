@@ -92,7 +92,7 @@ try {
     $suffix = [regex]::Escape($platform + $ext)
     $records = @(Get-Content -LiteralPath $sums | Where-Object { $_ -cmatch "^\S+\s+evospec-$version-$suffix(\s|$)" })
     if ($records.Count -ne 1 -or $records[0] -cnotmatch "^([0-9a-fA-F]{64})\s+(evospec-$version-$suffix)$") {
-        throw 'SHA256SUMS 缺少唯一有效的平台文件记录'
+        throw 'SHA256SUMS 缺少唯一有效的平台文件记录（若未指定版本，请传 --version vX.Y.Z 指向主程序发布页）'
     }
     $expected = $Matches[1]
     Get-ReleaseFile $Matches[2] $bin
