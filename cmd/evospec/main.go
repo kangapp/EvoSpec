@@ -31,6 +31,7 @@ const usage = `EvoSpec  ·  本地安装与项目接入
   install    [skills|tools|cli]           默认安装六项核心，可选装工具，cli 仅安装程序
   enable     [guidance]                   启用项目，可仅接入引导
   check      [skills|tools|guidance|cli|knowledge]  只读检查
+  hook       reminder [--project <目录>] [--json]  只读提醒，未启用时静默
   update     [skills|tools|guidance|cli]  用当前程序更新已有安装，默认只更新个人环境
   disable    [guidance]                   停用项目，保留资源和项目知识
   uninstall  [skills|tools|cli]           完整卸载包括同范围 CLI 管理的工具
@@ -140,6 +141,9 @@ func run(args []string, in io.Reader, out io.Writer, terminal bool) int {
 	}
 	if o.Operation == "check" && o.Object == "knowledge" {
 		return ui.finish(o, runKnowledgeCheck(o))
+	}
+	if o.Operation == "hook" {
+		return ui.hook(o, args)
 	}
 	return ui.execute(o, false)
 }
