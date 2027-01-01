@@ -63,11 +63,11 @@ def fresh(probe, source, side):
         work.mkdir()
         (base / "home").mkdir()
         env = dict(PATH=os.environ["PATH"], HOME=str(base / "home"),
-                   TMPDIR=str(base), LANG="en_US.UTF-8")
+                   TMPDIR=str(base), LANG="en_US.UTF-8", PYTHONUTF8="1")
         cmd = [sys.executable, "-I", "-B", str(Path(__file__).resolve()),
                "--leg", str(probe), str(inputs), side]
         result = subprocess.run(cmd, cwd=work, env=env, capture_output=True,
-                                text=True, stdin=subprocess.DEVNULL, timeout=90)
+                                text=True, encoding="utf-8", stdin=subprocess.DEVNULL, timeout=90)
         if result.returncode:
             raise ValueError(f"{side} 未完成\n{result.stderr[-1200:]}")
         return json.loads(result.stdout)
@@ -95,6 +95,9 @@ def compare(probe, source):
 
 
 if __name__ == "__main__":
+    for _stream in (sys.stdout, sys.stderr):
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding="utf-8")
     if len(sys.argv) == 5 and sys.argv[1] == "--leg":
         leg(*sys.argv[2:])
     else:

@@ -69,12 +69,12 @@ func TestIndexWithoutVerifiedBody(t *testing.T) {
 	}
 }
 
-// Each following tag contains the prior CLI's actual project installation.
-// The last revision is the commit that installed 0.4.2 in this repository.
+// Each following tag or upgrade commit contains the prior CLI's actual project installation.
 func TestDirectReleaseUpgrades(t *testing.T) {
 	for version, revision := range map[string]string{
 		"0.1.2": "v0.2.0", "0.2.0": "v0.3.0", "0.3.0": "v0.4.0",
 		"0.4.0": "v0.4.1", "0.4.1": "v0.4.2", "0.4.2": "12dbf12bbcfeb200e3c44ec00dd58e156fb106ab",
+		"0.5.0": "e275b58b96e5911d2f3ee6d26fb089199c557356",
 	} {
 		t.Run(version, func(t *testing.T) {
 			if err := exec.Command("git", "rev-parse", "--verify", revision+"^{commit}").Run(); err != nil {

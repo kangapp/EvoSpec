@@ -16,12 +16,16 @@ import (
 	"evospec/resources"
 )
 
-func TestToolUpgradeManagedReleasesTo102(t *testing.T) {
-	if resources.ToolVersion() != "1.0.2" {
-		t.Fatalf("bundled tools %s", resources.ToolVersion())
+func TestToolUpgradeManagedReleasesToCurrent(t *testing.T) {
+	want := resources.ToolVersion()
+	if want == "" {
+		t.Fatal("empty bundled tool version")
 	}
 	repo := repoRoot(t)
-	for _, version := range []string{"1.0.0", "1.0.1"} {
+	for _, version := range []string{"1.0.0", "1.0.1", "1.0.2"} {
+		if version == want {
+			continue
+		}
 		t.Run(version, func(t *testing.T) {
 			home, _ := fixture(t)
 			id := strings.Repeat("ab", 16)
@@ -32,7 +36,7 @@ func TestToolUpgradeManagedReleasesTo102(t *testing.T) {
 			r := expect(t, Prepare(o).Execute(), "success", false)
 			assertToolResults(t, r, map[string]string{"impact": "outdated", "challenge": "outdated"}, version)
 			for _, item := range r.Results {
-				if item.Ownership != "cli" || item.BundledVersion != "1.0.2" {
+				if item.Ownership != "cli" || item.BundledVersion != want {
 					t.Fatal(item)
 				}
 			}
@@ -56,13 +60,13 @@ func TestToolUpgradeManagedReleasesTo102(t *testing.T) {
 					t.Fatal(err)
 				}
 				got, gotID, err := resources.InspectTool(key, hosts.User, files, read(t, filepath.Join(home, ".agents", "evospec-"+key+".json")))
-				if err != nil || got != "1.0.2" || gotID != id {
+				if err != nil || got != want || gotID != id {
 					t.Fatal(key, got, gotID, err)
 				}
 			}
 			o.Operation = "check"
 			r = expect(t, Prepare(o).Execute(), "success", false)
-			assertToolResults(t, r, map[string]string{"impact": "complete", "challenge": "complete"}, "1.0.2")
+			assertToolResults(t, r, map[string]string{"impact": "complete", "challenge": "complete"}, want)
 			o.Operation = "update"
 			expect(t, Prepare(o).Execute(), "success", false)
 		})
@@ -70,11 +74,12 @@ func TestToolUpgradeManagedReleasesTo102(t *testing.T) {
 }
 
 func TestToolUpgradeLeavesManualCopy(t *testing.T) {
+	want := resources.ToolVersion()
 	repo := repoRoot(t)
 	home, _ := fixture(t)
 	manual := filepath.Join(home, ".agents", "skills", "evospec-impact", "SKILL.md")
 	save(t, manual, []byte("manual copy"))
-	plantManagedTool(t, repo, home, "challenge", "1.0.1", strings.Repeat("cd", 16))
+	plantManagedTool(t, repo, home, "challenge", "1.0.2", strings.Repeat("cd", 16))
 	o := Options{Operation: "update", Object: "tools", Hosts: []string{hosts.Codex}, Tools: []string{"impact", "challenge"}}
 	expect(t, Prepare(o).Execute(), "success", true)
 	if string(read(t, manual)) != "manual copy" {
@@ -91,12 +96,13 @@ func TestToolUpgradeLeavesManualCopy(t *testing.T) {
 	for _, item := range r.Results {
 		got[item.Tool] = item
 	}
-	if got["impact"].Ownership != "manual" || got["impact"].State != "manual" || got["challenge"].Version != "1.0.2" || got["challenge"].State != "complete" {
+	if got["impact"].Ownership != "manual" || got["impact"].State != "manual" || got["challenge"].Version != want || got["challenge"].State != "complete" {
 		t.Fatal(r)
 	}
 }
 
 func TestCurrentToolInstallAndManualCopy(t *testing.T) {
+	want := resources.ToolVersion()
 	home, _ := fixture(t)
 	o := Options{Operation: "install", Object: "tools", Hosts: []string{hosts.Codex}, Tools: []string{"challenge"}}
 	expect(t, Prepare(o).Execute(), "success", true)
@@ -114,7 +120,7 @@ func TestCurrentToolInstallAndManualCopy(t *testing.T) {
 	for _, item := range r.Results {
 		got[item.Tool] = item
 	}
-	if got["impact"].State != "manual" || got["challenge"].State != "complete" || got["challenge"].Version != "1.0.2" {
+	if got["impact"].State != "manual" || got["challenge"].State != "complete" || got["challenge"].Version != want {
 		t.Fatal(r)
 	}
 	expect(t, Prepare(Options{Operation: "update", Object: "tools", Hosts: []string{hosts.Codex}, Tools: []string{"challenge"}}).Execute(), "success", false)

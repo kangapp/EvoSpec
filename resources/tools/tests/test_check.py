@@ -91,6 +91,18 @@ class Behavior(unittest.TestCase):
             kept = json.loads(again.stdout)["IN-032/单停"]["未误关另一入口"][1]["draft_tests"][0]
             self.assertEqual(kept["status"], "fail")
             self.assertEqual(kept["elapsed_s"], 1)
+            no_elapsed = [
+                {"Action": "pass", "Package": "evospec/manage", "Test": "Test_IN_032", "Elapsed": 4},
+                {"Action": "fail", "Package": "evospec/manage", "Test": "Test_IN_032"},
+            ]
+            (Path(tmp) / "go.json").write_text("\n".join(json.dumps(x) for x in no_elapsed) + "\n", encoding="utf-8")
+            reset = subprocess.run([sys.executable, IMPACT / "scripts/check.py", "acceptance.md", "--init",
+                                    "--require", "IN-032/单停", "--from-go-json", "go.json"],
+                                   cwd=tmp, capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual(reset.returncode, 0, reset.stderr + reset.stdout)
+            cleared = json.loads(reset.stdout)["IN-032/单停"]["未误关另一入口"][1]["draft_tests"][0]
+            self.assertEqual(cleared["status"], "fail")
+            self.assertEqual(cleared["elapsed_s"], 0.0)
             (Path(tmp) / "got").write_text(json.dumps(drafted), encoding="utf-8")
             back = subprocess.run([sys.executable, IMPACT / "scripts/check.py", "acceptance.md", "got",
                                    "--require", "IN-032/单停"], cwd=tmp, capture_output=True, text=True, encoding="utf-8")

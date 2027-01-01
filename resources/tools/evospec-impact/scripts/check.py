@@ -271,8 +271,8 @@ def load_go_json(path):
                                           status=None, elapsed_s=0.0, match=f"{package or ''} {test}"))
         previous = item["status"]
         item["status"] = keep_status(previous, mapped)
-        if item["status"] != previous and "Elapsed" in event:
-            item["elapsed_s"] = event["Elapsed"]
+        if item["status"] != previous:
+            item["elapsed_s"] = event["Elapsed"] if "Elapsed" in event else 0.0
     records = []
     for item in found.values():
         if item["status"] is None:
@@ -373,6 +373,9 @@ def skeleton(path, required, records):
 
 
 if __name__ == "__main__":
+    for _stream in (sys.stdout, sys.stderr):
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding="utf-8")
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("expected", type=Path)
     cli.add_argument("observed", type=Path, nargs="?")

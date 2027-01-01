@@ -52,7 +52,7 @@ func TestFiveSkillPredecessor(t *testing.T) {
 }
 
 func TestReleaseHistory(t *testing.T) {
-	versions := []string{"0.1.2", "0.2.0", "0.3.0", "0.4.0", "0.4.1", "0.4.2"}
+	versions := []string{"0.1.2", "0.2.0", "0.3.0", "0.4.0", "0.4.1", "0.4.2", "0.5.0"}
 	if len(Baselines) != len(versions) || baselineError != nil {
 		t.Fatal(len(Baselines), baselineError)
 	}

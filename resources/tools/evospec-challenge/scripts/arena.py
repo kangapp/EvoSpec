@@ -64,10 +64,10 @@ def observe(source, code):
         shutil.copytree(source, base / "data")
         (base / "probe.py").write_bytes(code)
         env = dict(PATH=os.environ["PATH"], HOME=str(base / "home"),
-                   TMPDIR=str(base), LANG="en_US.UTF-8")
+                   TMPDIR=str(base), LANG="en_US.UTF-8", PYTHONUTF8="1")
         proc = subprocess.run([sys.executable, "-I", "-B", str(base / "probe.py")],
                               cwd=base / "data", env=env, stdin=subprocess.DEVNULL,
-                              text=True, capture_output=True, timeout=90)
+                              text=True, encoding="utf-8", capture_output=True, timeout=90)
         if proc.returncode:
             raise ValueError(f"验证程序退出 {proc.returncode}\n{proc.stderr[-1200:]}")
         record = json.loads(proc.stdout, object_pairs_hook=unique)
@@ -134,6 +134,9 @@ def replay(job, selected):
 
 
 if __name__ == "__main__":
+    for _stream in (sys.stdout, sys.stderr):
+        if hasattr(_stream, "reconfigure"):
+            _stream.reconfigure(encoding="utf-8")
     parser = argparse.ArgumentParser(description="独立反证与复验。仅在已有隔离环境运行审阅过的程序。")
     sub = parser.add_subparsers(dest="action", required=True)
     init = sub.add_parser("prepare")
