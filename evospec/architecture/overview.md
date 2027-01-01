@@ -34,9 +34,9 @@
 
 ## 独立工具包
 
-[工具包 v1.0.3](../../resources/tools/README.md)（随 `0.5.1` 内嵌）在 `resources/tools/` 单独维护。用户可指定入口文件或自行放入宿主的 Skill 目录。两个目录各自携带说明、参考资料和 Python 3 标准库脚本。Codex 的 `agents/openai.yaml` 关闭隐式调用。其他宿主的自动发现与调用开关未验证。
+[工具包 v1.1.0](../../resources/tools/README.md)（开发态，在 `resources/tools/` 单独维护）包含三项按需点名工具：`evospec-impact`、`evospec-challenge` 与纯文本的 `evospec-sharpen`。用户可指定入口文件或自行放入宿主的 Skill 目录。前两项各自携带说明、参考资料和 Python 3 标准库脚本，`evospec-sharpen` 仅含 `SKILL.md` 与 `agents/openai.yaml`。三项的 Codex `agents/openai.yaml` 均关闭隐式调用；其他宿主的自动发现与调用开关未验证，公共守门依靠 `SKILL.md` 正文开头条件。
 
-程序从同一份源码嵌入两个工具的入口、YAML、专题和脚本，排除包说明、自测和缓存。[组装与检查](../../resources/tools.go)分别验证[独立发行摘要](../../resources/tool-releases.json)（保留 `1.0.0`～`1.0.2` 历史摘要并新增 `1.0.3`）、目录内清单和目录外的范围记录。随机安装标识关联两处，更新时沿用。团队克隆可以保留管理关系，单独复制目录或手放同版原件不自动接管。记录不证明外部项目可信。
+程序从同一份源码嵌入三项工具的入口、YAML、专题和脚本，排除包说明、自测和缓存。[组装与检查](../../resources/tools.go)分别验证[独立发行摘要](../../resources/tool-releases.json)（保留 `1.0.0`～`1.0.3` 历史摘要并新增 `1.1.0`）、目录内清单和目录外的范围记录。随机安装标识关联两处，更新时沿用。团队克隆可以保留管理关系，单独复制目录或手放同版原件不自动接管。记录不证明外部项目可信。
 
 [工具计划](../../internal/manage/tools.go)按工具和实际位置处理，先规划原生路径，再合并 Cursor 可复用的目标。每项的目录和记录同组执行、复核和恢复，独立于六项核心及引导的配套更新。单独管理工具跳过核心组装。完整卸载在个人 CLI 之前处理受管工具，个人 CLI 更新也复查尚不能核实的工具。
 

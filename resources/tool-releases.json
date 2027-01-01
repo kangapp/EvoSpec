@@ -1,5 +1,5 @@
 {
-  "current": "1.0.3",
+  "current": "1.1.0",
   "releases": {
     "1.0.0": {
       "evospec-impact": "ae0c8aee9de0a2af13db474e9c19cd7119ccac58b56ae72e6a717339a8e63fab",
@@ -16,6 +16,11 @@
     "1.0.3": {
       "evospec-impact": "e021b231f3ea98615cd272b27f0465f4fe2c48e1901b8c7d3fa19ef36c86e8ab",
       "evospec-challenge": "afd83ce4a722bd0aef7415258662cc487af7ac87fc0ca17d22767d7982e95de5"
+    },
+    "1.1.0": {
+      "evospec-impact": "52c4dd092c9932861943df90ce9e6937700f6128e08b283ec36968e35a6db95e",
+      "evospec-challenge": "278bf17e7874f9262e3f2bb24aa3a3922452514d6842400218077f193c07c9ac",
+      "evospec-sharpen": "07223c2c84cfa8f0e410851e426baecc413c742526904a385079735d8b63e9bb"
     }
   }
 }

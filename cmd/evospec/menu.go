@@ -400,7 +400,7 @@ func (c *console) execute(o manage.Options, menu bool) int {
 	}
 }
 
-var toolLabel = map[string]string{"impact": "影响分析", "challenge": "检验判断"}
+var toolLabel = map[string]string{"impact": "影响分析", "challenge": "检验判断", "sharpen": "想法翻译"}
 
 func (c *console) toolScope() string {
 	for {
@@ -422,7 +422,11 @@ func (c *console) selectTools(o *manage.Options, choices []string, optional bool
 	}
 	fmt.Fprintln(c.out, title+" · 随附 "+resources.ToolVersion()+" · 只在明确点名时使用")
 	for i, key := range choices {
-		example := map[string]string{"impact": "改了导出文件名，哪些脚本会读到旧文件？", "challenge": "显示已保存，重新打开后还有最后一笔吗？"}[key]
+		example := map[string]string{
+			"impact":    "改了导出文件名，哪些脚本会读到旧文件？",
+			"challenge": "显示已保存，重新打开后还有最后一笔吗？",
+			"sharpen":   "口语化想法说不全，先结合项目翻译并确认再动手",
+		}[key]
 		mark := ""
 		if slices.Contains(o.Tools, key) {
 			mark = "  已选"

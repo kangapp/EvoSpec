@@ -10,7 +10,7 @@ import (
 	"slices"
 )
 
-var ToolNames = []string{"impact", "challenge"}
+var ToolNames = []string{"impact", "challenge", "sharpen"}
 
 //go:embed tool-releases.json
 var toolReleases []byte

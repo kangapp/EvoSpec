@@ -129,7 +129,7 @@ func (o Options) Validate() error {
 	}
 	for _, name := range o.Tools {
 		if !slices.Contains(resources.ToolNames, name) {
-			return fmt.Errorf("未知工具 %q，可选 impact、challenge", name)
+			return fmt.Errorf("未知工具 %q，可选 impact、challenge、sharpen", name)
 		}
 	}
 	if o.ToolScope != "" && (o.Operation != "enable" || len(o.Scopes) != 0 || o.ToolScope != hosts.User && o.ToolScope != hosts.Project) {
@@ -236,7 +236,7 @@ func Prepare(o Options) *Plan {
 		return p
 	}
 	if o.Object == "tools" && len(o.Tools) == 0 && (o.Operation == "install" || o.Operation == "uninstall") {
-		p.report = Problem(o, "TOOL_REQUIRED", "请用 --tool 明确选择工具，可重复指定", "--tool impact", "--tool challenge")
+		p.report = Problem(o, "TOOL_REQUIRED", "请用 --tool 明确选择工具，可重复指定", "--tool impact", "--tool challenge", "--tool sharpen")
 		return p
 	}
 	if o.TargetVersion != "" && o.TargetVersion != resources.Version {

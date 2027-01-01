@@ -274,3 +274,13 @@ Orca 调度 Codex、Cursor、Kimi 共 27 个会话。第四轮中 Codex、Cursor
 - **按 [D-0006](decision.md#d-0006--使用已交付的-evospec-开发后续版本) 自举升级本仓库与个人环境**：脱离 Orca 注入的 `CODEX_HOME` 后，使用回下载核验后的正式 `evospec-0.5.1-darwin-arm64` 预览并联合升级，本仓库安装副本单独提交 `4597205`：个人 CLI（`~/.local/bin/evospec`）、项目引导 `evospec/guidance.md` 与四套六项核心 Skill 均升至 `0.5.1`，个人已选装双工具升至 `1.0.3`，根 `AGENTS.md` 索引原样保留；`check` 零警告零问题、`update` 重复运行 `changed=false` 幂等、`hook reminder` 正确返回 `0.5.1`，并已从磁盘完整重读更新后的 `evospec/guidance.md`。
 
 **限制**：所有平台产物仍无正式发布者代码签名或 macOS 公证；Windows 已在 GitHub Actions `windows-latest` Runner 通过 Go 6 包全量测试、原生 `cp1252` Python 29 项测试、`install.ps1` PowerShell AST 校验与独立 `evospec.exe` 离线生命周期冒烟，但尚未在个人 Windows 桌面验证下载信任、用户 `PATH` 交互与真实宿主新会话加载；Linux 亦未在桌面端或真实宿主 CLI 新会话中复测。
+
+
+## 2027-01-01 · 0023 新增独立工具 `evospec-sharpen`（工具包 1.1.0）交付完成
+
+用户审阅全部测试与多 Agent 实证后确认交付并归档 [0023 新增独立工具 evospec-sharpen](archive/2027-01-01-0023-sharpen-tool/change.md)。已同步[产品规格](specs/product.md)、[工具规格](specs/tools/spec.md)、[工具验收标准](specs/tools/acceptance.md)（新增 `AC-TOOL-018`、`AC-TOOL-019`）、[CLI 规格](specs/installation/cli.md#选装与单独管理工具)、[实际架构](architecture/overview.md#独立工具包)与 [D-0020](decision.md#d-0020--新增纯文本独立工具-evospec-sharpen想法翻译)。
+
+- **新增第 3 项显式点名独立工具**：在 `resources/tools/evospec-sharpen/` 新增纯文本 2 文件工具（`SKILL.md` + Codex `agents/openai.yaml` 关闭隐式调用，无 Python 脚本），结合当前项目现场与既有决策把口语化或不完整的前后端想法翻译成一屏可读的「意图确认稿」，行内给出准确说法、遇手段误框或红线冲突时先保留原意再并列换框、补齐关键边界并控制待定项在 1～3 个；全程只读不改原件、不推进阶段。
+- **工具包 1.1.0 与 CLI 离线选装**：`resources/tools.go`、`resources/bundle.go`、`resources/tool-releases.json`（保留 `1.0.0`～`1.0.3` 并新增 `1.1.0` 三项摘要）、`cmd/evospec/{main,menu}.go`、`internal/manage/plan.go` 与 `resources/tools/README.md` 同步支持 `--tool sharpen`；默认安装仍保持六项核心，旧版受管 `1.0.3` 升级至 `1.1.0` 仅更新已装项、绝不自动补装未选的 `sharpen`。
+- **验证证据**：`go mod verify`、`go vet ./...`、`go test -count=1 ./...`（6 包全绿，含 `TestToolRelease`、`TestSharpenToolLifecycle`、`TestUpgradeFromV103DoesNotInstallUnselectedSharpen`）、Python 工具自测 30/30、Eval 单测 13/13 与 `darwin/arm64` 隔离候选二进制端到端生命周期全通过；Orca 编排 Codex/Claude 完成 Baseline/v1/v2 对照后，又由 Antigravity、Codex（`gpt-6.3-astra`）、Claude（`MiniMax-M4`）3 个异构 Agent 针对最终落盘源码完成 5 个全新场景（含仅提名称守门反例、前端批量删撤回、后端异步大报表、冲突红线换框与老配置兼容迁移）15/15 零修改验证；归档后本仓库 `evospec check knowledge --project . --json` 现行零断链零撞号。
+- **限制**：候选二进制仅在 `darwin/arm64` 实跑未在 Windows/Linux 真机复测；本轮多场景实测中 `cursor` 因本机 `Failed to initialize session services` 启动失败未取得样本；未在真实宿主新会话实测 Codex `openai.yaml` 拦截；未发布 Release、未推送远程、未提交 Git，对外门面文档暂保留已发布的 `v0.5.1` / `tools-v1.0.3` 链接，本仓库项目级安装副本仍按 [D-0006](decision.md#d-0006--使用已交付的-evospec-开发后续版本) 保持正式 `0.5.1`。

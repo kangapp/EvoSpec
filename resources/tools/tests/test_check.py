@@ -9,12 +9,21 @@ import unittest
 TOOLS = Path(__file__).resolve().parents[1]
 IMPACT = TOOLS / "evospec-impact"
 CHALLENGE = TOOLS / "evospec-challenge"
+SHARPEN = TOOLS / "evospec-sharpen"
 
 
 class Behavior(unittest.TestCase):
     def test_standalone_copies_match(self):
         for path in ("scripts/check.py", "references/regression.md"):
             self.assertEqual((IMPACT / path).read_bytes(), (CHALLENGE / path).read_bytes())
+
+    def test_sharpen_layout_and_guard(self):
+        skill = (SHARPEN / "SKILL.md").read_text(encoding="utf-8")
+        yaml = (SHARPEN / "agents/openai.yaml").read_text(encoding="utf-8")
+        self.assertIn("name: evospec-sharpen", skill)
+        self.assertIn("开始前先确认用户是否明确点名本工具", skill)
+        self.assertIn("allow_implicit_invocation: false", yaml)
+        self.assertFalse((SHARPEN / "scripts").exists())
 
     def run_check(self, expected, observed, rc, *args):
         with tempfile.TemporaryDirectory() as tmp:

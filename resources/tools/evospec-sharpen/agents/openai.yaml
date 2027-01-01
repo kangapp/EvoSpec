@@ -1,0 +1,7 @@
+interface:
+  display_name: "EvoSpec 想法翻译"
+  short_description: "结合当前项目把口语化或不完整的想法翻译成清晰意图与关键边界，先确认再推进"
+  default_prompt: "使用 $evospec-sharpen 结合当前项目翻译和补全我的想法，并先和我确认再动手。"
+
+policy:
+  allow_implicit_invocation: false

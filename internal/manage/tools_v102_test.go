@@ -126,6 +126,51 @@ func TestCurrentToolInstallAndManualCopy(t *testing.T) {
 	expect(t, Prepare(Options{Operation: "update", Object: "tools", Hosts: []string{hosts.Codex}, Tools: []string{"challenge"}}).Execute(), "success", false)
 }
 
+func TestUpgradeFromV103DoesNotInstallUnselectedSharpen(t *testing.T) {
+	want := resources.ToolVersion()
+	home, _ := fixture(t)
+	id := strings.Repeat("ef", 16)
+	for _, key := range []string{"impact", "challenge"} {
+		files, _, err := resources.BuildTool(key, hosts.User, id)
+		if err != nil {
+			t.Fatal(err)
+		}
+		delete(files, resources.ManifestFile)
+		dir := filepath.Join(home, ".agents", "skills", "evospec-"+key)
+		for rel, b := range files {
+			save(t, filepath.Join(dir, rel), b)
+		}
+		manifest := historicalManifest(t, "evospec-"+key, "1.0.3", id, files)
+		save(t, filepath.Join(dir, resources.ManifestFile), manifest)
+		save(t, filepath.Join(home, ".agents", "evospec-"+key+".json"), historicalRecord(manifest, hosts.User, "evospec-"+key, id))
+	}
+	// Update all installed managed tools without specifying --tool.
+	expect(t, Prepare(Options{Operation: "update", Object: "tools", Hosts: []string{hosts.Codex}}).Execute(), "success", true)
+	if hosts.Exists(filepath.Join(home, ".agents", "skills", "evospec-sharpen")) || hosts.Exists(filepath.Join(home, ".agents", "evospec-sharpen.json")) {
+		t.Fatal("upgrade unexpectedly installed unselected sharpen")
+	}
+	r := expect(t, Prepare(Options{Operation: "check", Object: "tools", Hosts: []string{hosts.Codex}}).Execute(), "success", false)
+	if len(r.Results) != 3 {
+		t.Fatal(r)
+	}
+	got := map[string]Result{}
+	for _, item := range r.Results {
+		got[item.Tool] = item
+	}
+	if got["impact"].State != "complete" || got["impact"].Version != want ||
+		got["challenge"].State != "complete" || got["challenge"].Version != want ||
+		got["sharpen"].State != "missing" || got["sharpen"].Ownership != "none" {
+		t.Fatal(r)
+	}
+	// Manual sharpen directory must remain untouched on install/update/uninstall.
+	manual := filepath.Join(home, ".agents", "skills", "evospec-sharpen", "SKILL.md")
+	save(t, manual, []byte("custom sharpen"))
+	expect(t, Prepare(Options{Operation: "update", Object: "tools", Hosts: []string{hosts.Codex}}).Execute(), "success", false)
+	if string(read(t, manual)) != "custom sharpen" || hosts.Exists(filepath.Join(home, ".agents", "evospec-sharpen.json")) {
+		t.Fatal("manual sharpen copy taken over")
+	}
+}
+
 func assertToolResults(t *testing.T, r Report, states map[string]string, version string) {
 	t.Helper()
 	if len(r.Results) != 2 {
