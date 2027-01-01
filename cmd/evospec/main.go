@@ -29,7 +29,7 @@ const usage = `EvoSpec  ·  本地安装与项目接入
 用法   evospec <操作> [对象] [选项]
   install    [skills|tools|cli]           默认安装六项核心，可选装工具，cli 仅安装程序
   enable     [guidance]                   启用项目，可仅接入引导
-  check      [skills|tools|guidance|cli]  只读检查
+  check      [skills|tools|guidance|cli|knowledge]  只读检查
   update     [skills|tools|guidance|cli]  用当前程序更新已有安装，默认只更新个人环境
   disable    [guidance]                   停用项目，保留资源和项目知识
   uninstall  [skills|tools|cli]           完整卸载包括同范围 CLI 管理的工具
@@ -137,6 +137,9 @@ func run(args []string, in io.Reader, out io.Writer, terminal bool) int {
 		}
 		return ui.finish(o, manage.Problem(o, "TARGET_REQUIRED", "请选择一个操作", "evospec --help"))
 	}
+	if o.Operation == "check" && o.Object == "knowledge" {
+		return ui.finish(o, runKnowledgeCheck(o))
+	}
 	return ui.execute(o, false)
 }
 
@@ -179,7 +182,7 @@ var scopeLabel = map[string]string{"user": "个人", "project": "项目"}
 func (c *console) print(r manage.Report, final bool) {
 	println := func(s string) { fmt.Fprintln(c.out, s) }
 	states := map[string]string{"planned": "拟执行", "blocked": "待决定", "unchanged": "无变化", "created": "已新增", "updated": "已更新", "removed": "已移除", "preserved": "已保留", "restored": "已恢复原件", "unverified": "待核实", "failed": "未完成"}
-	labels := map[string]string{"skills": "Skill", "guidance": "引导", "cli": "CLI", "project": "项目", "host": "宿主"}
+	labels := map[string]string{"skills": "Skill", "guidance": "引导", "cli": "CLI", "project": "项目", "host": "宿主", "knowledge": "知识"}
 	if r.Mode == "preview" {
 		println("操作预览 · 尚未写入")
 	}
