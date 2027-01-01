@@ -1,4 +1,4 @@
-# EvoSpec 工具类 Skill · v1.0.1
+# EvoSpec 工具类 Skill · v1.0.2
 
 已经有改动想法，想知道会影响谁，用 [evospec-impact](evospec-impact/SKILL.md)。手头有个结论，想知道证据够不够，用 [evospec-challenge](evospec-challenge/SKILL.md)。两个工具可单独使用，只在明确要求时调用，沿用当前项目的约定和授权。
 
@@ -49,6 +49,8 @@ python3 resources/tools/evospec-impact/scripts/check.py evospec/specs/installati
 ~~~
 
 在真实入口执行已有测试或补上判定，按「编号/操作 → 原文分句 → [判定, 实测证据]」生成 observed.json。检查器核对原文和判定，无法从中文自动推导测试。只对已测分句下结论，前提、未引用部分及新增要求仍需核读。逐条用 `--require` 指出必测操作。缺路径、引用失效或证据不足时单列缺口。没有适用标准时可沿用独立 JSON 预期。网页题需实跑浏览器，读回用户可见的结果。
+
+v1.0.2 起，检查器还能读取变更稿列表中的标准定义和 `##` 旅程标题，并用 `--init` 生成判定恒为 `null` 的骨架；`--from-go-json` 与 `--from-junit` 只把真实测试记录填进证据草稿，不会自动改成通过。
 
 重跑时请沿用交付的探针命令并生成新的观测文件，成功后再执行对应工具的检查。使用原文时，加 `--previous previous.json` 可从上次已核准的观测中检查漏测的路径或分句，不比较旧值。两份工具目录可独立复制，随附的检查器与回归说明保持一致。对照是否可重复、反例能否复现和产品行为是否符合预期分别判断。
 
