@@ -40,7 +40,12 @@ func TestClaudeOptionalImport(t *testing.T) {
 		t.Fatal(token)
 	}
 	o.Approvals = []string{token}
-	expect(t, Prepare(o).Execute(), "success", true)
+	approved := expect(t, Prepare(o).Execute(), "success", true)
+	for _, w := range approved.Warnings {
+		if strings.Contains(w, "检测到 CLAUDE.md") {
+			t.Fatalf("unexpected stale CLAUDE.md warning after approved import: %v", approved.Warnings)
+		}
+	}
 	want := resources.Hash([]byte("import|1|existing|2\n@AGENTS.md\n"))
 	if hosts.ManagedText(path) || !strings.Contains(string(read(t, path)), want) || !bytes.Equal(read(t, agents), data) {
 		t.Fatal(string(read(t, path)))

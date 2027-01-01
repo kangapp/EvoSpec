@@ -1,5 +1,6 @@
-// Command evospec manages local installations. It never signs in to a host,
-// invokes a model, fetches a release or manages the project's SDD records.
+// Command evospec manages local installations and offers read-only mechanical
+// checks on project knowledge. It never signs in to a host, invokes a model,
+// fetches a release, or edits a project's SDD records.
 package main
 
 import (

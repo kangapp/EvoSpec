@@ -64,8 +64,9 @@ evospec check --project ./demo --host codex
 | 宿主 | 个人和项目 Skill 位置 | 项目引导与限制 |
 | --- | --- | --- |
 | `codex` | 个人主目录或项目根下的 `.agents/skills/`。另诊断 Codex 配置目录与工作目录链上的候选 | 检查 `AGENTS.override.md`、`AGENTS.md` 和可识别的备用文件。CLI 已观察启动输入及逐项选择，桌面新会话已验证从品牌请求到读取共创 Skill 的一次实际选择 |
-| `claude-code` | 个人或项目的 `.claude/skills/`。个人配置覆盖需核实 | 使用[支持 AGENTS.md 的版本](https://code.claude.com/docs/en/memory#agents-md)（2.1.277 起，本机补测 2.1.358），不新建 rules。已有 `CLAUDE.md`、`.claude/CLAUDE.md` 或 `CLAUDE.local.md` 时，默认可能忽略共享入口。可在 `/config` 将 Project instructions 设为 `claude-md-and-agents-md`，或自行导入。建议从项目根目录启动 |
+| `claude-code` | 个人或项目的 `.claude/skills/`。个人配置覆盖需核实 | 使用[支持 AGENTS.md 的版本](https://code.claude.com/docs/en/memory#agents-md)（2.1.277 起，本机补测 2.1.358），不新建 rules。已有 `CLAUDE.md`、`.claude/CLAUDE.md` 或 `CLAUDE.local.md` 时，默认可能忽略共享入口。可在 `/config` 将 Project instructions 设为 `claude-md-and-agents-md`，或针对根 `CLAUDE.md` 在明确审批（`--approve import-agents=<digest>`）后由 0.5.0+ CLI 追加可对称撤回的受管 `@AGENTS.md` 导入块。建议从项目根目录启动 |
 | `cursor` | 可复用同范围的 `.agents/skills/`、`.claude/skills/` 或已有的 `.cursor/skills/`，全新单独安装默认用 `.agents/skills/` | 首选根 `AGENTS.md`。若 Codex 使用覆盖或备用文件等，必要时用 `.cursor/rules/evospec.mdc` 常驻规则。已在本机编辑器内观察到个人与项目候选、规则和显式选用 |
+| `agents`（0.5.0+ 显式预设） | 用户或项目的 `.agents/skills/` | 固定使用根 `AGENTS.md`，不读取 Codex 覆盖或备用文件。面向开放目录约定，不替代各宿主的新会话自动加载实测 |
 
 **检查结果的含义。** 项目已表达启用意愿，某个宿主仍可能缺引导。文件齐全时也需区分候选、实际选中和上下文内的完整正文。CLI 的会话证据为 `unknown`。必要时在指定宿主、目录中另开会话，在补读前观察宿主提供的真实加载信息。仅凭 AI 的一句自述无法证明自动加载。
 
@@ -77,7 +78,7 @@ evospec check --project ./demo --host codex
 | --- | --- | --- |
 | `install` | 个人 Skill 和资料，项目不启用 | `skills`、`tools` 或 `cli` |
 | `enable` | 指定项目，复用已有资源，必要时补装个人版 | `guidance` 只写引导 |
-| `check` | 检查相关位置和风险，只读 | `skills`、`tools`、`guidance`、`cli` |
+| `check` | 检查相关位置和风险，只读 | `skills`、`tools`、`guidance`、`cli`、`knowledge`（直接命令专属） |
 | `update` | 用当前程序更新已有个人安装，提示当前项目可选项 | `skills`、`tools`、`guidance`、`cli` |
 | `disable` | 停用本项目受管理引导，保留资源 | `guidance` |
 | `uninstall` | 移除可确认的个人资源，最后移除自安装 CLI | `skills`、`tools` 或 `cli` |
@@ -124,7 +125,7 @@ zsh 使用适用的 `.zshrc`，交互式 Bash 使用 `.bashrc`。自定义启动
 
 ### 更早版本
 
-0.4.2 只收录正式 0.4.1 的前序资源清单。各步使用对应版本的程序，按授权范围更新并运行 `check`，确认结果后再继续。
+0.4.2 仅收录正式 0.4.1 的前序资源清单；自 0.5.0 起内嵌自 0.1.2 起的历代正式基线表（`0.1.2`～`0.4.2`），支持离线一步配套直升（含 0.1.2 五项扩展至六项）。更早版本（`0.1.0`、`0.1.1`）仍按顺序分步迁移，各步使用对应版本的程序，按授权范围更新并运行 `check`，确认结果后再继续。
 
 - 0.1.0 先按[正式 0.1.1 的说明](https://github.com/kangapp/EvoSpec/blob/v0.1.1/docs/management.md#从-010-升级)迁移旧内联引导和 Claude Code 旧规则。
 - 0.1.1 按[正式 0.1.2 的说明](https://github.com/kangapp/EvoSpec/blob/v0.1.2/docs/management.md#从-011-升级)更新项目引导和关联 Skill。

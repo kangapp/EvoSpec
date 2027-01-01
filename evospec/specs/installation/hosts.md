@@ -31,8 +31,9 @@
 | 宿主 | 优先验证的 Skill 来源 | 优先验证的项目引导 |
 | --- | --- | --- |
 | Codex 桌面与 CLI | 用户或项目的 `.agents/skills/` | 当前工作目录下真正适用的项目指引区块，检查被遮蔽及截断可能 |
-| Claude Code CLI | 用户或项目的 `.claude/skills/` | 面向原生支持 `AGENTS.md` 的版本。已有 `CLAUDE.md` 可能遮蔽时提示核实加载设置，不改写用户配置，不新增独立规则 |
+| Claude Code CLI | 用户或项目的 `.claude/skills/` | 面向原生支持 `AGENTS.md` 的版本。已有 `CLAUDE.md`、`.claude/CLAUDE.md` 或 `CLAUDE.local.md` 可能遮蔽时提示核实加载设置，默认不改写用户配置、不新增独立规则；针对根 `CLAUDE.md` 未导入 `@AGENTS.md` 的情况，允许用户在明确交互确认或传入绑定摘要的 `--approve import-agents=<digest>` 后追加可对称撤回的独立受管 `evospec:import` 导入块 |
 | Cursor 编辑器 Agent | 先验证已部署目录的实际发现情况，无法复用再测独立原生目录 | 优先复用已有引导，必要时独立常驻规则 |
+| 开放目录约定预设 `agents`（显式选用） | 用户或项目的 `.agents/skills/` | 固定使用项目根 `AGENTS.md`，不读取 Codex 覆盖或备用文件；不改变默认三宿主的共享发现与退出集合 |
 
 以上是候选接入路径。需在目标入口验证后才认定实际生效。启用一个宿主不意味着项目所有入口都已经验证。
 

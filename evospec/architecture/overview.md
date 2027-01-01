@@ -18,7 +18,7 @@
             └─ 按需维护该项目的 evospec/ 知识与变更记录
 ```
 
-管理程序没有常驻进程、调用模型、在线获取版本或解释自然语言冲突的环节。它不创建用户项目的规格与变更，也不从项目知识推断启用。阶段、授权和验收依靠宿主 AI 执行共创约定，不由 CLI 状态机控制。
+管理程序没有常驻进程、调用模型、在线获取版本或解释自然语言冲突的环节。它不创建或修改用户项目的规格与变更，也不从项目知识推断启用；仅在用户显式执行 `check knowledge` 时，由独立的 `internal/knowledge` 包对 `evospec/` 做只读的确定性核对（链接与 GFM 锚点、编号唯一性、归档时间线引用与软链/文本安全）。阶段、授权和验收依靠宿主 AI 执行共创约定，不由 CLI 状态机控制。
 
 ## 内容如何到达宿主
 
@@ -26,7 +26,7 @@
 
 [体验设计](../../resources/skills/evospec-design/SKILL.md)的专属专题仅随本项组装到 `references/`。清单共 15 个文件，含一个入口、八篇专属专题和六篇共享规范。十三篇[图文案例及配套演示](../../docs/design-cases/README.md)独立维护，不进入安装清单。
 
-[宿主适配](../../internal/hosts)定位当前目录、指定项目根、个人配置目录及候选。Codex 使用 `.agents/skills/` 和适用的项目指引，考虑同级覆盖、可识别的备用文件、已知目录链及字节预算。Claude Code 使用 `.claude/skills/`，默认读取根 `AGENTS.md`，提示已有项目指引可能造成的遮蔽。旧 `.claude/rules/evospec.md` 仅用于检查、迁移与停用。Cursor 优先复用同范围已部署或正在部署的可发现目录，尊重已有原生副本。引导优先共用根 `AGENTS.md`，在需要保留 Codex 覆盖或备用入口时使用独立的 `.cursor/rules/evospec.mdc`。文件存在、当前会话已获得正文和未来会话的行为分别取证。
+[宿主适配](../../internal/hosts)定位当前目录、指定项目根、个人配置目录及候选。默认发现与共享入口保护集合保持既有三宿主。Codex 使用 `.agents/skills/` 和适用的项目指引，考虑同级覆盖、可识别的备用文件、已知目录链及字节预算。Claude Code 使用 `.claude/skills/`，默认读取根 `AGENTS.md`，提示已有项目指引可能造成的遮蔽；当项目存在根 `CLAUDE.md` 且未导入 `@AGENTS.md` 时，默认不改写，在用户显式审批（`--approve import-agents=<digest>`）后由 [claude_import.go](../../internal/manage/claude_import.go) 追加独立的 `evospec:import` 边界块并在停用时对称撤回。旧 `.claude/rules/evospec.md` 仅用于检查、迁移与停用。Cursor 优先复用同范围已部署或正在部署的可发现目录，尊重已有原生副本；引导优先共用根 `AGENTS.md`，在需要保留 Codex 覆盖或备用入口时使用独立的 `.cursor/rules/evospec.mdc`。另提供显式开放目录约定预设 `--host agents`，固定使用 `.agents/skills/` 与根 `AGENTS.md`，不读取 Codex 覆盖或备用配置。文件存在、当前会话已获得正文和未来会话的行为分别取证。
 
 入口只含受管索引。完整正文和发布版本由项目内的 `evospec/guidance.md` 提供。索引与正文变动同组执行，迁移时一并清理已核实的旧规则区块。仍有入口使用时保留正文。
 
@@ -46,7 +46,9 @@
 
 [终端入口](../../cmd/evospec)将菜单和参数转换成同一种操作意图。[管理包](../../internal/manage)只在内存中生成计划，按宿主、范围和实际目标区分无需改动、受阻和可执行项。预览与执行共用相同预检。人工修改过的引导只有在来源与边界仍可核实、用户确认具体差异时才允许替换或移除。摘要用于检测现场是否改变，无法代替用户授权。
 
-[发行基线](../../resources/baseline.go)从内嵌资源生成，支持携带一份经过核实的前序发行依据。0.4.2 内嵌[正式 0.4.1 的资源摘要](../../resources/predecessor.json)，核对六项能力及项目引导。更早版本按顺序迁移，详见[分步升级](../../docs/management.md#更早版本)。两版引导和关联 Skill 需要配套更新。[更新计划](../../internal/manage/update.go)区分共同使用与继续管理，按实际宿主发现路径协调须配套的引导与 Skill。入口索引不变时，由实际写入的引导正文参与配套判断。缺少关联范围的授权时保留整组，独立的个人 CLI 仍可能完成更新并返回 `partial`。已有安装缺整份目录时先确认恢复影响。默认更新保留仍需管理未知旧内容的个人程序。
+[发行基线](../../resources/baseline.go)从内嵌资源生成，维护自 `0.1.2` 起所有经正式发布核实的历代资源摘要表 [baselines.json](../../resources/baselines.json)（覆盖 `0.1.2` 至 `0.4.2`，含五项到六项核心扩展），支持离线一步配套升级；所有早于当前版本的旧资源均须精确命中对应历史基线，未收录旧稿与同号异稿均拒绝放行。更早版本（`0.1.0`、`0.1.1`）仍按顺序分步迁移，详见[分步升级](../../docs/management.md#更早版本)。[更新计划](../../internal/manage/update.go)区分共同使用与继续管理，按跨版路径累计兼容性判断并协调须配套的引导与 Skill；索引指向的 `evospec/guidance.md` 缺失、损坏或未知时阻止单侧 Skill 更新。缺少关联范围的授权时保留整组，独立的个人 CLI 仍可能完成更新并返回 `partial`。已有安装缺整份目录时先确认恢复影响。默认更新保留仍需管理未知旧内容的个人程序。
+
+[知识库只读体检](../../internal/knowledge)在 [main.go](../../cmd/evospec/main.go) 中于 `manage.Prepare` 之前独立分流 `check knowledge`，不导入 `internal/manage`。底层以 Go `os.OpenRoot` 和逐段 POSIX 软链解析防越界与 FIFO 阻塞，按逻辑路径核对相对链接与 GFM 锚点，按物理文件在 `evospec/specs/**/acceptance.md` 集合内去重查撞号，输出沿用 JSON Schema 1 与 `IN-029`（检查完成统一返回 `success`，客观缺陷记入 `results[]`）。
 
 [文件操作](../../internal/platform)按组暂存，核实旧件后在同卷换入，回读目标及原件。六个 Skill 作为一组，项目引导可以独立使用。跨组部分成功会单独返回。发生冲突时只恢复可确认的现场，遇到并发编辑保留双方和恢复位置。文件系统能力决定能否交换或需要分步移动，未提供跨卷事务或后台恢复服务。
 

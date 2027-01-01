@@ -92,6 +92,9 @@ func (p *Plan) offerClaudeImport(approvals []string) bool {
 		return nil
 	}
 	together(s, guide)
+	p.report.Warnings = slices.DeleteFunc(p.report.Warnings, func(w string) bool {
+		return strings.HasPrefix(w, hosts.Claude+" 检测到 CLAUDE.md，")
+	})
 	return true
 }
 

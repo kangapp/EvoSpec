@@ -211,3 +211,13 @@ Orca 调度 Codex、Cursor、Kimi 共 27 个会话。第四轮中 Codex、Cursor
 新版围绕通用协作场景与 Prompt 优先的安装、检查、更新、停用和卸载流程展开，首页接入现有青绿视觉与主导航，补充 WAI-ARIA Tabs 与三态复制按钮，README 新增精炼「设计理念」、`evospec/` 结构要点及兼容锚点 `#设计理念` / `#设计哲学`，并通过 `<picture>` 适配亮/暗双模式顶图。
 
 本地 9 档视口（1440–320px）全量校验与双端 14 段提示词一致性检查通过，[官网部署](https://github.com/kangapp/EvoSpec/actions/runs/53086240188)成功。已在 Orca 内置浏览器复验 `https://kangapp.github.io/EvoSpec/` 的资源加载（均为 200）、控制台零报错、场景标签切换、`guide.html` 跳转与 `#trial` 兼容跳转。**未验证**：Safari / Firefox / 移动真机、真实系统剪贴板写入及在宿主中实际执行管理提示词。
+
+## 2027-01-01 · 0014 / 0015 / 0016 第一梯队能力交付完成
+
+用户确认交付 [0014 多前序基线直升](archive/2027-01-01-0014-multi-baseline-upgrade/change.md)、[0015 知识库只读体检](archive/2027-01-01-0015-knowledge-check/change.md) 与 [0016 开放宿主适配、Claude Code 兼容与分发闭环](archive/2027-01-01-0016-hosts-and-distribution/change.md) 并授权归档收口。候选版本推进至 `0.5.0`（开发态），已同步[产品规格](specs/product.md)、[实际架构](architecture/overview.md)、[安装规格](specs/installation/spec.md)、[宿主接入](specs/installation/hosts.md)、[CLI 规格](specs/installation/cli.md)、[安装验收标准](specs/installation/acceptance.md)（修订 `IN-011`、`IN-030`、`AC-DES-004` 并新增 `AC-IN-037`～`AC-IN-042`）、[D-0012～D-0015](decision.md#d-0012--支持多正式历史前序基线直达升级) 与[管理指南](../docs/management.md)。
+
+- **0014**：以 `resources/baselines.json` 替代单前序 `predecessor.json`，收录 `0.1.2`～`0.4.2` 全部六版正式基线，收紧旧版精确校验并修补 `evospec/guidance.md` 缺损时单侧更新绕过问题。
+- **0015**：新增独立包 `internal/knowledge` 与直接命令 `evospec check knowledge [--project <dir>] [--json]`，采用 `os.OpenRoot` 与逐段 POSIX 软链解析防逃逸与 FIFO 阻塞，按 `IN-029` 返回 `success` 并将断链、失效 GFM 锚点、长期标准/决策撞号与安全异常写入 `results[]`。
+- **0016**：新增显式开放目录约定预设 `--host agents`（保持三宿主共享退出零回归）、根 `CLAUDE.md` 独立 `evospec:import` 显式审批导入与对称撤回，以及 `scripts/install.sh`、`scripts/install.ps1`、`packaging/homebrew/evospec.rb.tmpl` 与 `.github/workflows/release.yml`。
+
+经 Orca 多 Agent 异构双审（Codex + Antigravity Claude Opus）、三轨道子 Worktree 并行开发、异构交叉代码审查与反假/突变验证（Cursor × Codex）及三路隔离沙箱实证（6 代真实二进制直升核心 58 文件逐字节一致、知识体检 8 场景对抗与 4 ms FIFO 防阻塞、`CLAUDE.md` 有/无尾换行还原逐字节一致、`install.sh` 本地 HTTP 桩正常与篡改零残留、Codex CLI 0.180.0 真新会话加载与 D-0011 守门通过）。全量 `go mod verify`、`go vet ./...`、`go test -count=1 ./...`（6 包）、Python 20/20 与本仓库 `evospec check knowledge --json` 现行零断链零撞号均通过。**限制**：Claude Code CLI 2.1.358 与 Cursor CLI 隔离新会话受外部超时/未登录限制未取得实跑证据；Windows 真机、`install.ps1`、Homebrew 模板与 GitHub Actions 仅做静态核查；未发布 Release，未推送远程，本仓库项目安装仍按 [D-0006](decision.md#d-0006--使用已交付的-evospec-开发后续版本) 保持正式 `0.4.2`。
