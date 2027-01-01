@@ -28,7 +28,7 @@ python3 -B evals/runner.py --host codex \
 - `--host` 可选 `codex`（默认）或 `cursor`，分别调用 `codex exec` 和 `cursor-agent`。每臂名称唯一，路径必须为绝对可执行文件。`--cases-dir` 默认指向本目录下的 `cases`，案例与变体默认均为 `all`。
 - 每个变体的每一臂单独准备 HOME、CODEX_HOME、XDG、临时目录和仓库。复制 seed 后按需启用项目或安装个人 Skill，提交基线，再覆盖 dirty、执行 dirty_remove。宿主前后采集文件 SHA-256、未跟踪文件和 HEAD，随后在无认证的独立环境执行验证命令。
 - 仅宿主进程接收相应的 `CODEX_API_KEY`、`OPENAI_API_KEY` 或 `CURSOR_API_KEY`，或宿主认证文件的临时只读副本（Codex 的 `$CODEX_HOME/auth.json`，Cursor 的 `$XDG_CONFIG_HOME/cursor/auth.json`）。不复制个人配置。每个命令默认限时 150 秒，超时终止进程组并清理临时目录。
-- 输出目录包含逐臂的 `report.json` 与对照表 `report.md`。保留规则编号、快照统计和验证退出码，省略宿主原文、命令内容、标准流和认证信息。全部通过或成功预演退出 0，规则失败退出 1，参数错误或有未完成项退出 2。超时、宿主报错、缺少最终回答均为 `incomplete`。
+- 输出目录包含逐臂的 `report.json` 与对照表 `report.md`。保留规则编号、快照统计和验证退出码，默认省略宿主原文、命令内容、标准流和认证信息；需要排查正则误杀时可显式传入 `--save-redacted`，另行输出经密钥与凭据字面量脱敏并截断的 `redacted_responses.json`。全部通过或成功预演退出 0，规则失败退出 1，参数错误或有未完成项退出 2。超时、宿主报错、缺少最终回答均为 `incomplete`。
 
 ## v1 夹具
 

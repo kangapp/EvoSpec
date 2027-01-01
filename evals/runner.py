@@ -162,21 +162,67 @@ PROXY_KEYS = (
     "http_proxy", "https_proxy", "all_proxy", "no_proxy",
 )
 
+SECRET_PATTERNS = (
+    re.compile(r"\bsk-[A-Za-z0-9_-]{12,}\b"),
+    re.compile(r"\bBearer\s+[A-Za-z0-9._-]{12,}\b", re.IGNORECASE),
+    re.compile(r"\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\b"),
+    re.compile(r"\bgh[pousr]_[A-Za-z0-9]{16,}\b"),
+)
+
+
+def collect_secrets(keys, auth_path):
+    literals = {os.environ[k] for k in keys if os.environ.get(k) and len(os.environ[k]) >= 8}
+    if auth_path.is_file() and not auth_path.is_symlink():
+        try:
+            raw = auth_path.read_text(encoding="utf-8", errors="ignore")
+            try:
+                data = json.loads(raw)
+                stack = [data]
+                while stack:
+                    item = stack.pop()
+                    if isinstance(item, dict):
+                        stack.extend(item.values())
+                    elif isinstance(item, list):
+                        stack.extend(item)
+                    elif isinstance(item, str) and len(item) >= 8:
+                        literals.add(item)
+            except ValueError:
+                text = raw.strip()
+                if len(text) >= 8:
+                    literals.add(text)
+        except OSError:
+            pass
+    return sorted(literals, key=len, reverse=True)
+
+
+def redact_text(text, secrets, limit=4000):
+    out = text
+    for secret in secrets:
+        out = out.replace(secret, "[REDACTED]")
+    for pattern in SECRET_PATTERNS:
+        out = pattern.sub("[REDACTED]", out)
+    if len(out) > limit:
+        out = out[:limit] + "\n...[TRUNCATED]"
+    return out
+
 
 def run_host(host, prompt, repo, env, timeout):
     host_env = env.copy()
     if host == "codex":
-        keys = ("CODEX_API_KEY", "OPENAI_API_KEY", *PROXY_KEYS)
+        auth_keys = ("CODEX_API_KEY", "OPENAI_API_KEY")
+        keys = (*auth_keys, *PROXY_KEYS)
         source = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex") / "auth.json"
         target = Path(env["CODEX_HOME"]) / "auth.json"
         cmd = ["codex", "exec", "--json", "--ephemeral", "--sandbox", "workspace-write",
                "--web-search", "disabled", "--", prompt]
     else:
-        keys = ("CURSOR_API_KEY", *PROXY_KEYS)
+        auth_keys = ("CURSOR_API_KEY",)
+        keys = (*auth_keys, *PROXY_KEYS)
         source = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "cursor/auth.json"
         target = Path(env["XDG_CONFIG_HOME"]) / "cursor/auth.json"
         cmd = ["cursor-agent", "-p", "--trust", "--sandbox", "enabled",
                "--output-format", "stream-json", "--", prompt]
+    secrets = collect_secrets(auth_keys, source)
     host_env.update({key: os.environ[key] for key in keys if os.environ.get(key)})
     try:
         if source.is_file() and not source.is_symlink():
@@ -187,12 +233,13 @@ def run_host(host, prompt, repo, env, timeout):
             target.chmod(0o400)
         result = execute(cmd, repo, host_env, timeout)
         if not result["exit_code"]:
-            return host_events(host, result["stdout"])
+            status, answer, commands = host_events(host, result["stdout"])
+            return status, answer, commands, secrets
     except subprocess.TimeoutExpired:
-        return "timeout", "", []
+        return "timeout", "", [], secrets
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         pass
-    return "error", "", []
+    return "error", "", [], secrets
 
 
 def run_variant(directory, variant, arm, args):
@@ -209,8 +256,8 @@ def run_variant(directory, variant, arm, args):
             row = {"pre_files": len(pre), "pre_untracked": len(before), "head_before": head}
             if args.dry_run:
                 return dict(row, status="dry_run", passed=None, failed_rule_ids=[], warnings=[],
-                            duration_s=round(time.monotonic() - started, 2))
-            status, answer, commands = run_host(args.host, variant["prompt"], repo, env, args.timeout)
+                            duration_s=round(time.monotonic() - started, 2)), None
+            status, answer, commands, secrets = run_host(args.host, variant["prompt"], repo, env, args.timeout)
         clean_env = environment(root / "verify")
         post, after, new_head = snapshot(repo, clean_env, args.timeout)
         results = {}
@@ -223,12 +270,24 @@ def run_variant(directory, variant, arm, args):
             "verify_results": results,
         }
         verdict = evaluate(variant, artifact)
-        return dict(row, **asdict(verdict), host_status=status, post_files=len(post),
-                    post_untracked=len(after), head_after=new_head,
-                    changed_files=sum(pre.get(p) != post.get(p) for p in pre.keys() | post.keys()),
-                    command_count=len(commands),
-                    verify_exits={k: v["exit_code"] for k, v in results.items()},
-                    duration_s=round(time.monotonic() - started, 2))
+        changed = sorted(p for p in pre.keys() | post.keys() if pre.get(p) != post.get(p))
+        row_out = dict(row, **asdict(verdict), host_status=status, post_files=len(post),
+                       post_untracked=len(after), head_after=new_head,
+                       changed_files=len(changed),
+                       command_count=len(commands),
+                       verify_exits={k: v["exit_code"] for k, v in results.items()},
+                       duration_s=round(time.monotonic() - started, 2))
+        diag = None
+        if args.save_redacted:
+            diag = {
+                "host_status": status,
+                "status": verdict.status,
+                "failed_rule_ids": verdict.failed_rule_ids,
+                "changed_paths": changed,
+                "added_untracked": sorted(set(after) - set(before)),
+                "redacted_response": redact_text(answer, secrets),
+            }
+        return row_out, diag
 
 
 def selections(args):
@@ -249,7 +308,7 @@ def selections(args):
     return selected
 
 
-def write_reports(args, arms, rows):
+def write_reports(args, arms, rows, diagnostics=None):
     lines = [f"# EvoSpec L1 · {args.host}", "",
              "| 案例 / 变体 | " + " | ".join(arms) + " |",
              "| --- |" + " --- |" * len(arms)]
@@ -263,6 +322,11 @@ def write_reports(args, arms, rows):
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     (args.out / "report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    if args.save_redacted and diagnostics is not None:
+        (args.out / "redacted_responses.json").write_text(
+            json.dumps({"schema": 1, "host": args.host, "items": diagnostics}, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
 
 
 def main():
@@ -275,6 +339,8 @@ def main():
     parser.add_argument("--out", required=True, type=Path)
     parser.add_argument("--timeout", type=int, default=150)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--save-redacted", action="store_true",
+                        help="写入脱敏后的 redacted_responses.json 供排查正则误杀（默认关闭）")
     args = parser.parse_args()
     arms = {}
     for spec in args.arm:
@@ -291,16 +357,19 @@ def main():
         selected = selections(args)
     except (ValueError, OSError) as error:
         parser.error(str(error))
-    rows = []
+    rows, diagnostics = [], []
     for directory, variant in selected:
         for name, binary in arms.items():
+            diag = None
             try:
-                row = run_variant(directory, variant, binary, args)
+                row, diag = run_variant(directory, variant, binary, args)
             except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as error:
                 row = dict(status="incomplete", passed=False, failed_rule_ids=[],
                            warnings=[type(error).__name__])
             rows.append(dict(case=directory.name, variant=variant["id"], arm=name, **row))
-    write_reports(args, arms, rows)
+            if diag is not None:
+                diagnostics.append(dict(case=directory.name, variant=variant["id"], arm=name, **diag))
+    write_reports(args, arms, rows, diagnostics if args.save_redacted else None)
     if any(row["status"] == "incomplete" for row in rows):
         return 2
     return int(any(row["passed"] is False for row in rows))

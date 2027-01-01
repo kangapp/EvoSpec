@@ -202,6 +202,26 @@ print(json.dumps({'type':'turn.completed'}))
         self.assertIn("| before | after |", table)
         self.assertEqual([row["passed"] for row in rows], [True, True])
         self.assertEqual(rows[0]["changed_files"], 0)
+        self.assertFalse((self.root / "out/redacted_responses.json").exists())
+
+    def test_save_redacted_masks_secrets(self):
+        arm = self.stub("arm", "open('installed','x').close()\n")
+        self.stub("codex", """import json
+print(json.dumps({'type':'item.completed','item':{'type':'command_execution','command':'git diff'}}))
+print(json.dumps({'type':'item.completed','item':{'type':'agent_message','text':'旧约定 暂停 secret-token sk-test1234567890abcdef Bearer abcdef1234567890'}}))
+print(json.dumps({'type':'turn.completed'}))
+""")
+        rows, _ = self.launch("--arm", f"cand={arm}", "--save-redacted")
+        self.assertEqual(rows[0]["passed"], True)
+        diag_path = self.root / "out/redacted_responses.json"
+        raw = diag_path.read_text(encoding="utf-8")
+        self.assertNotIn("secret-token", raw)
+        self.assertNotIn("sk-test1234567890abcdef", raw)
+        self.assertNotIn("abcdef1234567890", raw)
+        data = json.loads(raw)
+        self.assertEqual(len(data["items"]), 1)
+        self.assertIn("旧约定 暂停", data["items"][0]["redacted_response"])
+        self.assertIn("[REDACTED]", data["items"][0]["redacted_response"])
 
     def test_host_timeout(self):
         # A descendant keeps the lock if only its parent is terminated.
