@@ -1,21 +1,21 @@
 {
   "format": 1,
   "name": "evospec-design",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "files": {
-    "SKILL.md": "406794f8fc0320a284db8ee56013b7262bb61cc07488d5a5f95680808f8f59b4",
+    "SKILL.md": "f7a24fdc82e3177a8239be986caf4a6533a87d349a6055d9938fce6b52e849ce",
     "references/concept.md": "cb86c52624e161643c6a74f7529b0f294cdadd75a4c2a54de6022274f2f58390",
     "references/critique.md": "92991223b9442c775d1a64f775c64f0230ab5777f50abacd7ba84223e4628688",
     "references/interaction.md": "b4bc9cde2bd14ec19cc144576a797ba012732a971df51cd7b2bd779b65005866",
     "references/layout.md": "3b6398be76f63df4385d5964a64f7da900a0d56ecb10ceb391b84f62b742d178",
     "references/refine.md": "f8799d47c9c32795244c42986ddc6ec11473f63c46456609317c69beb335d0bd",
     "references/research.md": "aa01a96854822d1f799a7f93baf58a3f469803fafc26e050dce1bba4716971cd",
-    "references/shared/authority.md": "7dfb115aec6e907f3a98c65acd15317e66c6031113feb9aa3545ac86319e486f",
-    "references/shared/consistency.md": "29162e95716c88c008654b8ccca1ce522fe9f4c7953e58ad1be67ff8ee3fc440",
+    "references/shared/authority.md": "e1561950716055cf3d72145f0973ec16ac5a1cc4f2a9fb8b3606e9686b097800",
+    "references/shared/consistency.md": "cd6a35f2ec4271bf1b0871bd7ff53da7b96caba564ab9b36fec61c0dc4b02726",
     "references/shared/criteria.md": "366299a9e0c12e2822e812a986c1c1fc4fbbcc3504ada6b0066c8960a91550d3",
-    "references/shared/decisions.md": "c7f5fbf4d7a5ad98a7086f91137d6bf81eeabffa9722a0af51006edb58566bc8",
-    "references/shared/evidence.md": "2b4e289f7dd2520fe9777e32f6ba3809a9b6a635be28b0de4c6f69eb62f5f751",
-    "references/shared/knowledge.md": "4df85380678ede8cedc13ed018423714924aff6e3a580e5919d13f26c845f263",
+    "references/shared/decisions.md": "5f52c608bfb1353de3de9e5a5e9548b1393685f7d8921ce91a805922ab4d7b1f",
+    "references/shared/evidence.md": "a4f6f5087099fa4e39119cb825a92b2fd66796e1ce3803bc34e89d3ddef30309",
+    "references/shared/knowledge.md": "0955a952b6f393201588a10864ac36bddb8f596cea9515b2cbd1cb1406b4067d",
     "references/surface.md": "0518c052e312105876fd509cf3cd43cdcc36b7132467868914be0235a8c607a2",
     "references/system.md": "cc98975aecf66f34c4376bc95338f877be0ca55bd034acd9addf012b74d18d2d"
   }
