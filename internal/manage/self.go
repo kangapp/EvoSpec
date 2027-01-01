@@ -289,6 +289,16 @@ func (p *Plan) self() {
 		fail("OWNERSHIP_UNKNOWN", err.Error())
 		return
 	}
+	if !record.Exists() {
+		for _, program := range append(hits, current) {
+			dir := filepath.Dir(program)
+			if dir == "/opt/homebrew/bin" || dir == "/usr/local/bin" ||
+				strings.HasPrefix(dir, "/opt/homebrew/Cellar/") || strings.HasPrefix(dir, "/usr/local/Cellar/") {
+				p.warn("未发现 install.json，" + program + " 可能来自包管理器，请优先通过原包管理器（如 Homebrew）更新或卸载")
+				break
+			}
+		}
+	}
 	var r installRecord
 	if record.Exists() {
 		r, err = parseRecord(record.Bytes(), e.Home, e.Project, binDir, recordPath)

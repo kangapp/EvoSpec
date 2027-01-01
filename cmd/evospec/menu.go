@@ -29,7 +29,7 @@ func (c *console) pickHosts(optional bool) []string {
 		current = env.Hints[0]
 	}
 	for {
-		prompt := "选择 AI 工具  1 Codex   2 Claude Code   3 Cursor  可用空格多选"
+		prompt := "选择 AI 工具  1 Codex   2 Claude Code   3 Cursor   4 开放标准 (.agents)  可用空格多选"
 		if optional {
 			prompt += "   ↵ 全部相关入口"
 		} else if current != "" {
@@ -47,7 +47,10 @@ func (c *console) pickHosts(optional bool) []string {
 		}
 		var values []string
 		for _, x := range strings.Fields(strings.ReplaceAll(input, ",", " ")) {
-			values = append(values, map[string]string{"1": hosts.Codex, "2": hosts.Claude, "3": hosts.Cursor, hosts.Codex: hosts.Codex, hosts.Claude: hosts.Claude, hosts.Cursor: hosts.Cursor}[x])
+			if i, err := strconv.Atoi(x); err == nil && i > 0 && i <= len(hosts.Known) {
+				x = hosts.Known[i-1]
+			}
+			values = append(values, x)
 		}
 		if len(values) > 0 && hosts.Validate(values) == nil {
 			return manage.Unique(values)
@@ -269,7 +272,7 @@ func (c *console) execute(o manage.Options, menu bool) int {
 		plan := p.Preview()
 		if c.interactive && plan.Status != "failed" {
 			again := false
-			for _, issue := range plan.Issues {
+			for _, issue := range slices.Concat(plan.Issues, plan.Optional) {
 				switch {
 				case issue.Code == "TARGET_REQUIRED" && len(o.Hosts) == 0 && slices.Contains(issue.Options, hosts.Codex):
 					o.Hosts = c.pickHosts(false)

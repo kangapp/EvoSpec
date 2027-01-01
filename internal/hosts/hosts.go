@@ -16,11 +16,24 @@ const (
 	Codex   = "codex"
 	Claude  = "claude-code"
 	Cursor  = "cursor"
+	Agents  = "agents"
 	User    = "user"
 	Project = "project"
 )
 
+// Agents is an explicit directory convention, never another native consumer.
 var All = []string{Codex, Claude, Cursor}
+var Known = []string{Codex, Claude, Cursor, Agents}
+
+var specs = map[string]struct {
+	dir   string
+	guide func(Env) Entry
+}{
+	Codex:  {".agents", Env.CodexEntry},
+	Claude: {".claude", Env.ClaudeEntry},
+	Cursor: {".cursor", Env.CursorEntry},
+	Agents: {".agents", Env.AgentsEntry},
+}
 
 type Env struct {
 	Home, CWD, Project, CodexHome, ClaudeHome string
@@ -108,7 +121,7 @@ func (e Env) Base(scope string) string {
 }
 
 func (e Env) Skills(host, scope string) string {
-	d := map[string]string{Codex: ".agents", Claude: ".claude", Cursor: ".cursor"}[host]
+	d := specs[host].dir
 	if scope == User && host == Claude {
 		return filepath.Join(e.ClaudeHome, "skills")
 	}
@@ -179,8 +192,8 @@ func CSV(hosts []string) string { return strings.Join(hosts, "、") }
 
 func Validate(hosts []string) error {
 	for _, h := range hosts {
-		if !slices.Contains(All, h) {
-			return fmt.Errorf("未知宿主 %q，可选 %s", h, CSV(All))
+		if !slices.Contains(Known, h) {
+			return fmt.Errorf("未知宿主 %q，可选 %s", h, CSV(Known))
 		}
 	}
 	return nil

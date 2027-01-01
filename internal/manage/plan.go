@@ -65,6 +65,7 @@ type Report struct {
 	Warnings     []string      `json:"warnings"`
 	Results      []Result      `json:"results"`
 	Issues       []Issue       `json:"issues"`
+	Optional     []Issue       `json:"optional_approvals,omitempty"`
 	Observations *Observations `json:"observations,omitempty"`
 }
 
@@ -166,7 +167,7 @@ func (o Options) Validate() error {
 	for _, a := range o.Approvals {
 		action, digest, ok := strings.Cut(a, "=")
 		guide := o.Object == "" || o.Object == "guidance"
-		valid := guide && (action == "replace-guidance" && o.Operation == "update" || action == "remove-guidance" && o.Operation == "disable") ||
+		valid := guide && (action == "import-agents" && o.Operation == "enable" || action == "replace-guidance" && o.Operation == "update" || action == "remove-guidance" && o.Operation == "disable") ||
 			action == "restore-skills" && (o.Object == "" || o.Object == "skills") && slices.Contains([]string{"install", "enable", "update"}, o.Operation) ||
 			action == "update-cli" && o.Operation == "update" && o.Object == "cli"
 		if !ok || len(digest) != 64 || strings.Trim(digest, "0123456789abcdef") != "" ||
@@ -281,6 +282,9 @@ func Prepare(o Options) *Plan {
 	return p
 }
 
+// Cursor can reuse both native directories, including the agents preset.
+var planOrder = []string{hosts.Codex, hosts.Claude, hosts.Agents, hosts.Cursor}
+
 func (p *Plan) selectTargets() {
 	o, e := p.o, p.env
 	if o.Object == "cli" {
@@ -313,7 +317,7 @@ func (p *Plan) selectTargets() {
 		if o.Operation == "enable" || o.Operation == "install" {
 			targets = e.Hints
 			if len(targets) != 1 {
-				p.report = Problem(o, "TARGET_REQUIRED", "请明确本次接入的宿主，可重复传入 --host", hosts.All...)
+				p.report = Problem(o, "TARGET_REQUIRED", "请明确本次接入的宿主，可重复传入 --host", hosts.Known...)
 				return
 			}
 		} else {
@@ -329,11 +333,11 @@ func (p *Plan) selectTargets() {
 	}
 	// Plan the narrower discovery paths first. Cursor can reuse either
 	// native group, independently of the order of --host arguments.
-	for _, h := range hosts.All {
+	for _, h := range planOrder {
 		if !slices.Contains(targets, h) {
 			continue
 		}
-		if h == hosts.Cursor && o.Object != "guidance" && (o.Operation == "enable" || o.Operation == "install") && p.joinCursorSkills() {
+		if (h == hosts.Cursor || h == hosts.Agents) && o.Object != "guidance" && (o.Operation == "enable" || o.Operation == "install") && p.joinSkills(h) {
 			continue
 		}
 		switch o.Operation {
@@ -371,12 +375,13 @@ func (p *Plan) selectTargets() {
 			p.observeAdoption()
 		}
 		// A shared AGENTS.md is planned once, regardless of argument order.
-		for _, h := range hosts.All {
+		for _, h := range planOrder {
 			if slices.Contains(targets, h) {
 				p.manageGuide(h)
 			}
 		}
 		p.linkGuides()
+		p.planClaudeImport(slices.Contains(targets, hosts.Claude))
 	}
 	if o.Object == "" && (len(o.Tools) != 0 || slices.Contains([]string{"check", "update", "uninstall"}, o.Operation)) {
 		if len(o.Hosts) == 0 && o.Operation != "install" && o.Operation != "enable" {
@@ -470,7 +475,9 @@ func (p *Plan) run(apply bool) Report {
 				failed = true
 				code := "WRITE_FAILED"
 				res.Outcome = "failed"
-				if errors.Is(err, platform.ErrVerification) {
+				if errors.Is(err, errImportStale) {
+					code = "APPROVAL_STALE"
+				} else if errors.Is(err, platform.ErrVerification) {
 					code = "VERIFY_FAILED"
 				}
 				switch {

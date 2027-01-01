@@ -170,21 +170,31 @@ func (e Env) ClaudeEntry() Entry {
 		if codex.Path == p {
 			entry.Path, entry.Budget, entry.Conflict = p, codex.Budget, codex.Conflict
 		}
-		if n != ".claude/CLAUDE.md" && imported.Match(s.Bytes()) || n == ".claude/CLAUDE.md" && parentImport.Match(s.Bytes()) {
-			entry.Imported = true
-			if bytes.Contains(s.Bytes(), []byte("\x60\x60\x60")) || bytes.Contains(s.Bytes(), []byte("~~~")) || bytes.Contains(s.Bytes(), []byte("<!--")) {
-				entry.ImportRisk = true
+		text := s.Bytes()
+		managed := false
+		if n == "CLAUDE.md" {
+			if imp, err := ParseImport(text); err == nil && imp != nil && !imp.Edited {
+				managed = true
+				text = bytes.Join([][]byte{text[:imp.Start], text[imp.End:]}, nil)
 			}
+		}
+		pattern := imported
+		if n == ".claude/CLAUDE.md" {
+			pattern = parentImport
+		}
+		if managed || pattern.Match(bytes.TrimPrefix(text, []byte("\uFEFF"))) {
+			entry.Imported = true
+			entry.ImportRisk = entry.ImportRisk || ImportRisk(text)
 		}
 	}
 	if entry.Imported {
 		if platform.Within(root, e.CWD) && e.CWD != root {
 			entry.ImportRisk = true
 		}
-		entry.Warnings = append(entry.Warnings, "已有 AGENTS.md 导入。建议从项目根目录启动 Claude Code，子目录可能缺少指引")
+		entry.Warnings = append(entry.Warnings, "检测到 AGENTS.md 导入。建议从项目根目录启动 Claude Code，子目录可能缺少指引")
 	} else if existing != "" && entry.Path == common {
 		entry.ImportRisk = true
-		entry.Warnings = append(entry.Warnings, "检测到 "+existing+"，Claude Code 默认可能忽略 AGENTS.md。可在 /config 的 Project instructions 选择 claude-md-and-agents-md，或自行导入 @AGENTS.md。已保留原有配置")
+		entry.Warnings = append(entry.Warnings, "检测到 "+existing+"，未导入 @AGENTS.md 时 Claude Code 可能忽略项目引导。也可在 /config 的 Project instructions 选择 claude-md-and-agents-md")
 	}
 	return entry
 }
@@ -223,13 +233,14 @@ func (e Env) GuideUsers(path string) []string {
 	return list
 }
 
+func (e Env) AgentsEntry() Entry {
+	path := filepath.Join(e.Project, "AGENTS.md")
+	return Entry{Path: path, Paths: []string{path}, Budget: -1}
+}
+
 func (e Env) Guide(host string) Entry {
-	switch host {
-	case Codex:
-		return e.CodexEntry()
-	case Claude:
-		return e.ClaudeEntry()
-	default:
-		return e.CursorEntry()
+	if spec, ok := specs[host]; ok {
+		return spec.guide(e)
 	}
+	return Entry{Conflict: "未知宿主 " + host}
 }
