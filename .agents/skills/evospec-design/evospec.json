@@ -1,9 +1,9 @@
 {
   "format": 1,
   "name": "evospec-design",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "files": {
-    "SKILL.md": "f7a24fdc82e3177a8239be986caf4a6533a87d349a6055d9938fce6b52e849ce",
+    "SKILL.md": "65df5e55335c0f7013e60b18fa1a982757ae018b5af42821558dd1178cb3fcfd",
     "references/concept.md": "cb86c52624e161643c6a74f7529b0f294cdadd75a4c2a54de6022274f2f58390",
     "references/critique.md": "92991223b9442c775d1a64f775c64f0230ab5777f50abacd7ba84223e4628688",
     "references/interaction.md": "b4bc9cde2bd14ec19cc144576a797ba012732a971df51cd7b2bd779b65005866",

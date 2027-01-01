@@ -1,9 +1,9 @@
 {
   "format": 1,
   "name": "evospec-audit",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "files": {
-    "SKILL.md": "b70a1064604cf6cddbf5df9714ce5f1b53aa1c8ce420644c8e8abf84c26a0e6b",
+    "SKILL.md": "293c32856d19f5a44452da79d8a1ea02e4c858815e4c963e39bcdd60488c095f",
     "references/shared/authority.md": "e1561950716055cf3d72145f0973ec16ac5a1cc4f2a9fb8b3606e9686b097800",
     "references/shared/consistency.md": "cd6a35f2ec4271bf1b0871bd7ff53da7b96caba564ab9b36fec61c0dc4b02726",
     "references/shared/criteria.md": "366299a9e0c12e2822e812a986c1c1fc4fbbcc3504ada6b0066c8960a91550d3",

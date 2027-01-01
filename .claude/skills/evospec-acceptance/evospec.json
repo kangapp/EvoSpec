@@ -1,9 +1,9 @@
 {
   "format": 1,
   "name": "evospec-acceptance",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "files": {
-    "SKILL.md": "3f32e0cb4e67435898a192e60e6d7dabe7e4be9a0e92a1aa97c8226b32ded844",
+    "SKILL.md": "12ee803ed5585356d60ba459720c0e0c85ca32b0a739b3f1054add161191f0a2",
     "references/shared/authority.md": "e1561950716055cf3d72145f0973ec16ac5a1cc4f2a9fb8b3606e9686b097800",
     "references/shared/consistency.md": "cd6a35f2ec4271bf1b0871bd7ff53da7b96caba564ab9b36fec61c0dc4b02726",
     "references/shared/criteria.md": "366299a9e0c12e2822e812a986c1c1fc4fbbcc3504ada6b0066c8960a91550d3",
