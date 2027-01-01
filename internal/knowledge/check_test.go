@@ -498,3 +498,42 @@ func TestExtensionlessAliasDoesNotHideAcceptanceScan(t *testing.T) {
 		t.Fatalf("broken link hidden by alias: %+v", r.Findings)
 	}
 }
+
+func TestMarkdownAliasDoesNotHideAcceptanceCollision(t *testing.T) {
+	for _, alias := range []string{"alias.md", "zalias.md"} {
+		t.Run(alias, func(t *testing.T) {
+			root := healthyProject(t)
+			writeFile(t, root, "evospec/specs/acceptance.md", "### E2E-001 · 甲\n### E2E-001 · 乙\n")
+			if err := os.Symlink("acceptance.md", filepath.Join(root, "evospec", "specs", alias)); err != nil {
+				t.Fatal(err)
+			}
+			r, err := Check(root)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if findFinding(r, "evospec/specs/acceptance.md:2", StateCollision) == nil {
+				t.Fatalf("alias %s hid collision: %+v", alias, r.Findings)
+			}
+		})
+	}
+}
+
+func TestMarkdownAliasDoesNotHideRelativeBrokenLink(t *testing.T) {
+	for _, alias := range []string{"a.md", "z.md"} {
+		t.Run(alias, func(t *testing.T) {
+			root := healthyProject(t)
+			writeFile(t, root, "evospec/specs/guide.md", "# 指南\n")
+			writeFile(t, root, "evospec/specs/module/acceptance.md", "# 模块\n\n[x](guide.md)\n")
+			if err := os.Symlink("module/acceptance.md", filepath.Join(root, "evospec", "specs", alias)); err != nil {
+				t.Fatal(err)
+			}
+			r, err := Check(root)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if findFinding(r, "evospec/specs/module/acceptance.md:3", StateBroken) == nil {
+				t.Fatalf("alias %s hid broken relative link: %+v", alias, r.Findings)
+			}
+		})
+	}
+}

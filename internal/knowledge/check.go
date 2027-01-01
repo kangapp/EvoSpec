@@ -42,7 +42,6 @@ type checker struct {
 	warnings   []string
 	files      int
 	headings   map[string]map[string]bool
-	visited    map[string]bool
 	ancestors  map[string]bool
 	unsafePath map[string]bool
 	acceptance []string
@@ -71,7 +70,6 @@ func Check(projectRoot string) (Report, error) {
 	c := &checker{
 		root:       root,
 		headings:   map[string]map[string]bool{},
-		visited:    map[string]bool{},
 		ancestors:  map[string]bool{},
 		unsafePath: map[string]bool{},
 		seenAccept: map[string]bool{},
@@ -184,22 +182,12 @@ func (c *checker) walk(rel string) error {
 		if !strings.EqualFold(filepath.Ext(rel), ".md") {
 			return nil
 		}
-		key := visitKey(got.Physical, logicalRole(rel))
-		if c.visited[key] {
-			return nil
-		}
-		c.visited[key] = true
 		return c.inspectFile(rel, got.Physical)
 	case pathDir:
 		if c.ancestors[got.Physical] {
 			c.addFinding(rel, 0, StateUnsafe, "目录符号链接形成循环")
 			return nil
 		}
-		key := visitKey(got.Physical, logicalRole(rel))
-		if c.visited[key] {
-			return nil
-		}
-		c.visited[key] = true
 		c.ancestors[got.Physical] = true
 		defer delete(c.ancestors, got.Physical)
 		entries, err := c.readDir(rel)
@@ -218,21 +206,6 @@ func (c *checker) walk(rel string) error {
 		c.addFinding(rel, 0, StateUnsafe, "特殊文件，不是普通文件或目录")
 		return nil
 	}
-}
-
-func visitKey(physical, role string) string {
-	return role + "\x00" + physical
-}
-
-func logicalRole(rel string) string {
-	rel = filepath.ToSlash(rel)
-	if rel == "evospec/specs" || strings.HasPrefix(rel, "evospec/specs/") {
-		return "specs"
-	}
-	if rel == "evospec/archive" || strings.HasPrefix(rel, "evospec/archive/") {
-		return "archive"
-	}
-	return "other"
 }
 
 func (c *checker) inspectFile(rel, physical string) error {
