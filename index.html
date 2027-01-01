@@ -15,7 +15,8 @@
     window.addEventListener('hashchange', openInvestigation)
   </script>
   <link rel="stylesheet" href="site.css">
-  <script src="site.js" defer></script>
+  <link rel="stylesheet" href="home.css">
+  <script src="home.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到正文</a>
@@ -31,64 +32,191 @@
       <a class="github" href="https://github.com/kangapp/EvoSpec"><img src="assets/github.svg" width="20" height="20" alt="">GitHub</a>
     </div>
   </header>
-  <main id="main">
-    <section class="hero">
+  <main id="main" class="home">
+    <div class="home-hero-band">
+      <div class="wrap home-hero">
+        <div class="home-intro">
+          <a class="release" href="https://github.com/kangapp/EvoSpec/releases/tag/v0.4.2"><b>v0.4.2</b> 开源规格驱动开发工具（SDD）</a>
+          <div class="home-title">
+            <h1>这次说定的，<br>下次<em>接着做</em>。</h1>
+            <img class="birds" src="assets/handoff.svg" width="600" height="400" alt="两只飞鸟衔着同一根线">
+          </div>
+          <p>AI 负责查证、设计、开发和自测，方向、取舍和交付由你决定。确认过的规则留在项目里，换人或换会话也能接上。</p>
+        </div>
+        <section id="install" class="home-install">
+          <h2>把这段话发给 AI</h2>
+          <blockquote data-copy-label="安装 EvoSpec">请按官方指南安装 EvoSpec，先核验来源和 SHA-256。
+<span>https://github.com/kangapp/<wbr>EvoSpec/<wbr>blob/master/<wbr>INSTALL.md</span>
+问我选个人级还是项目级，是否在当前项目启用。
+预览后等我确认再写入。完成后复查，说明如何在新会话中验证。</blockquote>
+          <p class="home-hosts">在目标项目中打开 Codex 桌面/CLI、Claude Code CLI 或 Cursor Agent。</p>
+          <details>
+            <summary>如何选择安装范围与可选工具？</summary>
+            <p>个人级便于跨项目复用。项目级用便携程序把 Skill 放进仓库，便于团队共享，保留个人配置。默认装六项核心，预览时可另选装影响分析或检验判断。</p>
+            <p>可以只安装，暂不启用。启用后默认在当前项目的 <code>AGENTS.md</code> 追加索引，完整指引写入 <code>evospec/guidance.md</code>。请在项目根目录新开会话，到<a href="#manage">环境管理</a>做「只读检查」，或查看<a href="guide.html#manual">手动安装与核验</a>。</p>
+          </details>
+        </section>
+      </div>
+    </div>
+    <section class="home-section" id="talk">
       <div class="wrap">
-        <a class="release" href="https://github.com/kangapp/EvoSpec/releases/tag/v0.4.2"><b>v0.4.2</b> 开源规格驱动开发工具</a>
-        <h1>和 AI 一起，<br>把想法做成<em>产品。</em></h1>
-        <p>让 AI 自主探索，让人决定关键取舍。<br>从第一句需求到下一次迭代，共识留在项目里。</p>
-        <div class="actions">
-          <a class="btn primary" href="guide.html">快速开始</a>
-          <a class="btn" href="cases.html">阅读图文案例</a>
+        <div class="home-heading">
+          <h2>从手头的事开始</h2>
+          <p>启用后直接说目标，<a href="skills.html">六个核心 Skill</a> 按需组合。</p>
         </div>
-        <div class="hosts"><strong><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M5 8Q6 2 14 3Q22 2 23 8Q28 11 25 18Q24 23 19 23L12 25Q5 26 4 20Q-2 14 5 8Z" stroke-width="2.2"/><path d="m8 11 4 3-4 3m7 0h5" stroke-width="2.2"/></svg>Codex</strong><strong><img src="assets/claude.svg" alt="">Claude Code</strong><strong><img src="assets/cursor.svg" alt="">Cursor</strong></div>
+        <div class="picker">
+          <div class="choices" aria-label="选择要做的事"></div>
+          <div class="pages">
+            <article>
+              <h3>理清想法</h3>
+              <blockquote data-copy-label="理清想法">我还说不清这个想法能帮到谁。先和我聊聊，找出一个最可能让它行不通的条件，告诉我怎么验证。先别改文件。</blockquote>
+              <dl>
+                <div><dt>AI 做</dt><dd>查项目现状，区分事实与猜测，找出最值得验证的假设。</dd></div>
+                <div><dt>你定</dt><dd>先验证哪一点，或就聊到这里。</dd></div>
+                <div><dt>留下</dt><dd>一个可行的验证办法。只讨论时默认不建档。</dd></div>
+              </dl>
+              <p class="skill">按需使用 · <a href="explore.html">探索共创</a></p>
+            </article>
+            <article>
+              <h3>整理规则</h3>
+              <blockquote data-copy-label="整理规则">把刚才说定的事写成验收草稿。每条都写清起点、动作和能看到的结果，再挑一个容易误判的例外。没定的单列，先给我看。</blockquote>
+              <dl>
+                <div><dt>AI 做</dt><dd>把结论写成可复验的例子，单列例外和未定事项。</dd></div>
+                <div><dt>你定</dt><dd>哪些规则成立，边界在哪里。</dd></div>
+                <div><dt>留下</dt><dd>一份验收草稿。验证通过且你同意交付后，再合入长期规格。</dd></div>
+              </dl>
+              <p class="skill">按需使用 · <a href="evolve.html">规格演化</a></p>
+            </article>
+            <article>
+              <h3>接着上次做</h3>
+              <blockquote data-copy-label="接着上次做">请从项目记录里找出上次停在哪儿，对照这期间的改动。哪些决定还能沿用，哪些地方得重新谈？先别动文件。</blockquote>
+              <dl>
+                <div><dt>AI 做</dt><dd>核对上次进展、授权范围和这期间的改动。</dd></div>
+                <div><dt>你定</dt><dd>哪些决定仍适用，这次继续到哪里。</dd></div>
+                <div><dt>留下</dt><dd>一份进度核对结果和可以接着做的下一步。</dd></div>
+              </dl>
+              <p class="skill">按需使用 · <a href="change.html">变更管理</a></p>
+            </article>
+            <article>
+              <h3>对比界面</h3>
+              <blockquote data-copy-label="对比界面 · 试两版布局">用眼前这页的内容，试一版方便快速浏览的布局，再试一版方便逐项核对的。用同一个任务比较，等我选。</blockquote>
+              <dl>
+                <div><dt>AI 做</dt><dd>用同一份内容试两种布局，演示同一项操作。</dd></div>
+                <div><dt>你定</dt><dd>选哪一版，哪里还要改。</dd></div>
+                <div><dt>留下</dt><dd>可对照的试稿和复验依据。</dd></div>
+              </dl>
+              <p class="followup">选好一版后，接着说</p>
+              <blockquote data-copy-label="对比界面 · 按反馈调整">保留刚选的布局。操作完我总得回到页首找结果，想在原地看清刚改了什么。请按这个方向调整，再在手机宽度连续操作两次，给我看前后差别。</blockquote>
+              <p class="skill">按需使用 · <a href="design.html">体验设计</a></p>
+            </article>
+            <article>
+              <h3>走一遍验收</h3>
+              <blockquote data-copy-label="走一遍验收">按这轮的验收约定，从用户第一次进入开始，带我走到看见结果。中途试一次出错再继续。实测、模拟和还没试到的分开说，等我决定是否接受。</blockquote>
+              <dl>
+                <div><dt>AI 做</dt><dd>按约定走完主要路径，再试一次出错后的恢复。</dd></div>
+                <div><dt>你定</dt><dd>哪些问题必须先修，是否接受交付。</dd></div>
+                <div><dt>留下</dt><dd>实测结果、尚未覆盖的情形和待复验的问题。</dd></div>
+              </dl>
+              <p class="skill">按需使用 · <a href="acceptance.html">成果验收</a></p>
+            </article>
+            <article>
+              <h3>只读查差异</h3>
+              <blockquote data-copy-label="只读查差异">只读核对这轮涉及的规格、测试和实际行为。哪里对不上？请标出依据和影响，分清实现偏差、记录过时和证据不足，先别修。</blockquote>
+              <dl>
+                <div><dt>AI 做</dt><dd>对照规格、实现和测试，标出差异、影响与证据。</dd></div>
+                <div><dt>你定</dt><dd>先修哪一处，或只看结论。</dd></div>
+                <div><dt>留下</dt><dd>可追查的差异清单。未经授权不改文件。</dd></div>
+              </dl>
+              <p class="skill">按需使用 · <a href="audit.html">一致性审查</a></p>
+            </article>
+            <article>
+              <h3>分析影响</h3>
+              <blockquote data-copy-label="分析影响">用 evospec-impact 看看这轮改动会影响哪些现有用法。对照改前改后，尤其看下一次打开时会有什么不同，先别改项目。</blockquote>
+              <dl>
+                <div><dt>AI 做</dt><dd>对照改动前后的用法，检查后续读取和使用的地方。</dd></div>
+                <div><dt>你定</dt><dd>是否缩小范围，哪些路径值得补测。</dd></div>
+                <div><dt>留下</dt><dd>受影响的用法和核实依据。</dd></div>
+              </dl>
+              <p class="skill">工具包 1.0.1 需另行选装并点名使用 · <a href="guide.html#tools">影响分析</a></p>
+            </article>
+            <article>
+              <h3>挑战判断</h3>
+              <blockquote data-copy-label="挑战判断">用 evospec-challenge 检验刚才的结论。找一个能推翻它的反例，对照原始证据，告诉我在哪些条件下还能相信这个判断。</blockquote>
+              <dl>
+                <div><dt>AI 做</dt><dd>寻找反例，检查原始证据能支持多强的结论。</dd></div>
+                <div><dt>你定</dt><dd>保留、修改还是暂缓这个判断。</dd></div>
+                <div><dt>留下</dt><dd>结论成立的条件和仍需核实的证据。</dd></div>
+              </dl>
+              <p class="skill">工具包 1.0.1 需另行选装并点名使用 · <a href="guide.html#tools">检验判断</a></p>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
-    <div class="shortcuts"><div class="wrap"><a href="guide.html#install"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>安装与启用</a><a href="guide.html#check"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 16 0 8 8 0 1 0-16 0m5 0 2 2 4-4"/></svg>检查接入</a><a href="guide.html#update"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 0 1 14-3l2 3m0-6v6h-6m6 4a8 8 0 0 1-14 3l-2-3m0 6v-6h6"/></svg>更新版本</a><a href="guide.html#exit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v8M6.5 6a8.5 8.5 0 1 0 11 0"/></svg>停用与卸载</a></div></div>
-    <section id="knowledge" class="wrap chapter duo">
-      <div>
-        <div class="label">设计理念</div>
-        <h2>人在哪些时刻参与？</h2>
-        <p>馆员说「有人重复报名」。AI 查到两个人共用一张家庭卡。按卡拦截很简单，可这样会把另一位家人挡在门外。这时，该由谁决定一张卡能占几席？</p>
-        <a class="read" href="philosophy.html">了解人与 AI 如何分工</a>
+    <section class="home-section home-wash" id="manage">
+      <div class="wrap">
+        <div class="home-heading">
+          <h2>管理已有环境</h2>
+          <p>在目标项目根目录，把下面的话发给 AI。EvoSpec CLI 只管理环境，偏好终端可看<a href="guide.html">安装与管理手册</a>。</p>
+        </div>
+        <div class="picker">
+          <div class="choices" aria-label="选择环境操作"></div>
+          <div class="pages">
+            <article>
+              <h3>只读检查</h3>
+              <blockquote data-copy-label="只读检查">请只读检查当前 AI 工具和当前项目的 EvoSpec，不安装、不修复。
+<span>https://github.com/kangapp/<wbr>EvoSpec/<wbr>blob/master/<wbr>docs/management.md</span>
+先保留补读前的加载证据，再核对个人与项目的 CLI、引导、Skill 位置、版本和警告。分别说明文件是否齐全、当前会话能否使用、新会话是否有自动加载证据。未知就标明。</blockquote>
+              <p class="manage-desc">从项目根新开会话，额外读取前看宿主提供的完整指引和实际选用的 Skill。文件存在、手动补读或 AI 自述都不能证明自动加载。Claude Code 要支持 <code>AGENTS.md</code>，注意已有 <code>CLAUDE.md</code> 可能遮蔽入口。</p>
+            </article>
+            <article>
+              <h3>离线更新</h3>
+              <blockquote data-copy-label="离线更新">请先识别个人环境与当前项目的 EvoSpec 版本和安装范围，按管理指南离线更新。
+<span>https://github.com/kangapp/<wbr>EvoSpec/<wbr>blob/master/<wbr>docs/management.md</span>
+正式 0.4.1 可直升 0.4.2，更早版本按文档分步。逐步核实官方来源和 SHA-256，用旧安装目录外的新版程序完整路径检查、预览和更新，配套处理引导与关联 Skill。列出共享影响，保留手改并展示差异，等我确认范围再执行。每步复查版本和警告，说明未完成项，提醒我另开会话。不要动其他项目或手动副本。</blockquote>
+              <p class="manage-desc">CLI 不在线自更新。个人 Skill 可能由多个项目共用，其他项目的引导需分别核对。从正式 0.4.1 升级时，已选装的受管工具升至 1.0.1。请核实引导和六项核心的版本，别只看 CLI。</p>
+            </article>
+            <article>
+              <h3>仅停用本项目</h3>
+              <blockquote data-copy-label="仅停用本项目">请只停用当前项目的 EvoSpec 自动引导，保留 Skill、工具、个人配置和项目知识。
+<span>https://github.com/kangapp/<wbr>EvoSpec/<wbr>blob/master/<wbr>docs/management.md</span>
+预览将撤下的受管引导和共享入口涉及的宿主，等我确认再操作。完成后只读复查，说明保留了什么，提醒我新开会话。</blockquote>
+              <p class="manage-desc">旧会话可能仍有原指引。新会话里确认该项目不再自动采用，已安装的 Skill 仍可按需点名。</p>
+            </article>
+            <article>
+              <h3>卸载指定资源</h3>
+              <blockquote data-copy-label="卸载指定资源">请按管理指南帮我卸载 EvoSpec。先区分个人级和当前项目级，列出共享影响。
+<span>https://github.com/kangapp/<wbr>EvoSpec/<wbr>blob/master/<wbr>docs/management.md</span>
+项目完整卸载包含受管工具，只卸核心要保留工具。分开预览，等我选定并确认。仅移除确认范围内的受管资源，保留项目引导、项目知识、手改和手动副本。不改其他项目。完成后只读复查移除项和保留项，提醒我新开会话。</blockquote>
+              <p class="manage-desc">卸载后项目引导仍在。要撤下引导，另选「仅停用本项目」。个人资源可能供多个项目使用，个人完整卸载最后才移除自安装 CLI，可用同版便携程序复查。</p>
+            </article>
+          </div>
+        </div>
+        <p class="home-note">本版没有正式发布者签名。SHA-256 只能帮助检查文件是否变化，遇到系统拦截请停止。Windows AMD64 仅经编译与静态检查，未经真机验证。<a href="guide.html#manual">核验与手动命令</a> · <a href="guide.html#issues">警告与恢复</a> · <a href="https://github.com/kangapp/EvoSpec/blob/master/docs/management.md">完整参考 ↗</a></p>
       </div>
-      <img src="assets/decisions.svg" width="960" height="332" alt="人决定规则和交付，AI 查证、推演、实现与复验">
     </section>
-    <section class="wash" id="skills">
-      <div class="wrap chapter">
-        <div class="label">核心能力</div>
-        <h2>六个 Skill，按需组合。</h2>
-        <p>直接说你想做的事，或者点名一项能力。打开任一项，看看怎么委托、要做哪些决定、能得到什么。</p>
-        <div class="catalog">
-<a href="explore.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0m5 4 2-6 6-2-2 6Z"/></svg><span><strong>探索共创</strong><code>evospec-explore</code><span>发现一个能改变方案的反例</span></span></a>
-<a href="evolve.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h5"/></svg><span><strong>规格演化</strong><code>evospec-evolve</code><span>把共识写成可验证的规则</span></span></a>
-<a href="change.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7v10M18 7c0 7-12 2-12 10M4 5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M16 5a2 2 0 1 0 4 0 2 2 0 1 0-4 0M4 19a2 2 0 1 0 4 0 2 2 0 1 0-4 0"/></svg><span><strong>变更管理</strong><code>evospec-change</code><span>换个会话，从已有进展继续</span></span></a>
-<a href="design.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21 6 9l9-3 3 3-3 9ZM3 21l7-7M14 5l2-2 5 5-2 2M10 12a1.5 1.5 0 1 0 3 0 1.5 1.5 0 1 0-3 0"/></svg><span><strong>体验设计</strong><code>evospec-design</code><span>比较方案，在实稿里打磨体验</span></span></a>
-<a href="acceptance.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h4m6 0h4v16H5V5M9 3h6v4H9ZM8 14l3 3 5-6"/></svg><span><strong>成果验收</strong><code>evospec-acceptance</code><span>走一遍真实任务，决定能否交付</span></span></a>
-<a href="audit.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0 7 7 0 1 0-14 0M15 15l6 6M7 9h6m-6 3h3"/></svg><span><strong>一致性审查</strong><code>evospec-audit</code><span>对照规格、架构与代码，找出偏差</span></span></a>
-</div>
-        <a class="read" href="skills.html">看一项需求如何串起多种能力</a>
-      </div>
-    </section>
-    <section class="wrap chapter" id="example">
-      <div class="label">使用案例</div>
-      <h2>三次共创，从不同的疑问开始。</h2>
-      <div class="essays">
-        <a href="cases.html#club"><img src="assets/cases/reading-club.png" width="916" height="421" alt="座位登记表里的两个林青"><b>读书会 · 三次提交，应该占几席？</b><span>从一个反例走到验收，再推演下一次迭代。</span></a>
-        <a href="cases.html#handoff"><img src="assets/cases/action-2.png" width="320" height="232" alt="工单派发后的回执"><b>交接台 · 工单派给了谁？</b><span>对照两张手机截图，找出撤销之前缺少的信息。</span></a>
-        <a href="cases.html#payment"><img src="assets/cases/payment-trial.png" width="691" height="832" alt="支付补记推演"><b>支付调查 · 同为 95%，差在哪？</b><span>从一张周报出发，用订单明细检验解释。</span></a>
-      </div>
-    </section>
-    <section id="install" class="dark">
-      <div class="wrap chapter duo">
+    <section class="home-section" id="knowledge">
+      <div class="wrap home-knowledge">
         <div>
-          <div class="label">快速开始</div>
-          <h2>在你的项目里试一试。</h2>
-          <p>打开项目，把安装提示发给 AI。个人级方便跨项目复用，项目级便于团队共享。默认安装六项核心能力，也可<a href="guide.html#tools">选装影响分析和检验判断</a>。</p>
-          <a class="read" href="guide.html#manual">手动安装与版本核验</a>
+          <h2>为什么这样协作</h2>
+          <ul class="home-principles">
+            <li><strong>给 AI 探索的空间。</strong>不把需求拆成固定问卷；AI 先查现场、找反例，在授权内自主设计、开发与自测。</li>
+            <li><strong>人只定关键取舍。</strong>方向、边界和是否接受交付由你拍板。小修直接完成并简记；正式变更跨阶段前确认，也可提前授权到明确终点（例如「按说定的范围做到能试用，要改变验收标准就先问我」）。</li>
+            <li><strong>共识随项目演化。</strong>验收以真实路径为准，确认交付后的规则才沉淀进项目，下次迭代直接从变化谈起。</li>
+          </ul>
+          <p class="home-links"><a href="philosophy.html">完整设计理念 →</a>　<a href="cases.html">图文案例 →</a></p>
         </div>
-        <div class="snippet"><div class="line"><b>安装提示</b></div><pre>请帮我安装 EvoSpec，并根据以下安装指南引导我完成配置。
-https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md</pre></div>
+        <div>
+          <h2>下次从哪里继续</h2>
+          <p class="home-lead">换人、换会话或换工具，从项目根的 <strong>evospec/</strong> 读起。用 Markdown 与代码一起做版本管理，停用和卸载均会保留。</p>
+          <dl class="home-tree">
+            <div><dt>changes/</dt><dd>读对应 <code>change.md</code>，核对进展、授权和下一步。</dd></div>
+            <div><dt><a href="https://github.com/kangapp/EvoSpec/blob/master/evospec/specs/product.md">specs/</a></dt><dd>只合入已验证且你认可交付的规则和验收标准。</dd></div>
+            <div><dt><a href="https://github.com/kangapp/EvoSpec/blob/master/evospec/architecture/overview.md">architecture/</a></dt><dd>随实现更新的系统结构与部署差异。</dd></div>
+            <div><dt><a href="https://github.com/kangapp/EvoSpec/blob/master/evospec/decision.md">decision.md</a></dt><dd>回看重大取舍和理由，判断今天还适不适用。</dd></div>
+            <div><dt>archive/ · devlog.md</dt><dd>已完成或终止的变更历史与开发时间线。</dd></div>
+          </dl>
+        </div>
       </div>
     </section>
   </main>

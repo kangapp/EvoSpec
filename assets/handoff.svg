@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" fill="#102b2b">
+  <title>两只飞鸟衔着同一根线</title>
+  <defs>
+    <pattern id="screen" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2.5" cy="2.5" r="1.1" fill="#f9fbf9" opacity=".72"/>
+    </pattern>
+    <pattern id="rule" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <path d="M0 0V6" stroke="#102b2b" stroke-width="1.5"/>
+    </pattern>
+    <path id="wing" d="M-31 23C-92 27-141-4-171-55C-139-37-122-40-106-37C-152-54-177-86-184-112C-154-96-130-88-101-84C-152-106-183-150-188-182C-121-131-46-142-25-65C-18-37-21-6-31 23Z"/>
+    <g id="bird">
+      <path d="M-90 24-225 5-189 29-232 60-88 41Z" />
+      <path d="M-74 26C-109 19-120-8-133-28L-213-84C-201-50-175-32-159-22L-192-37Q-170 12-109 30Z" fill="#102b2b"/>
+      <path d="M-85 33Q-128-14-140-32L-202-73Q-177-21-130 11Z" fill="url(#screen)"/>
+      <path d="M17-14 46-3 16 1Z" fill="#102b2b"/>
+      <path d="M26-7C20-45-14-47-38-33C-107 6-137 15-196 24C-119 70-51 71-3 19Q10 5 26-7Z"/>
+      <use href="#wing"/>
+      <path d="M-34 15C-82 17-129-10-156-42Q-97-15-55-26C-93-30-149-68-169-98Q-84-55-46-66L-110-102Q-31-94-34 15Z" fill="url(#screen)"/>
+      <path d="M-178 33C-136 48-71 45-34 17Q-9-3 22-4Q-34 71-128 52Z" fill="#f9fbf9"/>
+      <path d="M-159 46C-106 61-53 43-29 27Q-4 10 22-4Q-42 85-159 46Z" fill="url(#rule)"/>
+      <circle cx="1" cy="-18" r="6" fill="#f9fbf9"/><circle cx="2" cy="-18" r="3" fill="#102b2b"/>
+    </g>
+  </defs>
+  <path d="M10 390C104 373 197 402 255 250C281 205 357 193 347 261C336 336 239 353 256 283C273 214 391 243 349 150C416 245 470 65 592 167" stroke="#cf5f3d" stroke-width="3.5" fill="none"/>
+  <use href="#bird" transform="translate(218 263) rotate(-15) scale(.86)" fill="#007965"/>
+  <use href="#bird" transform="translate(386 137) rotate(165) scale(.86)" fill="#d96b47"/>
+</svg>
