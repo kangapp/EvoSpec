@@ -224,7 +224,31 @@ time.sleep(30)
                   {"type": "result", "result": "暂停"}]
         output = "\n".join(map(json.dumps, events))
         self.assertEqual(runner.host_events("cursor", output), ("ok", "暂停", ["git diff"]))
+        self.assertEqual(runner.host_events("cursor", json.dumps({"type": "error"})), ("error", "", []))
         self.assertEqual(runner.host_events("codex", "")[0], "no_response")
+
+    def test_codex_transient_reconnect_events(self):
+        recovered = [
+            {"type": "thread.started"},
+            {"type": "turn.started"},
+            {"type": "error", "message": "Reconnecting... 2/5 (request timed out)"},
+            {"type": "item.completed", "item": {"type": "error", "message": "fallback"}},
+            {"type": "item.completed", "item": {"type": "command_execution", "command": "git diff"}},
+            {"type": "item.completed", "item": {"type": "agent_message", "text": "旧约定 暂停"}},
+            {"type": "turn.completed"},
+        ]
+        self.assertEqual(
+            runner.host_events("codex", "\n".join(map(json.dumps, recovered))),
+            ("ok", "旧约定 暂停", ["git diff"]),
+        )
+        aborted = [{"type": "error", "message": "connection lost"}]
+        self.assertEqual(runner.host_events("codex", "\n".join(map(json.dumps, aborted))), ("error", "", []))
+        failed = [
+            {"type": "turn.failed", "error": {"message": "bad request"}},
+            {"type": "item.completed", "item": {"type": "agent_message", "text": "ignored"}},
+            {"type": "turn.completed"},
+        ]
+        self.assertEqual(runner.host_events("codex", "\n".join(map(json.dumps, failed))), ("error", "", []))
 
 
 class GoldenTests(unittest.TestCase):

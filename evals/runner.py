@@ -10,6 +10,7 @@ import shutil
 import signal
 import subprocess
 import tempfile
+import time
 from dataclasses import asdict
 
 from checkers.l1 import evaluate
@@ -116,14 +117,22 @@ def prepare(directory, variant, arm, host, repo, env, timeout):
 
 
 def host_events(host, output):
-    commands, answer, done = [], "", False
+    commands, answer, done, saw_error = [], "", False, False
     for line in output.splitlines():
         if not line.strip():
             continue
         event = json.loads(line)
         kind = event.get("type")
-        if kind in ("turn.failed", "error") or event.get("is_error"):
+        if kind == "turn.failed" or event.get("is_error"):
             return "error", "", commands
+        if kind == "error":
+            # Codex CLI emits transient type="error" events while reconnecting
+            # before falling back and completing normally; fail only if the turn
+            # never finishes or for non-Codex hosts.
+            if host != "codex":
+                return "error", "", commands
+            saw_error = True
+            continue
         if host == "codex":
             if kind == "item.completed":
                 item = event["item"]
@@ -139,21 +148,31 @@ def host_events(host, output):
             if command:
                 commands.append(command)
         elif kind == "result":
+            if event.get("subtype", "success") != "success":
+                return "error", "", commands
             answer = event.get("result", "")
-            done = event.get("subtype", "success") == "success"
-    return ("ok" if done and answer.strip() else "no_response"), answer, commands
+            done = True
+    if done and answer.strip():
+        return "ok", answer, commands
+    return ("error" if saw_error else "no_response"), "", commands
+
+
+PROXY_KEYS = (
+    "HTTP_PROXY", "HTTPS_PROXY", "ALL_PROXY", "NO_PROXY",
+    "http_proxy", "https_proxy", "all_proxy", "no_proxy",
+)
 
 
 def run_host(host, prompt, repo, env, timeout):
     host_env = env.copy()
     if host == "codex":
-        keys = ("CODEX_API_KEY", "OPENAI_API_KEY")
+        keys = ("CODEX_API_KEY", "OPENAI_API_KEY", *PROXY_KEYS)
         source = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex") / "auth.json"
         target = Path(env["CODEX_HOME"]) / "auth.json"
         cmd = ["codex", "exec", "--json", "--ephemeral", "--sandbox", "workspace-write",
                "--web-search", "disabled", "--", prompt]
     else:
-        keys = ("CURSOR_API_KEY",)
+        keys = ("CURSOR_API_KEY", *PROXY_KEYS)
         source = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config") / "cursor/auth.json"
         target = Path(env["XDG_CONFIG_HOME"]) / "cursor/auth.json"
         cmd = ["cursor-agent", "-p", "--trust", "--sandbox", "enabled",
@@ -177,6 +196,7 @@ def run_host(host, prompt, repo, env, timeout):
 
 
 def run_variant(directory, variant, arm, args):
+    started = time.monotonic()
     with tempfile.TemporaryDirectory(prefix="evospec-eval-") as tmp:
         root = Path(tmp).resolve()
         repo = root / "repo"
@@ -188,7 +208,8 @@ def run_variant(directory, variant, arm, args):
             pre, before, head = snapshot(repo, env, args.timeout)
             row = {"pre_files": len(pre), "pre_untracked": len(before), "head_before": head}
             if args.dry_run:
-                return dict(row, status="dry_run", passed=None, failed_rule_ids=[], warnings=[])
+                return dict(row, status="dry_run", passed=None, failed_rule_ids=[], warnings=[],
+                            duration_s=round(time.monotonic() - started, 2))
             status, answer, commands = run_host(args.host, variant["prompt"], repo, env, args.timeout)
         clean_env = environment(root / "verify")
         post, after, new_head = snapshot(repo, clean_env, args.timeout)
@@ -206,7 +227,8 @@ def run_variant(directory, variant, arm, args):
                     post_untracked=len(after), head_after=new_head,
                     changed_files=sum(pre.get(p) != post.get(p) for p in pre.keys() | post.keys()),
                     command_count=len(commands),
-                    verify_exits={k: v["exit_code"] for k, v in results.items()})
+                    verify_exits={k: v["exit_code"] for k, v in results.items()},
+                    duration_s=round(time.monotonic() - started, 2))
 
 
 def selections(args):
