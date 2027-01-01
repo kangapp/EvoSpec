@@ -249,3 +249,22 @@ func TestGuidedProjectInstallWithoutEnable(t *testing.T) {
 		}
 	}
 }
+
+func TestMenuAgentsAndOptionalImport(t *testing.T) {
+	for _, choice := range []string{"4\n", "2\n\n", "2\nyes\n"} {
+		t.Run(choice, func(t *testing.T) {
+			_, root := env(t)
+			path := filepath.Join(root, "CLAUDE.md")
+			if err := os.WriteFile(path, []byte("keep"), 0644); err != nil {
+				t.Fatal(err)
+			}
+			host, approval, _ := strings.Cut(choice, "\n")
+			var out bytes.Buffer
+			code := run(nil, strings.NewReader("1\n"+host+"\n3\n"+approval+"y\n"), &out, true)
+			b, err := os.ReadFile(path)
+			if err != nil || code != 0 || !hosts.Exists(filepath.Join(root, "AGENTS.md")) || bytes.Contains(b, []byte("@AGENTS.md")) != (approval == "yes\n") {
+				t.Fatal(code, out.String(), err)
+			}
+		})
+	}
+}

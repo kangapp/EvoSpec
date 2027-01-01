@@ -1,0 +1,68 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+permissions:
+  contents: read
+
+jobs:
+  test-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check release tag
+        shell: pwsh
+        run: |
+          $version = (Get-Content -Raw resources/VERSION).Trim()
+          if ($env:GITHUB_REF_NAME -cne "v$version") { throw "Tag differs from resources/VERSION" }
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Verify and test on Windows
+        shell: pwsh
+        run: go mod verify && go vet ./... && go test -count=1 ./...
+      - name: Exercise standalone CLI offline
+        shell: pwsh
+        run: |
+          $bin = Join-Path $env:RUNNER_TEMP 'evospec.exe'
+          go build -mod=readonly -trimpath -buildvcs=false -o $bin ./cmd/evospec
+          if ($LASTEXITCODE -ne 0) { throw "Build failed" }
+          $project = Join-Path $env:RUNNER_TEMP 'sample'
+          $env:USERPROFILE = Join-Path $env:RUNNER_TEMP 'profile'
+          $env:LOCALAPPDATA = Join-Path $env:USERPROFILE 'AppData/Local'
+          New-Item -Type Directory -Path $project, $env:LOCALAPPDATA -Force | Out-Null
+          Set-Location $project
+          function Invoke-EvoSpec {
+            & $bin @args
+            if ($LASTEXITCODE -ne 0) { throw "Failed command $args" }
+          }
+          Invoke-EvoSpec --version
+          Invoke-EvoSpec install cli --path skip
+          Invoke-EvoSpec enable --project . --scope project --host agents
+          Invoke-EvoSpec check --project . --host agents
+          Invoke-EvoSpec update --project . --scope project --host agents
+          if (!(Test-Path evospec/guidance.md)) { throw "Missing guide" }
+          Invoke-EvoSpec disable --project .
+          Invoke-EvoSpec uninstall skills --scope project --project .
+          Invoke-EvoSpec uninstall cli
+          if ((Test-Path AGENTS.md) -or (Test-Path evospec/guidance.md) -or (Test-Path .agents/skills/evospec-change)) {
+            throw "Managed files remain"
+          }
+
+  build-release:
+    needs: test-windows
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - run: scripts/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evospec-${{ github.ref_name }}
+          path: dist/
+          if-no-files-found: error

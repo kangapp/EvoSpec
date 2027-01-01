@@ -8,6 +8,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
+	"evospec/internal/hosts"
 	"evospec/resources"
 )
 
@@ -71,51 +72,6 @@ func joinsLines(prefix, suffix []byte) bool {
 	return len(prefix) > 0 && len(suffix) > 0 && prefix[len(prefix)-1] != '\n' && suffix[0] != '\n' && suffix[0] != '\r'
 }
 
-// A marker copied into an example is not a management boundary. In ambiguous
-// Markdown prefer leaving the original file in place.
-func topLevel(src []byte) bool {
-	fence, closeTag := "", ""
-	for _, line := range strings.Split(string(bytes.TrimPrefix(src, bom)), "\n") {
-		s := strings.ToLower(strings.TrimLeft(line, " \t>"))
-		if fence != "" {
-			seq := strings.TrimLeft(s, fence[:1])
-			if len(s)-len(seq) >= len(fence) && strings.TrimSpace(seq) == "" {
-				fence = ""
-			}
-			continue
-		}
-		if closeTag == "" && (strings.HasPrefix(s, "\x60\x60\x60") || strings.HasPrefix(s, "~~~")) {
-			fence = s[:len(s)-len(strings.TrimLeft(s, s[:1]))]
-			continue
-		}
-		for len(s) > 0 {
-			if closeTag != "" {
-				_, rest, ok := strings.Cut(s, closeTag)
-				if !ok {
-					break
-				}
-				closeTag = ""
-				s = rest
-				continue
-			}
-			_, s, _ = strings.Cut(s, "<")
-			switch {
-			case strings.HasPrefix(s, "!--"):
-				closeTag = "-->"
-			case strings.HasPrefix(s, "pre>") || strings.HasPrefix(s, "pre "):
-				closeTag = "</pre>"
-			case strings.HasPrefix(s, "code>") || strings.HasPrefix(s, "code "):
-				closeTag = "</code>"
-			case strings.HasPrefix(s, "script>"):
-				closeTag = "</script>"
-			case strings.HasPrefix(s, "style>"):
-				closeTag = "</style>"
-			}
-		}
-	}
-	return fence == "" && closeTag == ""
-}
-
 func parseBlock(src []byte, exists bool) (block, string) {
 	b := block{start: len(src), end: len(src), origin: "existing", nl: "\n"}
 	if !exists {
@@ -132,7 +88,7 @@ func parseBlock(src []byte, exists bool) (block, string) {
 	lower := bytes.ToLower(src)
 	markers := bytes.Count(lower, []byte("evospec:begin")) + bytes.Count(lower, []byte("evospec:end"))
 	if markers == 0 {
-		if bytes.Contains(lower, []byte("本项目已启用 evospec")) || bytes.Contains(text, []byte("@evospec/guidance.md")) || !topLevel(src) {
+		if bytes.Contains(lower, []byte("本项目已启用 evospec")) || bytes.Contains(text, []byte("@evospec/guidance.md")) || !hosts.TopLevel(src) {
 			return b, "GUIDANCE_AMBIGUOUS"
 		}
 		if len(text) > 0 {
@@ -149,7 +105,7 @@ func parseBlock(src []byte, exists bool) (block, string) {
 		return b, bad
 	}
 	i := bytes.Index(src, []byte("<!-- evospec:begin "))
-	if i < 0 || (!bytes.Equal(src[:i], bom) && i > 0 && src[i-1] != '\n') || !topLevel(src[:i]) {
+	if i < 0 || (!bytes.Equal(src[:i], bom) && i > 0 && src[i-1] != '\n') || !hosts.TopLevel(src[:i]) {
 		return b, bad
 	}
 	header, _, ok := bytes.Cut(src[i:], []byte("\n"))
@@ -185,7 +141,7 @@ func parseBlock(src []byte, exists bool) (block, string) {
 	}
 	b.end = j + len(endMarker) + len(b.nl)
 	b.body = src[start:j]
-	if !topLevel(b.body) {
+	if !hosts.TopLevel(b.body) {
 		return b, bad
 	}
 	if b.index {

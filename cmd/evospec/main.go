@@ -40,7 +40,7 @@ const usage = `EvoSpec  ·  本地安装与项目接入
 迁移   uninstall --scope project 也移除受管工具。仅卸核心用 uninstall skills --scope project
        两者均保留手动副本、项目引导和项目知识
 
-范围   --host codex|claude-code|cursor   可重复。会复用共享目录
+范围   --host codex|claude-code|cursor|agents   可重复。会复用共享目录
        --scope user|project              个人或项目资源。启用始终针对项目
        --project <目录>                  指定项目根，不扩大写入范围
        --target-version <x.y.z>          只使用指定的本地发布版本

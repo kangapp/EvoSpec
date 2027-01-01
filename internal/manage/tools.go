@@ -111,7 +111,7 @@ func (p *Plan) planTools(targets, scopes []string) {
 			}
 			// Plan native targets before Cursor, regardless of flag order.
 			planned := map[string]*step{}
-			for _, h := range hosts.All {
+			for _, h := range planOrder {
 				if !slices.Contains(targets, h) {
 					continue
 				}

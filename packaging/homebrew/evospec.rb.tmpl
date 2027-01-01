@@ -1,0 +1,40 @@
+# 正式发布并启用 Tap 后，将 @VERSION@ 替换为不含 v 的版本号，
+# 将四个 @SHA256_...@ 替换为逐个核验的对应平台摘要，保存为 Formula/evospec.rb。
+class Evospec < Formula
+  desc "Manage EvoSpec skills and project guidance"
+  homepage "https://github.com/kangapp/EvoSpec"
+  version "@VERSION@"
+  license "Apache-2.0"
+
+  on_macos do
+    on_arm do
+      url "https://github.com/kangapp/EvoSpec/releases/download/v#{version}/evospec-#{version}-darwin-arm64", using: :nounzip
+      sha256 "@SHA256_DARWIN_ARM64@"
+    end
+    on_intel do
+      url "https://github.com/kangapp/EvoSpec/releases/download/v#{version}/evospec-#{version}-darwin-amd64", using: :nounzip
+      sha256 "@SHA256_DARWIN_AMD64@"
+    end
+  end
+
+  on_linux do
+    on_arm do
+      url "https://github.com/kangapp/EvoSpec/releases/download/v#{version}/evospec-#{version}-linux-arm64", using: :nounzip
+      sha256 "@SHA256_LINUX_ARM64@"
+    end
+    on_intel do
+      url "https://github.com/kangapp/EvoSpec/releases/download/v#{version}/evospec-#{version}-linux-amd64", using: :nounzip
+      sha256 "@SHA256_LINUX_AMD64@"
+    end
+  end
+
+  def install
+    os = OS.mac? ? "darwin" : "linux"
+    arch = Hardware::CPU.arm? ? "arm64" : "amd64"
+    bin.install "evospec-#{version}-#{os}-#{arch}" => "evospec"
+  end
+
+  test do
+    assert_match "evospec #{version}", shell_output("#{bin}/evospec --version")
+  end
+end

@@ -200,13 +200,15 @@ func (p *Plan) noteSkills(h string) {
 	p.warn(h + " 仅接入基础引导，尚未确认完整的专项能力。需要时可运行 install skills")
 }
 
-func (p *Plan) joinCursorSkills() bool {
+func (p *Plan) joinSkills(h string) bool {
 	for _, s := range p.steps {
-		if s.Object != "skills" || s.issue != nil || s.State != "complete" && len(s.writes) == 0 {
+		if s.Object != "skills" || !slices.Contains(p.env.Candidates(h, s.Scope), s.Path) {
 			continue
 		}
-		if slices.Contains(p.env.Candidates(hosts.Cursor, s.Scope), s.Path) {
-			s.Host += "," + hosts.Cursor
+		// The agents preset has exactly one target per scope. Keep a
+		// pending repair on that directory instead of planning it twice.
+		if h == hosts.Agents || strings.Contains(s.Host, hosts.Agents) || s.issue == nil && (s.State == "complete" || len(s.writes) > 0) {
+			s.Host += "," + h
 			return true
 		}
 	}
@@ -306,12 +308,12 @@ func (p *Plan) manageSkills(h, scope string) {
 			p.warn("保留额外发现候选 " + dir + "，请按原安装来源管理")
 			continue
 		}
-		if h == hosts.Cursor && i > 0 {
+		if h == hosts.Agents || h == hosts.Cursor && i > 0 {
 			if previous := slices.IndexFunc(p.steps, func(s *step) bool { return s.Scope == scope && s.Path == dir }); previous >= 0 {
 				p.steps[previous].Host += "," + h
 				continue
 			}
-			if len(p.o.Hosts) == 0 || len(p.o.Hosts) > 1 && p.o.Operation == "update" {
+			if h == hosts.Cursor && (len(p.o.Hosts) == 0 || len(p.o.Hosts) > 1 && p.o.Operation == "update") {
 				p.warn("保留未选定的共享目录，Cursor 仍可发现 " + dir)
 				continue
 			}
