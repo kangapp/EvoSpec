@@ -3,6 +3,7 @@ package platform
 import (
 	"io/fs"
 	"os"
+	"runtime"
 	"syscall"
 	"unsafe"
 
@@ -21,6 +22,19 @@ func singleLink(f *os.File, _ fs.FileInfo) bool {
 	var info windows.ByHandleFileInformation
 	return windows.GetFileInformationByHandle(windows.Handle(f.Fd()), &info) == nil && info.NumberOfLinks == 1
 }
+func tokenOwnerSID(token windows.Token) (*windows.SID, []byte, error) {
+	var n uint32
+	err := windows.GetTokenInformation(token, windows.TokenOwner, nil, 0, &n)
+	if err != windows.ERROR_INSUFFICIENT_BUFFER || n < uint32(unsafe.Sizeof((*windows.SID)(nil))) {
+		return nil, nil, err
+	}
+	buf := make([]byte, n)
+	if err := windows.GetTokenInformation(token, windows.TokenOwner, &buf[0], n, &n); err != nil {
+		return nil, nil, err
+	}
+	return *(**windows.SID)(unsafe.Pointer(&buf[0])), buf, nil
+}
+
 func Owned(p string, _ fs.FileInfo) bool {
 	desc, err := windows.GetNamedSecurityInfo(p, windows.SE_FILE_OBJECT, windows.OWNER_SECURITY_INFORMATION)
 	if err != nil {
@@ -30,8 +44,15 @@ func Owned(p string, _ fs.FileInfo) bool {
 	if err != nil || owner == nil {
 		return false
 	}
-	user, err := windows.GetCurrentProcessToken().GetTokenUser()
-	return err == nil && owner.Equals(user.User.Sid)
+	token := windows.GetCurrentProcessToken()
+	if user, err := token.GetTokenUser(); err == nil && user != nil && owner.Equals(user.User.Sid) {
+		return true
+	}
+	// Elevated processes on Windows create files owned by TokenOwner (e.g., BUILTIN\Administrators).
+	defOwner, buf, err := tokenOwnerSID(token)
+	ok := err == nil && defOwner != nil && owner.Equals(defOwner)
+	runtime.KeepAlive(buf)
+	return ok
 }
 func Executable(s fs.FileInfo) bool { return s.Mode().IsRegular() }
 func canStage(path string) error {
