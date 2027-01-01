@@ -71,12 +71,26 @@ class Behavior(unittest.TestCase):
             drafted = json.loads(proc.stdout)
             sample = drafted["IN-032/单停"]["未误关另一入口"]
             self.assertIsNone(sample[0])
-            names = {item["name"]: item["status"] for item in sample[1]["draft_tests"]}
-            self.assertEqual(names["Test_IN_032"], "fail")
-            self.assertEqual(names["Test_IN_032/sub"], "pass")
-            self.assertEqual(names["Test_IN_032_skip"], "skip")
+            names = {item["name"]: item for item in sample[1]["draft_tests"]}
+            self.assertEqual(names["Test_IN_032"]["status"], "fail")
+            self.assertEqual(names["Test_IN_032"]["elapsed_s"], 0.2)
+            self.assertEqual(names["Test_IN_032"]["package"], "evospec/manage")
+            self.assertEqual(names["Test_IN_032/sub"]["status"], "pass")
+            self.assertEqual(names["Test_IN_032_skip"]["status"], "skip")
             self.assertNotIn("Test_AC_IN_032", names)
             self.assertNotIn("Test_IN_0320", names)
+            later = [
+                {"Action": "fail", "Package": "evospec/manage", "Test": "Test_IN_032", "Elapsed": 1},
+                {"Action": "pass", "Package": "evospec/manage", "Test": "Test_IN_032", "Elapsed": 2},
+            ]
+            (Path(tmp) / "go.json").write_text("\n".join(json.dumps(x) for x in later) + "\n", encoding="utf-8")
+            again = subprocess.run([sys.executable, IMPACT / "scripts/check.py", "acceptance.md", "--init",
+                                    "--require", "IN-032/单停", "--from-go-json", "go.json"],
+                                   cwd=tmp, capture_output=True, text=True)
+            self.assertEqual(again.returncode, 0, again.stderr + again.stdout)
+            kept = json.loads(again.stdout)["IN-032/单停"]["未误关另一入口"][1]["draft_tests"][0]
+            self.assertEqual(kept["status"], "fail")
+            self.assertEqual(kept["elapsed_s"], 1)
             (Path(tmp) / "got").write_text(json.dumps(drafted), encoding="utf-8")
             back = subprocess.run([sys.executable, IMPACT / "scripts/check.py", "acceptance.md", "got",
                                    "--require", "IN-032/单停"], cwd=tmp, capture_output=True, text=True)
@@ -138,3 +152,16 @@ class Behavior(unittest.TestCase):
                                    "--require", "IN-032/单停", "--from-junit", "root.xml"],
                                   cwd=tmp, capture_output=True, text=True)
             self.assertEqual(root.returncode, 2)
+            payload = '<!DOCTYPE testsuite><testsuite><testcase name="IN-032"/></testsuite>'
+            for encoding in ("utf-16le", "utf-16be"):
+                (Path(tmp) / "junit.xml").write_bytes(payload.encode(encoding))
+                sneaky = subprocess.run([sys.executable, IMPACT / "scripts/check.py", "acceptance.md", "--init",
+                                         "--require", "IN-032/单停", "--from-junit", "junit.xml"],
+                                        cwd=tmp, capture_output=True, text=True)
+                self.assertEqual(sneaky.returncode, 2, sneaky.stderr + sneaky.stdout)
+                self.assertEqual(json.loads(sneaky.stdout)["status"], "error")
+            (Path(tmp) / "junit.xml").write_bytes(b"\xff\xfe" + payload.encode("utf-16le"))
+            bom = subprocess.run([sys.executable, IMPACT / "scripts/check.py", "acceptance.md", "--init",
+                                  "--require", "IN-032/单停", "--from-junit", "junit.xml"],
+                                 cwd=tmp, capture_output=True, text=True)
+            self.assertEqual(bom.returncode, 2)

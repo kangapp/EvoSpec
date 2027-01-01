@@ -30,11 +30,9 @@ func TestToolUpgradeManagedReleasesTo102(t *testing.T) {
 			}
 			o := Options{Operation: "check", Object: "tools", Hosts: []string{hosts.Codex}, Tools: []string{"impact", "challenge"}}
 			r := expect(t, Prepare(o).Execute(), "success", false)
-			if len(r.Results) != 2 {
-				t.Fatal(r)
-			}
+			assertToolResults(t, r, map[string]string{"impact": "outdated", "challenge": "outdated"}, version)
 			for _, item := range r.Results {
-				if item.State != "outdated" || item.Version != version || item.Ownership != "cli" || item.BundledVersion != "1.0.2" {
+				if item.Ownership != "cli" || item.BundledVersion != "1.0.2" {
 					t.Fatal(item)
 				}
 			}
@@ -64,11 +62,7 @@ func TestToolUpgradeManagedReleasesTo102(t *testing.T) {
 			}
 			o.Operation = "check"
 			r = expect(t, Prepare(o).Execute(), "success", false)
-			for _, item := range r.Results {
-				if item.State != "complete" || item.Version != "1.0.2" {
-					t.Fatal(item)
-				}
-			}
+			assertToolResults(t, r, map[string]string{"impact": "complete", "challenge": "complete"}, "1.0.2")
 			o.Operation = "update"
 			expect(t, Prepare(o).Execute(), "success", false)
 		})
@@ -90,17 +84,56 @@ func TestToolUpgradeLeavesManualCopy(t *testing.T) {
 		t.Fatal("manual copy acquired a management record")
 	}
 	r := expect(t, Prepare(Options{Operation: "check", Object: "tools", Hosts: []string{hosts.Codex}, Tools: []string{"impact", "challenge"}}).Execute(), "success", false)
-	var sawManual, sawUpdated bool
-	for _, item := range r.Results {
-		if item.Tool == "impact" && item.Ownership == "manual" && item.State == "manual" {
-			sawManual = true
-		}
-		if item.Tool == "challenge" && item.Version == "1.0.2" && item.State == "complete" {
-			sawUpdated = true
-		}
-	}
-	if !sawManual || !sawUpdated {
+	if len(r.Results) != 2 {
 		t.Fatal(r)
+	}
+	got := map[string]Result{}
+	for _, item := range r.Results {
+		got[item.Tool] = item
+	}
+	if got["impact"].Ownership != "manual" || got["impact"].State != "manual" || got["challenge"].Version != "1.0.2" || got["challenge"].State != "complete" {
+		t.Fatal(r)
+	}
+}
+
+func TestCurrentToolInstallAndManualCopy(t *testing.T) {
+	home, _ := fixture(t)
+	o := Options{Operation: "install", Object: "tools", Hosts: []string{hosts.Codex}, Tools: []string{"challenge"}}
+	expect(t, Prepare(o).Execute(), "success", true)
+	manual := filepath.Join(home, ".agents", "skills", "evospec-impact", "SKILL.md")
+	save(t, manual, []byte("manual copy"))
+	expect(t, Prepare(Options{Operation: "update", Object: "tools", Hosts: []string{hosts.Codex}, Tools: []string{"impact", "challenge"}}).Execute(), "success", false)
+	if string(read(t, manual)) != "manual copy" || hosts.Exists(filepath.Join(home, ".agents", "evospec-impact.json")) {
+		t.Fatal("manual copy taken over")
+	}
+	r := expect(t, Prepare(Options{Operation: "check", Object: "tools", Hosts: []string{hosts.Codex}, Tools: []string{"impact", "challenge"}}).Execute(), "success", false)
+	if len(r.Results) != 2 {
+		t.Fatal(r)
+	}
+	got := map[string]Result{}
+	for _, item := range r.Results {
+		got[item.Tool] = item
+	}
+	if got["impact"].State != "manual" || got["challenge"].State != "complete" || got["challenge"].Version != "1.0.2" {
+		t.Fatal(r)
+	}
+	expect(t, Prepare(Options{Operation: "update", Object: "tools", Hosts: []string{hosts.Codex}, Tools: []string{"challenge"}}).Execute(), "success", false)
+}
+
+func assertToolResults(t *testing.T, r Report, states map[string]string, version string) {
+	t.Helper()
+	if len(r.Results) != 2 {
+		t.Fatal(r)
+	}
+	got := map[string]Result{}
+	for _, item := range r.Results {
+		got[item.Tool] = item
+	}
+	for tool, state := range states {
+		item, ok := got[tool]
+		if !ok || item.State != state || item.Version != version {
+			t.Fatal(r)
+		}
 	}
 }
 
@@ -117,7 +150,7 @@ func plantManagedTool(t *testing.T, repo, home, key, version, id string) {
 	t.Helper()
 	tag := "tools-v" + version
 	if err := exec.Command("git", "-C", repo, "rev-parse", "--verify", tag+"^{commit}").Run(); err != nil {
-		t.Fatalf("missing %s", tag)
+		t.Skipf("historical tool upgrade requires Git revision %s", tag)
 	}
 	raw, err := exec.Command("git", "-C", repo, "archive", "--format=zip", tag, "resources/tools/evospec-"+key).Output()
 	if err != nil {

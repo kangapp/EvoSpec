@@ -10,8 +10,7 @@ from xml.etree import ElementTree as ET
 
 ID_RE = re.compile(r"^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$")
 LIST_RE = re.compile(
-    r"^[-*+]\s+\*\*([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+)\s+·\s+[^*]+\*\*"
-    r"(?:\s*[（(][^）)\n]*[）)])?\s*[:：]?\s*(.+)$"
+    r"^[-*+]\s+\*\*([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+)\s+·\s+[^*]+\*\*(.*)$"
 )
 HEAD2_RE = re.compile(r"^##\s+([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+)\s+·\s+")
 HEAD3_RE = re.compile(r"^###\s+(\S+)\s+·\s+")
@@ -68,11 +67,44 @@ def summary(failures, gaps):
     return dict(status=status, failures=failures, gaps=gaps)
 
 
+def raw_clauses(text):
+    return [v.strip() for v in re.split("[，。；]", text)]
+
+
 def split_clauses(text):
-    clauses = [v.strip() for v in re.split("[，。；]", text) if v.strip()]
+    clauses = [v for v in raw_clauses(text) if v]
     if not clauses or len(clauses) != len(set(clauses)):
         return [text]
     return clauses
+
+
+def usable_expected(value):
+    text = value.strip()
+    return bool(text) and any(raw_clauses(text))
+
+
+def strip_list_note(rest):
+    rest = rest.lstrip()
+    if rest.startswith("（"):
+        end = rest.find("）")
+        if end < 0:
+            return rest
+        rest = rest[end + 1:].lstrip()
+    elif rest.startswith("("):
+        depth = 0
+        for i, ch in enumerate(rest):
+            if ch == "(":
+                depth += 1
+            elif ch == ")":
+                depth -= 1
+                if depth == 0:
+                    rest = rest[i + 1:].lstrip()
+                    break
+        else:
+            return rest
+    if rest[:1] in ":：":
+        rest = rest[1:].lstrip()
+    return rest
 
 
 def visible_lines(path):
@@ -113,7 +145,9 @@ def visible_lines(path):
 def remember(result, name, line, value):
     if name in result:
         raise ValueError(f"重复验收标识 {name}，第 {line} 行")
-    result[name] = (line, value)
+    if not usable_expected(value):
+        raise ValueError(f"验收预期为空 {name}，第 {line} 行")
+    result[name] = (line, value.strip())
 
 
 def criteria(path):
@@ -130,7 +164,7 @@ def criteria(path):
             section = heading[1] if heading else None
         listed = LIST_RE.match(text)
         if listed and len(re.findall(r"\*\*[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+\s+·\s+", text)) == 1:
-            remember(result, listed[1], line, listed[2].strip())
+            remember(result, listed[1], line, strip_list_note(listed[2]))
             table = False
             continue
         if text.startswith("|") and text.endswith("|"):
@@ -167,7 +201,7 @@ def acceptance(path, observed, required, previous):
             continue
         for clause in sorted(previous.get(name, {}).keys() - observed[name].keys()):
             gaps.append(dict(path=name, field=clause, reason="上次覆盖的分句本次未验证"))
-        clauses = split_clauses(text)
+        clauses = raw_clauses(text)
         for clause, sample in observed[name].items():
             if clause != text and clauses.count(clause) != 1:
                 gaps.append(dict(path=name, field=clause, reason="预期分句已变或不唯一"))
@@ -233,10 +267,11 @@ def load_go_json(path):
         if not mapped:
             continue
         key = (package or "", test)
-        item = found.setdefault(key, dict(source="go-json", name=test, status=None, elapsed_s=0.0,
-                                          match=f"{package or ''} {test}"))
-        item["status"] = keep_status(item["status"], mapped)
-        if "Elapsed" in event:
+        item = found.setdefault(key, dict(source="go-json", name=test, package=package or "",
+                                          status=None, elapsed_s=0.0, match=f"{package or ''} {test}"))
+        previous = item["status"]
+        item["status"] = keep_status(previous, mapped)
+        if item["status"] != previous and "Elapsed" in event:
             item["elapsed_s"] = event["Elapsed"]
     records = []
     for item in found.values():
@@ -273,11 +308,16 @@ def load_junit(path):
     if size > JUNIT_LIMIT:
         raise ValueError("JUnit XML 超过大小限制")
     raw = path.read_bytes()
-    text = raw.decode("utf-8")
+    if b"\x00" in raw:
+        raise ValueError("JUnit XML 编码无效")
+    try:
+        text = raw.decode("utf-8-sig")
+    except UnicodeDecodeError as exc:
+        raise ValueError("JUnit XML 编码无效") from exc
     if re.search(r"<!DOCTYPE|<!ENTITY", text, re.I):
         raise ValueError("JUnit XML 含外部实体声明")
     try:
-        root = ET.fromstring(raw)
+        root = ET.fromstring(text)
     except ET.ParseError as exc:
         raise ValueError("JUnit XML 无法解析") from exc
     if local(root.tag) not in ("testsuite", "testsuites"):
@@ -305,7 +345,10 @@ def draft_for(cid, records):
     for item in records:
         blob = item.get("match", item["name"])
         if matches_id(blob, cid) or matches_id(item["name"], cid):
-            hits.append({k: item[k] for k in ("source", "name", "status", "elapsed_s")})
+            draft = {k: item[k] for k in ("source", "name", "status", "elapsed_s")}
+            if item["source"] == "go-json":
+                draft["package"] = item.get("package", "")
+            hits.append(draft)
     hits.sort(key=lambda x: (x["source"], x["name"], x["status"]))
     return hits
 
@@ -320,9 +363,12 @@ def skeleton(path, required, records):
         if not action.strip() or key not in standards:
             raise ValueError("未找到验收标识或缺少操作名")
         text = standards[key][1]
+        clauses = split_clauses(text)
+        if not clauses or any(not clause.strip() for clause in clauses):
+            raise ValueError("验收预期为空")
         drafts = draft_for(key, records)
         evidence = dict(draft_tests=drafts) if drafts else ""
-        observed[name] = {clause: [None, evidence if drafts else ""] for clause in split_clauses(text)}
+        observed[name] = {clause: [None, evidence if drafts else ""] for clause in clauses}
     return observed
 
 
