@@ -40,16 +40,16 @@ class Tools(unittest.TestCase):
         (self.src / "flag").write_text("1")
         self.job = self.path / "job"
         self.task = self.path / "task"
-        self.task.write_text("同一题")
+        self.task.write_text("同一题", encoding="utf-8")
         self.probe = self.path / "test.py"
 
     def cli(self, *args, exit=0):
-        p = subprocess.run([sys.executable, *args], capture_output=True, text=True, cwd=self.path)
+        p = subprocess.run([sys.executable, *args], capture_output=True, text=True, encoding="utf-8", cwd=self.path)
         self.assertEqual(p.returncode, exit, p.stderr + p.stdout)
         return json.loads(p.stdout)
 
     def impact(self, code, exit=0):
-        self.probe.write_text(code)
+        self.probe.write_text(code, encoding="utf-8")
         return self.cli(IMPACT, self.probe, "--source", self.src, exit=exit)
 
     def prepare(self):
@@ -57,7 +57,7 @@ class Tools(unittest.TestCase):
 
     def record(self, name, code=YES, exit=0):
         seat = self.job / name
-        (seat / "probe.py").write_text(code)
+        (seat / "probe.py").write_text(code, encoding="utf-8")
         return self.cli(ARENA, "record", seat, exit=exit)
 
     def test_impact_difference_and_mutable_value(self):
@@ -129,9 +129,9 @@ class Tools(unittest.TestCase):
         with (self.job / "A/probe.py").open("a") as f:
             f.write("\n# edited")
         b = self.job / "B/observed.json"
-        old = json.loads(b.read_text())
+        old = json.loads(b.read_text(encoding="utf-8"))
         old["observed"]["cases"]["first"][1] = 900
-        b.write_text(json.dumps(old))
+        b.write_text(json.dumps(old), encoding="utf-8")
         r = self.cli(ARENA, "replay", self.job, "A", "B", exit=1)
         self.assertEqual(r["A"]["status"], "error")
         self.assertEqual(r["B"]["status"], "unstable")

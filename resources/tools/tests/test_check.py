@@ -19,9 +19,9 @@ class Behavior(unittest.TestCase):
     def run_check(self, expected, observed, rc, *args):
         with tempfile.TemporaryDirectory() as tmp:
             for name, data in (("want", expected), ("got", observed)):
-                (Path(tmp) / name).write_text(data if isinstance(data, str) else json.dumps(data))
+                (Path(tmp) / name).write_text(data if isinstance(data, str) else json.dumps(data), encoding="utf-8")
             result = subprocess.run([sys.executable, IMPACT / "scripts/check.py", "want", "got", *args],
-                                    cwd=tmp, capture_output=True, text=True)
+                                    cwd=tmp, capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(result.returncode, rc, result.stderr + result.stdout)
             return json.loads(result.stdout)
 
@@ -66,7 +66,7 @@ class Behavior(unittest.TestCase):
             (Path(tmp) / "go.json").write_text("\n".join(json.dumps(x) for x in events) + "\n", encoding="utf-8")
             proc = subprocess.run([sys.executable, IMPACT / "scripts/check.py", "acceptance.md", "--init",
                                    "--require", "IN-032/单停", "--from-go-json", "go.json"],
-                                  cwd=tmp, capture_output=True, text=True)
+                                  cwd=tmp, capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
             drafted = json.loads(proc.stdout)
             sample = drafted["IN-032/单停"]["未误关另一入口"]
@@ -86,26 +86,26 @@ class Behavior(unittest.TestCase):
             (Path(tmp) / "go.json").write_text("\n".join(json.dumps(x) for x in later) + "\n", encoding="utf-8")
             again = subprocess.run([sys.executable, IMPACT / "scripts/check.py", "acceptance.md", "--init",
                                     "--require", "IN-032/单停", "--from-go-json", "go.json"],
-                                   cwd=tmp, capture_output=True, text=True)
+                                   cwd=tmp, capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(again.returncode, 0, again.stderr + again.stdout)
             kept = json.loads(again.stdout)["IN-032/单停"]["未误关另一入口"][1]["draft_tests"][0]
             self.assertEqual(kept["status"], "fail")
             self.assertEqual(kept["elapsed_s"], 1)
             (Path(tmp) / "got").write_text(json.dumps(drafted), encoding="utf-8")
             back = subprocess.run([sys.executable, IMPACT / "scripts/check.py", "acceptance.md", "got",
-                                   "--require", "IN-032/单停"], cwd=tmp, capture_output=True, text=True)
+                                   "--require", "IN-032/单停"], cwd=tmp, capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(back.returncode, 2, back.stderr + back.stdout)
             self.assertEqual(json.loads(back.stdout)["status"], "incomplete")
             (Path(tmp) / "bad.json").write_text("{}\nnot-json\n", encoding="utf-8")
             bad = subprocess.run([sys.executable, IMPACT / "scripts/check.py", "acceptance.md", "--init",
                                   "--require", "IN-032/单停", "--from-go-json", "bad.json"],
-                                 cwd=tmp, capture_output=True, text=True)
+                                 cwd=tmp, capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(bad.returncode, 2)
             self.assertEqual(json.loads(bad.stdout)["status"], "error")
             (Path(tmp) / "empty.json").write_text("", encoding="utf-8")
             empty = subprocess.run([sys.executable, IMPACT / "scripts/check.py", "acceptance.md", "--init",
                                     "--require", "IN-032/单停", "--from-go-json", "empty.json"],
-                                   cwd=tmp, capture_output=True, text=True)
+                                   cwd=tmp, capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(empty.returncode, 2)
 
     def test_from_junit_status_and_rejections(self):
@@ -126,7 +126,7 @@ class Behavior(unittest.TestCase):
             (Path(tmp) / "junit.xml").write_text(xml, encoding="utf-8")
             proc = subprocess.run([sys.executable, IMPACT / "scripts/check.py", "acceptance.md", "--init",
                                    "--require", "IN-032/单停", "--from-junit", "junit.xml"],
-                                  cwd=tmp, capture_output=True, text=True)
+                                  cwd=tmp, capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(proc.returncode, 0, proc.stderr + proc.stdout)
             sample = json.loads(proc.stdout)["IN-032/单停"]["未误关另一入口"]
             self.assertIsNone(sample[0])
@@ -139,29 +139,29 @@ class Behavior(unittest.TestCase):
             (Path(tmp) / "doctype.xml").write_text("<!DOCTYPE foo [<!ENTITY x 'y'>]><testsuite/>", encoding="utf-8")
             bad = subprocess.run([sys.executable, IMPACT / "scripts/check.py", "acceptance.md", "--init",
                                   "--require", "IN-032/单停", "--from-junit", "doctype.xml"],
-                                 cwd=tmp, capture_output=True, text=True)
+                                 cwd=tmp, capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(bad.returncode, 2)
             self.assertEqual(json.loads(bad.stdout)["status"], "error")
             (Path(tmp) / "broken.xml").write_text("<testsuites><testsuite>", encoding="utf-8")
             broken = subprocess.run([sys.executable, IMPACT / "scripts/check.py", "acceptance.md", "--init",
                                      "--require", "IN-032/单停", "--from-junit", "broken.xml"],
-                                    cwd=tmp, capture_output=True, text=True)
+                                    cwd=tmp, capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(broken.returncode, 2)
             (Path(tmp) / "root.xml").write_text("<report></report>", encoding="utf-8")
             root = subprocess.run([sys.executable, IMPACT / "scripts/check.py", "acceptance.md", "--init",
                                    "--require", "IN-032/单停", "--from-junit", "root.xml"],
-                                  cwd=tmp, capture_output=True, text=True)
+                                  cwd=tmp, capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(root.returncode, 2)
             payload = '<!DOCTYPE testsuite><testsuite><testcase name="IN-032"/></testsuite>'
             for encoding in ("utf-16le", "utf-16be"):
                 (Path(tmp) / "junit.xml").write_bytes(payload.encode(encoding))
                 sneaky = subprocess.run([sys.executable, IMPACT / "scripts/check.py", "acceptance.md", "--init",
                                          "--require", "IN-032/单停", "--from-junit", "junit.xml"],
-                                        cwd=tmp, capture_output=True, text=True)
+                                        cwd=tmp, capture_output=True, text=True, encoding="utf-8")
                 self.assertEqual(sneaky.returncode, 2, sneaky.stderr + sneaky.stdout)
                 self.assertEqual(json.loads(sneaky.stdout)["status"], "error")
             (Path(tmp) / "junit.xml").write_bytes(b"\xff\xfe" + payload.encode("utf-16le"))
             bom = subprocess.run([sys.executable, IMPACT / "scripts/check.py", "acceptance.md", "--init",
                                   "--require", "IN-032/单停", "--from-junit", "junit.xml"],
-                                 cwd=tmp, capture_output=True, text=True)
+                                 cwd=tmp, capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(bom.returncode, 2)

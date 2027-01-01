@@ -24,7 +24,7 @@ class Acceptance(unittest.TestCase):
                 (Path(tmp) / "previous").write_text(json.dumps(previous))
                 args.extend(["--previous", "previous"])
             proc = subprocess.run([sys.executable, CHECK, "acceptance.md", "got", *args],
-                                  cwd=tmp, capture_output=True, text=True)
+                                  cwd=tmp, capture_output=True, text=True, encoding="utf-8")
             self.assertEqual(proc.returncode, code, proc.stderr + proc.stdout)
             return json.loads(proc.stdout)
 
@@ -63,7 +63,7 @@ class Acceptance(unittest.TestCase):
         self.verify(TABLE, current, 2, PATH, previous={})
 
     def run_cli(self, tmp, args, code):
-        proc = subprocess.run([sys.executable, CHECK, *args], cwd=tmp, capture_output=True, text=True)
+        proc = subprocess.run([sys.executable, CHECK, *args], cwd=tmp, capture_output=True, text=True, encoding="utf-8")
         self.assertEqual(proc.returncode, code, proc.stderr + proc.stdout)
         return json.loads(proc.stdout)
 
