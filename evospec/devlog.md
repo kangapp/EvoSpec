@@ -284,3 +284,14 @@ Orca 调度 Codex、Cursor、Kimi 共 27 个会话。第四轮中 Codex、Cursor
 - **工具包 1.1.0 与 CLI 离线选装**：`resources/tools.go`、`resources/bundle.go`、`resources/tool-releases.json`（保留 `1.0.0`～`1.0.3` 并新增 `1.1.0` 三项摘要）、`cmd/evospec/{main,menu}.go`、`internal/manage/plan.go` 与 `resources/tools/README.md` 同步支持 `--tool sharpen`；默认安装仍保持六项核心，旧版受管 `1.0.3` 升级至 `1.1.0` 仅更新已装项、绝不自动补装未选的 `sharpen`。
 - **验证证据**：`go mod verify`、`go vet ./...`、`go test -count=1 ./...`（6 包全绿，含 `TestToolRelease`、`TestSharpenToolLifecycle`、`TestUpgradeFromV103DoesNotInstallUnselectedSharpen`）、Python 工具自测 30/30、Eval 单测 13/13 与 `darwin/arm64` 隔离候选二进制端到端生命周期全通过；Orca 编排 Codex/Claude 完成 Baseline/v1/v2 对照后，又由 Antigravity、Codex（`gpt-6.3-astra`）、Claude（`MiniMax-M4`）3 个异构 Agent 针对最终落盘源码完成 5 个全新场景（含仅提名称守门反例、前端批量删撤回、后端异步大报表、冲突红线换框与老配置兼容迁移）15/15 零修改验证；归档后本仓库 `evospec check knowledge --project . --json` 现行零断链零撞号。
 - **限制**：候选二进制仅在 `darwin/arm64` 实跑未在 Windows/Linux 真机复测；本轮多场景实测中 `cursor` 因本机 `Failed to initialize session services` 启动失败未取得样本；未在真实宿主新会话实测 Codex `openai.yaml` 拦截；未发布 Release、未推送远程、未提交 Git，对外门面文档暂保留已发布的 `v0.5.1` / `tools-v1.0.3` 链接，本仓库项目级安装副本仍按 [D-0006](decision.md#d-0006--使用已交付的-evospec-开发后续版本) 保持正式 `0.5.1`。
+
+
+## 2027-01-01 · 发布 EvoSpec 0.5.2 与独立工具包 1.1.0，CI / Release 全绿并自举升级
+
+按用户授权，从[同一提交 `661aef8`](https://github.com/kangapp/EvoSpec/commit/661aef892812dcb8f5f2cd2ee857761faa32a31f)先后发布[独立工具包 v1.1.0](https://github.com/kangapp/EvoSpec/releases/tag/tools-v1.1.0)（`--latest=false`，2 份附件）与 [EvoSpec v0.5.2](https://github.com/kangapp/EvoSpec/releases/tag/v0.5.2)（保持 GitHub Latest，7 份附件），包含 [0023 新增纯文本独立工具 evospec-sharpen](archive/2027-01-01-0023-sharpen-tool/change.md) 与 `v0.5.1` 历史基线。
+
+- **八代一步直升与三项可选工具**：`resources/baselines.json` 收入正式 `v0.5.1` 基线（覆盖 `0.1.2`～`0.5.1` 八代）；`resources/tool-releases.json` 保留 `1.0.0`～`1.0.3` 并新增 `1.1.0` 三项摘要，CLI 与菜单支持 `--tool sharpen`，旧版升级不自动补装未选工具。
+- **跨平台验证与双 CI 全绿**：回下载全部 9 份 GitHub Release 附件，SHA-256 与本地构建产物逐字节一致；`EvoSpec-tools-v1.1.0.zip` 脱仓解压校验及 Python 30/30 自测全绿；macOS ARM64 本机与 macOS AMD64 Rosetta 转译实测从正式 `0.5.1` 一步直升 `0.5.2`、`impact` 升至 `1.1.0`、`sharpen` 独立选装与退出全通过；推送触发的双平台常规 [CI `53146479474`](https://github.com/kangapp/EvoSpec/actions/runs/53146479474) 与 [Release CI `53146561490`](https://github.com/kangapp/EvoSpec/actions/runs/53146561490)（含 `windows-latest` 与 `ubuntu-latest`）均全绿通过。
+- **按 [D-0006](decision.md#d-0006--使用已交付的-evospec-开发后续版本) 自举升级本仓库与个人环境**：脱离 Orca 注入的 `CODEX_HOME` 后，使用回下载核验后的正式 `evospec-0.5.2-darwin-arm64` 预览并联合升级，本仓库安装副本单独提交 `cc6a455`：个人 CLI（`~/.local/bin/evospec`）、项目引导 `evospec/guidance.md` 与四套六项核心 Skill 均升至 `0.5.2`，个人已选装工具 `impact`/`challenge` 升至 `1.1.0`（未选的 `sharpen` 保持 `missing`），根 `AGENTS.md` 索引原样保留；`check` 零警告零问题、`update` 重复运行 `changed=false` 幂等、`hook reminder` 返回 `0.5.2`，并已从磁盘完整重读更新后的 `evospec/guidance.md`。
+
+**限制**：所有平台产物仍无正式发布者签名或 macOS 公证；个人 Windows 桌面下载信誉、用户 `PATH` 交互、Linux 桌面端与真实宿主新会话加载仍待实测；本次未同步 `gh-pages` 官网静态页（可按需另行更新）。
