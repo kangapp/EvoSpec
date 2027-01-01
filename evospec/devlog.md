@@ -197,3 +197,9 @@ Codex、Kimi、Cursor 完成 18 次盲测、3 次交叉盲评和 4 次定向复�
 Go 模块校验、静态检查及 5 个包测试通过。macOS ARM64、转译运行的 macOS AMD64 与两种架构的 Linux 容器均从正式 0.4.1 升级，核对了预览、重复更新、新装一致性、停用卸载、手改保护、选装工具更新及个人和项目联合升级。Windows AMD64 仅编译程序与测试并做静态检查。未提供发布者签名或 macOS 公证，未实测浏览器下载放行和升级后宿主新会话加载。
 
 按 [D-0006](decision.md#d-0006--使用已交付的-evospec-开发后续版本) 使用回下载并核验的 macOS ARM64 正式 CLI 联合升级本仓库和个人环境。个人 CLI、项目引导与四套核心 Skill 均为 0.4.2，个人已选装的两项工具为 1.0.1。资源与发行内容一致，检查无警告，重复更新无改动。
+
+## 2027-01-01 · 0013 验收示例的承诺边界
+
+用户确认交付 [0013-r4](archive/2027-01-01-0013-acceptance-boundaries/change.md)。`evospec-evolve` 按入口逐例核对预期，区分测过的输入与获认可的处置。只确认上限时仍验上界，明确整批拒绝或只收前若干项时按约定验实际结果。已同步[标准提炼](specs/knowledge/acceptance-criteria.md)、[三方合并](specs/knowledge/specifications.md)与[验收对照](specs/knowledge/acceptance.md#共识转化对照)。
+
+Orca 调度 Codex、Cursor、Kimi 共 27 个会话。第四轮中 Codex、Cursor 均保留出库与导入上限，未擅定超限处置。Kimi 仍漏验导入上界，并对本地副本保留、成功扣额等作额外推断。Go 模块校验、静态检查、5 个包的测试及 20 项 Python 测试通过。未发布，项目安装仍为 `0.4.2`。
