@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io/fs"
 	"os"
+	"path"
 	"path/filepath"
 	"regexp"
 	"sort"
@@ -47,6 +48,16 @@ type checker struct {
 	acceptance []string
 	seenAccept map[string]bool
 	onlyGuide  bool
+
+	decisions       []decisionFile
+	devlog          *string
+	hasDevlogShards bool
+	recorded        map[string]bool
+	archives        map[string]bool // entry name to safe directory, including non-directories for legacy checks
+}
+
+type decisionFile struct {
+	rel, physical, data string
 }
 
 var (
@@ -73,6 +84,8 @@ func Check(projectRoot string) (Report, error) {
 		ancestors:  map[string]bool{},
 		unsafePath: map[string]bool{},
 		seenAccept: map[string]bool{},
+		recorded:   map[string]bool{},
+		archives:   map[string]bool{},
 	}
 
 	got := c.resolvePOSIX("evospec")
@@ -171,6 +184,9 @@ func (c *checker) onlyGuidance() (bool, error) {
 func (c *checker) walk(rel string) error {
 	rel = filepath.ToSlash(rel)
 	got := c.resolvePOSIX(rel)
+	if parentLogical(rel) == "evospec/archive" {
+		c.archives[path.Base(rel)] = got.Kind == pathDir && !c.ancestors[got.Physical]
+	}
 	switch got.Kind {
 	case pathMissing:
 		c.addFinding(rel, 0, StateUnsafe, "无法读取路径")
@@ -179,6 +195,10 @@ func (c *checker) walk(rel string) error {
 		c.addFinding(rel, 0, StateUnsafe, got.Why)
 		return nil
 	case pathRegular:
+		if rel == "evospec/devlog" || rel == "evospec/decisions" {
+			c.addFinding(rel, 0, StateUnsafe, "分卷路径不是目录")
+			return nil
+		}
 		if !strings.EqualFold(filepath.Ext(rel), ".md") {
 			return nil
 		}
@@ -243,11 +263,24 @@ func (c *checker) inspectFile(rel, physical string) error {
 			c.acceptance = append(c.acceptance, slash)
 		}
 	}
-	c.checkLinks(rel, string(data))
+	src := string(data)
+	dir := parentLogical(slash)
+	if slash == "evospec/decision.md" || dir == "evospec/decisions" {
+		c.decisions = append(c.decisions, decisionFile{slash, physical, src})
+	}
+	mainLog := slash == "evospec/devlog.md"
+	logShard := dir == "evospec/devlog"
+	if mainLog {
+		c.devlog = &src
+	}
+	if logShard {
+		c.hasDevlogShards = true
+	}
+	c.checkLinks(rel, src, mainLog || logShard)
 	return nil
 }
 
-func (c *checker) checkLinks(rel, src string) {
+func (c *checker) checkLinks(rel, src string, devlog bool) {
 	archive := inArchive(rel)
 	for _, link := range extractLinks(src) {
 		targetPath, frag, external := splitTarget(link.Target)
@@ -272,21 +305,39 @@ func (c *checker) checkLinks(rel, src string) {
 			c.addBroken(rel, link.Line, archive, "断链："+link.Target)
 			continue
 		}
-		if frag == "" || !strings.EqualFold(filepath.Ext(got.Physical), ".md") {
-			continue
+		if frag != "" && strings.EqualFold(filepath.Ext(got.Physical), ".md") {
+			if kind != pathRegular {
+				c.addBroken(rel, link.Line, archive, "锚点目标不是 Markdown 文件："+link.Target)
+				continue
+			}
+			slugs, err := c.fileSlugs(got.Physical)
+			if err != nil {
+				c.addFinding(rel, link.Line, StateUnsafe, "无法读取锚点目标："+err.Error())
+				continue
+			}
+			if !slugs[frag] && !slugs[gfmSlug(frag)] {
+				c.addBroken(rel, link.Line, archive, "失效锚点："+link.Target)
+				continue
+			}
 		}
-		if kind != pathRegular {
-			c.addBroken(rel, link.Line, archive, "锚点目标不是 Markdown 文件："+link.Target)
-			continue
+		if devlog {
+			c.recordArchiveLink(resolved, got)
 		}
-		slugs, err := c.fileSlugs(got.Physical)
-		if err != nil {
-			c.addFinding(rel, link.Line, StateUnsafe, "无法读取锚点目标："+err.Error())
-			continue
+	}
+}
+
+func (c *checker) recordArchiveLink(resolved string, got resolvedPath) {
+	target := path.Clean(resolved)
+	dir := target
+	if got.Kind == pathRegular {
+		if path.Base(target) != "change.md" {
+			return
 		}
-		if !slugs[frag] && !slugs[gfmSlug(frag)] {
-			c.addBroken(rel, link.Line, archive, "失效锚点："+link.Target)
-		}
+		dir = path.Dir(target)
+	}
+	// A symlink followed by ".." can resolve outside the logical archive.
+	if path.Dir(dir) == "evospec/archive" && c.resolvePOSIX(target).Physical == got.Physical {
+		c.recorded[path.Base(dir)] = true
 	}
 }
 
@@ -390,28 +441,47 @@ func definitionIDs(line string) []string {
 }
 
 func (c *checker) checkDecisionIDs() {
-	data, err := c.readText("evospec/decision.md")
-	if err != nil {
-		return
+	// "decision.md" sorts before "decisions/", including aliases of the main file.
+	sort.Slice(c.decisions, func(i, j int) bool {
+		return c.decisions[i].rel < c.decisions[j].rel
+	})
+	type location struct {
+		rel  string
+		line int
 	}
-	seen := map[string]int{}
-	mask := maskIgnored(data)
-	lines := strings.Split(data, "\n")
-	offset := 0
-	for i, line := range lines {
-		if offset < len(mask) && mask[offset] {
-			offset += len(line) + 1
+	seen := map[string]location{}
+	scanned := map[string]bool{}
+	for _, file := range c.decisions {
+		if scanned[file.physical] {
 			continue
 		}
-		if m := decisionHeading.FindStringSubmatch(strings.TrimRight(line, "\r")); m != nil {
-			id := m[1]
-			if prev, ok := seen[id]; ok {
-				c.addFinding("evospec/decision.md", i+1, StateCollision, fmt.Sprintf("决策编号重复：%s（首次定义于第 %d 行）", id, prev))
-			} else {
-				seen[id] = i + 1
+		scanned[file.physical] = true
+		mask := maskIgnored(file.data)
+		offset := 0
+		for i, line := range strings.Split(file.data, "\n") {
+			ignored := offset < len(mask) && mask[offset]
+			offset += len(line) + 1
+			if ignored {
+				continue
 			}
+			m := decisionHeading.FindStringSubmatch(strings.TrimRight(line, "\r"))
+			if m == nil {
+				continue
+			}
+			id := m[1]
+			prev, ok := seen[id]
+			if !ok {
+				seen[id] = location{file.rel, i + 1}
+				continue
+			}
+			var summary string
+			if prev.rel == file.rel {
+				summary = fmt.Sprintf("决策编号重复：%s（首次定义于第 %d 行）", id, prev.line)
+			} else {
+				summary = fmt.Sprintf("决策编号重复：%s（首次定义于 %s:%d）", id, prev.rel, prev.line)
+			}
+			c.addFinding(file.rel, i+1, StateCollision, summary)
 		}
-		offset += len(line) + 1
 	}
 }
 
@@ -451,27 +521,17 @@ func (c *checker) checkChangeNumbers() {
 }
 
 func (c *checker) checkArchiveDevlog() {
-	devlog, err := c.readText("evospec/devlog.md")
-	if err != nil {
+	if c.devlog == nil && !c.hasDevlogShards {
 		return
 	}
-	if !c.safeDir("evospec/archive") {
-		return
-	}
-	entries, err := c.readDir("evospec/archive")
-	if err != nil {
-		return
-	}
-	var missing []string
-	for _, e := range entries {
-		name := e.Name()
-		if !strings.Contains(devlog, "archive/"+name) {
-			missing = append(missing, name)
+	for name, isDir := range c.archives {
+		if c.hasDevlogShards {
+			if isDir && !c.recorded[name] {
+				c.warnings = append(c.warnings, "归档目录未在 evospec/devlog.md 或 evospec/devlog/*.md 中记录：archive/"+name)
+			}
+		} else if !strings.Contains(*c.devlog, "archive/"+name) {
+			c.warnings = append(c.warnings, "归档目录未在 evospec/devlog.md 中记录：archive/"+name)
 		}
-	}
-	sort.Strings(missing)
-	for _, name := range missing {
-		c.warnings = append(c.warnings, "归档目录未在 evospec/devlog.md 中记录：archive/"+name)
 	}
 }
 
