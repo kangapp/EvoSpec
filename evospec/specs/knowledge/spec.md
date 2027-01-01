@@ -22,7 +22,9 @@
 ```text
 evospec/
 ├── decision.md
+├── decisions/           # 可选：经同意迁出的已完全替代历史决定一级分卷（*.md）
 ├── devlog.md
+├── devlog/              # 可选：经同意按年/季度拆出的历史日志一级分卷（<YYYY>.md / <YYYY>-q<1-4>.md）
 ├── backlog.md
 ├── specs/
 │   ├── product.md

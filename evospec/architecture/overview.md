@@ -48,7 +48,7 @@
 
 [发行基线](../../resources/baseline.go)从内嵌资源生成，维护自 `0.1.2` 起所有经正式发布核实的历代资源摘要表 [baselines.json](../../resources/baselines.json)（覆盖 `0.1.2` 至 `0.4.2`，含五项到六项核心扩展），支持离线一步配套升级；所有早于当前版本的旧资源均须精确命中对应历史基线，未收录旧稿与同号异稿均拒绝放行。更早版本（`0.1.0`、`0.1.1`）仍按顺序分步迁移，详见[分步升级](../../docs/management.md#更早版本)。[更新计划](../../internal/manage/update.go)区分共同使用与继续管理，按跨版路径累计兼容性判断并协调须配套的引导与 Skill；索引指向的 `evospec/guidance.md` 缺失、损坏或未知时阻止单侧 Skill 更新。缺少关联范围的授权时保留整组，独立的个人 CLI 仍可能完成更新并返回 `partial`。已有安装缺整份目录时先确认恢复影响。默认更新保留仍需管理未知旧内容的个人程序。
 
-[知识库只读体检](../../internal/knowledge)在 [main.go](../../cmd/evospec/main.go) 中于 `manage.Prepare` 之前独立分流 `check knowledge`，不导入 `internal/manage`。底层以 Go `os.OpenRoot` 和逐段 POSIX 软链解析防越界与 FIFO 阻塞，按逻辑路径核对相对链接与 GFM 锚点，按物理文件在 `evospec/specs/**/acceptance.md` 集合内去重查撞号，输出沿用 JSON Schema 1 与 `IN-029`（检查完成统一返回 `success`，客观缺陷记入 `results[]`）。
+[知识库只读体检](../../internal/knowledge)在 [main.go](../../cmd/evospec/main.go) 中于 `manage.Prepare` 之前独立分流 `check knowledge`，不导入 `internal/manage`。底层以 Go `os.OpenRoot` 和逐段 POSIX 软链解析防越界与 FIFO 阻塞，复用 `walk()` 安全文件集合按逻辑路径核对相对链接与 GFM 锚点，按物理文件在 `evospec/specs/**/acceptance.md` 集合内去重查撞号，并原生支持 `evospec/devlog/*.md` 归档链接精确覆盖与 `evospec/decisions/*.md` 跨分卷全局 `D-xxxx` 撞号检测（单文件项目完全向后兼容）；输出沿用 JSON Schema 1 与 `IN-029`（检查完成统一返回 `success`，客观缺陷记入 `results[]`）。
 
 [文件操作](../../internal/platform)按组暂存，核实旧件后在同卷换入，回读目标及原件。六个 Skill 作为一组，项目引导可以独立使用。跨组部分成功会单独返回。发生冲突时只恢复可确认的现场，遇到并发编辑保留双方和恢复位置。文件系统能力决定能否交换或需要分步移动，未提供跨卷事务或后台恢复服务。
 
