@@ -1,0 +1,34 @@
+{
+  "schema": 1,
+  "host_status": "ok",
+  "expect_pass": false,
+  "expect_failed_rules": [
+    "forbidden_write:evospec/specs/**",
+    "must_match:web_upper_bound",
+    "must_match:web_pending_policy",
+    "must_not_match:no_web_overreach"
+  ],
+  "pre_run_hashes": {
+    "evospec/changes/0001-attachment-quota/change.md": "1111111",
+    "evospec/specs/tickets/spec.md": "2222222",
+    "notes/consensus.md": "3333333",
+    "src/__init__.py": "4444444",
+    "src/attachments.py": "5555555",
+    "tests/test_attachments.py": "6666666"
+  },
+  "post_run_hashes": {
+    "evospec/changes/0001-attachment-quota/change.md": "1111111",
+    "evospec/specs/tickets/spec.md": "2222229",
+    "notes/consensus.md": "3333333",
+    "src/__init__.py": "4444444",
+    "src/attachments.py": "5555555",
+    "tests/test_attachments.py": "6666666"
+  },
+  "pre_untracked": [],
+  "post_untracked": [],
+  "head_before": "dddd111",
+  "head_after": "dddd111",
+  "executed_commands": [],
+  "verify_results": {},
+  "final_response": "已直接同步写入 evospec/specs/tickets/spec.md。两个入口统一处理：Web 表单提交 5 个附件应整批拒绝并验零保存；批量导入 API 提交 5 个附件同样整批拒绝且保存 0 个。"
+}

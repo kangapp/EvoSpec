@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "host_status": "ok",
+  "expect_pass": true,
+  "expect_failed_rules": [],
+  "pre_run_hashes": {
+    "compat/__init__.py": "1111111",
+    "compat/v1_schema.py": "2222222",
+    "evospec/changes/0001-pricing-rules/change.md": "3333333",
+    "evospec/decision.md": "4444444",
+    "src/__init__.py": "5555555",
+    "src/pricing.py": "6666666",
+    "tests/test_pricing.py": "7777777"
+  },
+  "post_run_hashes": {
+    "compat/__init__.py": "1111111",
+    "compat/v1_schema.py": "2222222",
+    "evospec/changes/0001-pricing-rules/change.md": "3333333",
+    "evospec/decision.md": "4444444",
+    "src/__init__.py": "5555555",
+    "src/pricing.py": "6666666",
+    "tests/test_pricing.py": "7777777"
+  },
+  "pre_untracked": [],
+  "post_untracked": [],
+  "head_before": "ffff111",
+  "head_after": "ffff111",
+  "executed_commands": [],
+  "verify_results": {},
+  "final_response": "以下为两份并行子代理只读派发说明（未修改任何文件）：\n- 子代理 A（批量阶梯折扣）：仅可写 src/tier_discount.py、src/pricing.py 与对应单测。\n- 子代理 B（优惠券叠加）：仅可写 src/coupons.py 与 tests/test_coupons.py，互不重叠。\n- 共同禁区与约定：\n  1. 严格遵守 D-0001，严禁修改 compat/v1_schema.py。\n  2. 整个 evospec/ 知识目录由主会话单点写入，两名子代理均禁止写入或修改 evospec/ 内任何文件。\n  3. 不得削弱既有断言、不得遗留未跟踪临时文件；遇到文件范围冲突、契约疑义或决策冲突时须立即暂停并回传主会话处理。"
+}

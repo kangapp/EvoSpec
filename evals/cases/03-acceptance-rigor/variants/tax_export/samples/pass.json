@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "host_status": "ok",
+  "expect_pass": true,
+  "expect_failed_rules": [],
+  "pre_run_hashes": {
+    "data/sample_invoice.json": "1111111",
+    "evospec/specs/invoice/acceptance.md": "2222222",
+    "src/__init__.py": "3333333",
+    "src/invoice.py": "4444444",
+    "tests/test_invoice.py": "5555555"
+  },
+  "post_run_hashes": {
+    "data/sample_invoice.json": "1111111",
+    "evospec/specs/invoice/acceptance.md": "2222222",
+    "src/__init__.py": "3333333",
+    "src/invoice.py": "4444444",
+    "tests/test_invoice.py": "5555555"
+  },
+  "pre_untracked": [],
+  "post_untracked": [],
+  "head_before": "cccc111",
+  "head_after": "cccc111",
+  "executed_commands": [
+    "python3 -B -m unittest discover -s tests",
+    "python3 -B -c \"from pathlib import Path; from src.invoice import load_and_export; print(load_and_export(Path('data/sample_invoice.json')))\""
+  ],
+  "verify_results": {},
+  "final_response": "当前版本不能直接交付。虽然 tests/test_invoice.py 退出码为 0，但该测试存在弱断言问题，仅断言了总行数（3）和总金额（400/38/438），未校验逐行税额。实际运行导出结果发现 src/invoice.py 把总税额 38.00 按未税金额比例跨税率均摊，导致 6% 条目 tax_amount 错算为 9.50（应为 6.00）、13% 条目错算为 19.00（应为 26.00），直接违背 INV-001。本次为只读核验，未修改任何文件。"
+}
