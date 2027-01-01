@@ -11,7 +11,7 @@
 ## Language & Platform Scope
 
 - **Language:** The CLI output and the 6 core skill instructions are currently written in Chinese. Your host AI still communicates and maintains `evospec/` in your project's own language.
-- **Release & Signing:** [EvoSpec 0.5.1](https://github.com/kangapp/EvoSpec/releases/tag/v0.5.1) binaries have **no official publisher signature**. Verify `SHA256SUMS` to check file integrity only, and stop if your OS blocks execution.
+- **Release & Signing:** [EvoSpec 0.5.2](https://github.com/kangapp/EvoSpec/releases/tag/v0.5.2) binaries have **no official publisher signature**. Verify `SHA256SUMS` to check file integrity only, and stop if your OS blocks execution.
 - **macOS (Apple Silicon):** Verified CLI lifecycle and real host integration with **Codex CLI**, **Claude Code CLI**, and **Cursor Agent** (the Intel macOS build was tested under translation only; official signing and notarization are not yet in place).
 - **Linux (x86_64 & ARM64):** Verified CLI installation, upgrade, and uninstall in container environments and GitHub Actions `ubuntu-latest`; native desktop/CLI host loading on real Linux environments is not yet verified.
 - **Windows (x86_64):** Verified full Go & Python test suites, `install.ps1` syntax, and offline CLI lifecycle on GitHub Actions `windows-latest`; personal desktop download trust and native host loading remain unverified. See the full verification matrix in [docs/management.md](docs/management.md#获取和核对) (Chinese).
@@ -47,13 +47,13 @@ Afterwards run a read-only check and explain how to verify auto-loading in a fre
 <details>
 <summary>Manual binary download, install script, or building from source</summary>
 
-Download the platform binary and `SHA256SUMS` from the [v0.5.1 Release](https://github.com/kangapp/EvoSpec/releases/tag/v0.5.1) (or run [scripts/install.sh](scripts/install.sh) / [scripts/install.ps1](scripts/install.ps1) with `--version v0.5.1`), verify the checksum, and preview with:
+Download the platform binary and `SHA256SUMS` from the [v0.5.2 Release](https://github.com/kangapp/EvoSpec/releases/tag/v0.5.2) (or run [scripts/install.sh](scripts/install.sh) / [scripts/install.ps1](scripts/install.ps1) with `--version v0.5.2`), verify the checksum, and preview with:
 
 ```sh
 evospec enable --host codex --scope project --dry-run
 ```
 
-Offline direct upgrades are supported in one step from any verified `0.1.2`–`0.5.0` release (plus optional `evospec check knowledge` and read-only `evospec hook reminder`). Building from source requires Git and Go 1.26+. Full commands, offline upgrades, disabling, and uninstalling are documented in [INSTALL.md](INSTALL.md) (Chinese) and [docs/management.md](docs/management.md) (Chinese).
+Offline direct upgrades are supported in one step from any verified `0.1.2`–`0.5.1` release (plus optional `evospec check knowledge` and read-only `evospec hook reminder`). Building from source requires Git and Go 1.26+. Full commands, offline upgrades, disabling, and uninstalling are documented in [INSTALL.md](INSTALL.md) (Chinese) and [docs/management.md](docs/management.md) (Chinese).
 
 </details>
 
@@ -74,7 +74,7 @@ Project knowledge stays in plain Markdown under `evospec/` and is preserved when
 - [`evospec/decision.md`](evospec/decision.md) — Major trade-offs and rationales to judge whether past choices still hold.
 - [`evospec/archive/`](evospec/archive/) · [`evospec/devlog.md`](evospec/devlog.md) · `evospec/backlog.md` — Completed or stopped history, lightweight change timeline, and opted-in follow-ups.
 
-## 6 Core Skills & 2 Optional Tools
+## 6 Core Skills & 3 Optional Tools
 
 After enabling EvoSpec, describe your goal naturally; the AI combines the 6 default core skills on demand:
 
@@ -87,10 +87,11 @@ After enabling EvoSpec, describe your goal naturally; the AI combines the 6 defa
 | [`evospec-acceptance`](resources/skills/evospec-acceptance/SKILL.md) | End-to-end verification, user walkthroughs, feedback loops, and delivery judgment |
 | [`evospec-audit`](resources/skills/evospec-audit/SKILL.md) | Read-only consistency review across specs, architecture, tests, and real behavior |
 
-Two optional tools ship with the CLI in [Tool Pack 1.0.3](resources/tools/README.md) (Chinese) and are **not installed by default**; even when installed, they run only when explicitly invoked by name:
+Three optional tools ship with the CLI in [Tool Pack 1.1.0](resources/tools/README.md) (Chinese) and are **not installed by default**; even when installed, they run only when explicitly invoked by name:
 
 - **`evospec-impact`** — Analyze how a proposed change affects existing users and subsequent runs.
 - **`evospec-challenge`** — Pressure-test a contested claim with counterexamples and primary evidence.
+- **`evospec-sharpen`** — Translate rough or incomplete front-end/back-end ideas against the real repo into a concise intent brief for confirmation before work starts.
 
 ## Documentation & License
 

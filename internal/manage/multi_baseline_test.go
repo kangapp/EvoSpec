@@ -75,6 +75,7 @@ func TestDirectReleaseUpgrades(t *testing.T) {
 		"0.1.2": "v0.2.0", "0.2.0": "v0.3.0", "0.3.0": "v0.4.0",
 		"0.4.0": "v0.4.1", "0.4.1": "v0.4.2", "0.4.2": "12dbf12bbcfeb200e3c44ec00dd58e156fb106ab",
 		"0.5.0": "e275b58b96e5911d2f3ee6d26fb089199c557356",
+		"0.5.1": "4597205c549bc75b95c4abd23c09056d9cbf142b",
 	} {
 		t.Run(version, func(t *testing.T) {
 			if err := exec.Command("git", "rev-parse", "--verify", revision+"^{commit}").Run(); err != nil {

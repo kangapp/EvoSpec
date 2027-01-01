@@ -21,16 +21,16 @@ https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md
 预览后等我确认再写入。完成后复查，说明如何在新会话中验证。
 ```
 
-- **安装在哪里？** 个人级装在自己目录，多个项目可复用。项目级用便携程序把 Skill 放进仓库，便于共享，保留个人配置。默认装六项核心，预览时可另选装影响分析或检验判断。
+- **安装在哪里？** 个人级装在自己目录，多个项目可复用。项目级用便携程序把 Skill 放进仓库，便于共享，保留个人配置。默认装六项核心，预览时可另选装影响分析、检验判断或想法翻译。
 - **哪个项目采用？** 启用要单独决定。默认在当前项目的 `AGENTS.md` 追加索引，完整指引在 `evospec/guidance.md`。其他项目需分别启用。
 - **怎样算接上了？** 启用后在项目根目录新开会话，[只读检查](#check)文件和实际加载情况，再挑下面一句试试。
 
-[EvoSpec 0.5.1](https://github.com/kangapp/EvoSpec/releases/tag/v0.5.1) 没有正式发布者签名。SHA-256 只能帮助检查文件是否变化，遇到系统拦截请停止。Windows AMD64 已通过 GitHub Actions `windows-latest` 全量单测与离线生命周期验证，但尚未在个人 Windows 真机验证下载信誉与宿主加载。[核验来源与平台限制](docs/management.md#获取和核对)
+[EvoSpec 0.5.2](https://github.com/kangapp/EvoSpec/releases/tag/v0.5.2) 没有正式发布者签名。SHA-256 只能帮助检查文件是否变化，遇到系统拦截请停止。Windows AMD64 已通过 GitHub Actions `windows-latest` 全量单测与离线生命周期验证，但尚未在个人 Windows 真机验证下载信誉与宿主加载。[核验来源与平台限制](docs/management.md#获取和核对)
 
 <details>
 <summary>偏好手动命令、下载脚本或从源码构建？</summary>
 
-可在[发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.5.1)下载对应系统的单文件程序和 `SHA256SUMS`（或使用 [scripts/install.sh](scripts/install.sh) / [scripts/install.ps1](scripts/install.ps1) 加 `--version v0.5.1` 校验下载便携程序），核对摘要后在项目根目录运行，或执行 `evospec enable --host codex --scope project --dry-run` 预览。源码构建需 Git 和 Go 1.26 及以上版本。完整步骤见[官网手动安装与核验](https://kangapp.github.io/EvoSpec/guide.html#manual)、[INSTALL.md](INSTALL.md) 和[管理指南](docs/management.md)。
+可在[发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.5.2)下载对应系统的单文件程序和 `SHA256SUMS`（或使用 [scripts/install.sh](scripts/install.sh) / [scripts/install.ps1](scripts/install.ps1) 加 `--version v0.5.2` 校验下载便携程序），核对摘要后在项目根目录运行，或执行 `evospec enable --host codex --scope project --dry-run` 预览。源码构建需 Git 和 Go 1.26 及以上版本。完整步骤见[官网手动安装与核验](https://kangapp.github.io/EvoSpec/guide.html#manual)、[INSTALL.md](INSTALL.md) 和[管理指南](docs/management.md)。
 
 </details>
 
@@ -115,9 +115,9 @@ https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md
 
 [一致性审查](https://kangapp.github.io/EvoSpec/audit.html)给出可追查的差异。你决定先修哪一处，也可以只看结论。
 
-### 还想查影响或挑战判断
+### 还想查影响、挑战判断或先翻译想法
 
-[工具包 1.0.3](resources/tools/README.md) 随程序提供，默认不装。安装预览时可请 AI 另选装所需工具，之后也能[单独管理](docs/management.md#可选工具)。装好后仍需明确点名。
+[工具包 1.1.0](resources/tools/README.md) 随程序提供，默认不装。安装预览时可请 AI 另选装所需工具，之后也能[单独管理](docs/management.md#可选工具)。装好后仍需明确点名。
 
 ```text
 用 evospec-impact 看看这轮改动会影响哪些现有用法。
@@ -132,6 +132,13 @@ https://github.com/kangapp/EvoSpec/blob/master/INSTALL.md
 ```
 
 看过反证和仍缺的证据，再决定沿用还是改判。
+
+```text
+用 evospec-sharpen 帮我翻译和补全一下想法：
+列表里点一项想直接看和改详情，不想跳走也不想弹窗挡死列表，改完关掉还要能一眼看出刚动过哪条。
+```
+
+先对照项目现场确认意图、准确说法和关键边界，确认后再往下跑开发或设计。
 
 ## 管理已有环境
 
@@ -157,13 +164,13 @@ https://github.com/kangapp/EvoSpec/blob/master/docs/management.md
 ```text
 请先识别个人环境与当前项目的 EvoSpec 版本和安装范围，按管理指南离线更新。
 https://github.com/kangapp/EvoSpec/blob/master/docs/management.md
-正式 0.1.2～0.5.0 均可一步直升 0.5.1，更早版本（0.1.0、0.1.1）按文档分步。逐步核实官方来源和 SHA-256，
+正式 0.1.2～0.5.1 均可一步直升 0.5.2，更早版本（0.1.0、0.1.1）按文档分步。逐步核实官方来源和 SHA-256，
 用旧安装目录外的新版程序完整路径检查、预览和更新，配套处理引导与关联 Skill。
 列出共享影响，保留手改并展示差异，等我确认范围再执行。每步复查版本和警告，
 说明未完成项，提醒我另开会话。不要动其他项目或手动副本。
 ```
 
-CLI 不在线自更新。个人资源可能供多个项目使用，其他项目的引导要分别核对。从受支持的旧版升级时，已选装的受管工具升至 1.0.3。只看到 CLI 新版本，还要核对引导和六项核心。
+CLI 不在线自更新。个人资源可能供多个项目使用，其他项目的引导要分别核对。从受支持的旧版升级时，已选装的受管工具升至 1.1.0（不自动补装未选工具）。只看到 CLI 新版本，还要核对引导和六项核心。
 
 <a name="disable"></a>
 
