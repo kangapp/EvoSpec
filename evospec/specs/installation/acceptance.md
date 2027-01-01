@@ -1,6 +1,6 @@
 # 安装与宿主接入 · 验收标准
 
-覆盖[管理操作](spec.md)、[原生接入](hosts.md)及[CLI 使用](cli.md)。用可恢复的个人环境和样例项目核对实际文件、执行结果和宿主观察，不用真实用户资料做破坏性实验。以下每项只在取得相应证据后判断结果。可选工具的安装、更新和卸载另见[工具验收标准](../tools/acceptance.md#选装与管理)（AC-TOOL-009～016）。036 之后的新增标准采用 `AC-IN-037` 起的新格式。
+覆盖[管理操作](spec.md)、[原生接入](hosts.md)及[CLI 使用](cli.md)。用可恢复的个人环境和样例项目核对实际文件、执行结果和宿主观察，不用真实用户资料做破坏性实验。以下每项只在取得相应证据后判断结果。可选工具的安装、更新和卸载另见[工具验收标准](../tools/acceptance.md#选装与管理)（AC-TOOL-009～017）。036 之后的新增标准采用 `AC-IN-037` 起的新格式。
 
 ## 获取、安装与发现
 
@@ -65,3 +65,4 @@
 | AC-IN-041 | 根 `CLAUDE.md` 显式审批导入与对称撤回 | 在已有根 `CLAUDE.md`（有/无尾换行及含未闭合围栏）的项目执行默认启用、匹配审批导入、改原文复用旧审批、共用 Codex 单停 Claude 及手改导入块停用 | 默认启用保留原文并给 `import-agents` 审批项；匹配审批追加独立 `evospec:import` 块且 `check` 为 `complete` 无导入风险；改原文旧审批报 `APPROVAL_STALE`；单停 Claude 保留共享 `AGENTS.md` 并逐字节还原原 `CLAUDE.md`；手改导入块报 `GUIDANCE_MODIFIED`；未闭合围栏拒提供审批 |
 | AC-IN-042 | 安装脚本强校验、失败零残留且交回 CLI | 在本地受控 HTTP 桩中运行 `scripts/install.sh` 验证固定版本、篡改二进制/摘要拦截及 `--install-cli` | 正常下载并校验 SHA-256 后输出 `--version` 且逐字节一致；篡改时退出非 `0` 且目标与临时目录零残留；不自动启用项目；`--install-cli` 交回程序自身写入有效 `install.json` |
 | AC-IN-043 | 知识分卷体检跨文件撞号与归档覆盖 | 在含 `evospec/devlog/*.md` 与 `evospec/decisions/*.md` 分卷（含同前缀归档、错层坏链、主文件缺失卷间撞号、软链别名、卷根普通文件/`devlog->.` 环/FIFO）及无分卷单文件项目运行 `check knowledge --json` | 分卷有效链接覆盖归档零漏记、同前缀不掩盖、错层坏链双报；跨分卷与无主文件卷间 `D-xxxx` 撞号精确定位首次 `<relpath>:<line>`，软链别名不自撞；卷根异常、环与 FIFO 均不阻塞且仅报 1 次 `unsafe`；无分卷单文件项目保持原行为与文案兼容 |
+| AC-IN-044 | 轻量 Hook 提醒纯只读且未启用静默退出 | 分别对无项目根、未启用空项目、显式非法 `--project`、已启用（无变更与含搁置/软链/隐藏目录的超 5 项在途变更）、引导篡改/孤立/FIFO 及缺子命令与全部禁参运行 `evospec hook reminder`（文本与 `--json`） | 未传 `--project` 且无项目根或未启用时文本双流 0 字节且退出 `0`（JSON 报 `state=not_enabled`, `changed=false`）；显式非法 `--project` 返回非 `0`；有效启用输出经净化单行提醒并跳过搁置/软链/隐藏项且零写入；异常与 FIFO 均报 `review_required`/退出 `0` 且不阻塞、不伪造版本；缺子命令与禁参均返 `INVALID_ARGUMENT`/退出 `1` |
