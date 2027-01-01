@@ -262,3 +262,15 @@ Orca 调度 Codex、Cursor、Kimi 共 27 个会话。第四轮中 Codex、Cursor
 - **Eval 脱敏诊断与 `01`/`04` 正则校准**：[evals/runner.py](../evals/runner.py) 新增默认关闭的 `--save-redacted` 选项，对凭据字面量与常见密钥模式脱敏后另写 `redacted_responses.json`（新增单测验证零密钥泄露）。用正式 `0.5.0` 实跑 `01` 与 `04` 证实两项模型行为均完全合规，未命中仅因 L1 正则漏配「已停用 / 仅保留历史」与「不得超过 4」表达，校准后通过全部 13 项单测与两份真实回答复核。
 
 **限制**：Windows Python 工具测试目前在 CI 侧通过 `PYTHONUTF8=1` 运行，因为已发布的 `tools-v1.0.2` 脚本（`check.py`/`compare.py`/`arena.py`）在英文 `cp1252` 控制台下尚未在脚本内主动 `reconfigure(encoding="utf-8")`，留待后续 `0.5.1` + `tools-v1.0.3` 统一根治；`v0.5.0` 已发布二进制暂不含本次 Windows `Owned()` 修复，需待发 `v0.5.1` 生效。
+
+
+## 2027-01-01 · 发布 EvoSpec 0.5.1 与独立工具包 1.0.3，Windows CI / Release 全绿并自举升级
+
+按用户授权，从[同一提交 `5443c0c`](https://github.com/kangapp/EvoSpec/commit/5443c0c5ce7eb876ceef32edebf97e33a7b72fdd)先后发布[独立工具包 v1.0.3](https://github.com/kangapp/EvoSpec/releases/tag/tools-v1.0.3)（`--latest=false`，2 份附件，`EvoSpec-tools-v1.0.3.zip` SHA-256 `8a1cf868…`）与 [EvoSpec v0.5.1](https://github.com/kangapp/EvoSpec/releases/tag/v0.5.1)（保持 GitHub Latest，7 份附件）。同步更新 `gh-pages`（`e0fc45e`）[官网首页](https://kangapp.github.io/EvoSpec/)与[安装管理手册](https://kangapp.github.io/EvoSpec/guide.html)，[官网部署](https://github.com/kangapp/EvoSpec/actions/runs/53136937823)成功并线上核验均返回 `v0.5.1`。
+
+- **工具包 1.0.3 原生 UTF-8 输出与 Go JSON 归零修复**：双份 `check.py` 与 `compare.py`/`arena.py` 在入口处对 `sys.stdout`/`sys.stderr` 主动 `reconfigure(encoding="utf-8")` 并为内部子进程设置 `encoding="utf-8"` 与 `PYTHONUTF8="1"`，根治 Windows 英文默认 `cp1252` 控制台输出中文 JSON 报错；同步修复 `check.py --from-go-json` 在更高优先级终态事件缺少 `Elapsed` 时未归零耗时的问题。[.github/workflows/ci.yml](../.github/workflows/ci.yml) 已移除 `PYTHONUTF8: "1"` 环境变量兜底，[CI run `53136515821`](https://github.com/kangapp/EvoSpec/actions/runs/53136515821) 双平台原生全绿（Linux 32s、Windows 1m32s）。
+- **收入 `v0.5.0` 基线并覆盖 7 代一步直升**：`resources/baselines.json` 收入正式 `v0.5.0` 基线（共覆盖 `0.1.2`～`0.5.0` 七版），`resources/tool-releases.json` 保留 `1.0.0`/`1.0.1`/`1.0.2` 并新增 `1.0.3`，同步更新多基线测试与说明文档。
+- **跨平台实测与首次 Release CI 全绿**：回下载全部 9 份 GitHub Release 附件，SHA-256 与本地隔离构建产物逐字节一致；`EvoSpec-tools-v1.0.3.zip` 解压后 17 份业务文件 + 校验清单核对通过且脱仓自测 29/29 全绿；macOS ARM64 本机、macOS AMD64 Rosetta 与 Linux ARM64/AMD64 容器复验全生命周期通过；推送 `v0.5.1` 触发的 [Release CI `53136849935`](https://github.com/kangapp/EvoSpec/actions/runs/53136849935) 首次实现 `test-windows`（1m12s）与 `build-release`（48s）双作业全绿。
+- **按 [D-0006](decision.md#d-0006--使用已交付的-evospec-开发后续版本) 自举升级本仓库与个人环境**：脱离 Orca 注入的 `CODEX_HOME` 后，使用回下载核验后的正式 `evospec-0.5.1-darwin-arm64` 预览并联合升级，本仓库安装副本单独提交 `4597205`：个人 CLI（`~/.local/bin/evospec`）、项目引导 `evospec/guidance.md` 与四套六项核心 Skill 均升至 `0.5.1`，个人已选装双工具升至 `1.0.3`，根 `AGENTS.md` 索引原样保留；`check` 零警告零问题、`update` 重复运行 `changed=false` 幂等、`hook reminder` 正确返回 `0.5.1`，并已从磁盘完整重读更新后的 `evospec/guidance.md`。
+
+**限制**：所有平台产物仍无正式发布者代码签名或 macOS 公证；Windows 已在 GitHub Actions `windows-latest` Runner 通过 Go 6 包全量测试、原生 `cp1252` Python 29 项测试、`install.ps1` PowerShell AST 校验与独立 `evospec.exe` 离线生命周期冒烟，但尚未在个人 Windows 桌面验证下载信任、用户 `PATH` 交互与真实宿主新会话加载；Linux 亦未在桌面端或真实宿主 CLI 新会话中复测。
