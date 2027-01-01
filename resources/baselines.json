@@ -1,0 +1,115 @@
+[
+  {
+    "version": "0.1.2",
+    "skills": {
+      "evospec-acceptance": "f5d84425a4eacb83f821344bf94340f9b35e3c6820f1bad10a3192bb9a0f1088",
+      "evospec-audit": "bc5cadfc553711aa24a5c542f6ae5f8aa5c82bec106b8b5d869697496eb14953",
+      "evospec-change": "7316857b017ebb8ea820cafe3cdac2247dee7db4aa228b464b5613a61a161fc1",
+      "evospec-evolve": "2277dd9d0fd99c9026ed70b0734eda8ce8472412aebfe9092f475f0fa7934471",
+      "evospec-explore": "c7c0d671989bd49de78a65558191275e9b4817cf6f10ded5995bc6a23c16621c"
+    },
+    "guide": "30eade1715642aa49a3dff12b892dcd7f58b9d24d9bf1cb1a7e53af67ba619a2",
+    "blocks": {
+      "created0": "9284fbc87c46001dcd5c8dccd20389067851bcf793e17c667c4301ae6a3d3a59",
+      "existing0": "45f66631eb5c0a8a8c2c5683c2e3ecca34c2aa476c57b546e5dc6a2306d85db7",
+      "existing1": "5cce660f3b0ea04660889371aa3886526745d824b2c6ffbba89c7aa0b9199311",
+      "existing2": "3808d9bea8f6ac0575f82953e6ebced2c4d3e768d4ed394f51d1c4b392928e4d"
+    },
+    "compatible": false
+  },
+  {
+    "version": "0.2.0",
+    "skills": {
+      "evospec-acceptance": "ac8d961b873850aca0c4e9cacf94f7c724a67be3e9fc84afdde89aa0c4564fd3",
+      "evospec-audit": "f66d7f5313c0c28fa4301349ef2b55cba1912faf62751553d881d3a4e594dfcf",
+      "evospec-change": "49fb20d85aa473c8835e7ab3a5660d5ae76c78828e2ee8c39f3ae7452877beb4",
+      "evospec-design": "3314c9ddb123b0cfd39b860e5f6b34f4bf8e65f3c7a5ccae131f82108b3cb7ef",
+      "evospec-evolve": "eaa4bc972435fdb0340f5afb436f82cd4d10014e8569d994e1db5372e02d1d9f",
+      "evospec-explore": "ce227db9aac2cbee01b3f1dd985769ae5e30995f39e52a589fef5a289bc31267"
+    },
+    "guide": "2441954f905bfabe0d2a18754be3b5e1ba9362a35c801f97c458336d682c562c",
+    "blocks": {
+      "created0": "70a1f27d9386aa1372c48ad233d8cf07004c6c419b381de8ee9f62734759e633",
+      "existing0": "341bb53412f476e12e00ab497bead60059ea7ef3d7a825bcc710824992699b6e",
+      "existing1": "ff3707ca14278764c6451680088aa7195ca5a6e6218c0a5d7cf76a8856daeb23",
+      "existing2": "80ff6557c8d94377f93a8fe988a698f92d205c2597b29b41f636b9e1f9fcac77"
+    },
+    "compatible": false
+  },
+  {
+    "version": "0.3.0",
+    "skills": {
+      "evospec-acceptance": "7082a98e627a9742a886709c054b4138e1fe503dd57c2769594265a9b25fedf4",
+      "evospec-audit": "629c0d5449e1a071a8f52ddbee7074ca77e322d1b76ee4d75d043a4a8fa261ca",
+      "evospec-change": "c91f361fd73367d406d62ffed586592c803de3450e4e3d7bccae46887bfc20cf",
+      "evospec-design": "f4ef6d55a2fb12c63c2463487302404dc61e734f7c9b296fda0abf93a9623ffb",
+      "evospec-evolve": "b541970fefab7ad7b924758d12698c7862270686d4a5b9a7f616307bf27c50e6",
+      "evospec-explore": "6a0e5521dde7573e7f3cc8a974b2bf6cb9e17baf8ac5b9e7d740efc5eb498d62"
+    },
+    "guide": "88af72684dd51512e550941040817b6f893a7deb38fe02c9bf615be09a3203d2",
+    "blocks": {
+      "created0": "69ba965b2a8d401b5f364732f66fe98638a7fbd7992cfcaae7f62d3c622d401f",
+      "existing0": "b0f4a2ee5f7b067d5162d998177a92c00a538ef69ed5128ae61aa565d21af11e",
+      "existing1": "f1ce59cdcd033577d317b6862a59e7af6f8064d1695584943955d05e0c638f94",
+      "existing2": "2ebd8f4c195630a059213949613d0b1cb595ea2130757569419f700b014ab8d9"
+    },
+    "compatible": false
+  },
+  {
+    "version": "0.4.0",
+    "skills": {
+      "evospec-acceptance": "61d7bf79e6db9b3d858f7fa1d1445700865cb57174aba5ae7c1c6b39f4f9ec5a",
+      "evospec-audit": "c751475767202a9c66f66e36123e86c5e4259da124771cfd734cc2b29eebe210",
+      "evospec-change": "a88e1f901d7f1773bdb118777b5ed84522b65ad0461791aa5fb0707a54c8efaa",
+      "evospec-design": "70e95c7e1483c8b08666320f5d8a6a32fa143d00c7529fcde51caea1ec528d03",
+      "evospec-evolve": "00120ceb0194096ed72b666e7e61892d18d2e3e7f0bf9821c7e05e011297a02b",
+      "evospec-explore": "24a411712d2ee1a4f9bf3879752e5c17c77b7b6514c53975ccb7ab883ce111d2"
+    },
+    "guide": "0da9185b38e84ba6d2fb35129fab205e7a2e097d1efa6c429e5fcdca09bc2ba7",
+    "blocks": {
+      "created0": "544cc4c3de36760fa56fee87ae4066302805e3926ba759558b311da757df65b5",
+      "existing0": "c57b1f349ad6b807aa2bbe6e1dc4a28df434bb4b996c886ceadd17a4cfc33580",
+      "existing1": "a4154d02c0c198b0b7361d42ec9d305ab42fe731587f9603af0ee6615e0db453",
+      "existing2": "87e541b8e8d62a0de95bf0dd7166a235c0369cce8f550cdb98376520ca149bc8"
+    },
+    "compatible": false
+  },
+  {
+    "version": "0.4.1",
+    "skills": {
+      "evospec-acceptance": "2324bc898f77fa871334e003c9d5e9a51448f423789f4138685d2f4f9ded7f29",
+      "evospec-audit": "4612230a876b6f6397f307dddf253fc70477c24101912f875d26a3d4e5722257",
+      "evospec-change": "a88a2cd109542bf02f93570600175cd9f00164aafc13b681dea469d3764369a9",
+      "evospec-design": "542fdbac4449bb477af5e119ac3adff621ed50dc2e4697d6f7a8d629eb9e7024",
+      "evospec-evolve": "2ac5ca63edeec7ede1ba20774e0ee34feb0c17fdae93446cb6914c63f15f3080",
+      "evospec-explore": "f0fac8a53cda791c44a8c4f65666012e7fc4e863ab3993c12b39ab0768fb1d4e"
+    },
+    "guide": "a5c42d95cf413f5cb3347a8dc0b671a5c6898f810022f638cceb7459b602fb16",
+    "blocks": {
+      "created0": "a9bfc437a5c0b865a4f9cb6054e2f21d83b1ee3f56f0c0a83daf55134076e1da",
+      "existing0": "585aa00bad8a42494a23eb7c9f567bc12063c91f1576c546953d23f19155ef7d",
+      "existing1": "4d0a149893b28d2e5f498555315fc704690218a78a4e9d7a318d0872f969a658",
+      "existing2": "38eb3f5b1d2478dc12f72402d1ddab44abaf63860717527a1cda658d3a88f779"
+    },
+    "compatible": false
+  },
+  {
+    "version": "0.4.2",
+    "skills": {
+      "evospec-acceptance": "c10b56196d8491bf4bb6602b7275b9d1ce3bd37ce781ff0d2ed80073d00dbef5",
+      "evospec-audit": "aa8b4c78f67a657f3a81578a163b5940c28e1b7aecb2452136f78f0ce0ca830d",
+      "evospec-change": "aff9997efb232bd441c8e3ba8ae384cf3b31f1d2068d66733003548f0c8533d4",
+      "evospec-design": "134ad2d1d491bde5d7c8777ae8dbe98734d91e205a04e0044b058f13f5d296d1",
+      "evospec-evolve": "313e76ddc52207d2e7157354d72cc3e1efee43226ad1f4073cdfe4857a67bcdf",
+      "evospec-explore": "58babaaa8e1f805b9532c11471695a964b1ed07632fcd435e731d28fd1a48c5b"
+    },
+    "guide": "0c24b78afb220743e2febb3eda2c7570ea639faa64b3311a5456bd57df1f8e30",
+    "blocks": {
+      "created0": "5a6653ee0c4814be60316959998e9e51803672d3fe3f0fb038d95c34ad3821ef",
+      "existing0": "fd377cd487750bf10dc0539f5b506eb354767abbc4e7d3e97458852b6458996a",
+      "existing1": "ca0a69f4fb83548a5dbc2183b4f022fb4caab6727d42719792504459bc1b4b55",
+      "existing2": "d758875c5854c9aca0b8f5d2d28247c60861d9771ef3d682ec2fa6ca7267def8"
+    },
+    "compatible": false
+  }
+]

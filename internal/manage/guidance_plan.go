@@ -37,13 +37,12 @@ func (p *Plan) parseGuide(path string, data []byte, exists bool) (block, string)
 	}
 	if problem == "" && b.index {
 		// An index never stores a release number. Its target does.
-		b.version = p.guide(p.guideBody()).version
-		if b.version == "" {
-			b.version = resources.Version
+		if body := p.guide(p.guideBody()); body.known() {
+			b.version = body.version
 		}
 	}
 	if problem == "" && exists && p.cursorRule(path) {
-		if b.version == "" || b.origin != "created" || !bytes.Equal(resources.LF(data[:b.start]), []byte(cursorHeader)) {
+		if (!b.index && b.version == "") || b.origin != "created" || !bytes.Equal(resources.LF(data[:b.start]), []byte(cursorHeader)) {
 			problem = "OWNERSHIP_UNKNOWN"
 		}
 	}
@@ -83,10 +82,11 @@ func (f *guideFile) known() bool {
 	if f.index {
 		return true
 	}
-	if prev := resources.Previous; prev != nil && f.version == prev.Version {
-		return resources.Hash(resources.LF(f.body)) == prev.Guide && checksum(f.version, f.origin, f.sep, f.body) == f.originalHash()
+	if f.version == resources.Version {
+		return bytes.Equal(resources.LF(f.body), resources.Guide)
 	}
-	return bytes.Equal(resources.LF(f.body), f.expectedGuide())
+	b := resources.BaselineFor(f.version)
+	return b != nil && resources.Hash(resources.LF(f.body)) == b.Guide && checksum(f.version, f.origin, f.sep, f.body) == f.originalHash()
 }
 
 // Only use the accepted project's existing, unmodified content when adding

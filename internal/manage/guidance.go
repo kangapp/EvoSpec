@@ -28,15 +28,14 @@ func checksum(version, origin string, sep int, body []byte) string {
 	return resources.BlockHash(version, origin, sep, body)
 }
 
-func (b block) expectedGuide() []byte {
-	return bytes.Replace(resources.Guide, []byte("EvoSpec "+resources.Version+"\n"), []byte("EvoSpec "+b.version+"\n"), 1)
-}
-
 func (b block) originalHash() string {
-	if prev := resources.Previous; prev != nil && b.version == prev.Version {
-		return prev.Blocks[fmt.Sprint(b.origin, b.sep)]
+	if b.version == resources.Version {
+		return checksum(b.version, b.origin, b.sep, resources.Guide)
 	}
-	return checksum(b.version, b.origin, b.sep, b.expectedGuide())
+	if base := resources.BaselineFor(b.version); base != nil {
+		return base.Blocks[fmt.Sprint(b.origin, b.sep)]
+	}
+	return ""
 }
 
 func (b block) indexHash() string {

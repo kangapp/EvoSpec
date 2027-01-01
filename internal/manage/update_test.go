@@ -19,9 +19,7 @@ func priorRelease(t *testing.T, root string, compatible bool) string {
 	t.Helper()
 	const v = "0.0.8"
 	seedRelease(t, root, v)
-	old := resources.Previous
-	t.Cleanup(func() { resources.Previous = old })
-	b := &resources.Baseline{Version: v, Skills: map[string]string{}, Blocks: map[string]string{}, Compatible: compatible}
+	b := resources.Baseline{Version: v, Skills: map[string]string{}, Blocks: map[string]string{}, Compatible: compatible}
 	for _, name := range resources.Names {
 		dir := filepath.Join(root, ".agents", "skills", name)
 		path := filepath.Join(dir, resources.ManifestFile)
@@ -44,7 +42,7 @@ func priorRelease(t *testing.T, root string, compatible bool) string {
 	b.Guide = resources.Hash(body)
 	b.Blocks["created0"] = checksum(v, "created", 0, body)
 	b.Blocks["existing1"] = checksum(v, "existing", 1, body)
-	resources.Previous = b
+	useBaselines(t, b)
 	file := filepath.Join(root, "AGENTS.md")
 	guide := block{origin: "existing", sep: 1, nl: "\r\n"}.render(v, body)
 	save(t, file, append([]byte("team\r\n"), guide...))
@@ -136,7 +134,7 @@ func TestPairedFailureRestoresBoth(t *testing.T) {
 
 func TestMissingSkillNeedsSpecificConsent(t *testing.T) {
 	home, root := fixture(t)
-	seedRelease(t, home, "0.0.9")
+	useBaselines(t, seedRelease(t, home, "0.0.9"))
 	dir := filepath.Join(home, ".agents", "skills")
 	remove := func(i int) {
 		if err := os.RemoveAll(filepath.Join(dir, resources.Names[i])); err != nil {
@@ -160,7 +158,7 @@ func TestMissingSkillNeedsSpecificConsent(t *testing.T) {
 func TestUnknownReleaseAndManagementGuard(t *testing.T) {
 	home, root := fixture(t)
 	priorRelease(t, home, true)
-	resources.Previous = nil
+	useBaselines(t)
 	o := Options{Operation: "update", Project: root}
 	p := Prepare(o)
 	expect(t, p.Execute(), "action_required", false, "CONTENT_UNKNOWN")
@@ -269,10 +267,9 @@ func TestIndexedPredecessor(t *testing.T) {
 				unchanged()
 				return
 			case "mixed":
-				expect(t, Prepare(o).Execute(), "partial", true, "GUIDANCE_MODIFIED")
-				if !bytes.Equal(origBody, read(t, body)) || bytes.Equal(origSkill, read(t, skill)) {
-					t.Fatal("expected independent Skill update and preserved guide")
-				}
+				// A compatible release cannot vouch for an edited index target.
+				expect(t, Prepare(o).Execute(), "action_required", false, "GUIDANCE_MODIFIED", "DEPENDENCY_BLOCKED")
+				unchanged()
 				return
 			case "rollback":
 				p := Prepare(o)
@@ -312,7 +309,7 @@ func TestDesignSkillUpgrade(t *testing.T) {
 				seedRelease(t, home, resources.Version)
 			} else {
 				priorRelease(t, home, true)
-				delete(resources.Previous.Skills, "evospec-design")
+				delete(resources.BaselineFor("0.0.8").Skills, "evospec-design")
 			}
 			if err := os.RemoveAll(design); err != nil {
 				t.Fatal(err)
