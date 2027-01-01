@@ -189,3 +189,11 @@ Go 1.27.5 静态检查与全量测试、工具包 20 项测试通过。macOS ARM
 用户确认交付 [0012-r2](archive/2027-01-01-0012-change-evolve-sharpening/change.md)。`evospec-change` 与 `evospec-evolve` 分别缩至 7,180 B 和 7,173 B，较 `d170f2f` 合计减少 25.4%。[变更接续](specs/change-management/spec.md)先核对记录、现场与授权终点。[存量补建](specs/knowledge/spec.md)只写有交付依据的相关行为，[三方合并](specs/knowledge/specifications.md)保留并行成果，在规格与验收标准中同步替换失效承诺。
 
 Codex、Kimi、Cursor 完成 18 次盲测、3 次交叉盲评和 4 次定向复验。复验中，换班接续识别失败并停手，库存补建排除了未确认上限，两组退款合入均保留并行兜底并排除未交付的券。Kimi 的退款验收仍漏整单上限，待办缺少两项券约束。各组合仅测一次，未测 Claude Code。Go 模块校验、静态检查、5 个包的测试和 20 项 Python 测试通过。未发布，项目安装副本仍为 `0.4.1`。
+
+## 2027-01-01 · 发布 EvoSpec 0.4.2 与独立工具包 1.0.1，升级本仓库与个人环境
+
+按用户授权，从[同一提交](https://github.com/kangapp/EvoSpec/commit/01896eb8dca5d9d75cb9c47f537a5ab3064a8231)发布 [EvoSpec v0.4.2](https://github.com/kangapp/EvoSpec/releases/tag/v0.4.2) 与[独立工具包 v1.0.1](https://github.com/kangapp/EvoSpec/releases/tag/tools-v1.0.1)。主程序包含 0009～0012 的交付与引导更新，保持 GitHub Latest。[官网安装指南](https://kangapp.github.io/EvoSpec/guide.html)已上线。两份发布共 9 个附件，回下载后逐字节一致，SHA-256 校验通过。独立包解压后核对 17 份文件，20 项自测通过。
+
+Go 模块校验、静态检查及 5 个包测试通过。macOS ARM64、转译运行的 macOS AMD64 与两种架构的 Linux 容器均从正式 0.4.1 升级，核对了预览、重复更新、新装一致性、停用卸载、手改保护、选装工具更新及个人和项目联合升级。Windows AMD64 仅编译程序与测试并做静态检查。未提供发布者签名或 macOS 公证，未实测浏览器下载放行和升级后宿主新会话加载。
+
+按 [D-0006](decision.md#d-0006--使用已交付的-evospec-开发后续版本) 使用回下载并核验的 macOS ARM64 正式 CLI 联合升级本仓库和个人环境。个人 CLI、项目引导与四套核心 Skill 均为 0.4.2，个人已选装的两项工具为 1.0.1。资源与发行内容一致，检查无警告，重复更新无改动。
