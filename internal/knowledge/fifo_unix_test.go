@@ -122,3 +122,32 @@ func TestNestedSymlinkDotDotFIFODoesNotBlock(t *testing.T) {
 		t.Fatal("Check blocked on nested symlink FIFO")
 	}
 }
+
+func TestShardFIFODoesNotBlock(t *testing.T) {
+	for _, rel := range []string{"evospec/devlog", "evospec/decisions", "evospec/devlog/2026.md", "evospec/decisions/old.md", "evospec/devlog/nested/pipe"} {
+		t.Run(rel, func(t *testing.T) {
+			root := t.TempDir()
+			fifo := filepath.Join(root, rel)
+			if err := os.MkdirAll(filepath.Dir(fifo), 0755); err != nil {
+				t.Fatal(err)
+			}
+			if err := syscall.Mkfifo(fifo, 0644); err != nil {
+				t.Fatal(err)
+			}
+			done := make(chan Report, 1)
+			go func() {
+				r, err := Check(root)
+				if err != nil {
+					t.Errorf("%v", err)
+				}
+				done <- r
+			}()
+			select {
+			case r := <-done:
+				requireSingleUnsafe(t, r, rel)
+			case <-time.After(2 * time.Second):
+				t.Fatal("Check blocked on shard FIFO")
+			}
+		})
+	}
+}
