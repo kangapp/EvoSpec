@@ -47,16 +47,13 @@ func (set *skillSet) describe() string {
 
 // After Inspect, the canonical manifest binds the exact set of files and
 // normalized content. A listed release must match its own baseline.
-func equivalent(version string, files, kit map[string][]byte) bool {
+func equivalent(files, kit map[string][]byte) bool {
 	if len(files) != len(kit) {
 		return false
 	}
 	for path, want := range kit {
 		if path == resources.ManifestFile {
 			continue
-		}
-		if path == "SKILL.md" {
-			want = bytes.Replace(resources.LF(want), []byte(" · EvoSpec "+resources.Version+"\n"), []byte(" · EvoSpec "+version+"\n"), 1)
 		}
 		if !bytes.Equal(resources.LF(files[path]), resources.LF(want)) {
 			return false
@@ -95,9 +92,11 @@ func (p *Plan) scanSkills(dir string) *skillSet {
 			set.reason = err.Error()
 			return set
 		}
-		known := equivalent(m.Version, s.Files, p.kit[name])
-		if prev := resources.Previous; prev != nil && prev.Version == m.Version {
-			known = resources.Hash(resources.LF(s.Files[resources.ManifestFile])) == prev.Skills[name]
+		known := false
+		if m.Version == resources.Version {
+			known = equivalent(s.Files, p.kit[name])
+		} else if b := resources.BaselineFor(m.Version); b != nil {
+			known = resources.Hash(resources.LF(s.Files[resources.ManifestFile])) == b.Skills[name]
 		}
 		if !known {
 			set.version = m.Version
@@ -128,7 +127,7 @@ func (p *Plan) scanSkills(dir string) *skillSet {
 			continue
 		}
 		name := resources.Names[i]
-		if prev := resources.Previous; prev != nil && prev.Version == set.version && prev.Skills[name] == "" {
+		if b := resources.BaselineFor(set.version); b != nil && b.Skills[name] == "" {
 			set.added = append(set.added, name)
 		} else {
 			set.missing = append(set.missing, name)
@@ -421,7 +420,7 @@ func (p *Plan) changeSkills(s *step, set *skillSet, op string) {
 				}
 				continue
 			}
-			if m, err := resources.Inspect(name, snapshot.Files); err != nil || m.Version != resources.Version || !equivalent(m.Version, snapshot.Files, p.kit[name]) {
+			if m, err := resources.Inspect(name, snapshot.Files); err != nil || m.Version != resources.Version || !equivalent(snapshot.Files, p.kit[name]) {
 				return fmt.Errorf("%s 复核失败", name)
 			}
 		}

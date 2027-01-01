@@ -98,12 +98,10 @@ func TestLegacyClaudeMigration(t *testing.T) {
 	// Keep the legacy payload and its baseline independent of the current guide.
 	const v = "0.0.8"
 	legacy := []byte("## 本项目已启用 EvoSpec " + v + "\n\n旧版 Claude 规则\n")
-	prev := resources.Previous
-	t.Cleanup(func() { resources.Previous = prev })
-	resources.Previous = &resources.Baseline{
+	useBaselines(t, resources.Baseline{
 		Version: v, Guide: resources.Hash(legacy),
 		Blocks: map[string]string{"created0": checksum(v, "created", 0, legacy)},
-	}
+	})
 	data := block{origin: "created", nl: "\n"}.render(v, legacy)
 	save(t, rule, data)
 	save(t, entry, []byte("~~~unclosed"))

@@ -1,7 +1,6 @@
 package resources
 
 import (
-	"bytes"
 	_ "embed"
 	"encoding/hex"
 	"encoding/json"
@@ -18,10 +17,37 @@ type Baseline struct {
 	Compatible bool              `json:"compatible"`
 }
 
-//go:embed predecessor.json
-var predecessor []byte
+//go:embed baselines.json
+var history []byte
 
-var Previous, baselineError = readBaseline(predecessor)
+// Baselines holds the release history in ascending order.
+var Baselines, baselineError = readBaselines(history)
+
+func baselinePath(version string) []Baseline {
+	for i := range Baselines {
+		if Baselines[i].Version == version {
+			return Baselines[i:]
+		}
+	}
+	return nil
+}
+
+func BaselineFor(version string) *Baseline {
+	if path := baselinePath(version); len(path) > 0 {
+		return &path[0]
+	}
+	return nil
+}
+
+// RequiresPairedUpdate checks every release boundary from a known version.
+func RequiresPairedUpdate(version string) bool {
+	for _, b := range baselinePath(version) {
+		if !b.Compatible {
+			return true
+		}
+	}
+	return false
+}
 
 func BlockHash(version, origin string, sep int, body []byte) string {
 	return Hash(append([]byte(fmt.Sprintf("1|%s|%s|%d\n", version, origin, sep)), LF(body)...))
@@ -44,18 +70,29 @@ func CurrentBaseline() (Baseline, error) {
 	return b, nil
 }
 
-func readBaseline(raw []byte) (*Baseline, error) {
-	if bytes.Equal(bytes.TrimSpace(raw), []byte("null")) {
-		return nil, nil
+func readBaselines(raw []byte) ([]Baseline, error) {
+	var list []Baseline
+	if err := json.Unmarshal(raw, &list); err != nil || len(list) == 0 || !ValidVersion(Version) {
+		return nil, fmt.Errorf("前序发行基线无效，请核实来源和版本")
 	}
-	var b Baseline
+	for i, b := range list {
+		if !ValidVersion(b.Version) || Compare(b.Version, Version) >= 0 || i > 0 && Compare(list[i-1].Version, b.Version) >= 0 {
+			return nil, fmt.Errorf("前序发行版本无效或顺序错误 %s", b.Version)
+		}
+		if err := b.validate(); err != nil {
+			return nil, fmt.Errorf("%s: %w", b.Version, err)
+		}
+	}
+	return list, nil
+}
+
+func (b Baseline) validate() error {
 	valid := func(s string) bool {
 		_, err := hex.DecodeString(s)
 		return len(s) == 64 && err == nil
 	}
-	if err := json.Unmarshal(raw, &b); err != nil || !ValidVersion(Version) || !ValidVersion(b.Version) || Compare(b.Version, Version) >= 0 ||
-		len(b.Blocks) != 4 || !valid(b.Guide) {
-		return nil, fmt.Errorf("前序发行基线无效，请核实来源和版本")
+	if len(b.Blocks) != 4 || !valid(b.Guide) {
+		return fmt.Errorf("前序引导基线无效")
 	}
 	// Validate the exact release inventory, including across the five-to-six upgrade.
 	names := Names
@@ -63,17 +100,17 @@ func readBaseline(raw []byte) (*Baseline, error) {
 		names = names012
 	}
 	if len(b.Skills) != len(names) {
-		return nil, fmt.Errorf("前序发行的 Skill 集合不匹配")
+		return fmt.Errorf("前序发行的 Skill 集合不匹配")
 	}
 	for _, name := range names {
 		if !valid(b.Skills[name]) {
-			return nil, fmt.Errorf("前序 Skill 摘要无效 %s", name)
+			return fmt.Errorf("前序 Skill 摘要无效 %s", name)
 		}
 	}
 	for _, key := range []string{"created0", "existing0", "existing1", "existing2"} {
 		if !valid(b.Blocks[key]) {
-			return nil, fmt.Errorf("前序引导摘要无效 %s", key)
+			return fmt.Errorf("前序引导摘要无效 %s", key)
 		}
 	}
-	return &b, nil
+	return nil
 }

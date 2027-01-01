@@ -11,14 +11,22 @@ import (
 	"evospec/resources"
 )
 
+func useBaselines(t *testing.T, baselines ...resources.Baseline) {
+	t.Helper()
+	old := resources.Baselines
+	t.Cleanup(func() { resources.Baselines = old })
+	resources.Baselines = baselines
+}
+
 // Simulate a different release with identical rules, not an arbitrary
 // user-edited manifest. No historical binary is required to run this test.
-func seedRelease(t *testing.T, base, version string) {
+func seedRelease(t *testing.T, base, version string) resources.Baseline {
 	t.Helper()
 	kit, err := resources.Build()
 	if err != nil {
 		t.Fatal(err)
 	}
+	b := resources.Baseline{Version: version, Skills: map[string]string{}, Compatible: true}
 	for name, files := range kit {
 		m, err := resources.Inspect(name, files)
 		if err != nil {
@@ -33,19 +41,24 @@ func seedRelease(t *testing.T, base, version string) {
 			t.Fatal(err)
 		}
 		files[resources.ManifestFile] = append(raw, '\n')
+		b.Skills[name] = resources.Hash(files[resources.ManifestFile])
 		for rel, data := range files {
 			save(t, filepath.Join(base, ".agents", "skills", name, filepath.FromSlash(rel)), data)
 		}
 	}
+	return b
 }
 
 func TestIndependentUpdates(t *testing.T) {
 	home, root := fixture(t)
 	const old = "0.0.9"
 	seedRelease(t, home, old)
-	seedRelease(t, root, old)
+	b := seedRelease(t, root, old)
 	ag := filepath.Join(root, "AGENTS.md")
 	body := bytes.Replace(resources.Guide, []byte("EvoSpec "+resources.Version+"\n"), []byte("EvoSpec "+old+"\n"), 1)
+	b.Guide = resources.Hash(body)
+	b.Blocks = map[string]string{"created0": checksum(old, "created", 0, body)}
+	useBaselines(t, b)
 	original := block{origin: "created", nl: "\n"}.render(old, body)
 	save(t, ag, original)
 	o := codex("update", root)
@@ -74,7 +87,7 @@ func TestIndependentUpdates(t *testing.T) {
 
 func TestBlockedProjectAndNewerRelease(t *testing.T) {
 	home, root := fixture(t)
-	seedRelease(t, home, "0.0.9")
+	useBaselines(t, seedRelease(t, home, "0.0.9"))
 	o := codex("update", filepath.Join(root, "missing"))
 	o.Scopes = []string{hosts.User, hosts.Project}
 	expect(t, Prepare(o).Execute(), "partial", true, "TARGET_REQUIRED")

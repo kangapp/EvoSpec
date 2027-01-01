@@ -147,7 +147,7 @@ func TestCursorMixedRemovalRespectsActualGroup(t *testing.T) {
 
 func TestCursorDifferentCandidates(t *testing.T) {
 	home, root := fixture(t)
-	seedRelease(t, root, "0.0.9")
+	useBaselines(t, seedRelease(t, root, "0.0.9"))
 	seedRelease(t, home, resources.Version)
 	o := Options{Operation: "check", Object: "skills", Hosts: []string{hosts.Cursor}, Project: root}
 	q := expect(t, Prepare(o).Execute(), "success", false)

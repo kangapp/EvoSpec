@@ -124,8 +124,7 @@ func (p *Plan) coordinateUpdates() {
 	if p.env.Project == "" || p.o.Object == "cli" {
 		return
 	}
-	prev := resources.Previous
-	paired := func(v string) bool { return prev != nil && v == prev.Version && !prev.Compatible }
+	paired := resources.RequiresPairedUpdate
 	for _, h := range hosts.All {
 		if p.o.Operation == "check" && len(p.o.Hosts) > 0 && !slices.Contains(p.o.Hosts, h) {
 			continue
@@ -136,6 +135,7 @@ func (p *Plan) coordinateUpdates() {
 			continue
 		}
 		g := p.guide(path)
+		unverifiedBody := g.index && !p.guide(p.guideBody()).known()
 		if body := p.managed[p.guideBody()]; p.o.Operation == "update" && g.index && moving(body) {
 			// The body carries the release. The unchanged index is not an independent update.
 			if guide != nil && len(guide.writes) == 0 {
@@ -176,7 +176,8 @@ func (p *Plan) coordinateUpdates() {
 				}
 				// Only bind across scopes for a known dependency. Never
 				// add a scope just because another candidate was discovered.
-				needGuide := paired(g.version) || scope == hosts.Project && (g.problem != "" || !g.known() && !g.edited)
+				needGuide := paired(g.version) || unverifiedBody ||
+					scope == hosts.Project && (g.problem != "" || !g.known() && !g.edited)
 				needSkills := paired(set.version) || scope == hosts.Project && set.problem != ""
 				switch {
 				case moving(skill) && moving(guide):
