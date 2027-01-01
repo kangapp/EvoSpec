@@ -203,3 +203,11 @@ Go 模块校验、静态检查及 5 个包测试通过。macOS ARM64、转译运
 用户确认交付 [0013-r4](archive/2027-01-01-0013-acceptance-boundaries/change.md)。`evospec-evolve` 按入口逐例核对预期，区分测过的输入与获认可的处置。只确认上限时仍验上界，明确整批拒绝或只收前若干项时按约定验实际结果。已同步[标准提炼](specs/knowledge/acceptance-criteria.md)、[三方合并](specs/knowledge/specifications.md)与[验收对照](specs/knowledge/acceptance.md#共识转化对照)。
 
 Orca 调度 Codex、Cursor、Kimi 共 27 个会话。第四轮中 Codex、Cursor 均保留出库与导入上限，未擅定超限处置。Kimi 仍漏验导入上界，并对本地副本保留、成功扣额等作额外推断。Go 模块校验、静态检查、5 个包的测试及 20 项 Python 测试通过。未发布，项目安装仍为 `0.4.2`。
+
+## 2027-01-01 · README 与官网首页改版上线
+
+按 `kangapp/rnh3-simple`（提交 `ef92b24`）拆分合入双分支：`master` 更新 `README.md`、`docs/assets/handoff.svg` 与新增 `docs/assets/handoff-dark.svg`；`gh-pages` 提交 `ba42604` 更新 `index.html` 并新增 `home.css`、`home.js`、`assets/handoff.svg`，不改动 `site.css`、`site.js` 及其他现有子页。
+
+新版围绕通用协作场景与 Prompt 优先的安装、检查、更新、停用和卸载流程展开，首页接入现有青绿视觉与主导航，补充 WAI-ARIA Tabs 与三态复制按钮，README 新增精炼「设计理念」、`evospec/` 结构要点及兼容锚点 `#设计理念` / `#设计哲学`，并通过 `<picture>` 适配亮/暗双模式顶图。
+
+本地 9 档视口（1440–320px）全量校验与双端 14 段提示词一致性检查通过，[官网部署](https://github.com/kangapp/EvoSpec/actions/runs/53086240188)成功。已在 Orca 内置浏览器复验 `https://kangapp.github.io/EvoSpec/` 的资源加载（均为 200）、控制台零报错、场景标签切换、`guide.html` 跳转与 `#trial` 兼容跳转。**未验证**：Safari / Firefox / 移动真机、真实系统剪贴板写入及在宿主中实际执行管理提示词。
