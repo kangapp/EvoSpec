@@ -400,7 +400,11 @@ func (c *console) execute(o manage.Options, menu bool) int {
 	}
 }
 
-var toolLabel = map[string]string{"impact": "影响分析", "challenge": "检验判断", "sharpen": "想法翻译"}
+var toolLabel = map[string]string{
+	"impact":    resources.ToolLabel("impact"),
+	"challenge": resources.ToolLabel("challenge"),
+	"sharpen":   resources.ToolLabel("sharpen"),
+}
 
 func (c *console) toolScope() string {
 	for {

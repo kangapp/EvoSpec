@@ -279,6 +279,7 @@ func Prepare(o Options) *Plan {
 		p.coordinateUpdates()
 	}
 	p.checkGroups()
+	p.announceNewTools()
 	return p
 }
 

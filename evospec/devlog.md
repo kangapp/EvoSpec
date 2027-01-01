@@ -295,3 +295,12 @@ Orca 调度 Codex、Cursor、Kimi 共 27 个会话。第四轮中 Codex、Cursor
 - **按 [D-0006](decision.md#d-0006--使用已交付的-evospec-开发后续版本) 自举升级本仓库与个人环境**：脱离 Orca 注入的 `CODEX_HOME` 后，使用回下载核验后的正式 `evospec-0.5.2-darwin-arm64` 预览并联合升级，本仓库安装副本单独提交 `cc6a455`：个人 CLI（`~/.local/bin/evospec`）、项目引导 `evospec/guidance.md` 与四套六项核心 Skill 均升至 `0.5.2`，个人已选装工具 `impact`/`challenge` 升至 `1.1.0`（未选的 `sharpen` 保持 `missing`），根 `AGENTS.md` 索引原样保留；`check` 零警告零问题、`update` 重复运行 `changed=false` 幂等、`hook reminder` 返回 `0.5.2`，并已从磁盘完整重读更新后的 `evospec/guidance.md`。
 
 **限制**：所有平台产物仍无正式发布者签名或 macOS 公证；个人 Windows 桌面下载信誉、用户 `PATH` 交互、Linux 桌面端与真实宿主新会话加载仍待实测；本次未同步 `gh-pages` 官网静态页（可按需另行更新）。
+
+
+## 2027-01-01 · 跨版更新时非阻塞提示新增可选工具
+
+针对 `0.5.1 → 0.5.2` 升级时未告知本版新增可选工具 `evospec-sharpen` 的体验断层，完成轻量增强（不自动安装未选工具，守住既有更新边界）：
+
+- 在 [resources/tools.go](../resources/tools.go) 新增 `ToolLabel`、`NewToolsSinceTool` 与 `NewToolsSinceRelease`（按 `tool-releases.json` 历史清单与工具引入版本计算严格新增差集）；在 [internal/manage/update.go](../internal/manage/update.go) 新增 `announceNewTools()` 并接入 [plan.go](../internal/manage/plan.go)，仅当 `update` 存在实际跨版移动步骤且目标范围尚未安装对应新工具时，通过非阻塞 `warnings` 预告新增工具名、中文标签及 `evospec install tools --tool <key> --dry-run` 补装命令；无变化重复更新、更新受阻或目标范围已存在（含手动副本）时均不提示。
+- 同步更新 [CLI 规格](specs/installation/cli.md#cli-自身的生命周期)、[cmd/evospec/menu.go](../cmd/evospec/menu.go)，并补充单元测试 [resources/tools_test.go](../resources/tools_test.go)（`TestNewToolsSince`）、[internal/manage/tools_v102_test.go](../internal/manage/tools_v102_test.go)（`TestUpgradeFromV103DoesNotInstallUnselectedSharpen` 告警与静默断言、`TestUpdateReminderSuppressesExistingTool`）及 [internal/manage/multi_baseline_test.go](../internal/manage/multi_baseline_test.go)（`0.3.0` 预告三项、`0.5.1` 仅预告 `sharpen`、重复更新静默）。
+- **验证**：`go mod verify`、`go vet ./...`、`go test -count=1 ./...`（全部 6 包全绿）；本地构建候选二进制实测从正式 `0.5.1` 升级预览与执行均准确输出提示且不自动安装 `sharpen`，重复更新 `warnings` 为空；仓库 `evospec check knowledge --project . --json` 现行零断链零撞号。**限制**：仅本地 `darwin/arm64` 实测，待随后续版本一并发布并在双平台 CI 核验。

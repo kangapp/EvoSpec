@@ -57,3 +57,21 @@ func TestToolRelease(t *testing.T) {
 		}
 	}
 }
+
+func TestNewToolsSince(t *testing.T) {
+	if got := NewToolsSinceTool("1.0.3"); len(got) != 1 || got[0] != "sharpen" {
+		t.Fatalf("NewToolsSinceTool(1.0.3) = %v, want [sharpen]", got)
+	}
+	if got := NewToolsSinceTool(ToolVersion()); len(got) != 0 {
+		t.Fatalf("NewToolsSinceTool(current) = %v, want empty", got)
+	}
+	if got := NewToolsSinceRelease("0.3.0"); len(got) != 3 || got[0] != "impact" || got[1] != "challenge" || got[2] != "sharpen" {
+		t.Fatalf("NewToolsSinceRelease(0.3.0) = %v, want all 3", got)
+	}
+	if got := NewToolsSinceRelease("0.5.1"); len(got) != 1 || got[0] != "sharpen" {
+		t.Fatalf("NewToolsSinceRelease(0.5.1) = %v, want [sharpen]", got)
+	}
+	if got := NewToolsSinceRelease(Version); len(got) != 0 {
+		t.Fatalf("NewToolsSinceRelease(current) = %v, want empty", got)
+	}
+}

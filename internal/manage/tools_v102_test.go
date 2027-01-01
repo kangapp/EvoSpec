@@ -145,9 +145,17 @@ func TestUpgradeFromV103DoesNotInstallUnselectedSharpen(t *testing.T) {
 		save(t, filepath.Join(home, ".agents", "evospec-"+key+".json"), historicalRecord(manifest, hosts.User, "evospec-"+key, id))
 	}
 	// Update all installed managed tools without specifying --tool.
-	expect(t, Prepare(Options{Operation: "update", Object: "tools", Hosts: []string{hosts.Codex}}).Execute(), "success", true)
+	up := expect(t, Prepare(Options{Operation: "update", Object: "tools", Hosts: []string{hosts.Codex}}).Execute(), "success", true)
+	if !strings.Contains(strings.Join(up.Warnings, " "), "新增可选工具：sharpen（想法翻译）") {
+		t.Fatalf("expected new tool reminder warning, got %v", up.Warnings)
+	}
 	if hosts.Exists(filepath.Join(home, ".agents", "skills", "evospec-sharpen")) || hosts.Exists(filepath.Join(home, ".agents", "evospec-sharpen.json")) {
 		t.Fatal("upgrade unexpectedly installed unselected sharpen")
+	}
+	// Repeat update with no changes must not repeat the reminder.
+	rep := expect(t, Prepare(Options{Operation: "update", Object: "tools", Hosts: []string{hosts.Codex}}).Execute(), "success", false)
+	if strings.Contains(strings.Join(rep.Warnings, " "), "新增可选工具") {
+		t.Fatalf("unexpected reminder on no-op update: %v", rep.Warnings)
 	}
 	r := expect(t, Prepare(Options{Operation: "check", Object: "tools", Hosts: []string{hosts.Codex}}).Execute(), "success", false)
 	if len(r.Results) != 3 {
@@ -168,6 +176,29 @@ func TestUpgradeFromV103DoesNotInstallUnselectedSharpen(t *testing.T) {
 	expect(t, Prepare(Options{Operation: "update", Object: "tools", Hosts: []string{hosts.Codex}}).Execute(), "success", false)
 	if string(read(t, manual)) != "custom sharpen" || hosts.Exists(filepath.Join(home, ".agents", "evospec-sharpen.json")) {
 		t.Fatal("manual sharpen copy taken over")
+	}
+}
+
+func TestUpdateReminderSuppressesExistingTool(t *testing.T) {
+	home, _ := fixture(t)
+	id := strings.Repeat("12", 16)
+	files, _, err := resources.BuildTool("impact", hosts.User, id)
+	if err != nil {
+		t.Fatal(err)
+	}
+	delete(files, resources.ManifestFile)
+	dir := filepath.Join(home, ".agents", "skills", "evospec-impact")
+	for rel, b := range files {
+		save(t, filepath.Join(dir, rel), b)
+	}
+	manifest := historicalManifest(t, "evospec-impact", "1.0.3", id, files)
+	save(t, filepath.Join(dir, resources.ManifestFile), manifest)
+	save(t, filepath.Join(home, ".agents", "evospec-impact.json"), historicalRecord(manifest, hosts.User, "evospec-impact", id))
+	// Pre-plant a manual sharpen copy; upgrading impact 1.0.3 -> 1.1.0 must not prompt to install sharpen.
+	save(t, filepath.Join(home, ".agents", "skills", "evospec-sharpen", "SKILL.md"), []byte("manual sharpen"))
+	up := expect(t, Prepare(Options{Operation: "update", Object: "tools", Hosts: []string{hosts.Codex}}).Execute(), "success", true)
+	if strings.Contains(strings.Join(up.Warnings, " "), "新增可选工具") {
+		t.Fatalf("unexpected reminder when sharpen already exists: %v", up.Warnings)
 	}
 }
 

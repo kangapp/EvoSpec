@@ -212,6 +212,81 @@ func (p *Plan) checkGroups() {
 	}
 }
 
+func (p *Plan) announceNewTools() {
+	if p.o.Operation != "update" {
+		return
+	}
+	introduced := map[string]bool{}
+	scopes := map[string]bool{}
+	targetHosts := map[string]bool{}
+	for _, s := range p.steps {
+		if !moving(s) {
+			continue
+		}
+		if s.Scope != "" {
+			scopes[s.Scope] = true
+		}
+		for _, h := range strings.Split(s.Host, ",") {
+			if h != "" {
+				targetHosts[h] = true
+			}
+		}
+		if s.Object == "tools" && s.Version != "" {
+			for _, key := range resources.NewToolsSinceTool(s.Version) {
+				introduced[key] = true
+			}
+		}
+		if s.installed != "" {
+			for _, key := range resources.NewToolsSinceRelease(s.installed) {
+				introduced[key] = true
+			}
+		}
+	}
+	if len(introduced) == 0 {
+		return
+	}
+	if len(targetHosts) == 0 {
+		for _, h := range hosts.All {
+			targetHosts[h] = true
+		}
+	}
+	var pending []string
+	for _, key := range resources.ToolNames {
+		if !introduced[key] {
+			continue
+		}
+		exists := false
+		for scope := range scopes {
+			for h := range targetHosts {
+				for _, dir := range p.env.Candidates(h, scope) {
+					if inspectTool(dir, scope, key).State != "missing" {
+						exists = true
+						break
+					}
+				}
+				if exists {
+					break
+				}
+			}
+			if exists {
+				break
+			}
+		}
+		if !exists {
+			pending = append(pending, key)
+		}
+	}
+	if len(pending) == 0 {
+		return
+	}
+	var labels, flags []string
+	for _, key := range pending {
+		labels = append(labels, key+"（"+resources.ToolLabel(key)+"）")
+		flags = append(flags, "--tool "+key)
+	}
+	p.warn("本版工具包 " + resources.ToolVersion() + " 新增可选工具：" + strings.Join(labels, "、") + "，默认不自动安装。如需补装可运行 evospec install tools " + strings.Join(flags, " ") + " --dry-run，或从菜单「8 可选工具」选择")
+}
+
 type updateGroup struct {
 	steps []*step
 }

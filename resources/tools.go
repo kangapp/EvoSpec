@@ -12,6 +12,55 @@ import (
 
 var ToolNames = []string{"impact", "challenge", "sharpen"}
 
+var toolLabels = map[string]string{
+	"impact":    "影响分析",
+	"challenge": "检验判断",
+	"sharpen":   "想法翻译",
+}
+
+var toolIntroducedIn = map[string]string{
+	"impact":    "0.4.0",
+	"challenge": "0.4.0",
+	"sharpen":   "0.5.2",
+}
+
+func ToolLabel(key string) string {
+	if label, ok := toolLabels[key]; ok {
+		return label
+	}
+	return key
+}
+
+// NewToolsSinceTool returns bundled tools absent from an older released tool pack.
+func NewToolsSinceTool(oldToolVersion string) []string {
+	prev, ok := catalog.Releases[oldToolVersion]
+	if !ok || !ValidVersion(oldToolVersion) || Compare(oldToolVersion, ToolVersion()) >= 0 {
+		return nil
+	}
+	var added []string
+	for _, key := range ToolNames {
+		if _, existed := prev["evospec-"+key]; !existed {
+			added = append(added, key)
+		}
+	}
+	return added
+}
+
+// NewToolsSinceRelease returns bundled tools introduced after an older EvoSpec release.
+func NewToolsSinceRelease(oldVersion string) []string {
+	if !ValidVersion(oldVersion) || Compare(oldVersion, Version) >= 0 {
+		return nil
+	}
+	var added []string
+	for _, key := range ToolNames {
+		since := toolIntroducedIn[key]
+		if since != "" && Compare(oldVersion, since) < 0 && Compare(Version, since) >= 0 {
+			added = append(added, key)
+		}
+	}
+	return added
+}
+
 //go:embed tool-releases.json
 var toolReleases []byte
 

@@ -103,6 +103,18 @@ func TestDirectReleaseUpgrades(t *testing.T) {
 				t.Fatal("wrong historical fixture")
 			}
 			r := expect(t, p.Preview(), "success", false)
+			if version == "0.3.0" {
+				w := strings.Join(r.Warnings, " ")
+				if !strings.Contains(w, "impact（影响分析）") || !strings.Contains(w, "challenge（检验判断）") || !strings.Contains(w, "sharpen（想法翻译）") {
+					t.Fatalf("0.3.0 upgrade preview should announce all 3 tools, got %v", r.Warnings)
+				}
+			}
+			if version == "0.5.1" {
+				w := strings.Join(r.Warnings, " ")
+				if !strings.Contains(w, "新增可选工具：sharpen（想法翻译）") || strings.Contains(w, "impact（影响分析）") {
+					t.Fatalf("0.5.1 upgrade preview should announce only sharpen, got %v", r.Warnings)
+				}
+			}
 			if version == "0.1.2" {
 				if hosts.Exists(design) || !strings.Contains(r.Results[0].Summary, "新增 evospec-design") {
 					t.Fatal(r)
@@ -145,7 +157,10 @@ func TestDirectReleaseUpgrades(t *testing.T) {
 			if set := p.scanSkills(dir); !set.ready() || set.version != resources.Version || set.count != 6 {
 				t.Fatal(set.describe(), set.version)
 			}
-			expect(t, p.Execute(), "success", false)
+			rep := expect(t, p.Execute(), "success", false)
+			if strings.Contains(strings.Join(rep.Warnings, " "), "新增可选工具") {
+				t.Fatalf("no-op update should not repeat new tool reminder: %v", rep.Warnings)
+			}
 		})
 	}
 }
