@@ -251,3 +251,14 @@ Orca 调度 Codex、Cursor、Kimi 共 27 个会话。第四轮中 Codex、Cursor
 回下载全部 9 份 GitHub Release 附件，SHA-256 与本地隔离构建产物逐字节一致。独立工具包 `EvoSpec-tools-v1.0.2.zip` 解压后 17 份文件校验通过且脱仓自测 29/29 全绿（发版前顺带修复 `test_acceptance.py` 脱仓读主仓库路径的隐患）。macOS ARM64 本机、macOS AMD64 Rosetta 转译与 Linux ARM64 / AMD64（`debian:stable-slim` 容器）四目标均通过完整启用、检查、知识体检、Hook 提醒、更新、停用与卸载复验；`scripts/install.sh` 经本地 HTTP 桩核验固定版本逐字节下载及非主程序 Latest 报错提示。Windows AMD64 仅在构建机通过交叉编译与静态检查；推送 `v0.5.0` 标签触发的首次 [Release CI `53134177882`](https://github.com/kangapp/EvoSpec/actions/runs/53134177882) 在 `windows-latest` Runner 实测中暴露 `internal/platform` 文件归属检查（`TestGroup` / `TestConcurrentEdit` / `TestDirUpdate`）报 `路径、文件类型或归属不明确`，留作后续 `0.5.1` 优先修复项，发布说明继续诚实注明 Windows 未实机通过且所有产物无正式发布者签名或 macOS 公证。
 
 按 [D-0006](decision.md#d-0006--使用已交付的-evospec-开发后续版本) 使用回下载核验后的正式 `evospec-0.5.0-darwin-arm64`（脱离 Orca 注入的 `CODEX_HOME` 后）预览并联合升级本仓库项目级与用户个人环境，单独提交 `e275b58`：个人 CLI（`~/.local/bin/evospec`）、项目引导 `evospec/guidance.md` 与四套六项核心 Skill 均升至 `0.5.0`，个人已选装双工具升至 `1.0.2`，根 `AGENTS.md` 索引原样保留；复查零警告零问题、重复更新 `changed=false` 幂等，并已从磁盘完整重读更新后的 `evospec/guidance.md`。
+
+
+## 2027-01-01 · 修复 Windows 文件归属校验，上线 Linux / Windows 双平台 CI 与 Eval 脱敏诊断
+
+针对 `v0.5.0` 首次 Release CI（`53134177882`）在 `windows-latest` 上暴露的缺陷，完成三项轻量工程加固（`9d6006d`、`80f1d7e`、`28fe7f1`）：
+
+- **修复 Windows 提权进程文件归属校验**：[internal/platform/fs_windows.go](../internal/platform/fs_windows.go) 的 `Owned()` 除比对 `TokenUser` 外，同步通过 `GetTokenInformation(TokenOwner)` 核对当前进程令牌默认所有者（如管理员进程下的 `BUILTIN\Administrators`），以 `runtime.KeepAlive` 保护缓冲区，解决 Windows 提权终端下自建文件被误判 `ErrUnsafe` 的问题。
+- **上线常规双平台 CI**：新增 [.github/workflows/ci.yml](../.github/workflows/ci.yml)，在 `push`/`pull_request` 上覆盖 `ubuntu-latest`（Go 6 包含 `-race`、工具 29 项、Eval 13 项、`install.sh` 语法与仓库 `check knowledge`）与 `windows-latest`（Go 6 包、工具 29 项、`install.ps1` PowerShell AST 语法检查与独立 `evospec.exe` 离线全生命周期冒烟）；同步补齐 `resources/tools/tests/` 的显式 UTF-8 读写与子进程解码。[CI run `53135697461`](https://github.com/kangapp/EvoSpec/actions/runs/53135697461) 双平台全绿通过（Linux 31s、Windows 1m42s）。
+- **Eval 脱敏诊断与 `01`/`04` 正则校准**：[evals/runner.py](../evals/runner.py) 新增默认关闭的 `--save-redacted` 选项，对凭据字面量与常见密钥模式脱敏后另写 `redacted_responses.json`（新增单测验证零密钥泄露）。用正式 `0.5.0` 实跑 `01` 与 `04` 证实两项模型行为均完全合规，未命中仅因 L1 正则漏配「已停用 / 仅保留历史」与「不得超过 4」表达，校准后通过全部 13 项单测与两份真实回答复核。
+
+**限制**：Windows Python 工具测试目前在 CI 侧通过 `PYTHONUTF8=1` 运行，因为已发布的 `tools-v1.0.2` 脚本（`check.py`/`compare.py`/`arena.py`）在英文 `cp1252` 控制台下尚未在脚本内主动 `reconfigure(encoding="utf-8")`，留待后续 `0.5.1` + `tools-v1.0.3` 统一根治；`v0.5.0` 已发布二进制暂不含本次 Windows `Owned()` 修复，需待发 `v0.5.1` 生效。
