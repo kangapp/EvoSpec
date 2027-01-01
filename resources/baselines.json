@@ -149,5 +149,24 @@
       "existing2": "e2e6d23a52584a5f5f389ee1755b36d256ee6d9d73ccf33bd5573410242ef262"
     },
     "compatible": false
+  },
+  {
+    "version": "0.5.2",
+    "skills": {
+      "evospec-acceptance": "b43e2687582549e0d09165987570e5b1d01d43d0eb18e04c0a9bc93ad5f341cc",
+      "evospec-audit": "2d073909b8a26533424b09701213adc9eee0c7cb3027840950435c8227d182c1",
+      "evospec-change": "041cc684a8d5de503e0ce4aee9d23ce64ff25964fd37c2337927c9491662877e",
+      "evospec-design": "6f0e44500fdd7a80c8b4ebbb33886847c96baa393ed00b92f1deefb1f172be79",
+      "evospec-evolve": "07d4da04a46c094326b425ccfd779587b1e12ca1e1d17a2022493d58d46fff57",
+      "evospec-explore": "08d4e49bb9ed0e852b595778a2b70102c2f19ffa15926b45f4134dfff650227e"
+    },
+    "guide": "4735337023d6b0c0beca8ba7c6da70134c646f06b011139b51e9ab29346a91b6",
+    "blocks": {
+      "created0": "bfcfd1627f2d4723d43b7f666aff13df540c1a80ce38c6bb44bcfc323f147eee",
+      "existing0": "d30a8a8ebcf797305b23d8c508e47656fe09142883d5dceb08bf6752cc9b9e3d",
+      "existing1": "987b3b5ac687ea98eeb6c2785040f91b555fa647b64abdd0b2ea7aa611a76977",
+      "existing2": "bb9c8147f5db31fdab99969083d0ec08ad99049ea1024838dcb2fd971ae69b07"
+    },
+    "compatible": false
   }
 ]

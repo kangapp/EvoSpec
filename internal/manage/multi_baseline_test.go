@@ -76,6 +76,7 @@ func TestDirectReleaseUpgrades(t *testing.T) {
 		"0.4.0": "v0.4.1", "0.4.1": "v0.4.2", "0.4.2": "12dbf12bbcfeb200e3c44ec00dd58e156fb106ab",
 		"0.5.0": "e275b58b96e5911d2f3ee6d26fb089199c557356",
 		"0.5.1": "4597205c549bc75b95c4abd23c09056d9cbf142b",
+		"0.5.2": "cc6a455798176220793445287350d295902072d9",
 	} {
 		t.Run(version, func(t *testing.T) {
 			if err := exec.Command("git", "rev-parse", "--verify", revision+"^{commit}").Run(); err != nil {
@@ -113,6 +114,11 @@ func TestDirectReleaseUpgrades(t *testing.T) {
 				w := strings.Join(r.Warnings, " ")
 				if !strings.Contains(w, "新增可选工具：sharpen（想法翻译）") || strings.Contains(w, "impact（影响分析）") {
 					t.Fatalf("0.5.1 upgrade preview should announce only sharpen, got %v", r.Warnings)
+				}
+			}
+			if version == "0.5.2" {
+				if strings.Contains(strings.Join(r.Warnings, " "), "新增可选工具") {
+					t.Fatalf("0.5.2 upgrade preview should not announce already-bundled tools, got %v", r.Warnings)
 				}
 			}
 			if version == "0.1.2" {
