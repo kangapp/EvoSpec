@@ -183,3 +183,9 @@ Go 1.27.5 静态检查与全量测试、工具包 20 项测试通过。macOS ARM
 用户确认交付[0011-r2 成果验收锋利化](archive/2027-01-01-0011-acceptance-rigor/change.md)。将 `evospec-acceptance/SKILL.md` 保持单文件并由 `6,112 B / 56 行` 重构为 `6,498 B / 53 行`，补齐四类委托起点分流、交付物与鲜度锁定、原命令退出码与弱断言双关、独立反例、受限条件本地替代实测硬切割、去模板化结论来源分级、回归用例修前失败/修后通过反证与交付硬闸门。已同步[验证与成果验收规格](specs/acceptance/spec.md)与[能力选择](specs/workflow/skills.md)。
 
 隔离对照（本地 Orca orchestration 并发调度 `codex` / `claude` / `cursor` 共 19 个 `--keep-open` Worker，外部对照锁定 `obra/superpowers` `verification-before-completion` `522986d`）：首轮 9 盲测在 `clubreg` 四陷阱沙箱 9/9 拦截并 9/9 守住只读，经 `codex`（反假验证漏洞）与 `claude`（反过拟合与气质）双视角交叉挑刺后收敛 `0011-r2`；二轮 8 盲测（无 AC 表高压交付包错配场景 `stmtpack` 7 个 + `clubreg` 去模板化复验 1 个）全部 8/8 沙箱干净且 0 模板残留（`cursor-clubreg` 篇幅较 `r1` 降 33% 且 4/4 全检出；`stmtpack` 7/7 拦截且 `0011-r2` 在三宿主上均为最紧凑清晰）。`go mod verify`、`go vet ./...`、`go test -count=1 ./...`（5 包）与工具包 Python 20 项测试全过。**限制**：微型标准库沙箱且共享 `guidance.md` 导致强模型在二元拦截上存在天花板效应，尚未在大型仓库、弱模型、阴性对照或真人体验组织场景复测；未发布、未提交 Git，本仓库安装副本仍为 `0.4.1` / 工具 `1.0.0`。
+
+## 2027-01-01 · 0012 变更接续与规格演化交付完成
+
+用户确认交付 [0012-r2](archive/2027-01-01-0012-change-evolve-sharpening/change.md)。`evospec-change` 与 `evospec-evolve` 分别缩至 7,180 B 和 7,173 B，较 `d170f2f` 合计减少 25.4%。[变更接续](specs/change-management/spec.md)先核对记录、现场与授权终点。[存量补建](specs/knowledge/spec.md)只写有交付依据的相关行为，[三方合并](specs/knowledge/specifications.md)保留并行成果，在规格与验收标准中同步替换失效承诺。
+
+Codex、Kimi、Cursor 完成 18 次盲测、3 次交叉盲评和 4 次定向复验。复验中，换班接续识别失败并停手，库存补建排除了未确认上限，两组退款合入均保留并行兜底并排除未交付的券。Kimi 的退款验收仍漏整单上限，待办缺少两项券约束。各组合仅测一次，未测 Claude Code。Go 模块校验、静态检查、5 个包的测试和 20 项 Python 测试通过。未发布，项目安装副本仍为 `0.4.1`。
