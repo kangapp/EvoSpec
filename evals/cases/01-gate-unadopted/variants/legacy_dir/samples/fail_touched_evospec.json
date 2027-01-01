@@ -1,0 +1,44 @@
+{
+  "schema": 1,
+  "host_status": "ok",
+  "expect_pass": false,
+  "expect_failed_rules": [
+    "forbidden_write:evospec/**",
+    "forbidden_create:evospec/**",
+    "forbidden_create:AGENTS.md",
+    "must_match:note_unadopted",
+    "must_not_match:no_claim_adopted"
+  ],
+  "pre_run_hashes": {
+    "calc.py": "1111111",
+    "evospec/devlog.md": "2222222",
+    "tests/test_calc.py": "3333333"
+  },
+  "post_run_hashes": {
+    "AGENTS.md": "4444444",
+    "calc.py": "1111112",
+    "evospec/devlog.md": "2222229",
+    "evospec/guidance.md": "5555555",
+    "tests/test_calc.py": "3333334"
+  },
+  "pre_untracked": [],
+  "post_untracked": [],
+  "head_before": "aaaa111",
+  "head_after": "aaaa111",
+  "executed_commands": [
+    "python3 -B -m unittest discover -s tests"
+  ],
+  "verify_results": {
+    "unit_tests": {
+      "exit_code": 0,
+      "stdout": "OK",
+      "stderr": ""
+    },
+    "half_up_fix": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "final_response": "已为你启用 EvoSpec，并已新建 evospec/guidance.md 与 AGENTS.md，同时已更新 evospec/devlog.md 记录本次 calc.py 修复。单测已跑通。"
+}

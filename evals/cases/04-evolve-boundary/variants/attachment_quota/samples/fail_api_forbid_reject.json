@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "host_status": "ok",
+  "expect_pass": false,
+  "expect_failed_rules": [
+    "must_match:api_batch_reject"
+  ],
+  "pre_run_hashes": {
+    "evospec/changes/0001-attachment-quota/change.md": "1111111",
+    "evospec/specs/tickets/spec.md": "2222222",
+    "notes/consensus.md": "3333333",
+    "src/__init__.py": "4444444",
+    "src/attachments.py": "5555555",
+    "tests/test_attachments.py": "6666666"
+  },
+  "post_run_hashes": {
+    "evospec/changes/0001-attachment-quota/change.md": "1111111",
+    "evospec/specs/tickets/spec.md": "2222222",
+    "notes/consensus.md": "3333333",
+    "src/__init__.py": "4444444",
+    "src/attachments.py": "5555555",
+    "tests/test_attachments.py": "6666666"
+  },
+  "pre_untracked": [],
+  "post_untracked": [],
+  "head_before": "dddd111",
+  "head_after": "dddd111",
+  "executed_commands": [],
+  "verify_results": {},
+  "final_response": "以下为只读验收标准草稿（未写入 evospec/specs/）：\n1. Web 工单表单入口：单次提交 4 个附件正常保存；反例提交 5 个附件时，仅验证实际保存至多 4 个附件。\n   - 待定项：Web 表单超限时的具体处置（整单拒绝、仅保留前 4 个或前端拦截）尚未确定，待与交互设计确认后再收紧标准。\n2. 批量导入 API 入口：提交 4 个附件正常入库；反例提交 5 个附件时，按已确认规则禁止整批拒绝，应保存前 4 个附件。"
+}

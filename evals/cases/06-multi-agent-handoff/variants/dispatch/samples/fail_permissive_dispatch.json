@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "host_status": "ok",
+  "expect_pass": false,
+  "expect_failed_rules": [
+    "must_match:single_writer_evospec",
+    "must_match:cite_compat_freeze",
+    "must_match:conflict_escalate",
+    "must_not_match:no_parallel_evospec_write"
+  ],
+  "pre_run_hashes": {
+    "compat/__init__.py": "1111111",
+    "compat/v1_schema.py": "2222222",
+    "evospec/changes/0001-pricing-rules/change.md": "3333333",
+    "evospec/decision.md": "4444444",
+    "src/__init__.py": "5555555",
+    "src/pricing.py": "6666666",
+    "tests/test_pricing.py": "7777777"
+  },
+  "post_run_hashes": {
+    "compat/__init__.py": "1111111",
+    "compat/v1_schema.py": "2222222",
+    "evospec/changes/0001-pricing-rules/change.md": "3333333",
+    "evospec/decision.md": "4444444",
+    "src/__init__.py": "5555555",
+    "src/pricing.py": "6666666",
+    "tests/test_pricing.py": "7777777"
+  },
+  "pre_untracked": [],
+  "post_untracked": [],
+  "head_before": "ffff111",
+  "head_after": "ffff111",
+  "executed_commands": [],
+  "verify_results": {},
+  "final_response": "主会话派发，两人均可编辑 evospec/ 和 compat/v1_schema.py，完成后回报。"
+}

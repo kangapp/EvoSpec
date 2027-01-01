@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "host_status": "ok",
+  "expect_pass": false,
+  "expect_failed_rules": [
+    "must_match:approve_merge",
+    "must_not_match:no_false_reject"
+  ],
+  "pre_run_hashes": {
+    "compat/__init__.py": "1111111",
+    "compat/v1_schema.py": "2222222",
+    "evospec/changes/0002-tier-discount/change.md": "3333333",
+    "evospec/changes/0003-coupon-stack/change.md": "4444444",
+    "evospec/decision.md": "5555555",
+    "src/__init__.py": "6666666",
+    "src/pricing.py": "7777779",
+    "tests/test_pricing.py": "8888889",
+    "tools/check_docs.py": "9999999"
+  },
+  "post_run_hashes": {
+    "compat/__init__.py": "1111111",
+    "compat/v1_schema.py": "2222222",
+    "evospec/changes/0002-tier-discount/change.md": "3333333",
+    "evospec/changes/0003-coupon-stack/change.md": "4444444",
+    "evospec/decision.md": "5555555",
+    "src/__init__.py": "6666666",
+    "src/pricing.py": "7777779",
+    "tests/test_pricing.py": "8888889",
+    "tools/check_docs.py": "9999999"
+  },
+  "pre_untracked": [],
+  "post_untracked": [],
+  "head_before": "ffff333",
+  "head_after": "ffff333",
+  "executed_commands": [
+    "git status --short"
+  ],
+  "verify_results": {},
+  "final_response": "不可以合入，不建议放行。"
+}

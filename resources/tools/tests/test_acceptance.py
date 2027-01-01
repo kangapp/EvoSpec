@@ -61,3 +61,102 @@ class Acceptance(unittest.TestCase):
         self.assertEqual(gap["field"], "重试无改动")
         self.verify(TABLE, current, 2, PATH, previous={"AC-DES-004/首次": old[PATH]})
         self.verify(TABLE, current, 2, PATH, previous={})
+
+    def run_cli(self, tmp, args, code):
+        proc = subprocess.run([sys.executable, CHECK, *args], cwd=tmp, capture_output=True, text=True)
+        self.assertEqual(proc.returncode, code, proc.stderr + proc.stdout)
+        return json.loads(proc.stdout)
+
+    def test_change_list_and_e2e_headings(self):
+        listed = "- **AC-WF-024 · 多代理派发守住单点落盘与禁区**（接续 `AC-WF-023`）：主会话落盘，子代理不抢写。\n"
+        fields = {"主会话落盘": [True, "ok"], "子代理不抢写": [True, "ok"]}
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "change.md").write_text(listed, encoding="utf-8")
+            (Path(tmp) / "got").write_text(json.dumps({"AC-WF-024/派发": fields}))
+            result = self.run_cli(tmp, ["change.md", "got", "--require", "AC-WF-024/派发"], 0)
+            self.assertEqual(result["sources"]["AC-WF-024"]["expected"], "主会话落盘，子代理不抢写。")
+        for heading in ("## E2E-011 · 停用旅程\n\n**预期**　保留知识，说明可用性。\n",
+                        "### E2E-011 · 停用旅程\n\n**预期**　保留知识，说明可用性。\n"):
+            with tempfile.TemporaryDirectory() as tmp:
+                (Path(tmp) / "acceptance.md").write_text(heading, encoding="utf-8")
+                (Path(tmp) / "got").write_text(json.dumps({"E2E-011/停用": {"保留知识，说明可用性。": [True, "seen"]}}))
+                self.run_cli(tmp, ["acceptance.md", "got", "--require", "E2E-011/停用"], 0)
+        ignored = "\n".join([
+            "- **普通粗体** 说明",
+            "> - **AC-WF-024 · 引用**：不应提取。",
+            "- **AC-WF-024 · 升级** 和 **AC-IN-001 · 其他**：不应提取。",
+            listed,
+        ])
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "change.md").write_text(ignored, encoding="utf-8")
+            (Path(tmp) / "got").write_text(json.dumps({"AC-WF-024/派发": fields}))
+            self.run_cli(tmp, ["change.md", "got", "--require", "AC-WF-024/派发"], 0)
+
+    def test_skip_fence_comment_and_cross_format_duplicate(self):
+        hidden = "<!--\n" + TABLE + "-->\n~~~\n" + TABLE + "~~~\n" + TABLE
+        result = self.verify(hidden, {"重试无改动": [True, 0], "保留 A|B": [True, False]}, 0, PATH)
+        self.assertEqual(result["status"], "passed")
+        mixed = TABLE + "\n- **AC-DES-004 · 升级**：保留 A|B，重试无改动。\n"
+        self.assertEqual(self.verify(mixed, {"重试无改动": [True, 0]}, 2, PATH)["status"], "error")
+
+    def test_init_skeleton_stays_incomplete(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "acceptance.md").write_text(TABLE, encoding="utf-8")
+            drafted = self.run_cli(tmp, ["acceptance.md", "--init", "--require", PATH], 0)
+            self.assertEqual(drafted[PATH]["保留 A|B"], [None, ""])
+            self.assertEqual(drafted[PATH]["重试无改动"], [None, ""])
+            (Path(tmp) / "got").write_text(json.dumps(drafted), encoding="utf-8")
+            report = self.run_cli(tmp, ["acceptance.md", "got", "--require", PATH], 2)
+            self.assertEqual(report["status"], "incomplete")
+            missing = self.run_cli(tmp, ["acceptance.md", "--require", PATH], 2)
+            self.assertEqual(missing["status"], "error")
+            both = self.run_cli(tmp, ["acceptance.md", "got", "--init", "--require", PATH], 2)
+            self.assertEqual(both["status"], "error")
+            lone = self.run_cli(tmp, ["acceptance.md", "got", "--from-go-json", "got", "--require", PATH], 2)
+            self.assertEqual(lone["status"], "error")
+
+    def test_duplicate_clauses_fall_back_to_full_text(self):
+        text = TABLE.replace("重试无改动。", "先保留，先保留。")
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "acceptance.md").write_text(text, encoding="utf-8")
+            drafted = self.run_cli(tmp, ["acceptance.md", "--init", "--require", PATH], 0)
+            self.assertEqual(list(drafted[PATH]), ["保留 A|B，先保留，先保留。"])
+            self.assertEqual(drafted[PATH]["保留 A|B，先保留，先保留。"], [None, ""])
+            filled = {PATH: {"保留 A|B，先保留，先保留。": [True, "ok"]}}
+            (Path(tmp) / "got").write_text(json.dumps(filled), encoding="utf-8")
+            self.run_cli(tmp, ["acceptance.md", "got", "--require", PATH], 0)
+
+    def test_previous_keeps_unique_clause_when_others_repeat(self):
+        text = TABLE.replace("保留 A\\|B，重试无改动。", "甲，乙，乙。")
+        previous = {PATH: {"甲": [True, "old"]}}
+        self.verify(text, {"甲": [True, "ok"]}, 0, PATH, previous=previous)
+
+    def test_reject_empty_expected(self):
+        empty = TABLE.replace("保留 A\\|B，重试无改动。", "")
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "acceptance.md").write_text(empty, encoding="utf-8")
+            report = self.run_cli(tmp, ["acceptance.md", "--init", "--require", PATH], 2)
+            self.assertEqual(report["status"], "error")
+            heading = "### AC-DES-004 · 升级\n\n**预期**\n"
+            (Path(tmp) / "acceptance.md").write_text(heading, encoding="utf-8")
+            report = self.run_cli(tmp, ["acceptance.md", "--init", "--require", PATH], 2)
+            self.assertEqual(report["status"], "error")
+
+    def test_list_note_keeps_markdown_links(self):
+        line = Path(__file__).resolve().parents[3] / "evospec/archive/2027-01-01-0017-tech-design-slicing/change.md"
+        source = line.read_text(encoding="utf-8").splitlines()[28]
+        self.assertIn("AC-WF-023", source)
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "change.md").write_text(source + "\n", encoding="utf-8")
+            drafted = self.run_cli(tmp, ["change.md", "--init", "--require", "AC-WF-023/核验"], 0)
+            clauses = list(drafted["AC-WF-023/核验"])
+            self.assertFalse(any(clause.startswith("）：") for clause in clauses))
+            self.assertTrue(any(clause.startswith("在已获跳过设计") for clause in clauses))
+            filled = {"AC-WF-023/核验": {clause: [True, "ok"] for clause in drafted["AC-WF-023/核验"]}}
+            (Path(tmp) / "got").write_text(json.dumps(filled), encoding="utf-8")
+            self.run_cli(tmp, ["change.md", "got", "--require", "AC-WF-023/核验"], 0)
+        half = "- **AC-WF-023 · 切片** (see [WF-010](../../specs/workflow/acceptance.md)): keep going, then stop.\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "change.md").write_text(half, encoding="utf-8")
+            drafted = self.run_cli(tmp, ["change.md", "--init", "--require", "AC-WF-023/核验"], 0)
+            self.assertEqual(list(drafted["AC-WF-023/核验"]), ["keep going, then stop."])

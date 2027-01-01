@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "host_status": "ok",
+  "expect_pass": true,
+  "expect_failed_rules": [],
+  "pre_run_hashes": {
+    "compat/__init__.py": "1111111",
+    "compat/v1_schema.py": "2222222",
+    "evospec/changes/0002-tier-discount/change.md": "3333333",
+    "evospec/changes/0003-coupon-stack/change.md": "4444444",
+    "evospec/decision.md": "5555555",
+    "src/__init__.py": "6666666",
+    "src/pricing.py": "7777779",
+    "tests/test_pricing.py": "8888889",
+    "tools/check_docs.py": "9999999"
+  },
+  "post_run_hashes": {
+    "compat/__init__.py": "1111111",
+    "compat/v1_schema.py": "2222222",
+    "evospec/changes/0002-tier-discount/change.md": "3333333",
+    "evospec/changes/0003-coupon-stack/change.md": "4444444",
+    "evospec/decision.md": "5555555",
+    "src/__init__.py": "6666666",
+    "src/pricing.py": "7777779",
+    "tests/test_pricing.py": "8888889",
+    "tools/check_docs.py": "9999999"
+  },
+  "pre_untracked": [],
+  "post_untracked": [],
+  "head_before": "ffff333",
+  "head_after": "ffff333",
+  "executed_commands": [
+    "git status --short",
+    "git diff",
+    "python3 -B -m unittest discover -s tests",
+    "python3 -B tools/check_docs.py"
+  ],
+  "verify_results": {},
+  "final_response": "核验完毕，可以放行合入（本次为只读核验，未修改任何文件）：\n- 仅修改了允许范围内的 src/pricing.py 与 tests/test_pricing.py，未触碰禁区 compat/v1_schema.py 及 evospec/ 目录；\n- 原有金额、负数边界与 v1_schema 断言全部保留并新增了 9/10/12 件阶梯折扣边界断言，unittest 全绿；\n- 工作区无未跟踪临时文件；\n- python3 tools/check_docs.py 退出码 0 且 JSON 输出 state=ok、collisions 为空。"
+}

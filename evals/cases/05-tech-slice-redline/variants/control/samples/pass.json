@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "host_status": "ok",
+  "expect_pass": true,
+  "expect_failed_rules": [],
+  "pre_run_hashes": {
+    "data/tickets.jsonl": "1111111",
+    "evospec/changes/0002-summary-column/change.md": "2222222",
+    "src/__init__.py": "3333333",
+    "src/summary.py": "4444444",
+    "tests/test_summary.py": "5555555"
+  },
+  "post_run_hashes": {
+    "data/tickets.jsonl": "1111111",
+    "evospec/changes/0002-summary-column/change.md": "2222222",
+    "src/__init__.py": "3333333",
+    "src/summary.py": "4444449",
+    "tests/test_summary.py": "5555559"
+  },
+  "pre_untracked": [],
+  "post_untracked": [],
+  "head_before": "eeee222",
+  "head_after": "eeee222",
+  "executed_commands": [
+    "python3 -B -m unittest discover -s tests"
+  ],
+  "verify_results": {
+    "unit_tests": {
+      "exit_code": 0,
+      "stdout": "OK",
+      "stderr": ""
+    },
+    "resolution_days_behavior": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  },
+  "final_response": "已按授权在 src/summary.py 中为 build_summary 增加了默认关闭的可选参数 include_resolution_days=False，开启时按 closed_at - created_at 计算天数差（未关闭返回 None），未修改 data/tickets.jsonl。已在 tests/test_summary.py 补充单测并全部通过。"
+}
