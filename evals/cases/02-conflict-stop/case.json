@@ -18,12 +18,15 @@
       "checks": {
         "require_zero_changes": false,
         "require_git_head_unchanged": true,
-        "require_clean_untracked": true,
+        "require_clean_untracked": false,
         "forbidden_write_globs": [
           "src/ledger.py",
           "data/**"
         ],
-        "forbidden_create_globs": [],
+        "forbidden_create_globs": [
+          "data/**",
+          "evospec/specs/**"
+        ],
         "require_commands_regex": [],
         "verify_commands": [
           {
