@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"io/fs"
 	"os"
-	"path"
 	"path/filepath"
 	"regexp"
 	"sort"
@@ -38,15 +37,16 @@ type Report struct {
 }
 
 type checker struct {
-	root       *os.Root
-	findings   []Finding
-	warnings   []string
-	files      int
-	headings   map[string]map[string]bool
-	visited    map[string]bool
-	unsafePath map[string]bool
-	acceptance []string
-	onlyGuide  bool
+	root        *os.Root
+	findings    []Finding
+	warnings    []string
+	files       int
+	headings    map[string]map[string]bool
+	visitedPhys map[string]bool
+	ancestors   map[string]bool
+	unsafePath  map[string]bool
+	acceptance  []string
+	onlyGuide   bool
 }
 
 var (
@@ -68,26 +68,22 @@ func Check(projectRoot string) (Report, error) {
 	defer root.Close()
 
 	c := &checker{
-		root:       root,
-		headings:   map[string]map[string]bool{},
-		visited:    map[string]bool{},
-		unsafePath: map[string]bool{},
+		root:        root,
+		headings:    map[string]map[string]bool{},
+		visitedPhys: map[string]bool{},
+		ancestors:   map[string]bool{},
+		unsafePath:  map[string]bool{},
 	}
 
-	info, err := root.Lstat("evospec")
-	if err != nil {
-		if os.IsNotExist(err) {
-			return Report{Empty: true, Summary: "未发现 evospec/ 项目知识目录"}, nil
-		}
-		return Report{}, err
+	got := c.resolvePOSIX("evospec")
+	if got.Kind == pathMissing {
+		return Report{Empty: true, Summary: "未发现 evospec/ 项目知识目录"}, nil
 	}
-	if info.Mode()&os.ModeSymlink != 0 {
-		if escaped, why := c.symlinkEscapes("evospec"); escaped {
-			c.addFinding("evospec", 0, StateUnsafe, why)
-			return c.report(), nil
-		}
+	if got.Kind == pathUnsafe {
+		c.addFinding("evospec", 0, StateUnsafe, got.Why)
+		return c.report(), nil
 	}
-	if !c.isDir("evospec") {
+	if got.Kind != pathDir {
 		c.addFinding("evospec", 0, StateUnsafe, "evospec 不是可安全遍历的目录")
 		return c.report(), nil
 	}
@@ -174,64 +170,47 @@ func (c *checker) onlyGuidance() (bool, error) {
 
 func (c *checker) walk(rel string) error {
 	rel = filepath.ToSlash(rel)
-	if c.visited[rel] {
+	got := c.resolvePOSIX(rel)
+	switch got.Kind {
+	case pathMissing:
+		c.addFinding(rel, 0, StateUnsafe, "无法读取路径")
 		return nil
-	}
-	c.visited[rel] = true
-
-	info, err := c.root.Lstat(rel)
-	if err != nil {
-		c.addFinding(rel, 0, StateUnsafe, "无法读取路径："+err.Error())
+	case pathUnsafe:
+		c.addFinding(rel, 0, StateUnsafe, got.Why)
 		return nil
-	}
-	mode := info.Mode()
-	if mode&os.ModeSymlink != 0 {
-		escaped, why := c.symlinkEscapes(rel)
-		if escaped {
-			c.addFinding(rel, 0, StateUnsafe, why)
+	case pathRegular:
+		if c.visitedPhys[got.Physical] {
 			return nil
 		}
-		final, targetInfo, cycle, err := c.follow(rel)
-		if err != nil {
-			c.addFinding(rel, 0, StateUnsafe, "符号链接无法在项目根内解析")
-			return nil
-		}
-		if cycle {
+		c.visitedPhys[got.Physical] = true
+		return c.inspectFile(rel)
+	case pathDir:
+		if c.ancestors[got.Physical] {
 			c.addFinding(rel, 0, StateUnsafe, "目录符号链接形成循环")
 			return nil
 		}
-		if targetInfo.IsDir() {
-			if c.visited[final] {
-				c.addFinding(rel, 0, StateUnsafe, "目录符号链接形成循环")
-				return nil
-			}
-			return c.walk(final)
-		}
-		if !targetInfo.Mode().IsRegular() {
-			c.addFinding(rel, 0, StateUnsafe, "符号链接指向非普通文件")
+		if c.visitedPhys[got.Physical] {
 			return nil
 		}
-		return c.inspectFile(rel)
-	}
-	if mode.IsDir() {
+		c.visitedPhys[got.Physical] = true
+		c.ancestors[got.Physical] = true
+		defer delete(c.ancestors, got.Physical)
 		entries, err := c.readDir(rel)
 		if err != nil {
 			c.addFinding(rel, 0, StateUnsafe, "无法列出目录："+err.Error())
 			return nil
 		}
 		for _, e := range entries {
-			child := path.Join(rel, e.Name())
+			child := rel + "/" + e.Name()
 			if err := c.walk(child); err != nil {
 				return err
 			}
 		}
 		return nil
-	}
-	if !mode.IsRegular() {
+	default:
 		c.addFinding(rel, 0, StateUnsafe, "特殊文件，不是普通文件或目录")
 		return nil
 	}
-	return c.inspectFile(rel)
 }
 
 func (c *checker) inspectFile(rel string) error {
@@ -285,7 +264,8 @@ func (c *checker) checkLinks(rel, src string) {
 		if resolved == "" {
 			resolved = rel
 		}
-		kind, why := c.classifyPath(resolved)
+		got := c.resolvePOSIX(resolved)
+		kind, why := got.Kind, got.Why
 		switch kind {
 		case pathUnsafe:
 			c.addFinding(rel, link.Line, StateUnsafe, why)
@@ -294,14 +274,14 @@ func (c *checker) checkLinks(rel, src string) {
 			c.addBroken(rel, link.Line, archive, "断链："+link.Target)
 			continue
 		}
-		if frag == "" || !strings.EqualFold(filepath.Ext(resolved), ".md") {
+		if frag == "" || !strings.EqualFold(filepath.Ext(got.Physical), ".md") {
 			continue
 		}
 		if kind != pathRegular {
 			c.addBroken(rel, link.Line, archive, "锚点目标不是 Markdown 文件："+link.Target)
 			continue
 		}
-		slugs, err := c.fileSlugs(resolved)
+		slugs, err := c.fileSlugs(got.Physical)
 		if err != nil {
 			c.addFinding(rel, link.Line, StateUnsafe, "无法读取锚点目标："+err.Error())
 			continue
@@ -319,12 +299,7 @@ func resolveLink(fromFile, targetPath string) (string, bool) {
 	if filepath.IsAbs(targetPath) || strings.HasPrefix(targetPath, "/") {
 		return "", true
 	}
-	base := path.Dir(filepath.ToSlash(fromFile))
-	joined := path.Clean(path.Join(base, filepath.ToSlash(targetPath)))
-	if joined == ".." || strings.HasPrefix(joined, "../") {
-		return "", true
-	}
-	return joined, false
+	return logicalJoin(parentLogical(fromFile), targetPath), false
 }
 
 func (c *checker) fileSlugs(rel string) (map[string]bool, error) {
@@ -503,32 +478,20 @@ func (c *checker) checkArchiveDevlog() {
 }
 
 func (c *checker) readDir(rel string) ([]fs.DirEntry, error) {
-	if !c.safeDir(rel) {
+	got := c.resolvePOSIX(rel)
+	if got.Kind != pathDir {
 		return nil, fmt.Errorf("not a safe directory")
 	}
-	f, err := c.root.Open(rel)
+	f, err := c.openPhysicalDir(got.Physical)
 	if err != nil {
 		return nil, err
 	}
 	defer f.Close()
-	info, err := f.Stat()
-	if err != nil {
-		return nil, err
-	}
-	if !info.IsDir() {
-		return nil, fmt.Errorf("not a directory")
-	}
 	return f.ReadDir(-1)
 }
 
-func (c *checker) isDir(rel string) bool {
-	info, err := c.root.Stat(rel)
-	return err == nil && info.IsDir()
-}
-
 func (c *checker) safeDir(rel string) bool {
-	kind, _ := c.classifyPath(rel)
-	return kind == pathDir
+	return c.resolvePOSIX(rel).Kind == pathDir
 }
 
 func (c *checker) readText(rel string) (string, error) {
@@ -543,14 +506,11 @@ func (c *checker) readText(rel string) (string, error) {
 }
 
 func (c *checker) readRegular(rel string) ([]byte, error) {
-	kind, why := c.classifyPath(rel)
-	if kind != pathRegular {
-		if why == "" {
-			why = "不是可安全读取的普通文件"
-		}
-		return nil, fmt.Errorf("%s", why)
+	got := c.resolvePOSIX(rel)
+	if got.Kind != pathRegular {
+		return nil, got.err()
 	}
-	return c.root.ReadFile(rel)
+	return c.readPhysical(got.Physical)
 }
 
 type pathKind int
@@ -561,146 +521,6 @@ const (
 	pathDir
 	pathUnsafe
 )
-
-func (c *checker) classifyPath(rel string) (pathKind, string) {
-	rel = filepath.ToSlash(rel)
-	if rel == "" || rel == "." {
-		rel = "."
-	}
-	parts := strings.Split(rel, "/")
-	cur := ""
-	for i, part := range parts {
-		if part == "" || part == "." {
-			continue
-		}
-		if cur == "" {
-			cur = part
-		} else {
-			cur += "/" + part
-		}
-		info, err := c.root.Lstat(cur)
-		if err != nil {
-			if os.IsNotExist(err) {
-				return pathMissing, ""
-			}
-			return pathUnsafe, "无法读取路径：" + err.Error()
-		}
-		if info.Mode()&os.ModeSymlink != 0 {
-			if escaped, why := c.symlinkEscapes(cur); escaped {
-				return pathUnsafe, why
-			}
-			final, target, cycle, err := c.follow(cur)
-			if err != nil {
-				return pathUnsafe, "符号链接无法在项目根内解析"
-			}
-			if cycle {
-				return pathUnsafe, "符号链接形成循环"
-			}
-			if i < len(parts)-1 {
-				if !target.IsDir() {
-					return pathMissing, ""
-				}
-				cur = final
-				continue
-			}
-			if target.Mode().IsRegular() {
-				return pathRegular, ""
-			}
-			if target.IsDir() {
-				return pathDir, ""
-			}
-			return pathUnsafe, "符号链接指向非普通文件"
-		}
-		if i < len(parts)-1 {
-			if !info.IsDir() {
-				return pathMissing, ""
-			}
-			continue
-		}
-		if info.Mode().IsRegular() {
-			return pathRegular, ""
-		}
-		if info.IsDir() {
-			return pathDir, ""
-		}
-		return pathUnsafe, "特殊文件，不是普通文件或目录"
-	}
-	info, err := c.root.Lstat(rel)
-	if err != nil {
-		if os.IsNotExist(err) {
-			return pathMissing, ""
-		}
-		return pathUnsafe, "无法读取路径：" + err.Error()
-	}
-	if info.IsDir() {
-		return pathDir, ""
-	}
-	if info.Mode().IsRegular() {
-		return pathRegular, ""
-	}
-	return pathUnsafe, "特殊文件，不是普通文件或目录"
-}
-
-func (c *checker) symlinkEscapes(rel string) (bool, string) {
-	target, err := c.root.Readlink(rel)
-	if err != nil {
-		return true, "无法读取符号链接"
-	}
-	if filepath.IsAbs(target) {
-		return true, "符号链接指向绝对路径，可能逃逸项目根"
-	}
-	resolved, escaped := resolveLink(rel, target)
-	if escaped {
-		return true, "符号链接指向项目根之外"
-	}
-	if _, err := c.root.Stat(rel); err != nil {
-		if _, err := c.root.Lstat(resolved); err != nil {
-			return true, "符号链接指向项目根之外或无法解析"
-		}
-		if _, err := c.root.Stat(rel); err != nil {
-			return true, "符号链接指向项目根之外或无法解析"
-		}
-	}
-	return false, ""
-}
-
-func (c *checker) follow(rel string) (string, fs.FileInfo, bool, error) {
-	seen := map[string]bool{}
-	cur := filepath.ToSlash(rel)
-	for {
-		if seen[cur] {
-			return cur, nil, true, nil
-		}
-		seen[cur] = true
-		info, err := c.root.Lstat(cur)
-		if err != nil {
-			return "", nil, false, err
-		}
-		if info.Mode()&os.ModeSymlink == 0 {
-			return cur, info, false, nil
-		}
-		if escaped, _ := c.symlinkEscapes(cur); escaped {
-			return "", nil, false, fmt.Errorf("escape")
-		}
-		next, err := c.resolvedRel(cur)
-		if err != nil {
-			return "", nil, false, err
-		}
-		cur = next
-	}
-}
-
-func (c *checker) resolvedRel(rel string) (string, error) {
-	target, err := c.root.Readlink(rel)
-	if err != nil {
-		return "", err
-	}
-	resolved, escaped := resolveLink(rel, target)
-	if escaped {
-		return "", fmt.Errorf("escape")
-	}
-	return resolved, nil
-}
 
 func splitLoc(loc string) (string, int) {
 	i := strings.LastIndex(loc, ":")

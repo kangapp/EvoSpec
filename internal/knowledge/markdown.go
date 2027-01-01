@@ -191,6 +191,16 @@ func parseInlineLink(src string, mask []bool, i int) (mdLink, int, bool) {
 	j := i + 1
 	depth := 1
 	for j < len(src) && depth > 0 {
+		if src[j] == '`' {
+			run := 0
+			for j+run < len(src) && src[j+run] == '`' {
+				run++
+			}
+			if close := findClosingTicks(src, j+run, run); close >= 0 {
+				j = close + run
+				continue
+			}
+		}
 		switch src[j] {
 		case '[':
 			depth++

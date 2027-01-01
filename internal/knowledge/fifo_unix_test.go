@@ -86,3 +86,39 @@ func TestLinkToProjectFIFOIsUnsafe(t *testing.T) {
 		t.Fatal("Check blocked on linked FIFO")
 	}
 }
+
+func TestNestedSymlinkDotDotFIFODoesNotBlock(t *testing.T) {
+	root := healthyProject(t)
+	if err := os.MkdirAll(filepath.Join(root, "docs", "nested"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := syscall.Mkfifo(filepath.Join(root, "docs", "target"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	writeFile(t, root, "evospec/target", "plain\n")
+	if err := os.Remove(filepath.Join(root, "evospec", "decision.md")); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink("../docs/nested", filepath.Join(root, "evospec", "via")); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink("via/../target", filepath.Join(root, "evospec", "decision.md")); err != nil {
+		t.Fatal(err)
+	}
+	done := make(chan Report, 1)
+	go func() {
+		r, err := Check(root)
+		if err != nil {
+			t.Errorf("%v", err)
+		}
+		done <- r
+	}()
+	select {
+	case r := <-done:
+		if findFinding(r, "evospec/decision.md", StateUnsafe) == nil {
+			t.Fatalf("posix-resolved fifo must be unsafe: %+v", r.Findings)
+		}
+	case <-time.After(3 * time.Second):
+		t.Fatal("Check blocked on nested symlink FIFO")
+	}
+}

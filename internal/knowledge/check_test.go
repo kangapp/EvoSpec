@@ -204,11 +204,19 @@ func TestArchiveWarnings(t *testing.T) {
 	if len(r.Findings) != 0 {
 		t.Fatalf("archive issues should stay warnings: %+v", r.Findings)
 	}
-	joined := strings.Join(r.Warnings, "\n")
-	for _, want := range []string{"evospec/archive/2026-01-02-0001-demo/change.md:1", "0001", "archive/2026-02-02-0001-other"} {
-		if !strings.Contains(joined, want) {
-			t.Fatalf("missing warning %q in %v", want, r.Warnings)
+	var sawArchiveBroken, sawChangeDup, sawDevlogMiss bool
+	for _, w := range r.Warnings {
+		switch {
+		case w == "evospec/archive/2026-01-02-0001-demo/change.md:1 断链：missing.md#旧标题" || strings.HasPrefix(w, "evospec/archive/2026-01-02-0001-demo/change.md:1 "):
+			sawArchiveBroken = true
+		case strings.HasPrefix(w, "变更编号 0001 重复出现："):
+			sawChangeDup = true
+		case w == "归档目录未在 evospec/devlog.md 中记录：archive/2026-02-02-0001-other":
+			sawDevlogMiss = true
 		}
+	}
+	if !sawArchiveBroken || !sawChangeDup || !sawDevlogMiss {
+		t.Fatalf("warnings=%v broken=%v dup=%v miss=%v", r.Warnings, sawArchiveBroken, sawChangeDup, sawDevlogMiss)
 	}
 	if !strings.Contains(r.Summary, "另有") || !strings.Contains(r.Summary, "条提示") {
 		t.Fatalf("summary should mention warnings: %q", r.Summary)
@@ -364,5 +372,82 @@ func TestExtractInlineCodeLink(t *testing.T) {
 	path, frag, external := splitTarget("file.md?q=1#sec")
 	if external || path != "file.md" || frag != "sec" {
 		t.Fatalf("path=%q frag=%q external=%v", path, frag, external)
+	}
+	links = extractLinks("[`a]b`](broken.md)\n")
+	if len(links) != 1 || links[0].Target != "broken.md" {
+		t.Fatalf("%+v", links)
+	}
+	links = extractLinks("[`a[b`](broken.md)\n")
+	if len(links) != 1 || links[0].Target != "broken.md" {
+		t.Fatalf("%+v", links)
+	}
+}
+
+func TestInlineCodeBracketLinkReportsBroken(t *testing.T) {
+	root := healthyProject(t)
+	writeFile(t, root, "evospec/notes.md", "[`a]b`](broken.md)\n")
+	r, err := Check(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if findFinding(r, "evospec/notes.md:1", StateBroken) == nil {
+		t.Fatalf("%+v", r.Findings)
+	}
+}
+
+func TestTwoDirSymlinksToSameTargetAreNotCycle(t *testing.T) {
+	root := healthyProject(t)
+	if err := os.MkdirAll(filepath.Join(root, "docs"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	writeFile(t, root, "docs/readme.md", "# docs\n")
+	if err := os.Symlink("../docs", filepath.Join(root, "evospec", "a")); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Symlink("../docs", filepath.Join(root, "evospec", "b")); err != nil {
+		t.Fatal(err)
+	}
+	r, err := Check(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, f := range r.Findings {
+		if f.State == StateUnsafe && (f.Path == "evospec/a" || f.Path == "evospec/b") {
+			t.Fatalf("shared target must not be reported as cycle: %+v", r.Findings)
+		}
+	}
+}
+
+func TestEvospecSymlinkKeepsLogicalPrefix(t *testing.T) {
+	root := t.TempDir()
+	writeFile(t, root, "kb/guidance.md", "# 引导\n")
+	writeFile(t, root, "kb/devlog.md", "archive/2026-01-02-0001-demo\n")
+	writeFile(t, root, "kb/decision.md", "### D-0001 · 甲\n")
+	writeFile(t, root, "kb/specs/one/acceptance.md", "### E2E-001 · 甲\n")
+	writeFile(t, root, "kb/specs/two/acceptance.md", "### E2E-001 · 乙\n")
+	writeFile(t, root, "kb/archive/2026-01-02-0001-demo/change.md", "旧链 [x](missing.md)\n")
+	if err := os.Symlink("kb", filepath.Join(root, "evospec")); err != nil {
+		t.Fatal(err)
+	}
+	r, err := Check(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if findFinding(r, "evospec/specs/two/acceptance.md:1", StateCollision) == nil {
+		t.Fatalf("logical specs collision missing: %+v", r.Findings)
+	}
+	for _, f := range r.Findings {
+		if f.State == StateBroken {
+			t.Fatalf("archive broken must stay warning: %+v", r.Findings)
+		}
+	}
+	found := false
+	for _, w := range r.Warnings {
+		if w == "evospec/archive/2026-01-02-0001-demo/change.md:1 断链：missing.md" {
+			found = true
+		}
+	}
+	if !found {
+		t.Fatalf("archive warning missing: %v", r.Warnings)
 	}
 }

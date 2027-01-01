@@ -90,19 +90,28 @@ func TestKnowledgeCheckFindingsStaySuccess(t *testing.T) {
 	writeProjectFile(t, root, "evospec/devlog.md", "archive/2026-01-02-0001-demo archive/2026-01-03-0002-old\n")
 
 	r := request(t, 0, "check", "knowledge")
-	if r.Status != "success" {
+	if r.Status != "success" || r.Changed {
 		t.Fatal(r)
 	}
-	states := map[string]bool{}
+	want := map[string]string{
+		"evospec/notes.md:1":                          "broken",
+		"evospec/notes.md:2":                          "broken",
+		"evospec/specs/other/acceptance.md:1":         "collision",
+		"evospec/decision.md:2":                       "collision",
+		"evospec/bad.md":                              "unsafe",
+		"evospec/escape.md":                           "unsafe",
+		"evospec/archive/2026-01-03-0002-old/leak.md": "unsafe",
+	}
+	got := map[string]string{}
 	for _, item := range r.Results {
-		if item.Object != "knowledge" || item.Outcome != "unchanged" || item.Scope != "project" {
+		if item.Object != "knowledge" || item.Outcome != "unchanged" || item.Scope != "project" || item.Changed {
 			t.Fatal(item)
 		}
-		states[item.State] = true
+		got[item.Path] = item.State
 	}
-	for _, want := range []string{"broken", "collision", "unsafe"} {
-		if !states[want] {
-			t.Fatalf("missing state %s in %+v", want, r.Results)
+	for path, state := range want {
+		if got[path] != state {
+			t.Fatalf("path %s state %q want %q in %+v", path, got[path], state, r.Results)
 		}
 	}
 }
@@ -115,15 +124,25 @@ func TestKnowledgeCheckWarnings(t *testing.T) {
 	writeProjectFile(t, root, "evospec/changes/0001-dup/change.md", "# 同号\n")
 	writeProjectFile(t, root, "evospec/devlog.md", "archive/2026-01-02-0001-demo\n")
 	r := request(t, 0, "check", "knowledge")
-	if r.Status != "success" || len(r.Results) != 1 || r.Results[0].State != "complete" {
+	if r.Status != "success" || r.Changed || len(r.Results) != 1 || r.Results[0].State != "complete" {
 		t.Fatal(r)
 	}
 	if !strings.Contains(r.Results[0].Summary, "另有") || !strings.Contains(r.Results[0].Summary, "条提示") {
 		t.Fatal(r.Results[0].Summary)
 	}
-	joined := strings.Join(r.Warnings, "\n")
-	if !strings.Contains(joined, "gone.md") || !strings.Contains(joined, "0001") || !strings.Contains(joined, "archive/2026-02-02-0001-other") {
-		t.Fatal(r.Warnings)
+	var sawArchiveBroken, sawChangeDup, sawDevlogMiss bool
+	for _, w := range r.Warnings {
+		switch {
+		case strings.HasPrefix(w, "evospec/archive/2026-01-02-0001-demo/change.md:1 "):
+			sawArchiveBroken = true
+		case strings.HasPrefix(w, "变更编号 0001 重复出现："):
+			sawChangeDup = true
+		case w == "归档目录未在 evospec/devlog.md 中记录：archive/2026-02-02-0001-other":
+			sawDevlogMiss = true
+		}
+	}
+	if !sawArchiveBroken || !sawChangeDup || !sawDevlogMiss {
+		t.Fatalf("warnings=%v broken=%v dup=%v miss=%v", r.Warnings, sawArchiveBroken, sawChangeDup, sawDevlogMiss)
 	}
 }
 

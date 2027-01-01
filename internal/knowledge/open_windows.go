@@ -1,0 +1,42 @@
+//go:build windows
+
+package knowledge
+
+import (
+	"fmt"
+	"io"
+	"os"
+)
+
+func (c *checker) readPhysical(physical string) ([]byte, error) {
+	f, err := c.root.Open(physical)
+	if err != nil {
+		return nil, err
+	}
+	defer f.Close()
+	info, err := f.Stat()
+	if err != nil {
+		return nil, err
+	}
+	if !info.Mode().IsRegular() {
+		return nil, fmt.Errorf("打开后不是普通文件")
+	}
+	return io.ReadAll(f)
+}
+
+func (c *checker) openPhysicalDir(physical string) (*os.File, error) {
+	f, err := c.root.Open(physical)
+	if err != nil {
+		return nil, err
+	}
+	info, err := f.Stat()
+	if err != nil {
+		f.Close()
+		return nil, err
+	}
+	if !info.IsDir() {
+		f.Close()
+		return nil, fmt.Errorf("不是目录")
+	}
+	return f, nil
+}
