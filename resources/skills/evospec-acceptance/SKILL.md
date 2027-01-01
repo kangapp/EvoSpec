@@ -3,7 +3,7 @@ name: evospec-acceptance
 description: "围绕真实任务评价成果、核对端到端运行证据与验收覆盖、组织体验、处理反馈与复验，协助判断交付。已启用 EvoSpec 时按需使用，未启用时仅限明确委托 EvoSpec 或本 Skill。常规自测或验证单个缺陷通常无需引入。"
 ---
 
-# 成果验收 · EvoSpec 0.4.1
+# 成果验收 · EvoSpec 0.4.2
 
 **开始前先检查项目根有没有 `evospec/guidance.md`。** 只有它表示项目已启用，其他 `evospec/` 资料不算。没有它，用户也没点名 EvoSpec 或本 Skill 时，停止使用本 Skill，不读随附资料，直接按普通任务完成。调用本 Skill 不改变阶段、状态或授权；未启用项目只履行本次明确委托，不附加启用、建档或日常记录。
 
