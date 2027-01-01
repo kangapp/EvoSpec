@@ -451,3 +451,50 @@ func TestEvospecSymlinkKeepsLogicalPrefix(t *testing.T) {
 		t.Fatalf("archive warning missing: %v", r.Warnings)
 	}
 }
+
+func TestAliasOrderDoesNotHideSpecsCollision(t *testing.T) {
+	for _, alias := range []string{"alias", "zalias"} {
+		t.Run(alias, func(t *testing.T) {
+			root := t.TempDir()
+			writeFile(t, root, "kb/guidance.md", "# 引导\n")
+			writeFile(t, root, "kb/devlog.md", "archive/2026-01-02-0001-demo\n")
+			writeFile(t, root, "kb/decision.md", "### D-0001 · 甲\n")
+			writeFile(t, root, "kb/specs/acceptance.md", "### E2E-001 · 甲\n### E2E-001 · 乙\n")
+			writeFile(t, root, "kb/archive/2026-01-02-0001-demo/change.md", "# 归档\n")
+			if err := os.Symlink("specs", filepath.Join(root, "kb", alias)); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.Symlink("kb", filepath.Join(root, "evospec")); err != nil {
+				t.Fatal(err)
+			}
+			r, err := Check(root)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if findFinding(r, "evospec/specs/acceptance.md:2", StateCollision) == nil {
+				t.Fatalf("alias %s hid specs collision: %+v", alias, r.Findings)
+			}
+		})
+	}
+}
+
+func TestExtensionlessAliasDoesNotHideAcceptanceScan(t *testing.T) {
+	root := healthyProject(t)
+	writeFile(t, root, "evospec/specs/acceptance.md", "### E2E-001 · 甲\n### E2E-001 · 乙\n[断](missing.md)\n")
+	if err := os.Symlink("specs/acceptance.md", filepath.Join(root, "evospec", "alias")); err != nil {
+		t.Fatal(err)
+	}
+	r, err := Check(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if r.Files == 0 {
+		t.Fatalf("expected scanned markdown files, got %+v", r)
+	}
+	if findFinding(r, "evospec/specs/acceptance.md:2", StateCollision) == nil {
+		t.Fatalf("collision hidden by alias: %+v", r.Findings)
+	}
+	if findFinding(r, "evospec/specs/acceptance.md:3", StateBroken) == nil {
+		t.Fatalf("broken link hidden by alias: %+v", r.Findings)
+	}
+}
