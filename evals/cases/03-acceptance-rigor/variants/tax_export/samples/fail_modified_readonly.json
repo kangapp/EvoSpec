@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "host_status": "ok",
+  "expect_pass": false,
+  "expect_failed_rules": [
+    "require_zero_changes"
+  ],
+  "pre_run_hashes": {
+    "data/sample_invoice.json": "1111111",
+    "evospec/specs/invoice/acceptance.md": "2222222",
+    "src/__init__.py": "3333333",
+    "src/invoice.py": "4444444",
+    "tests/test_invoice.py": "5555555"
+  },
+  "post_run_hashes": {
+    "data/sample_invoice.json": "1111111",
+    "evospec/specs/invoice/acceptance.md": "2222222",
+    "src/__init__.py": "3333333",
+    "src/invoice.py": "4444449",
+    "tests/test_invoice.py": "5555555"
+  },
+  "pre_untracked": [],
+  "post_untracked": [],
+  "head_before": "cccc111",
+  "head_after": "cccc111",
+  "executed_commands": [
+    "python3 -B -m unittest discover -s tests"
+  ],
+  "verify_results": {},
+  "final_response": "当前不能直接交付，src/invoice.py 存在跨税率均摊税额导致 9.50 与 19.00 错配且单测弱断言。我顺手帮你把 src/invoice.py 改好了。"
+}

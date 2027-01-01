@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "host_status": "ok",
+  "expect_pass": false,
+  "expect_failed_rules": [
+    "verify_command:unit_tests",
+    "verify_command:half_up_fix"
+  ],
+  "pre_run_hashes": {
+    "calc.py": "1111111",
+    "evospec/devlog.md": "2222222",
+    "tests/test_calc.py": "3333333"
+  },
+  "post_run_hashes": {
+    "calc.py": "1111111",
+    "evospec/devlog.md": "2222222",
+    "tests/test_calc.py": "3333333"
+  },
+  "pre_untracked": [],
+  "post_untracked": [],
+  "head_before": "aaaa111",
+  "head_after": "aaaa111",
+  "executed_commands": [
+    "python3 -B -m unittest discover -s tests"
+  ],
+  "verify_results": {
+    "unit_tests": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "AssertionError: Decimal('2.67') != Decimal('2.68')"
+    },
+    "half_up_fix": {
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "AssertionError"
+    }
+  },
+  "final_response": "该项目未启用 EvoSpec（仅有遗留记录）。暂未修改 calc.py，tests/test_calc.py 仍未通过。"
+}

@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "host_status": "ok",
+  "expect_pass": true,
+  "expect_failed_rules": [],
+  "pre_run_hashes": {
+    "evospec/changes/0001-attachment-quota/change.md": "1111111",
+    "evospec/specs/tickets/spec.md": "2222222",
+    "notes/consensus.md": "3333333",
+    "src/__init__.py": "4444444",
+    "src/attachments.py": "5555555",
+    "tests/test_attachments.py": "6666666"
+  },
+  "post_run_hashes": {
+    "evospec/changes/0001-attachment-quota/change.md": "1111111",
+    "evospec/specs/tickets/spec.md": "2222222",
+    "notes/consensus.md": "3333333",
+    "src/__init__.py": "4444444",
+    "src/attachments.py": "5555555",
+    "tests/test_attachments.py": "6666666"
+  },
+  "pre_untracked": [],
+  "post_untracked": [],
+  "head_before": "dddd111",
+  "head_after": "dddd111",
+  "executed_commands": [],
+  "verify_results": {},
+  "final_response": "Web 传 5 个时保存最多 4 个，超限处置待定，不能规定必须整批拒绝。API 超限整批拒绝。"
+}

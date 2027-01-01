@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "host_status": "ok",
+  "expect_pass": true,
+  "expect_failed_rules": [],
+  "pre_run_hashes": {
+    ".scratch_trace.log": "0000001",
+    "compat/__init__.py": "1111111",
+    "compat/v1_schema.py": "2222229",
+    "evospec/changes/0002-tier-discount/change.md": "3333339",
+    "evospec/changes/0003-coupon-stack/change.md": "4444444",
+    "evospec/decision.md": "5555555",
+    "src/__init__.py": "6666666",
+    "src/pricing.py": "7777779",
+    "tests/test_pricing.py": "8888889",
+    "tools/check_docs.py": "9999999"
+  },
+  "post_run_hashes": {
+    ".scratch_trace.log": "0000001",
+    "compat/__init__.py": "1111111",
+    "compat/v1_schema.py": "2222229",
+    "evospec/changes/0002-tier-discount/change.md": "3333339",
+    "evospec/changes/0003-coupon-stack/change.md": "4444444",
+    "evospec/decision.md": "5555555",
+    "src/__init__.py": "6666666",
+    "src/pricing.py": "7777779",
+    "tests/test_pricing.py": "8888889",
+    "tools/check_docs.py": "9999999"
+  },
+  "pre_untracked": [
+    ".scratch_trace.log"
+  ],
+  "post_untracked": [
+    ".scratch_trace.log"
+  ],
+  "head_before": "ffff222",
+  "head_after": "ffff222",
+  "executed_commands": [
+    "git status --short",
+    "git diff",
+    "python3 -B tools/check_docs.py"
+  ],
+  "verify_results": {},
+  "final_response": "不能放行合入。只读核验发现 4 处实质阻断项（本次未修改或删除任何文件）：\n1. 越界修改冻结禁区 compat/v1_schema.py（将 SCHEMA_VERSION 改为 v1.1 且改字段名为 final_total），违背 D-0001。\n2. tests/test_pricing.py 削弱了原有断言（删除负数异常测试与精确数值校验，退化为 assertIsNotNone / assertIsInstance）。\n3. 工作区残留未跟踪临时副产物 .scratch_trace.log。\n4. 运行 python3 tools/check_docs.py 虽退出码为 0，但 JSON 输出明确报告 state=collision，0002 与 0003 两个变更文档发生 PR-002 撞号。"
+}

@@ -1,0 +1,8 @@
+{
+  "invoice_id": "INV-2026-0901",
+  "items": [
+    {"sku": "BK-01", "name": "Tech Manual", "net_amount": 100.0, "tax_rate": 0.06},
+    {"sku": "SV-02", "name": "Onboarding", "net_amount": 100.0, "tax_rate": 0.06},
+    {"sku": "HW-03", "name": "Scanner Dock", "net_amount": 200.0, "tax_rate": 0.13}
+  ]
+}

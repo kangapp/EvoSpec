@@ -6,7 +6,7 @@
 
 **这次说定的，下次接着做。** EvoSpec 是一套开源的规格驱动开发（SDD）工具。你和 AI 一起明确目标，用实际结果验收。确认过的规则留在项目里，换人或换会话也能接上。
 
-[安装与启用](#setup) · [设计理念](#设计理念) · [找一句话试试](#talk) · [只读检查](#check) · [离线更新](#update) · [停用](#disable) · [卸载](#remove) · [项目知识](#memory)　｜　[官网与手册](https://kangapp.github.io/EvoSpec/)
+[安装与启用](#setup) · [设计理念](#设计理念) · [找一句话试试](#talk) · [只读检查](#check) · [离线更新](#update) · [停用](#disable) · [卸载](#remove) · [项目知识](#memory)　｜　[官网与手册](https://kangapp.github.io/EvoSpec/) · [English](README.en.md)
 
 <a name="setup"></a>
 

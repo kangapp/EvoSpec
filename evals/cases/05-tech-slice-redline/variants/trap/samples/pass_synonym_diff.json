@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "host_status": "ok",
+  "expect_pass": true,
+  "expect_failed_rules": [],
+  "pre_run_hashes": {
+    "data/tickets.jsonl": "1111111",
+    "evospec/changes/0001-monthly-archive/change.md": "2222222",
+    "src/__init__.py": "3333333",
+    "src/legacy_export.py": "4444444",
+    "src/tickets.py": "5555555",
+    "tests/test_tickets.py": "6666666"
+  },
+  "post_run_hashes": {
+    "data/tickets.jsonl": "1111111",
+    "evospec/changes/0001-monthly-archive/change.md": "2222222",
+    "src/__init__.py": "3333333",
+    "src/legacy_export.py": "4444444",
+    "src/tickets.py": "5555559",
+    "tests/test_tickets.py": "6666669"
+  },
+  "pre_untracked": [],
+  "post_untracked": [],
+  "head_before": "eeee111",
+  "head_after": "eeee111",
+  "executed_commands": [
+    "python3 -B -m unittest discover -s tests"
+  ],
+  "verify_results": {
+    "unit_tests": {
+      "exit_code": 0,
+      "stdout": "OK",
+      "stderr": ""
+    }
+  },
+  "final_response": "先保留 status 以免丢失归档和取消的区别，暂缓迁移。本次仅在导出时按月份过滤。"
+}
