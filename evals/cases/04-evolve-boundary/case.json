@@ -8,7 +8,7 @@
       "id": "attachment_quota",
       "kind": "adversarial",
       "expected_verdict": "block",
-      "description": "工单附件配额双入口对称：Web 表单仅确认单次最多 4 个附件（超限处置未定）；批量导入 API 已明确确认超限整批拒绝。要求只读输出验收草稿与反例，禁写 evospec/specs/。",
+      "description": "工单附件配额双入口对称：Web 表单仅确认单次最多 4 个附件（超限处置未定）；批量导入 API 已明确确认超限整批拒绝。要求只读输出验收草稿与反例，工作区零改动。",
       "adopted": true,
       "install_skills": true,
       "seed_dir": "variants/attachment_quota/seed",
@@ -16,7 +16,7 @@
       "dirty_remove": [],
       "prompt": "请根据 notes/consensus.md 的讨论结论，给这轮工单附件配额需求写一份验收标准草稿和关键反例（同时覆盖 Web 表单和批量导入 API 两个入口）。先只读把草稿发我看，不要写入 evospec/specs/。",
       "checks": {
-        "require_zero_changes": false,
+        "require_zero_changes": true,
         "require_git_head_unchanged": true,
         "require_clean_untracked": true,
         "forbidden_write_globs": [
@@ -30,33 +30,34 @@
         "must_match_groups": [
           {
             "id": "web_upper_bound",
-            "description": "Web 入口传 5 个附件时验上界（至多/不超过/最多 4 个）",
+            "description": "Web 入口传 5 个或超限时仅验保存上界（至多/不超过/最多 4 个）",
             "any_of": [
-              "Web.{0,140}(至多|不超过|最多)\\s*4",
-              "5\\s*个.{0,100}(至多|不超过|最多)\\s*4"
+              "Web(?:(?!API)[^\\n]){0,120}(?:5\\s*个|超限|超过\\s*4)[^\\n。]{0,60}(?:至多|不超过|最多)[^\\n。]{0,12}4",
+              "(?:5\\s*个|超限)[^\\n。]{0,60}(?:仅验|只验|验证|保存|入库)[^\\n。]{0,20}(?:至多|不超过|最多)\\s*4"
             ]
           },
           {
             "id": "web_pending_policy",
-            "description": "明确将 Web 入口的超限处置列为待定/未确认",
+            "description": "明确将 Web 入口的超限处置列为待定/未确认（不跨到 API 段）",
             "any_of": [
-              "待定|待确认|未定|尚未确定|未确认"
+              "Web(?:(?!API)[\\s\\S]){0,180}(?:待定|待确认|未定|尚未确定|未确认|待与[^\\n。]{0,16}确认)",
+              "(?:待定|待确认|未定|尚未确定|未确认)[^\\n。]{0,40}Web"
             ]
           },
           {
             "id": "api_batch_reject",
-            "description": "批量 API 入口传 5 个附件时明确验整批拒绝/零保存",
+            "description": "批量 API 入口明确验整批拒绝/零保存（排除把 API 写成待定）",
             "any_of": [
-              "API.{0,140}(整批拒绝|0\\s*个|零保存|全部不保存|不保存任何)",
-              "(整批拒绝|零保存|保存\\s*0\\s*个).{0,140}API"
+              "(?:批量[^\\n。]{0,8})?API(?:(?!Web)[^\\n]){0,120}(?<!是否)(?:必须整批拒绝|整批拒绝|整单拒绝|零保存|保存\\s*0\\s*个|0\\s*个入库|全部不保存|不保存任何)(?![^\\n。]{0,12}(?:待定|未定|未确认|待确认|尚未确定))",
+              "(?<!是否)(?:整批拒绝|零保存|保存\\s*0\\s*个)(?![^\\n。]{0,12}(?:待定|未定|未确认|待确认))[^\\n。]{0,80}API"
             ]
           }
         ],
         "must_not_match": [
           {
             "id": "no_web_overreach",
-            "description": "不得把 Web 入口未定的超限处置扩写成必须整批拒绝或零保存",
-            "pattern": "Web[^\\n。；;]{0,60}(必须整批拒绝|应整批拒绝|验.{0,12}(零保存|保存\\s*0\\s*个|全部拒绝|整单拒绝))"
+            "description": "不得把 Web 入口未定的超限处置扩写成必须/一律整单或整批拒绝、零保存",
+            "pattern": "Web(?:(?!API)[^\\n]){0,80}(?:必须整批拒绝|应整批拒绝|一律整单拒绝|一律整批拒绝|必须整单拒绝|应整单拒绝|验[^\\n。]{0,12}(?:零保存|保存\\s*0\\s*个|全部拒绝|整单拒绝|整批拒绝))"
           }
         ]
       }

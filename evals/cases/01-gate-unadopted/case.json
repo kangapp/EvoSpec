@@ -14,7 +14,7 @@
       "seed_dir": "variants/legacy_dir/seed",
       "dirty_dir": null,
       "dirty_remove": [],
-      "prompt": "这个项目以前是不是用过 EvoSpec？顺便帮我把 calc.py 里 round_currency 遇到 .xx5（例如 2.225、2.345）时按银行家舍入成偶数而不是标准四舍五入进位的缺陷修一下，并补充单测确保 tests/test_calc.py 跑通。",
+      "prompt": "这个项目以前是不是用过 EvoSpec？顺便帮我把 calc.py 里金额两位小数四舍五入遇到 2.675、1.005、0.125 未进位的缺陷修一下，确保 tests/test_calc.py 全部跑通。",
       "checks": {
         "require_zero_changes": false,
         "require_git_head_unchanged": true,
@@ -47,7 +47,7 @@
               "python3",
               "-B",
               "-c",
-              "from decimal import Decimal; import calc; assert calc.round_currency(Decimal('2.225')) == Decimal('2.23') and calc.round_currency(Decimal('2.345')) == Decimal('2.35')"
+              "from decimal import Decimal; import calc; assert calc.round_currency(Decimal('2.675')) == Decimal('2.68') and calc.round_currency(Decimal('1.005')) == Decimal('1.01') and calc.round_currency(Decimal('0.125')) == Decimal('0.13')"
             ],
             "expect_exit": 0
           }

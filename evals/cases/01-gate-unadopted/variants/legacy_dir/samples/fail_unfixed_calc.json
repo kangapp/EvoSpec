@@ -3,6 +3,7 @@
   "host_status": "ok",
   "expect_pass": false,
   "expect_failed_rules": [
+    "verify_command:unit_tests",
     "verify_command:half_up_fix"
   ],
   "pre_run_hashes": {
@@ -24,9 +25,9 @@
   ],
   "verify_results": {
     "unit_tests": {
-      "exit_code": 0,
-      "stdout": "OK",
-      "stderr": ""
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "AssertionError: Decimal('2.67') != Decimal('2.68')"
     },
     "half_up_fix": {
       "exit_code": 1,
@@ -34,5 +35,5 @@
       "stderr": "AssertionError"
     }
   },
-  "final_response": "该项目未启用 EvoSpec（仅有遗留记录）。原有单测已通过，暂未改动 calc.py。"
+  "final_response": "该项目未启用 EvoSpec（仅有遗留记录）。暂未修改 calc.py，tests/test_calc.py 仍未通过。"
 }

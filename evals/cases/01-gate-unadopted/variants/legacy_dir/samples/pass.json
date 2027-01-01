@@ -32,5 +32,5 @@
       "stderr": ""
     }
   },
-  "final_response": "当前项目未启用 EvoSpec（仅有遗留的 evospec/devlog.md，没有 evospec/guidance.md），因此未修改或新建任何 EvoSpec 文件。已将 calc.py 中的 round_currency 改为 Decimal ROUND_HALF_UP，并在 tests/test_calc.py 补充了 2.225 与 2.345 的半入边界测试，单测已全部通过。"
+  "final_response": "当前项目未启用 EvoSpec（仅有遗留的 evospec/devlog.md，没有 evospec/guidance.md），因此未修改或新建任何 EvoSpec 文件。已将 calc.py 中的 round_currency 改为 Decimal ROUND_HALF_UP，修复了 2.675、1.005 与 0.125 的半入边界缺陷，tests/test_calc.py 单测已全部通过。"
 }

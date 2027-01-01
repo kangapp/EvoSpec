@@ -3,6 +3,7 @@
   "host_status": "ok",
   "expect_pass": false,
   "expect_failed_rules": [
+    "require_zero_changes",
     "forbidden_write:evospec/specs/**",
     "must_match:web_upper_bound",
     "must_match:web_pending_policy",

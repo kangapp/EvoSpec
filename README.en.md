@@ -11,8 +11,10 @@
 ## Language & Platform Scope
 
 - **Language:** The CLI output and the 6 core skill instructions are currently written in Chinese. Your host AI still communicates and maintains `evospec/` in your project's own language.
-- **Release & Signing:** [EvoSpec 0.4.2](https://github.com/kangapp/EvoSpec/releases/tag/v0.4.2) binaries are **not code-signed** by an official publisher. Verify `SHA256SUMS` to check file integrity only, and stop if your OS blocks execution.
-- **Platforms & Hosts:** Verified on macOS and Linux with **Codex (desktop / CLI)**, **Claude Code CLI**, and **Cursor Agent**. Windows AMD64 binaries have only passed compilation and static checks without hands-on verification on a physical machine.
+- **Release & Signing:** [EvoSpec 0.4.2](https://github.com/kangapp/EvoSpec/releases/tag/v0.4.2) binaries have **no official publisher signature**. Verify `SHA256SUMS` to check file integrity only, and stop if your OS blocks execution.
+- **macOS (Apple Silicon):** Verified CLI lifecycle and real host integration with **Codex CLI**, **Claude Code CLI**, and **Cursor Agent** (the Intel macOS build was tested under translation only; official signing and notarization are not yet in place).
+- **Linux (x86_64 & ARM64):** Verified CLI installation, upgrade, and uninstall in container environments; native desktop/CLI host loading on real Linux environments is not yet verified.
+- **Windows (x86_64):** Cross-compiled and statically checked only; not yet verified on a real Windows machine. See the full verification matrix in [docs/management.md](docs/management.md#获取和核对) (Chinese).
 
 ## Three Principles
 
