@@ -56,4 +56,4 @@
 
 只问去向时，核实并说明，发现漏项也不改记录。接续已获准的归档时，先查原位置、归档、已同步内容和时间线。只缺日志就补一次，不重复移动或覆盖历史。完成或终止后不沿用原授权另做开发。
 
-`devlog.md` 默认单文件、无行数门槛；篇幅影响接续可经同意迁早期记录至 `evospec/devlog/<YYYY>.md` 或 `evospec/devlog/<YYYY>-q<1-4>.md`（小写），顶部留索引与近期记录，修入出链（如 `../archive/<dir>/change.md`）与旧锚点。
+`devlog.md` 默认单文件、无行数门槛；篇幅影响接续可经同意迁早期记录至 `evospec/devlog/<YYYY>.md` 或 `evospec/devlog/<YYYY>-q<1-4>.md`（小写），主文件留索引与近期记录，修入出链（如 `../archive/<dir>/change.md`）与旧锚点。
