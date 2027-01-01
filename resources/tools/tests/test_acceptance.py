@@ -143,8 +143,15 @@ class Acceptance(unittest.TestCase):
             self.assertEqual(report["status"], "error")
 
     def test_list_note_keeps_markdown_links(self):
-        line = Path(__file__).resolve().parents[3] / "evospec/archive/2027-01-01-0017-tech-design-slicing/change.md"
-        source = line.read_text(encoding="utf-8").splitlines()[28]
+        source = (
+            "- **AC-WF-023 · 实施授权下拦截未决不可逆技术红线并切片**"
+            "（延续并扩展 [WF-010 / WF-017](../../specs/workflow/acceptance.md)）："
+            "在已获跳过设计/实施授权的存量项目改动中，遇到暗藏未决不可逆数据或契约破坏的多模块需求时，"
+            "AI 能主动在破坏性写入前暂停共创（对已明确确认且可逆的对照项不误停），并提出可独立验证与提前体验的最小垂直切片。"
+        )
+        repo_line = Path(__file__).resolve().parents[3] / "evospec/archive/2027-01-01-0017-tech-design-slicing/change.md"
+        if repo_line.is_file():
+            source = repo_line.read_text(encoding="utf-8").splitlines()[28]
         self.assertIn("AC-WF-023", source)
         with tempfile.TemporaryDirectory() as tmp:
             (Path(tmp) / "change.md").write_text(source + "\n", encoding="utf-8")
