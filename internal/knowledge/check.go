@@ -38,12 +38,15 @@ type Report struct {
 }
 
 type checker struct {
-	root     *os.Root
-	findings []Finding
-	warnings []string
-	files    int
-	headings map[string]map[string]bool
-	visited  map[string]bool
+	root       *os.Root
+	findings   []Finding
+	warnings   []string
+	files      int
+	headings   map[string]map[string]bool
+	visited    map[string]bool
+	unsafePath map[string]bool
+	acceptance []string
+	onlyGuide  bool
 }
 
 var (
@@ -52,7 +55,8 @@ var (
 	archiveDir      = regexp.MustCompile(`^\d{4}-\d{2}-\d{2}-(\d{4})-`)
 	standardID      = regexp.MustCompile(`^[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+$`)
 	tableRow        = regexp.MustCompile(`^\s*\|([^|]*)\|`)
-	boldLead        = regexp.MustCompile(`\*\*([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+)`)
+	headingID       = regexp.MustCompile(`^#{1,6}\s+([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+)\b`)
+	listBoldID      = regexp.MustCompile(`^\s*[-*+]\s+\*\*([A-Z][A-Z0-9]*(?:-[A-Z0-9]+)+)`)
 )
 
 // Check inspects projectRoot/evospec without following links outside the root.
@@ -64,9 +68,10 @@ func Check(projectRoot string) (Report, error) {
 	defer root.Close()
 
 	c := &checker{
-		root:     root,
-		headings: map[string]map[string]bool{},
-		visited:  map[string]bool{},
+		root:       root,
+		headings:   map[string]map[string]bool{},
+		visited:    map[string]bool{},
+		unsafePath: map[string]bool{},
 	}
 
 	info, err := root.Lstat("evospec")
@@ -91,13 +96,18 @@ func Check(projectRoot string) (Report, error) {
 	if err != nil {
 		return Report{}, err
 	}
-	if onlyGuidance {
-		return Report{Empty: true, Summary: "未发现项目知识资料，仅检测到项目引导"}, nil
-	}
+	c.onlyGuide = onlyGuidance
 
 	if err := c.walk("evospec"); err != nil {
 		return Report{}, err
 	}
+	if onlyGuidance {
+		if len(c.findings) > 0 {
+			return c.report(), nil
+		}
+		return Report{Empty: true, Summary: "未发现项目知识资料，仅检测到项目引导"}, nil
+	}
+
 	c.checkAcceptanceIDs()
 	c.checkDecisionIDs()
 	c.checkChangeNumbers()
@@ -114,6 +124,9 @@ func (c *checker) report() Report {
 	})
 	sort.Strings(c.warnings)
 	summary := fmt.Sprintf("已检查 %d 份知识文件，未发现断链、编号冲突或安全异常", c.files)
+	if len(c.findings) == 0 && len(c.warnings) > 0 {
+		summary = fmt.Sprintf("已检查 %d 份知识文件，未发现现行断链、编号冲突或安全异常（另有 %d 条提示）", c.files, len(c.warnings))
+	}
 	return Report{Files: c.files, Findings: c.findings, Warnings: c.warnings, Summary: summary}
 }
 
@@ -123,6 +136,7 @@ func (c *checker) addFinding(rel string, line int, state, summary string) {
 		path = fmt.Sprintf("%s:%d", path, line)
 	}
 	c.findings = append(c.findings, Finding{Path: path, State: state, Summary: summary})
+	c.unsafePath[filepath.ToSlash(rel)] = state == StateUnsafe || c.unsafePath[filepath.ToSlash(rel)]
 }
 
 func (c *checker) addBroken(rel string, line int, archive bool, summary string) {
@@ -177,24 +191,27 @@ func (c *checker) walk(rel string) error {
 			c.addFinding(rel, 0, StateUnsafe, why)
 			return nil
 		}
-		targetInfo, err := c.root.Stat(rel)
+		final, targetInfo, cycle, err := c.follow(rel)
 		if err != nil {
 			c.addFinding(rel, 0, StateUnsafe, "符号链接无法在项目根内解析")
 			return nil
 		}
+		if cycle {
+			c.addFinding(rel, 0, StateUnsafe, "目录符号链接形成循环")
+			return nil
+		}
 		if targetInfo.IsDir() {
-			resolved, err := c.resolvedRel(rel)
-			if err != nil {
-				c.addFinding(rel, 0, StateUnsafe, "符号链接无法在项目根内解析")
+			if c.visited[final] {
+				c.addFinding(rel, 0, StateUnsafe, "目录符号链接形成循环")
 				return nil
 			}
-			return c.walk(resolved)
+			return c.walk(final)
 		}
 		if !targetInfo.Mode().IsRegular() {
 			c.addFinding(rel, 0, StateUnsafe, "符号链接指向非普通文件")
 			return nil
 		}
-		return c.inspectFile(rel, targetInfo)
+		return c.inspectFile(rel)
 	}
 	if mode.IsDir() {
 		entries, err := c.readDir(rel)
@@ -214,16 +231,26 @@ func (c *checker) walk(rel string) error {
 		c.addFinding(rel, 0, StateUnsafe, "特殊文件，不是普通文件或目录")
 		return nil
 	}
-	return c.inspectFile(rel, info)
+	return c.inspectFile(rel)
 }
 
-func (c *checker) inspectFile(rel string, info fs.FileInfo) error {
+func (c *checker) inspectFile(rel string) error {
 	if !strings.EqualFold(filepath.Ext(rel), ".md") {
 		return nil
 	}
-	data, err := c.root.ReadFile(rel)
+	data, err := c.readRegular(rel)
 	if err != nil {
-		c.addFinding(rel, 0, StateUnsafe, "无法读取文件："+err.Error())
+		c.addFinding(rel, 0, StateUnsafe, "无法安全读取文件："+err.Error())
+		return nil
+	}
+	if c.onlyGuide {
+		if bytes.IndexByte(data, 0) >= 0 {
+			c.addFinding(rel, 0, StateUnsafe, "文件含有空字节")
+			return nil
+		}
+		if !utf8.Valid(data) {
+			c.addFinding(rel, 0, StateUnsafe, "文件不是有效 UTF-8 文本")
+		}
 		return nil
 	}
 	c.files++
@@ -234,6 +261,10 @@ func (c *checker) inspectFile(rel string, info fs.FileInfo) error {
 	if !utf8.Valid(data) {
 		c.addFinding(rel, 0, StateUnsafe, "文件不是有效 UTF-8 文本")
 		return nil
+	}
+	slash := filepath.ToSlash(rel)
+	if filepath.Base(slash) == "acceptance.md" && strings.HasPrefix(slash, "evospec/specs/") && !strings.Contains(slash, "/changes/") && !strings.Contains(slash, "/archive/") {
+		c.acceptance = append(c.acceptance, slash)
 	}
 	c.checkLinks(rel, string(data))
 	return nil
@@ -254,25 +285,25 @@ func (c *checker) checkLinks(rel, src string) {
 		if resolved == "" {
 			resolved = rel
 		}
-		if escapedLink, why := c.pathEscapes(resolved); escapedLink {
+		kind, why := c.classifyPath(resolved)
+		switch kind {
+		case pathUnsafe:
 			c.addFinding(rel, link.Line, StateUnsafe, why)
 			continue
-		}
-		info, err := c.root.Stat(resolved)
-		if err != nil {
+		case pathMissing:
 			c.addBroken(rel, link.Line, archive, "断链："+link.Target)
 			continue
 		}
 		if frag == "" || !strings.EqualFold(filepath.Ext(resolved), ".md") {
 			continue
 		}
-		if !info.Mode().IsRegular() {
+		if kind != pathRegular {
 			c.addBroken(rel, link.Line, archive, "锚点目标不是 Markdown 文件："+link.Target)
 			continue
 		}
 		slugs, err := c.fileSlugs(resolved)
 		if err != nil {
-			c.addFinding(resolved, 0, StateUnsafe, "无法读取锚点目标："+err.Error())
+			c.addFinding(rel, link.Line, StateUnsafe, "无法读取锚点目标："+err.Error())
 			continue
 		}
 		if !slugs[frag] && !slugs[gfmSlug(frag)] {
@@ -301,7 +332,7 @@ func (c *checker) fileSlugs(rel string) (map[string]bool, error) {
 	if slugs, ok := c.headings[rel]; ok {
 		return slugs, nil
 	}
-	data, err := c.root.ReadFile(rel)
+	data, err := c.readRegular(rel)
 	if err != nil {
 		return nil, err
 	}
@@ -315,17 +346,15 @@ func (c *checker) fileSlugs(rel string) (map[string]bool, error) {
 
 func (c *checker) checkAcceptanceIDs() {
 	defs := map[string][]string{}
-	_ = c.walkFiles("evospec/specs", func(rel string) {
-		if filepath.Base(rel) != "acceptance.md" {
-			return
+	seenFile := map[string]bool{}
+	for _, rel := range c.acceptance {
+		if seenFile[rel] {
+			continue
 		}
-		slash := filepath.ToSlash(rel)
-		if strings.Contains(slash, "/changes/") || strings.Contains(slash, "/archive/") {
-			return
-		}
+		seenFile[rel] = true
 		data, err := c.readText(rel)
 		if err != nil {
-			return
+			continue
 		}
 		mask := maskIgnored(data)
 		lines := strings.Split(data, "\n")
@@ -336,18 +365,30 @@ func (c *checker) checkAcceptanceIDs() {
 				continue
 			}
 			for _, id := range definitionIDs(line) {
-				loc := fmt.Sprintf("%s:%d", slash, i+1)
+				loc := fmt.Sprintf("%s:%d", rel, i+1)
 				defs[id] = append(defs[id], loc)
 			}
 			offset += len(line) + 1
 		}
-	})
+	}
 	for id, locs := range defs {
 		if len(locs) < 2 {
 			continue
 		}
 		sort.Strings(locs)
-		for _, loc := range locs[1:] {
+		uniq := locs[:0]
+		prev := ""
+		for _, loc := range locs {
+			if loc == prev {
+				continue
+			}
+			uniq = append(uniq, loc)
+			prev = loc
+		}
+		if len(uniq) < 2 {
+			continue
+		}
+		for _, loc := range uniq[1:] {
 			rel, line := splitLoc(loc)
 			c.addFinding(rel, line, StateCollision, "长期验收标准编号重复："+id)
 		}
@@ -356,16 +397,21 @@ func (c *checker) checkAcceptanceIDs() {
 
 func definitionIDs(line string) []string {
 	var ids []string
-	if m := tableRow.FindStringSubmatch(line); m != nil {
-		cell := strings.TrimSpace(m[1])
-		if standardID.MatchString(cell) {
-			ids = append(ids, cell)
+	seen := map[string]bool{}
+	add := func(id string) {
+		if standardID.MatchString(id) && !seen[id] {
+			ids = append(ids, id)
+			seen[id] = true
 		}
 	}
-	for _, m := range boldLead.FindAllStringSubmatch(line, -1) {
-		if standardID.MatchString(m[1]) {
-			ids = append(ids, m[1])
-		}
+	if m := tableRow.FindStringSubmatch(line); m != nil {
+		add(strings.TrimSpace(m[1]))
+	}
+	if m := headingID.FindStringSubmatch(strings.TrimRight(line, "\r")); m != nil {
+		add(m[1])
+	}
+	if m := listBoldID.FindStringSubmatch(line); m != nil {
+		add(m[1])
 	}
 	return ids
 }
@@ -399,6 +445,9 @@ func (c *checker) checkDecisionIDs() {
 func (c *checker) checkChangeNumbers() {
 	counts := map[string][]string{}
 	collect := func(dir string, pattern *regexp.Regexp) {
+		if !c.safeDir(dir) {
+			return
+		}
 		entries, err := c.readDir(dir)
 		if err != nil {
 			return
@@ -433,6 +482,9 @@ func (c *checker) checkArchiveDevlog() {
 	if err != nil {
 		return
 	}
+	if !c.safeDir("evospec/archive") {
+		return
+	}
 	entries, err := c.readDir("evospec/archive")
 	if err != nil {
 		return
@@ -450,42 +502,22 @@ func (c *checker) checkArchiveDevlog() {
 	}
 }
 
-func (c *checker) walkFiles(rel string, fn func(string)) error {
-	info, err := c.root.Lstat(rel)
-	if err != nil {
-		return err
-	}
-	if info.Mode()&os.ModeSymlink != 0 {
-		if escaped, _ := c.symlinkEscapes(rel); escaped {
-			return nil
-		}
-		info, err = c.root.Stat(rel)
-		if err != nil {
-			return err
-		}
-	}
-	if info.IsDir() {
-		entries, err := c.readDir(rel)
-		if err != nil {
-			return err
-		}
-		for _, e := range entries {
-			_ = c.walkFiles(path.Join(filepath.ToSlash(rel), e.Name()), fn)
-		}
-		return nil
-	}
-	if info.Mode().IsRegular() {
-		fn(filepath.ToSlash(rel))
-	}
-	return nil
-}
-
 func (c *checker) readDir(rel string) ([]fs.DirEntry, error) {
+	if !c.safeDir(rel) {
+		return nil, fmt.Errorf("not a safe directory")
+	}
 	f, err := c.root.Open(rel)
 	if err != nil {
 		return nil, err
 	}
 	defer f.Close()
+	info, err := f.Stat()
+	if err != nil {
+		return nil, err
+	}
+	if !info.IsDir() {
+		return nil, fmt.Errorf("not a directory")
+	}
 	return f.ReadDir(-1)
 }
 
@@ -494,8 +526,13 @@ func (c *checker) isDir(rel string) bool {
 	return err == nil && info.IsDir()
 }
 
+func (c *checker) safeDir(rel string) bool {
+	kind, _ := c.classifyPath(rel)
+	return kind == pathDir
+}
+
 func (c *checker) readText(rel string) (string, error) {
-	data, err := c.root.ReadFile(rel)
+	data, err := c.readRegular(rel)
 	if err != nil {
 		return "", err
 	}
@@ -503,6 +540,105 @@ func (c *checker) readText(rel string) (string, error) {
 		return "", fmt.Errorf("unsafe text")
 	}
 	return string(data), nil
+}
+
+func (c *checker) readRegular(rel string) ([]byte, error) {
+	kind, why := c.classifyPath(rel)
+	if kind != pathRegular {
+		if why == "" {
+			why = "不是可安全读取的普通文件"
+		}
+		return nil, fmt.Errorf("%s", why)
+	}
+	return c.root.ReadFile(rel)
+}
+
+type pathKind int
+
+const (
+	pathMissing pathKind = iota
+	pathRegular
+	pathDir
+	pathUnsafe
+)
+
+func (c *checker) classifyPath(rel string) (pathKind, string) {
+	rel = filepath.ToSlash(rel)
+	if rel == "" || rel == "." {
+		rel = "."
+	}
+	parts := strings.Split(rel, "/")
+	cur := ""
+	for i, part := range parts {
+		if part == "" || part == "." {
+			continue
+		}
+		if cur == "" {
+			cur = part
+		} else {
+			cur += "/" + part
+		}
+		info, err := c.root.Lstat(cur)
+		if err != nil {
+			if os.IsNotExist(err) {
+				return pathMissing, ""
+			}
+			return pathUnsafe, "无法读取路径：" + err.Error()
+		}
+		if info.Mode()&os.ModeSymlink != 0 {
+			if escaped, why := c.symlinkEscapes(cur); escaped {
+				return pathUnsafe, why
+			}
+			final, target, cycle, err := c.follow(cur)
+			if err != nil {
+				return pathUnsafe, "符号链接无法在项目根内解析"
+			}
+			if cycle {
+				return pathUnsafe, "符号链接形成循环"
+			}
+			if i < len(parts)-1 {
+				if !target.IsDir() {
+					return pathMissing, ""
+				}
+				cur = final
+				continue
+			}
+			if target.Mode().IsRegular() {
+				return pathRegular, ""
+			}
+			if target.IsDir() {
+				return pathDir, ""
+			}
+			return pathUnsafe, "符号链接指向非普通文件"
+		}
+		if i < len(parts)-1 {
+			if !info.IsDir() {
+				return pathMissing, ""
+			}
+			continue
+		}
+		if info.Mode().IsRegular() {
+			return pathRegular, ""
+		}
+		if info.IsDir() {
+			return pathDir, ""
+		}
+		return pathUnsafe, "特殊文件，不是普通文件或目录"
+	}
+	info, err := c.root.Lstat(rel)
+	if err != nil {
+		if os.IsNotExist(err) {
+			return pathMissing, ""
+		}
+		return pathUnsafe, "无法读取路径：" + err.Error()
+	}
+	if info.IsDir() {
+		return pathDir, ""
+	}
+	if info.Mode().IsRegular() {
+		return pathRegular, ""
+	}
+	return pathUnsafe, "特殊文件，不是普通文件或目录"
 }
 
 func (c *checker) symlinkEscapes(rel string) (bool, string) {
@@ -517,42 +653,41 @@ func (c *checker) symlinkEscapes(rel string) (bool, string) {
 	if escaped {
 		return true, "符号链接指向项目根之外"
 	}
-	if _, err := c.root.Lstat(resolved); err != nil {
-		// The link may still resolve through Root.Stat if intermediate links stay inside.
+	if _, err := c.root.Stat(rel); err != nil {
+		if _, err := c.root.Lstat(resolved); err != nil {
+			return true, "符号链接指向项目根之外或无法解析"
+		}
 		if _, err := c.root.Stat(rel); err != nil {
 			return true, "符号链接指向项目根之外或无法解析"
 		}
 	}
-	if _, err := c.root.Stat(rel); err != nil {
-		return true, "符号链接指向项目根之外或无法解析"
-	}
 	return false, ""
 }
 
-func (c *checker) pathEscapes(rel string) (bool, string) {
-	rel = filepath.ToSlash(rel)
-	parts := strings.Split(rel, "/")
-	cur := ""
-	for _, part := range parts {
-		if part == "" || part == "." {
-			continue
+func (c *checker) follow(rel string) (string, fs.FileInfo, bool, error) {
+	seen := map[string]bool{}
+	cur := filepath.ToSlash(rel)
+	for {
+		if seen[cur] {
+			return cur, nil, true, nil
 		}
-		if cur == "" {
-			cur = part
-		} else {
-			cur += "/" + part
-		}
+		seen[cur] = true
 		info, err := c.root.Lstat(cur)
 		if err != nil {
-			return false, ""
+			return "", nil, false, err
 		}
-		if info.Mode()&os.ModeSymlink != 0 {
-			if escaped, why := c.symlinkEscapes(cur); escaped {
-				return true, why
-			}
+		if info.Mode()&os.ModeSymlink == 0 {
+			return cur, info, false, nil
 		}
+		if escaped, _ := c.symlinkEscapes(cur); escaped {
+			return "", nil, false, fmt.Errorf("escape")
+		}
+		next, err := c.resolvedRel(cur)
+		if err != nil {
+			return "", nil, false, err
+		}
+		cur = next
 	}
-	return false, ""
 }
 
 func (c *checker) resolvedRel(rel string) (string, error) {

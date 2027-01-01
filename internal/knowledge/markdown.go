@@ -191,9 +191,6 @@ func parseInlineLink(src string, mask []bool, i int) (mdLink, int, bool) {
 	j := i + 1
 	depth := 1
 	for j < len(src) && depth > 0 {
-		if mask[j] {
-			return mdLink{}, i, false
-		}
 		switch src[j] {
 		case '[':
 			depth++
@@ -227,9 +224,24 @@ func parseInlineLink(src string, mask []bool, i int) (mdLink, int, bool) {
 		j = k + 1
 	} else {
 		k := j
-		for k < len(src) && src[k] != ')' && src[k] != ' ' && src[k] != '\t' && src[k] != '\n' {
+		depth := 0
+		for k < len(src) && src[k] != '\n' {
+			switch src[k] {
+			case '(':
+				depth++
+			case ')':
+				if depth == 0 {
+					goto destDone
+				}
+				depth--
+			case ' ', '\t':
+				if depth == 0 {
+					goto destDone
+				}
+			}
 			k++
 		}
+	destDone:
 		dest = src[j:k]
 		j = k
 	}
@@ -438,6 +450,9 @@ func splitTarget(raw string) (path, frag string, external bool) {
 		path, frag = raw[:i], raw[i+1:]
 	} else {
 		path = raw
+	}
+	if q := strings.Index(path, "?"); q >= 0 {
+		path = path[:q]
 	}
 	if decoded, err := url.PathUnescape(path); err == nil {
 		path = decoded

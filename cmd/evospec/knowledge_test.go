@@ -118,6 +118,9 @@ func TestKnowledgeCheckWarnings(t *testing.T) {
 	if r.Status != "success" || len(r.Results) != 1 || r.Results[0].State != "complete" {
 		t.Fatal(r)
 	}
+	if !strings.Contains(r.Results[0].Summary, "另有") || !strings.Contains(r.Results[0].Summary, "条提示") {
+		t.Fatal(r.Results[0].Summary)
+	}
 	joined := strings.Join(r.Warnings, "\n")
 	if !strings.Contains(joined, "gone.md") || !strings.Contains(joined, "0001") || !strings.Contains(joined, "archive/2026-02-02-0001-other") {
 		t.Fatal(r.Warnings)
@@ -142,9 +145,12 @@ func TestKnowledgeCheckRejectsArgs(t *testing.T) {
 	for _, args := range [][]string{
 		{"check", "knowledge", "--host", "codex"},
 		{"check", "knowledge", "--scope", "user"},
+		{"check", "knowledge", "--scope", "invalid"},
 		{"check", "knowledge", "--tool", "impact"},
 		{"check", "knowledge", "--approve", "x=y"},
 		{"check", "knowledge", "--target-version", "0.4.2"},
+		{"check", "knowledge", "--dir", "tmp"},
+		{"check", "knowledge", "--path", "skip"},
 	} {
 		r := request(t, 1, args...)
 		if r.Status != "failed" || len(r.Issues) == 0 || r.Issues[0].Code != "INVALID_ARGUMENT" {
@@ -168,11 +174,20 @@ func TestKnowledgeCheckNeedsProject(t *testing.T) {
 
 func TestBareCheckUnchanged(t *testing.T) {
 	_, root := env(t)
-	r := request(t, 0, "check", "--host", "codex")
-	if r.Observations == nil || r.Observations.Project != root || r.Mode != "check" {
+	r := request(t, 0, "check")
+	if r.Changed || r.Mode != "check" {
 		t.Fatal(r)
+	}
+	for _, item := range r.Results {
+		if item.Object == "knowledge" {
+			t.Fatal("bare check must not include knowledge")
+		}
 	}
 	if hosts.Exists(filepath.Join(root, "evospec")) {
 		t.Fatal("bare check wrote knowledge")
+	}
+	r = request(t, 0, "check", "--host", "codex")
+	if r.Observations == nil || r.Observations.Project != root || r.Mode != "check" || r.Changed {
+		t.Fatal(r)
 	}
 }

@@ -1,8 +1,6 @@
 package main
 
 import (
-	"slices"
-
 	"evospec/internal/hosts"
 	"evospec/internal/knowledge"
 	"evospec/internal/manage"
@@ -12,8 +10,16 @@ func runKnowledgeCheck(o manage.Options) manage.Report {
 	if len(o.Hosts) > 0 {
 		return manage.Problem(o, "INVALID_ARGUMENT", "check knowledge 不接受 --host", "查看 evospec --help")
 	}
-	if slices.Contains(o.Scopes, hosts.User) {
-		return manage.Problem(o, "INVALID_ARGUMENT", "check knowledge 不接受 --scope user", "查看 evospec --help")
+	for _, scope := range o.Scopes {
+		if scope != hosts.Project {
+			return manage.Problem(o, "INVALID_ARGUMENT", "check knowledge 只接受 --scope project", "查看 evospec --help")
+		}
+	}
+	if o.Dir != "" {
+		return manage.Problem(o, "INVALID_ARGUMENT", "check knowledge 不接受 --dir", "查看 evospec --help")
+	}
+	if o.Path != "" {
+		return manage.Problem(o, "INVALID_ARGUMENT", "check knowledge 不接受 --path", "查看 evospec --help")
 	}
 	if len(o.Tools) > 0 {
 		return manage.Problem(o, "INVALID_ARGUMENT", "check knowledge 不接受 --tool", "查看 evospec --help")

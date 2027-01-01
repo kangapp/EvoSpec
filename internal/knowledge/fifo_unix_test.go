@@ -1,0 +1,88 @@
+//go:build unix
+
+package knowledge
+
+import (
+	"os"
+	"path/filepath"
+	"syscall"
+	"testing"
+	"time"
+)
+
+func TestFIFODoesNotBlock(t *testing.T) {
+	root := healthyProject(t)
+	fifo := filepath.Join(root, "evospec", "pipe")
+	if err := syscall.Mkfifo(fifo, 0644); err != nil {
+		t.Fatal(err)
+	}
+	done := make(chan Report, 1)
+	go func() {
+		r, err := Check(root)
+		if err != nil {
+			t.Errorf("%v", err)
+		}
+		done <- r
+	}()
+	select {
+	case r := <-done:
+		if findFinding(r, "evospec/pipe", StateUnsafe) == nil {
+			t.Fatalf("fifo should be unsafe: %+v", r.Findings)
+		}
+	case <-time.After(3 * time.Second):
+		t.Fatal("Check blocked on FIFO")
+	}
+}
+
+func TestDecisionFIFODoesNotBlock(t *testing.T) {
+	root := healthyProject(t)
+	if err := os.Remove(filepath.Join(root, "evospec", "decision.md")); err != nil {
+		t.Fatal(err)
+	}
+	if err := syscall.Mkfifo(filepath.Join(root, "evospec", "decision.md"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	done := make(chan Report, 1)
+	go func() {
+		r, err := Check(root)
+		if err != nil {
+			t.Errorf("%v", err)
+		}
+		done <- r
+	}()
+	select {
+	case r := <-done:
+		if findFinding(r, "evospec/decision.md", StateUnsafe) == nil {
+			t.Fatalf("decision fifo should be unsafe: %+v", r.Findings)
+		}
+	case <-time.After(3 * time.Second):
+		t.Fatal("Check blocked on decision FIFO")
+	}
+}
+
+func TestLinkToProjectFIFOIsUnsafe(t *testing.T) {
+	root := healthyProject(t)
+	if err := os.MkdirAll(filepath.Join(root, "docs"), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := syscall.Mkfifo(filepath.Join(root, "docs", "pipe"), 0644); err != nil {
+		t.Fatal(err)
+	}
+	writeFile(t, root, "evospec/notes.md", "[管道](../docs/pipe)\n")
+	done := make(chan Report, 1)
+	go func() {
+		r, err := Check(root)
+		if err != nil {
+			t.Errorf("%v", err)
+		}
+		done <- r
+	}()
+	select {
+	case r := <-done:
+		if findFinding(r, "evospec/notes.md:1", StateUnsafe) == nil {
+			t.Fatalf("link to fifo must be unsafe: %+v", r.Findings)
+		}
+	case <-time.After(3 * time.Second):
+		t.Fatal("Check blocked on linked FIFO")
+	}
+}
