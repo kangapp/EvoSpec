@@ -1,6 +1,6 @@
-# EvoSpec 工具类 Skill · v1.1.0
+# EvoSpec 工具类 Skill · v1.2.0
 
-已经有改动想法，想知道会影响谁，用 [evospec-impact](evospec-impact/SKILL.md)。手头有个结论，想知道证据够不够，用 [evospec-challenge](evospec-challenge/SKILL.md)。想法还说不全、找不到准词或怕 AI 乱脑补，先结合项目翻译并确认再动手，用 [evospec-sharpen](evospec-sharpen/SKILL.md)。三项工具均可单独使用，只在明确要求时调用，沿用当前项目的约定和授权。
+已经有改动想法，想知道会影响谁，用 [evospec-impact](evospec-impact/SKILL.md)。手头有个结论，想知道证据够不够，用 [evospec-challenge](evospec-challenge/SKILL.md)。想法还说不全、找不到准词或怕 AI 乱脑补，先结合项目翻译并确认再动手，用 [evospec-sharpen](evospec-sharpen/SKILL.md)。想对指定网页做多视口确定性体检、抓出对比度/溢出/触屏死角与常见 AI 模板味信号，用 [evospec-design-check](evospec-design-check/SKILL.md)。四项工具均可单独使用，只在明确要求时调用，沿用当前项目的约定和授权。
 
 ## 直接问一句
 
@@ -18,12 +18,16 @@
 
 工具会先读当前页面代码和已有决定，用项目里的具体对象给出准确的交互说法、补齐最容易漏的边界，并交出一份一屏可读的「意图确认稿」，等你确认后再进入后续流程。
 
-普通提问不需要写验收表、准备脚本或启动独立评审。工具可以在临时副本做小范围验证，不顺手改项目或推进阶段。`evospec-sharpen` 为纯文本工具（仅 `SKILL.md` 与 `agents/openai.yaml`），不依赖 Python 脚本。
+> `$evospec-design-check` 帮我体检一下 `dist/index.html`，看看桌面和手机端有没有对比度不够、溢出或 AI 模板味问题，先只给报告别改代码。
+
+工具会运行随附的零依赖只读脚本 `scripts/design-lint.mjs`（需 Node.js 22+ 与本机 Chrome/Chromium/Edge），在三帧视口采集客观证据，把硬底线（`errors`）与可结合题材附理由保留的模板味信号（`signals`）分开列出；缺少运行环境时如实降级为静态核对。
+
+普通提问不需要写验收表、准备脚本或启动独立评审。工具可以在临时副本做小范围验证，不顺手改项目或推进阶段。`evospec-sharpen` 为纯文本工具（仅 `SKILL.md` 与 `agents/openai.yaml`），不依赖脚本；`evospec-design-check` 仅依赖 Node.js 22+ 与本机浏览器，无需 npm 安装。
 
 ## 选一种使用方式
 
-- **免安装**　在当前项目里把下句中的路径换成所选工具的实际路径。「请读取并使用 `/解压目录/evospec-impact/SKILL.md`。切换图纸时去掉保存提示会怎样？」在 EvoSpec 仓库可直接指定 `resources/tools/evospec-impact/SKILL.md`、`resources/tools/evospec-challenge/SKILL.md` 或 `resources/tools/evospec-sharpen/SKILL.md`。
-- **用 CLI 选装**　EvoSpec 0.4.0 起随程序携带工具（本版含三项），默认不装。例如在目标项目运行 `evospec install tools --scope project --host codex --tool sharpen --dry-run`，核实预览后去掉 `--dry-run`。见[可选工具](https://github.com/kangapp/EvoSpec/blob/master/docs/management.md#可选工具)。
+- **免安装**　在当前项目里把下句中的路径换成所选工具的实际路径。「请读取并使用 `/解压目录/evospec-impact/SKILL.md`。切换图纸时去掉保存提示会怎样？」在 EvoSpec 仓库可直接指定 `resources/tools/evospec-impact/SKILL.md`、`resources/tools/evospec-challenge/SKILL.md`、`resources/tools/evospec-sharpen/SKILL.md` 或 `resources/tools/evospec-design-check/SKILL.md`。
+- **用 CLI 选装**　EvoSpec 0.4.0 起随程序携带工具（本版含四项），默认不装。例如在目标项目运行 `evospec install tools --scope project --host codex --tool design-check --dry-run`，核实预览后去掉 `--dry-run`。见[可选工具](https://github.com/kangapp/EvoSpec/blob/master/docs/management.md#可选工具)。
 - **手动放置**　把选中的整个目录复制到目标项目的 `.agents/skills/`，或个人 `$CODEX_HOME/skills/`（默认 `~/.codex/skills/`）。例如 `.agents/skills/evospec-impact/SKILL.md`。已有同名目录先核对，保留原件，避免重复安装。新开会话后用上面的问法。
 
 CLI 选装的副本由 CLI 检查、更新和移除。手动放置的目录由自己维护，CLI 不会接管、更新或卸载，移除时只移走自己放入的目录，重开会话。本仓库的项目级安装由正式 CLI 管理，在此开发时用免安装方式。Codex 元数据关闭隐式调用，其他宿主可直接指定文件，自动发现与开关未验证。

@@ -36,7 +36,7 @@ const usage = `EvoSpec  ·  本地安装与项目接入
   disable    [guidance]                   停用项目，保留资源和项目知识
   uninstall  [skills|tools|cli]           完整卸载包括同范围 CLI 管理的工具
 
-选装   --tool impact|challenge|sharpen   影响分析、检验判断或想法翻译，可重复。安装后仅明确点名使用
+选装   --tool impact|challenge|sharpen|design-check   影响分析、检验判断、想法翻译或界面体检，可重复。安装后仅明确点名使用
        install 和 enable 可附加 --tool。单装或移除用 install/uninstall tools 并指定名称
        check tools 查看全部可选工具。update tools 只更新已安装的受管工具
 迁移   uninstall --scope project 也移除受管工具。仅卸核心用 uninstall skills --scope project

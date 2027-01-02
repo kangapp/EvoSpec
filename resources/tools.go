@@ -10,18 +10,20 @@ import (
 	"slices"
 )
 
-var ToolNames = []string{"impact", "challenge", "sharpen"}
+var ToolNames = []string{"impact", "challenge", "sharpen", "design-check"}
 
 var toolLabels = map[string]string{
-	"impact":    "影响分析",
-	"challenge": "检验判断",
-	"sharpen":   "想法翻译",
+	"impact":       "影响分析",
+	"challenge":    "检验判断",
+	"sharpen":      "想法翻译",
+	"design-check": "界面体检",
 }
 
 var toolIntroducedIn = map[string]string{
-	"impact":    "0.4.0",
-	"challenge": "0.4.0",
-	"sharpen":   "0.5.2",
+	"impact":       "0.4.0",
+	"challenge":    "0.4.0",
+	"sharpen":      "0.5.2",
+	"design-check": "0.5.4",
 }
 
 func ToolLabel(key string) string {

@@ -1,0 +1,7 @@
+interface:
+  display_name: "EvoSpec 界面体检"
+  short_description: "对指定页面运行只读的确定性 DOM 与多视口体检，核对可读性硬底线与常见 AI 模板味信号"
+  default_prompt: "使用 $evospec-design-check 对当前页面运行只读多视口体检，区分硬底线与可保留信号并给出修改建议。"
+
+policy:
+  allow_implicit_invocation: false

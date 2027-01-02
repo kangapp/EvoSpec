@@ -322,3 +322,22 @@ Orca 调度 Codex、Cursor、Kimi 共 27 个会话。第四轮中 Codex、Cursor
 核实本仓库与个人环境均已处于最新正式版 `0.5.3`（核心六项与引导无待更新项）后，按用户确认使用正式 CLI（`evospec 0.5.3`，脱离 `CODEX_HOME`）预览并为 `codex`、`claude-code`、`cursor` 在项目级安装独立工具 `evospec-sharpen`（`1.1.0`），写入 `.agents/skills/evospec-sharpen/`、`.claude/skills/evospec-sharpen/` 及配套受管记录，不改动个人环境及既有核心 Skill。
 
 - **验证**：`evospec check` 与 `evospec check tools` 显示两处项目级 `evospec-sharpen` 均为 CLI 受管 `1.1.0` 且内容与随附版本一致（Cursor 同时发现项目内两份相同副本，给出预期多候选提示）；`evospec update --scope project --dry-run` 无待变更项；`evospec check knowledge --json` 现行零断链零撞号。**限制**：仅核实本地文件，新会话自动发现与点名调用待在宿主新会话中实测。
+
+
+## 2027-01-02 · 0024 体验设计交互选型与去 AI 味护栏交付完成
+
+用户审阅 Go 测试与 11 组 Orca 多 Agent 同题对照实证后确认交付并归档 [0024 体验设计交互选型、去 AI 味护栏与只读体检原型对照](archive/2027-01-02-0024-design-ux-and-lint/change.md)。已同步[体验设计方法](specs/workflow/skills.md#体验设计的取舍)与[协作流程验收标准](specs/workflow/acceptance.md#任务和能力选择)（新增 `AC-DES-005`、`AC-DES-006`）。
+
+- **核心纯文本增强（保持 8 篇专题与 15 文件纯 `.md` 清单不变）**：修订 [resources/skills/evospec-design/SKILL.md](../resources/skills/evospec-design/SKILL.md) 及 `references/{interaction,critique,refine,system}.md`——新增「交互选型 / 预设交互评估」分流、4 条先验尺子与 5 组高频交互形态对照表（纯咨询不强铺整页代码）；细化 6 类高频 AI 味病灶及合理例外（守住 [D-0008](decision.md#d-0008--完整设计委托默认包含制作与精修)）；补齐 4 类调稿意图（去框简化/局部精修/跨页统一/只调窄屏）的「改什么 / 绝不能动什么 / 何时停」护栏，以及显式设计规范/变量冲突先报再改、不自动沉淀长期偏好档案约定（守住 [D-0007](decision.md#d-0007--默认提供体验设计与艺术指导)）。
+- **验证证据**：`go mod verify`、`go vet ./...`、`go test -count=1 ./...` 全部 6 包通过；通过 Orca 编排 11 组独立隔离 Worker（8 组 Codex `gpt-6.3-astra` 主对照 + 3 组 Claude `MiniMax-M4` 异构交叉验证）完成 T1 预设交互质疑、T2 AI 味工单改造与 T3 局部简化/规范冲突对照，并以隔离零依赖 `.mjs` 体检原型统一复检三帧与 SHA-256——T1 两类异构 Agent 均精准停在纯交互咨询并给出替代代价对比；T2 纯文本升级即消除 `Base` 漏掉的字重过载实现 0 errors / 0 signals；T3 全部保真 8/8 控件与数据且 `tokens.css`/`DESIGN.md` 零篡改，同时实证 `.mjs` 体检能额外检出模型肉眼易漏的对比度跌破 4.5:1（`4.39:1`）与窄屏 14px 控件缩放；归档后 `evospec check knowledge --project . --json` 现行零断链零撞号。
+- **限制与后续**：每格为单次独立会话，浏览器实测基于 macOS 无头 Chrome 模拟，未上真机触屏、其他浏览器或读屏器实测；未发布 Release、未提交 Git、未升级本仓库 `.agents/` 安装副本（遵循 [D-0006](decision.md#d-0006--使用已交付的-evospec-开发后续版本)）。隔离 `.mjs` 去 AI 味体检原型用户倾向按 [D-0010](decision.md#d-0010--内嵌工具供离线选装) 另起变更规划为独立可选工具。
+
+
+## 2027-01-02 · 0025 独立只读工具 `evospec-design-check` 与工具包 1.2.0 交付完成
+
+用户审阅全部测试、隔离候选二进制端到端实证及 6 组 Orca 多 Agent 行为实测后确认交付并归档 [0025 新增独立只读工具 evospec-design-check](archive/2027-01-02-0025-design-check-tool/change.md)。已同步[产品规格](specs/product.md)、[工具规格](specs/tools/spec.md)、[工具验收标准](specs/tools/acceptance.md)（新增 `AC-TOOL-020`、`AC-TOOL-021`）、[CLI 规格](specs/installation/cli.md#选装与单独管理工具)、[实际架构](architecture/overview.md#独立工具包)与 [D-0021](decision.md#d-0021--新增零依赖只读独立工具-evospec-design-check界面体检)。
+
+- **新增第 4 项显式点名、严格只读独立工具**：在 `resources/tools/evospec-design-check/` 落地极简 3 文件形态（`SKILL.md`、`agents/openai.yaml` 关闭隐式调用、零 npm 依赖的 Node 22+ CDP 脚本 `scripts/design-lint.mjs`）；严格区分硬底线（`errors`）与可结合题材附理由保留的模板味信号（`signals`），完成全部 5 项校准（`checkbox` 等非文本控件排除 `inputZoom`、渐变/底图跳过 `contrastLow` 并记录 `skippedBgImageText`、`[onclick]/[role='button']` 伪按钮不重复计入 `aiStatusSlop`、`127.0.0.1` + `realpathSync` 防软链穿越、`--help`/`--self-check` 与缺浏览器返回 `status="unavailable"` 优雅降级）。
+- **工具包 1.2.0 与 CLI 离线选装**：同步 `resources/bundle.go`、`resources/tools.go`、`resources/tool-releases.json`（保留 `1.0.0`～`1.1.0` 并新增 `1.2.0` 四项摘要）、`cmd/evospec/{main,menu}.go`、`internal/manage/plan.go` 与 `resources/tools/README.md`；默认安装仍保持六项核心，旧版受管 `1.0.3`/`1.1.0` 升级至 `1.2.0` 仅更新已装项、绝不自动补装未选的 `design-check` 并通过非阻塞 `warnings` 预告补装命令。
+- **验证证据**：补修 `aiStatusSlop` 伪按钮排除并更新 `1.2.0` 终稿摘要（`ff13c39f...`）后，复跑 `go mod verify`、`go vet ./...`、`go test -count=1 ./...`（6 包全绿）、Python 工具自测 31/31（含校准规则与 `unavailable` 降级实跑）与 Eval 单测 13/13 全通过；`darwin/arm64` 隔离候选二进制端到端生命周期（8/8）全通过；Orca 编排 Codex（`gpt-6.3-astra`）与 Claude（`MiniMax-M4`）完成 3 场景 6 组隔离实测（仅提名称守门 / 显式只读体检 / 无浏览器优雅降级），6/6 `page.html` SHA-256 零篡改；归档后 `evospec check knowledge --project . --json` 现行零断链零撞号。
+- **限制**：候选二进制仅在 `darwin/arm64` 实跑，Windows/Linux 路径与 CLI 生命周期待推送后由双平台 CI 验证；未在真实宿主新会话实测 Codex `openai.yaml` 拦截；未发布 Release、未提交 Git、未升级本仓库 `.agents/` 安装副本（遵循 [D-0006](decision.md#d-0006--使用已交付的-evospec-开发后续版本)）。

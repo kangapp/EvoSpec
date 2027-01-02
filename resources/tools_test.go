@@ -10,23 +10,24 @@ func TestToolRelease(t *testing.T) {
 	cases := []struct {
 		key        string
 		wantFiles  int
-		hasScripts bool
+		wantScript string
 		editTarget string
 	}{
-		{"impact", 6, true, "scripts/check.py"},
-		{"challenge", 7, true, "scripts/check.py"},
-		{"sharpen", 2, false, "SKILL.md"},
+		{"impact", 6, "scripts/check.py", "scripts/check.py"},
+		{"challenge", 7, "scripts/check.py", "scripts/check.py"},
+		{"sharpen", 2, "", "SKILL.md"},
+		{"design-check", 3, "scripts/design-lint.mjs", "scripts/design-lint.mjs"},
 	}
 	for _, tc := range cases {
 		files, receipt, err := BuildTool(tc.key, "project", "")
 		if err != nil || len(files) != tc.wantFiles+1 || len(files["SKILL.md"]) == 0 || len(files["agents/openai.yaml"]) == 0 {
 			t.Fatal(tc.key, len(files), err)
 		}
-		if tc.hasScripts && len(files["scripts/check.py"]) == 0 {
-			t.Fatal(tc.key, "missing scripts/check.py")
+		if tc.wantScript != "" && len(files[tc.wantScript]) == 0 {
+			t.Fatal(tc.key, "missing", tc.wantScript)
 		}
-		if !tc.hasScripts && len(files["scripts/check.py"]) != 0 {
-			t.Fatal(tc.key, "unexpected scripts/check.py")
+		if tc.wantScript == "" && (len(files["scripts/check.py"]) != 0 || len(files["scripts/design-lint.mjs"]) != 0) {
+			t.Fatal(tc.key, "unexpected script")
 		}
 		for path, b := range files {
 			files[path] = bytes.ReplaceAll(LF(b), []byte("\n"), []byte("\r\n"))
@@ -59,14 +60,17 @@ func TestToolRelease(t *testing.T) {
 }
 
 func TestNewToolsSince(t *testing.T) {
-	if got := NewToolsSinceTool("1.0.3"); len(got) != 1 || got[0] != "sharpen" {
-		t.Fatalf("NewToolsSinceTool(1.0.3) = %v, want [sharpen]", got)
+	if got := NewToolsSinceTool("1.0.3"); len(got) != 2 || got[0] != "sharpen" || got[1] != "design-check" {
+		t.Fatalf("NewToolsSinceTool(1.0.3) = %v, want [sharpen design-check]", got)
+	}
+	if got := NewToolsSinceTool("1.1.0"); len(got) != 1 || got[0] != "design-check" {
+		t.Fatalf("NewToolsSinceTool(1.1.0) = %v, want [design-check]", got)
 	}
 	if got := NewToolsSinceTool(ToolVersion()); len(got) != 0 {
 		t.Fatalf("NewToolsSinceTool(current) = %v, want empty", got)
 	}
 	if got := NewToolsSinceRelease("0.3.0"); len(got) != 3 || got[0] != "impact" || got[1] != "challenge" || got[2] != "sharpen" {
-		t.Fatalf("NewToolsSinceRelease(0.3.0) = %v, want all 3", got)
+		t.Fatalf("NewToolsSinceRelease(0.3.0) = %v, want [impact challenge sharpen]", got)
 	}
 	if got := NewToolsSinceRelease("0.5.1"); len(got) != 1 || got[0] != "sharpen" {
 		t.Fatalf("NewToolsSinceRelease(0.5.1) = %v, want [sharpen]", got)

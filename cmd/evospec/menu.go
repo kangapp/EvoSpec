@@ -401,9 +401,10 @@ func (c *console) execute(o manage.Options, menu bool) int {
 }
 
 var toolLabel = map[string]string{
-	"impact":    resources.ToolLabel("impact"),
-	"challenge": resources.ToolLabel("challenge"),
-	"sharpen":   resources.ToolLabel("sharpen"),
+	"impact":       resources.ToolLabel("impact"),
+	"challenge":    resources.ToolLabel("challenge"),
+	"sharpen":      resources.ToolLabel("sharpen"),
+	"design-check": resources.ToolLabel("design-check"),
 }
 
 func (c *console) toolScope() string {
@@ -427,9 +428,10 @@ func (c *console) selectTools(o *manage.Options, choices []string, optional bool
 	fmt.Fprintln(c.out, title+" · 随附 "+resources.ToolVersion()+" · 只在明确点名时使用")
 	for i, key := range choices {
 		example := map[string]string{
-			"impact":    "改了导出文件名，哪些脚本会读到旧文件？",
-			"challenge": "显示已保存，重新打开后还有最后一笔吗？",
-			"sharpen":   "口语化想法说不全，先结合项目翻译并确认再动手",
+			"impact":       "改了导出文件名，哪些脚本会读到旧文件？",
+			"challenge":    "显示已保存，重新打开后还有最后一笔吗？",
+			"sharpen":      "口语化想法说不全，先结合项目翻译并确认再动手",
+			"design-check": "多视口只读体检页面对比度、溢出与 AI 模板味信号",
 		}[key]
 		mark := ""
 		if slices.Contains(o.Tools, key) {

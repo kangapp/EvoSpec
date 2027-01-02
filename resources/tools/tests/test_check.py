@@ -1,5 +1,7 @@
 import json
+import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -10,6 +12,7 @@ TOOLS = Path(__file__).resolve().parents[1]
 IMPACT = TOOLS / "evospec-impact"
 CHALLENGE = TOOLS / "evospec-challenge"
 SHARPEN = TOOLS / "evospec-sharpen"
+DESIGN_CHECK = TOOLS / "evospec-design-check"
 
 
 class Behavior(unittest.TestCase):
@@ -24,6 +27,80 @@ class Behavior(unittest.TestCase):
         self.assertIn("开始前先确认用户是否明确点名本工具", skill)
         self.assertIn("allow_implicit_invocation: false", yaml)
         self.assertFalse((SHARPEN / "scripts").exists())
+
+    def test_design_check_layout_guard_and_script(self):
+        skill = (DESIGN_CHECK / "SKILL.md").read_text(encoding="utf-8")
+        yaml = (DESIGN_CHECK / "agents/openai.yaml").read_text(encoding="utf-8")
+        script = DESIGN_CHECK / "scripts/design-lint.mjs"
+        self.assertIn("name: evospec-design-check", skill)
+        self.assertIn("开始前先确认用户是否明确点名本工具", skill)
+        self.assertIn("allow_implicit_invocation: false", yaml)
+        self.assertTrue(script.is_file())
+        self.assertFalse((DESIGN_CHECK / "references").exists())
+        node = shutil.which("node")
+        if not node:
+            return
+        help_res = subprocess.run([node, str(script), "--help"], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(help_res.returncode, 0, help_res.stderr)
+        self.assertIn("design-lint.mjs", help_res.stdout)
+
+        # Missing browser must degrade gracefully with status="unavailable" and exit 0.
+        env_no_chrome = dict(os.environ, CHROME_PATH="/nonexistent-evospec-browser")
+        unavail = subprocess.run([node, str(script), "--self-check"], env=env_no_chrome, capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(unavail.returncode, 0, unavail.stderr)
+        self.assertEqual(json.loads(unavail.stdout)["status"], "unavailable")
+
+        self_check = subprocess.run([node, str(script), "--self-check"], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(self_check.returncode, 0, self_check.stderr)
+        if json.loads(self_check.stdout)["status"] != "ok":
+            return
+
+        html = """<!DOCTYPE html>
+<html lang="zh-Hans"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+  body { margin:0; background:#F4F6F8; font-family:sans-serif; font-weight:600; }
+  .hero { background:linear-gradient(135deg,#1d4ed8,#7c3aed); color:#fff; padding:16px; }
+  .muted { color:#64748B; font-size:13px; }
+  input[type=text], select { font-size:14px; }
+  input[type=checkbox] { font-size:12px; }
+  .fake { cursor:pointer; }
+  .act { opacity:0; }
+  .row:hover .act { opacity:1; }
+</style></head><body>
+  <div class="hero"><h1>渐变标题</h1></div>
+  <div class="muted">灰底次级文字对比度 4.39</div>
+  <input id="txt" type="text" /><select id="sel"><option>A</option></select>
+  <label><input id="chk" type="checkbox" /> 复选框</label>
+  <span class="fake" onclick="void 0">伪按钮</span>
+  <div class="row"><button class="act">悬停操作</button></div>
+  <p>This English marketing sentence is leaked inside a Chinese page for all teams.</p>
+</body></html>"""
+        with tempfile.TemporaryDirectory() as tmp:
+            page = Path(tmp) / "page.html"
+            page.write_text(html, encoding="utf-8")
+            unavail_run = subprocess.run([node, str(script), str(page)], env=env_no_chrome, capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual(unavail_run.returncode, 0)
+            self.assertEqual(json.loads(unavail_run.stdout)["status"], "unavailable")
+
+            res = subprocess.run([node, str(script), str(page), "--sizes", "1280x800,375x812"], capture_output=True, text=True, encoding="utf-8")
+            self.assertEqual(res.returncode, 0, res.stderr + res.stdout)
+            report = json.loads(res.stdout)
+            self.assertEqual(report["status"], "ok")
+            v1280, v375 = report["viewports"][0], report["viewports"][1]
+            self.assertGreaterEqual(v1280["skippedBgImageText"], 1)
+            # Gradient h1 must NOT trigger contrastLow; #64748B on #F4F6F8 MUST trigger contrastLow.
+            c_targets = [e["target"] for e in v1280["errors"] if e["rule"] == "contrastLow"]
+            self.assertTrue(any("muted" in t for t in c_targets), c_targets)
+            self.assertFalse(any("h1" in t for t in c_targets), c_targets)
+            # Calibrated inputZoom: text/select flagged, checkbox NOT flagged.
+            z_targets = [e["target"] for e in v375["errors"] if e["rule"] == "inputZoom"]
+            self.assertTrue(any("#txt" in t for t in z_targets) and any("#sel" in t for t in z_targets), z_targets)
+            self.assertFalse(any("#chk" in t for t in z_targets), z_targets)
+            e_rules_375 = {e["rule"] for e in v375["errors"]}
+            self.assertTrue({"nonNativeClickable", "hoverOnly"}.issubset(e_rules_375), e_rules_375)
+            s_rules_1280 = {s["rule"] for s in v1280["signals"]}
+            self.assertIn("bilingualLeakage", s_rules_1280)
+            self.assertFalse(any(s["rule"] == "aiStatusSlop" and "fake" in s["target"] for s in v1280["signals"]))
 
     def run_check(self, expected, observed, rc, *args):
         with tempfile.TemporaryDirectory() as tmp:

@@ -146,11 +146,13 @@ func TestUpgradeFromV103DoesNotInstallUnselectedSharpen(t *testing.T) {
 	}
 	// Update all installed managed tools without specifying --tool.
 	up := expect(t, Prepare(Options{Operation: "update", Object: "tools", Hosts: []string{hosts.Codex}}).Execute(), "success", true)
-	if !strings.Contains(strings.Join(up.Warnings, " "), "新增可选工具：sharpen（想法翻译）") {
-		t.Fatalf("expected new tool reminder warning, got %v", up.Warnings)
+	joined := strings.Join(up.Warnings, " ")
+	if !strings.Contains(joined, "sharpen（想法翻译）") || !strings.Contains(joined, "design-check（界面体检）") {
+		t.Fatalf("expected new tool reminder warnings, got %v", up.Warnings)
 	}
-	if hosts.Exists(filepath.Join(home, ".agents", "skills", "evospec-sharpen")) || hosts.Exists(filepath.Join(home, ".agents", "evospec-sharpen.json")) {
-		t.Fatal("upgrade unexpectedly installed unselected sharpen")
+	if hosts.Exists(filepath.Join(home, ".agents", "skills", "evospec-sharpen")) || hosts.Exists(filepath.Join(home, ".agents", "evospec-sharpen.json")) ||
+		hosts.Exists(filepath.Join(home, ".agents", "skills", "evospec-design-check")) || hosts.Exists(filepath.Join(home, ".agents", "evospec-design-check.json")) {
+		t.Fatal("upgrade unexpectedly installed unselected tools")
 	}
 	// Repeat update with no changes must not repeat the reminder.
 	rep := expect(t, Prepare(Options{Operation: "update", Object: "tools", Hosts: []string{hosts.Codex}}).Execute(), "success", false)
@@ -158,7 +160,7 @@ func TestUpgradeFromV103DoesNotInstallUnselectedSharpen(t *testing.T) {
 		t.Fatalf("unexpected reminder on no-op update: %v", rep.Warnings)
 	}
 	r := expect(t, Prepare(Options{Operation: "check", Object: "tools", Hosts: []string{hosts.Codex}}).Execute(), "success", false)
-	if len(r.Results) != 3 {
+	if len(r.Results) != 4 {
 		t.Fatal(r)
 	}
 	got := map[string]Result{}
@@ -167,7 +169,8 @@ func TestUpgradeFromV103DoesNotInstallUnselectedSharpen(t *testing.T) {
 	}
 	if got["impact"].State != "complete" || got["impact"].Version != want ||
 		got["challenge"].State != "complete" || got["challenge"].Version != want ||
-		got["sharpen"].State != "missing" || got["sharpen"].Ownership != "none" {
+		got["sharpen"].State != "missing" || got["sharpen"].Ownership != "none" ||
+		got["design-check"].State != "missing" || got["design-check"].Ownership != "none" {
 		t.Fatal(r)
 	}
 	// Manual sharpen directory must remain untouched on install/update/uninstall.
@@ -176,6 +179,48 @@ func TestUpgradeFromV103DoesNotInstallUnselectedSharpen(t *testing.T) {
 	expect(t, Prepare(Options{Operation: "update", Object: "tools", Hosts: []string{hosts.Codex}}).Execute(), "success", false)
 	if string(read(t, manual)) != "custom sharpen" || hosts.Exists(filepath.Join(home, ".agents", "evospec-sharpen.json")) {
 		t.Fatal("manual sharpen copy taken over")
+	}
+}
+
+func TestUpgradeFromV110DoesNotInstallUnselectedDesignCheck(t *testing.T) {
+	want := resources.ToolVersion()
+	home, _ := fixture(t)
+	id := strings.Repeat("ab", 16)
+	for _, key := range []string{"impact", "sharpen"} {
+		files, _, err := resources.BuildTool(key, hosts.User, id)
+		if err != nil {
+			t.Fatal(err)
+		}
+		delete(files, resources.ManifestFile)
+		dir := filepath.Join(home, ".agents", "skills", "evospec-"+key)
+		for rel, b := range files {
+			save(t, filepath.Join(dir, rel), b)
+		}
+		manifest := historicalManifest(t, "evospec-"+key, "1.1.0", id, files)
+		save(t, filepath.Join(dir, resources.ManifestFile), manifest)
+		save(t, filepath.Join(home, ".agents", "evospec-"+key+".json"), historicalRecord(manifest, hosts.User, "evospec-"+key, id))
+	}
+	up := expect(t, Prepare(Options{Operation: "update", Object: "tools", Hosts: []string{hosts.Codex}}).Execute(), "success", true)
+	joined := strings.Join(up.Warnings, " ")
+	if !strings.Contains(joined, "新增可选工具：design-check（界面体检）") || strings.Contains(joined, "sharpen（想法翻译）") {
+		t.Fatalf("expected only design-check reminder, got %v", up.Warnings)
+	}
+	if hosts.Exists(filepath.Join(home, ".agents", "skills", "evospec-design-check")) || hosts.Exists(filepath.Join(home, ".agents", "evospec-design-check.json")) {
+		t.Fatal("upgrade unexpectedly installed unselected design-check")
+	}
+	r := expect(t, Prepare(Options{Operation: "check", Object: "tools", Hosts: []string{hosts.Codex}}).Execute(), "success", false)
+	got := map[string]Result{}
+	for _, item := range r.Results {
+		got[item.Tool] = item
+	}
+	if got["impact"].Version != want || got["sharpen"].Version != want || got["design-check"].State != "missing" {
+		t.Fatal(r)
+	}
+	manual := filepath.Join(home, ".agents", "skills", "evospec-design-check", "SKILL.md")
+	save(t, manual, []byte("custom design-check"))
+	expect(t, Prepare(Options{Operation: "update", Object: "tools", Hosts: []string{hosts.Codex}}).Execute(), "success", false)
+	if string(read(t, manual)) != "custom design-check" || hosts.Exists(filepath.Join(home, ".agents", "evospec-design-check.json")) {
+		t.Fatal("manual design-check copy taken over")
 	}
 }
 
@@ -194,11 +239,12 @@ func TestUpdateReminderSuppressesExistingTool(t *testing.T) {
 	manifest := historicalManifest(t, "evospec-impact", "1.0.3", id, files)
 	save(t, filepath.Join(dir, resources.ManifestFile), manifest)
 	save(t, filepath.Join(home, ".agents", "evospec-impact.json"), historicalRecord(manifest, hosts.User, "evospec-impact", id))
-	// Pre-plant a manual sharpen copy; upgrading impact 1.0.3 -> 1.1.0 must not prompt to install sharpen.
+	// Pre-plant manual copies of both newer tools; upgrading impact 1.0.3 -> 1.2.0 must not prompt for either.
 	save(t, filepath.Join(home, ".agents", "skills", "evospec-sharpen", "SKILL.md"), []byte("manual sharpen"))
+	save(t, filepath.Join(home, ".agents", "skills", "evospec-design-check", "SKILL.md"), []byte("manual design-check"))
 	up := expect(t, Prepare(Options{Operation: "update", Object: "tools", Hosts: []string{hosts.Codex}}).Execute(), "success", true)
 	if strings.Contains(strings.Join(up.Warnings, " "), "新增可选工具") {
-		t.Fatalf("unexpected reminder when sharpen already exists: %v", up.Warnings)
+		t.Fatalf("unexpected reminder when newer tools already exist: %v", up.Warnings)
 	}
 }
 
