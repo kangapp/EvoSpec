@@ -1,10 +1,65 @@
-# EvoSpec 安装与管理
+# EvoSpec 环境管理与 CLI 手册
 
-[返回快速开始](../README.md) · [实际架构](../evospec/architecture/overview.md) · [首版归档](../evospec/archive/2026-12-26-v0.1/change.md)
+本手册覆盖 EvoSpec 安装之后的全部维护工作：发给 AI 的快捷维护指令、平台核验与手动下载、CLI 命令参考、离线升级、停用卸载、可选工具管理、只读巡检命令以及异常排查。
+
+---
+
+## 让 AI 帮你维护（直接复制发送）
+
+在目标项目中打开你的 AI 工具，按需要复制下面对应的一段发送即可。
+
+### 只读检查
+
+```text
+请只读检查当前 AI 工具和当前项目的 EvoSpec，不安装、不修复。
+https://github.com/kangapp/EvoSpec/blob/master/docs/management.md
+先保留补读前的加载证据，再核对个人与项目的 CLI、引导、Skill 位置、版本和警告。
+分别说明文件是否齐全、当前会话能否使用、新会话是否有自动加载证据。未知就标明。
+```
+
+从项目根目录新开会话，在额外读取前观察宿主提供的完整指引和实际选用的 Skill。文件存在、手动补读和 AI 自述均不能证明自动加载。Claude Code 需使用支持 `AGENTS.md` 的版本，已有 `CLAUDE.md` 时注意入口遮蔽。
+
+### 离线更新
+
+```text
+请先识别个人环境与当前项目的 EvoSpec 版本和安装范围，按管理指南离线更新。
+https://github.com/kangapp/EvoSpec/blob/master/docs/management.md
+正式 0.1.2～0.5.3 均可一步直升 0.5.4，更早版本（0.1.0、0.1.1）按文档分步。逐步核实官方来源和 SHA-256，
+用旧安装目录外的新版程序完整路径检查、预览和更新，配套处理引导与关联 Skill。
+列出共享影响，保留手改并展示差异，等我确认范围再执行。每步复查版本和警告，
+说明未完成项，提醒我另开会话。不要动其他项目或手动副本。
+```
+
+CLI 不在线自更新。个人资源可能供多个项目复用，其他项目的引导需分别核对。从受支持旧版升级时，已选装的受管工具升至 `1.3.0`；跨版新增的可选工具会在更新预览给出非阻塞提示与补装命令，但默认不自动安装。看到 CLI 升到新版后，仍须核对引导和六项核心。
+
+### 仅停用当前项目
+
+```text
+请只停用当前项目的 EvoSpec 自动引导，保留 Skill、工具、个人配置和项目知识。
+https://github.com/kangapp/EvoSpec/blob/master/docs/management.md
+预览将撤下的受管引导和共享入口涉及的宿主，等我确认再操作。
+完成后只读复查，说明保留了什么，提醒我新开会话。
+```
+
+旧会话可能仍保留原指引。请在新会话中确认该项目不再自动采用；已安装的 Skill 仍可按需点名。
+
+### 卸载指定资源
+
+```text
+请按管理指南帮我卸载 EvoSpec。先区分个人级和当前项目级，列出共享影响。
+https://github.com/kangapp/EvoSpec/blob/master/docs/management.md
+项目完整卸载包含受管工具，只卸核心要保留工具。分开预览，等我选定并确认。
+仅移除确认范围内的受管资源，保留项目引导、项目知识、手改和手动副本。
+不改其他项目。完成后只读复查移除项和保留项，提醒我新开会话。
+```
+
+卸载后项目引导仍在；如需撤下引导，请另执行「仅停用当前项目」。个人完整卸载最后才移除自安装 CLI，可用同版便携程序复查。所有操作均完整保留 `evospec/` 项目知识。
+
+---
 
 ## 获取和核对
 
-从 [EvoSpec 0.5.4 发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.5.4)取得对应平台的单文件程序和 `SHA256SUMS`，核实来源与摘要后可离线使用。程序内置六项核心 Skill、项目引导和五项[可选工具](#可选工具)。也可自行下载[独立工具包 v1.3.0](https://github.com/kangapp/EvoSpec/releases/tag/tools-v1.3.0)。下表列出本版发布前的验证范围。
+从 [EvoSpec 0.5.4 发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.5.4)获取对应平台的单文件程序和 `SHA256SUMS`，核实来源与摘要后可离线使用。程序内置六项核心 Skill、项目引导和五项可选只读工具；也可单独下载 [独立工具包 v1.3.0](https://github.com/kangapp/EvoSpec/releases/tag/tools-v1.3.0)。下表列出本版发布前的实测与验证范围：
 
 | 发布文件 | 已取得的证据 | 仍需验证 |
 | --- | --- | --- |
@@ -14,7 +69,7 @@
 | `evospec-0.5.4-linux-arm64` | 交叉编译与摘要校验通过（沿用既有 Linux ARM64 容器生命周期验证基线） | 用户发行版和宿主 |
 | `evospec-0.5.4-windows-amd64.exe` | GitHub `windows-latest` Runner 实机通过全部 Go 6 包与 Python 32 项单测、`install.ps1` 语法校验及离线完整 CLI 生命周期冒烟（含 `check changes`） | 个人 Windows 真机、下载信誉、Path 交互和真实宿主加载 |
 
-从可信来源取得程序后，先比对该版本及平台的发布记录、签名情况和 SHA-256。在下载目录运行下面的命令，将结果与同一发布页的 `SHA256SUMS` 中对应文件逐字核对（也可运行 `sh scripts/install.sh --version v0.5.4` 或 PowerShell `scripts/install.ps1 --version v0.5.4` 自动下载并校验便携程序，避免未传版本时受 Latest 变动影响）。
+取得程序后，先比对发布记录、签名状态和 `SHA256SUMS`（也可运行 `sh scripts/install.sh --version v0.5.4` 或 PowerShell `scripts/install.ps1 --version v0.5.4` 自动下载并校验便携程序）：
 
 ```sh
 # macOS
@@ -28,25 +83,27 @@ Get-FileHash .\evospec-0.5.4-windows-amd64.exe -Algorithm SHA256
 Get-AuthenticodeSignature .\evospec-0.5.4-windows-amd64.exe
 ```
 
-`SHA256SUMS` 便于检查构建后文件是否变化，不能单独证明发布者身份。当前构建没有正式发布者签名。macOS 本地运行与下载后首次启动应分开验证，见 [Apple 的测试说明](https://developer.apple.com/forums/thread/130560)。遇到系统阻止或无法核实来源时先停止，不关闭系统防护。来源及内容确认后，macOS 或 Linux 上缺执行权限时才对**选中的文件**使用 `chmod u+x`。
+`SHA256SUMS` 只能核对文件构建后是否被修改，不能单独证明发布者身份。当前构建暂无正式发布者签名；遇到系统拦截或无法核实来源时请停止，不关闭系统防护。确认无误后，macOS 或 Linux 缺执行权限时仅对选定文件运行 `chmod u+x`。
 
-以下命令中，`evospec` 可替换为已核实的文件完整路径，例如 `./evospec-0.5.4-darwin-arm64`。先用 `--version` 核对版本、系统和架构。便携运行不自动自安装。
+下文命令中的 `evospec` 可替换为已核实程序的完整路径（如 `./evospec-0.5.4-darwin-arm64`）。先用 `--version` 核对版本、系统和架构；便携运行不会自动自安装。
 
-## 第一次安装
+---
 
-本页使用 0.5.4 的安装菜单和项目索引。请先用 `--version` 核对手里的程序。
+## 手动安装与项目接入
 
-在项目根目录直接运行程序，选择 **安装与启用**。菜单会介绍探索共创、规格演化、变更管理、体验设计、成果验收、一致性审查这六个 Skill，AI 之后会按任务选用。预览中按 `t` 可另选工具，也可跳过，以后从「8 可选工具」补装。
+### 交互菜单快速开始
 
-- **个人级**适合跨项目复用。安装个人管理程序和 Skill。需要配置 PATH 时可以选择跳过，保留程序完整路径。
-- **项目级**将 Skill 和随附资料放进项目，便于团队共享。使用便携管理程序，不修改个人配置。
-- **同时启用**会在适用的项目指引中追加索引，并写入 `evospec/guidance.md`。选择暂不启用时，只完成所选范围的安装。已有资源可以复用，也可以只接入引导。
+在项目根目录直接运行 `evospec` 进入交互菜单，选择 **安装与启用**。预览中按 `t` 可另选装只读工具，也可跳过日后从「8 可选工具」补装。
 
-核对预览中的项目和路径。输入 `y` 执行，`d` 查看差异，`b` 调整，或取消。启用或升级后建议在项目根目录新开会话。保留旧会话时，请 AI 先重读当前的 `evospec/guidance.md`。
+- **个人级**：安装个人管理程序和 Skill，跨项目复用；配置 PATH 可选跳过，保留完整路径调用。
+- **项目级**：把 Skill 和随附资料放进仓库，便于团队共享，使用便携程序且不改个人配置。
+- **同时启用**：在项目入口追加索引并写入 `evospec/guidance.md`；暂不启用则仅完成资源安装。
 
-## 接入一个项目
+核对预览后输入 `y` 执行、`d` 看差异、`b` 调整或取消。启用或升级后建议在项目根目录新开会话；继续旧会话时请让 AI 从磁盘重读 `evospec/guidance.md`。
 
-先确定工作目录。默认识别当前 Git 项目根，非 Git 项目首次接入或根不明确时传 `--project <目录>`。不需要把程序放进项目。可以在交互终端直接运行 `evospec`，按提示选择并预览。
+### 命令行接入项目
+
+默认识别当前 Git 项目根，非 Git 项目或根目录不明确时传 `--project <目录>`：
 
 ```sh
 evospec enable --project ./demo --host codex --dry-run
@@ -54,23 +111,23 @@ evospec enable --project ./demo --host codex
 evospec check --project ./demo --host codex
 ```
 
-- 只为当前用户补齐缺少的 Skill 时，个人资源可供多个项目发现。只有接入了项目引导的项目才默认采用 EvoSpec。
-- 选择 `enable guidance` 只接入项目引导。它可独立处理普通任务，专项能力仍需按需补装。
-- 团队希望在项目中自带全部能力时，用 `enable --project ./demo --host codex --host claude-code --scope project`。即使已有个人副本，仍会准备项目副本。核实实际生成的引导、Skill、清单和参考资料都能纳入版本控制。不要共享个人配置、CLI 程序或个人自安装记录。
-- 对每个需要的宿主重复传入 `--host`。安装和启用没有明确目标时，程序只在有唯一会话线索时自动选择。`--project` 只定位根目录，不单独授权项目写入。
+- 个人资源可供多个项目发现，但只有接入项目引导的仓库才会默认采用 EvoSpec。
+- `enable guidance` 仅写入项目引导，可支撑普通任务，专项能力按需补装。
+- 团队希望在仓库自带完整副本时，用 `enable --project ./demo --host codex --host claude-code --scope project`；把生成的引导、Skill、清单与参考资料纳入 Git，不要提交个人配置或 CLI 程序。
+- 多个宿主重复传入 `--host`；`--project` 只定位根目录，不单独授权项目写入。
 
 ### 哪些入口有证据
 
 | 宿主 | 个人和项目 Skill 位置 | 项目引导与限制 |
 | --- | --- | --- |
-| `codex` | 个人主目录或项目根下的 `.agents/skills/`。另诊断 Codex 配置目录与工作目录链上的候选 | 检查 `AGENTS.override.md`、`AGENTS.md` 和可识别的备用文件。CLI 已观察启动输入及逐项选择，桌面新会话已验证从品牌请求到读取共创 Skill 的一次实际选择 |
-| `claude-code` | 个人或项目的 `.claude/skills/`。个人配置覆盖需核实 | 使用[支持 AGENTS.md 的版本](https://code.claude.com/docs/en/memory#agents-md)（2.1.277 起，本机补测 2.1.358），不新建 rules。已有 `CLAUDE.md`、`.claude/CLAUDE.md` 或 `CLAUDE.local.md` 时，默认可能忽略共享入口。可在 `/config` 将 Project instructions 设为 `claude-md-and-agents-md`，或针对根 `CLAUDE.md` 在明确审批（`--approve import-agents=<digest>`）后由 0.5.0+ CLI 追加可对称撤回的受管 `@AGENTS.md` 导入块。建议从项目根目录启动 |
-| `cursor` | 可复用同范围的 `.agents/skills/`、`.claude/skills/` 或已有的 `.cursor/skills/`，全新单独安装默认用 `.agents/skills/` | 首选根 `AGENTS.md`。若 Codex 使用覆盖或备用文件等，必要时用 `.cursor/rules/evospec.mdc` 常驻规则。已在本机编辑器内观察到个人与项目候选、规则和显式选用 |
+| `codex` | 个人主目录或项目根下的 `.agents/skills/`；另诊断 Codex 配置目录与工作目录链上的候选 | 检查 `AGENTS.override.md`、`AGENTS.md` 和可识别的备用文件。CLI 已观察启动输入及逐项选择，桌面新会话已验证从品牌请求到读取共创 Skill 的实际选择 |
+| `claude-code` | 个人或项目的 `.claude/skills/`；个人配置覆盖需核实 | 使用支持 `AGENTS.md` 的版本（2.1.277 起，本机补测 2.1.358），不新建 rules。已有 `CLAUDE.md`、`.claude/CLAUDE.md` 或 `CLAUDE.local.md` 时默认可能遮蔽共享入口：可在 `/config` 将 Project instructions 设为 `claude-md-and-agents-md`，或在明确审批（`--approve import-agents=<digest>`）后由 0.5.0+ CLI 在根 `CLAUDE.md` 追加可对称撤回的 `@AGENTS.md` 导入块。建议从项目根目录启动 |
+| `cursor` | 可复用同范围的 `.agents/skills/`、`.claude/skills/` 或已有的 `.cursor/skills/`，全新单独安装默认用 `.agents/skills/` | 首选根 `AGENTS.md`；若 Codex 使用覆盖或备用文件等，必要时使用 `.cursor/rules/evospec.mdc` 常驻规则。已在本机编辑器内观察到个人与项目候选、规则和显式选用 |
 | `agents`（0.5.0+ 显式预设） | 用户或项目的 `.agents/skills/` | 固定使用根 `AGENTS.md`，不读取 Codex 覆盖或备用文件。面向开放目录约定，不替代各宿主的新会话自动加载实测 |
 
-**检查结果的含义。** 项目已表达启用意愿，某个宿主仍可能缺引导。文件齐全时也需区分候选、实际选中和上下文内的完整正文。CLI 的会话证据为 `unknown`。必要时在指定宿主、目录中另开会话，在补读前观察宿主提供的真实加载信息。仅凭 AI 的一句自述无法证明自动加载。
+**核对加载证据。** 文件齐全时仍需区分候选、实际选中和上下文内的完整正文；CLI 报告的会话证据为 `unknown`。确认自动加载需在目标宿主与项目根目录新开会话，在手动补读前观察实际载入的正文与选用记录，不能仅凭 AI 自述判断。
 
-没有 CLI 时，可请 AI 在当前权限内检查适用项目引导的实际内容、Skill 的名称、路径、可读版本和引用。索引只记录管理格式、文件归属、分隔和摘要，项目采用的发布版本随正文维护。单独计算可见正文会误报修改，缺少完整校验依据时标为未核实。先只读，说明依据与缺口。项目意愿明确、来源可信、无实质冲突且允许补读时，才补读正确版本。文件修复和启用另需授权。
+---
 
 ## 按对象管理
 
@@ -83,7 +140,7 @@ evospec check --project ./demo --host codex
 | `disable` | 停用本项目受管理引导，保留资源 | `guidance` |
 | `uninstall` | 移除可确认的个人资源，最后移除自安装 CLI | `skills`、`tools` 或 `cli` |
 
-`--scope user` 指定个人资源，`--scope project` 指定项目资源。`enable` 无论资源范围如何都会接入项目引导。显式 `cli` 只支持个人，`guidance` 只支持项目。指定宿主只处理宿主资源，不处理 CLI。`check` 和省略对象的 `update` 可以重复指定两个范围。`update --scope project` 仅处理该项目已有的资源与引导。从 0.4.0 起，`uninstall --scope project` 同时移除项目核心和受管工具。只卸核心请用 `uninstall skills --scope project`。
+`--scope user` 指定个人资源，`--scope project` 指定项目资源。`enable` 无论范围如何都会接入项目引导；显式 `cli` 仅支持个人，`guidance` 仅支持项目；指定宿主只处理宿主资源不处理 CLI。`check` 和省略对象的 `update` 可同时传入两个范围。从 0.4.0 起，`uninstall --scope project` 会同时移除项目核心和受管工具，只卸核心请用 `uninstall skills --scope project`。
 
 ### 长期安装、PATH 与更新
 
@@ -93,7 +150,7 @@ evospec install cli --path skip
 evospec check cli
 ```
 
-`--path skip` 保留现有 PATH，可继续使用显示的完整路径。需要时明确选择 `--path add`，也可用 `--dir <目录>` 指定安全的个人目录。程序优先复用已有自安装和用户所有的可执行目录，避免覆盖未知同名程序。缺少合适位置时采用以下专属目录。
+`--path skip` 保留现有 PATH，继续用完整路径调用；需要加入 PATH 时显式传 `--path add`，也可用 `--dir <目录>` 指定安全的个人目录。程序优先复用已有自安装和用户所有的可执行目录，缺少合适位置时使用以下专属目录：
 
 | 系统 | 程序目录 | 归属记录 |
 | --- | --- | --- |
@@ -101,7 +158,11 @@ evospec check cli
 | Linux | `$XDG_DATA_HOME/evospec/bin/`，默认 `~/.local/share/evospec/bin/` | `$XDG_CONFIG_HOME/evospec/install.json`，默认 `~/.config/evospec/install.json` |
 | Windows | `%LOCALAPPDATA%\EvoSpec\bin\` | 上一级的 `install.json` |
 
-zsh 使用适用的 `.zshrc`，交互式 Bash 使用 `.bashrc`。自定义启动链、登录 Shell 或其他 Shell 建议先跳过，核实后手动配置。Windows 的候选实现只处理当前用户的 Path。原进程的环境不会被改写。重新打开终端后，用 `command -v evospec` 或 PowerShell 的 `Get-Command evospec -All` 检查实际位置，再核实版本。
+zsh 写入适用的 `.zshrc`，交互式 Bash 写入 `.bashrc`；自定义启动链或其他 Shell 建议先跳过后手动配置。修改后请新开终端，用 `command -v evospec` 或 PowerShell `Get-Command evospec -All` 核对实际路径与版本。
+
+---
+
+## 离线升级
 
 <a name="从-041-升级"></a>
 <a name="从-012042-升级"></a>
@@ -111,48 +172,32 @@ zsh 使用适用的 `.zshrc`，交互式 Bash 使用 `.bashrc`。自定义启动
 
 ### 从 0.1.2–0.5.3 升级
 
-从[发布页](https://github.com/kangapp/EvoSpec/releases/tag/v0.5.4)取得 0.5.4，放在既有安装目录之外，按[获取和核对](#获取和核对)验证。CLI 不在线自更新。进入目标项目根目录，用 **0.5.4 程序的完整路径**运行 `check`，查看个人和项目的安装位置与版本。不要直接调用 PATH 中的旧程序。
+下载并核验 `0.5.4` 程序，放在既有安装目录之外。进入目标项目根目录，用 **0.5.4 程序的完整路径**运行 `check` 查看个人和项目的安装位置与版本，不要调用 PATH 中的旧程序。
 
-0.5.4 内嵌自 `0.1.2` 起全部十代正式前序基线表（`0.1.2`、`0.2.0`、`0.3.0`、`0.4.0`、`0.4.1`、`0.4.2`、`0.5.0`、`0.5.1`、`0.5.2`、`0.5.3`），支持离线一步配套直升（从正式 `0.1.2` 升级会自动预告并补齐第六项 `evospec-design`），已选装的受管工具（`1.0.0`～`1.2.0`）升级至 `1.3.0`；若跨版引入了旧版未携带的新可选工具且目标范围尚未安装，更新预览会给出非阻塞提示与补装命令，但不会自动安装或接管手动副本。原版缺项需单独确认恢复。若存在手改、未收录旧稿、来源不明或混用多版，先保留现场。
+`0.5.4` 内嵌自 `0.1.2` 起全部十代正式基线表（`0.1.2`～`0.5.3`），支持离线一步配套直升（从 `0.1.2` 升级会自动预告并补齐 `evospec-design`）；已选装的受管工具（`1.0.0`～`1.2.0`）同步升至 `1.3.0`，跨版新增的未装可选工具仅在预览给出非阻塞提示与补装命令，不会自动安装或接管手动副本。未收录旧稿、来源不明或存在手改时先保留现场。
 
-**项目引导与关联 Skill 需要一起升级。** 即使 `AGENTS.md` 索引不变，完整正文 `evospec/guidance.md` 也会更新；若正文缺失、损坏或未知，单侧 Skill 更新会被拦截。根据使用范围选择一行，先预览，核实涉及的文件后再执行。
+**项目引导与关联 Skill 需一起升级。** 即使 `AGENTS.md` 索引不变，完整正文 `evospec/guidance.md` 也会更新；若正文缺失、损坏或未知，单侧 Skill 更新会被拦截。先预览核对涉及文件，再去掉 `--dry-run` 执行：
 
 | 使用情况 | 预览 | 确认后执行 |
 | --- | --- | --- |
 | 仅更新个人环境，保留项目原状 | `update --dry-run` | `update` |
 | 项目使用项目级 Skill，关联资源都在项目中 | `update --scope project --dry-run` | `update --scope project` |
-| 项目使用个人 Skill，或两级都已安装，且同意更新两个范围 | `update --scope user --scope project --dry-run` | `update --scope user --scope project` |
+| 项目使用个人 Skill，或两级都已安装且同意联合更新 | `update --scope user --scope project --dry-run` | `update --scope user --scope project` |
 
-个人 Skill 可能被多个项目复用。联合更新只处理当前项目和个人环境，其他项目的引导保持原样。其他已启用的项目请逐个更新，切换项目时在对应根目录运行 `check` 核对版本。仅下载新程序或运行 `install` 不会升级已有安装。
-
-若只选了一侧，`DEPENDENCY_BLOCKED` 提示哪些资源需要配套处理。保留原件，核对范围后再预览。默认更新可能只完成独立的个人 CLI 并返回 `partial`。不要根据 CLI 版本推断项目已升级。人工修改可加 `--dry-run --diff` 查看，按[实际提示](#根据结果处理问题)处理。
-
-完成后用目标程序运行 `check`，核对引导和 Skill 的版本及警告，再新开会话。若要继续原会话，请 AI 从磁盘重新完整读取 `evospec/guidance.md`。普通用户无需另行下载维护者留存的资源清单。
+联合更新只处理当前项目和个人环境，其他已启用项目的引导需逐个更新。若只选了一侧，`DEPENDENCY_BLOCKED` 会提示需配套处理的资源；默认更新可能仅完成个人 CLI 并返回 `partial`。人工修改可加 `--dry-run --diff` 查看。完成后用新版程序运行 `check` 复核版本和警告，再新开会话（继续原会话请让 AI 从磁盘重读 `evospec/guidance.md`）。
 
 ### 更早版本
 
-0.5.4 已支持从 `0.1.2`～`0.5.3` 任一正式版离线一步配套直升。更早版本（`0.1.0`、`0.1.1`）仍按顺序先分步迁移至 `0.1.2`，再直接升至 `0.5.4`：
+`0.1.0` 与 `0.1.1` 需先按顺序迁移至 `0.1.2`，再按上节一步直升 `0.5.4`：
 
-- 0.1.0 先按[正式 0.1.1 的说明](https://github.com/kangapp/EvoSpec/blob/v0.1.1/docs/management.md#从-010-升级)迁移旧内联引导和 Claude Code 旧规则。
-- 0.1.1 按[正式 0.1.2 的说明](https://github.com/kangapp/EvoSpec/blob/v0.1.2/docs/management.md#从-011-升级)更新项目引导和关联 Skill，随后按[本版说明](#从-012053-升级)一步升级至 0.5.4。
+- `0.1.0`：按 [正式 0.1.1 的升级说明](https://github.com/kangapp/EvoSpec/blob/v0.1.1/docs/management.md#从-010-升级) 迁移旧内联引导和 Claude Code 旧规则。
+- `0.1.1`：按 [正式 0.1.2 的升级说明](https://github.com/kangapp/EvoSpec/blob/v0.1.2/docs/management.md#从-011-升级) 更新项目引导和关联 Skill，再直升 `0.5.4`。
 
 ### 从 0.2.0 升级
 
-使用 0.5.4 时，正式 0.2.0 可直接按[从 0.1.2–0.5.3 升级](#从-012053-升级)一步离线配套直升（若使用旧版 0.4.x 程序，仍需按对应旧版说明先升 0.3.0 再逐版迁移）。
+使用 `0.5.4` 时，正式 `0.2.0` 已纳入十代基线表，可直接按「从 0.1.2–0.5.3 升级」一步离线配套直升（若仍使用旧版 `0.4.x` 程序，才需先升 `0.3.0` 再逐版迁移）。
 
-### 根据结果处理问题
-
-| 情况 | 建议 |
-| --- | --- |
-| `CONTENT_UNKNOWN`、`VERSION_CONFLICT`、`VERSION_NEWER` | 保留原件，用已验证的原程序检查，核对发布来源和版本。不要手改版本、清单或标记来绕过检查 |
-| `SKILLS_INCOMPLETE` | 查看缺少的名称。若是主动移除可保留。其余内容完整时，确认具体缺项后可将整组统一到目标版本 |
-| `DEPENDENCY_BLOCKED` | 核对关联的引导、Skill 或管理入口。需要配套更新时先按[实际范围](#从-012053-升级)重新预览。已保留可信原版便携程序且确实只需换 CLI 时，可单独预览 `update cli --dry-run` 并按提示决定 |
-| `GUIDANCE_BUDGET` 或 `GUIDANCE_SHADOWED` | 核实实际入口、配置、工作目录和预算。用户决定是否精简原文或调整宿主配置。保留原文，不另建覆盖文件 |
-| `GUIDANCE_MODIFIED` | 用相同操作加 `--dry-run --diff` 核实受管区块。可保留定制，也可由用户选择替换或移除这一处。建议长期约定放在区块外 |
-| `GUIDANCE_AMBIGUOUS`、`OWNERSHIP_UNKNOWN`、`FORMAT_UNSUPPORTED` | 核对原件、清单、配置或可信发行物。边界损坏、链接、来源不明或额外文件不能强制覆盖 |
-| `SHARED_ENTRY` | 只移除所选宿主会影响另一宿主。保留原件，或在决定一起处理后按提示列出所有共享方 |
-| `GUIDANCE_DUPLICATE` 或 `GUIDANCE_IMPORT_RISK` | 现有导入可能重复或失效。核实实际工作目录和规则来源，再决定沿用哪个入口 |
-| `WRITE_FAILED`、`VERIFY_FAILED` | 留意具体位置和恢复材料。解除权限、文件占用或并发冲突后先检查再重试，不能把有残留的操作当作完成 |
+---
 
 ## 停用、卸载和恢复
 
@@ -164,23 +209,20 @@ evospec uninstall skills --scope user --host codex --host cursor
 evospec uninstall cli
 ```
 
-按需选择其中一条。项目完整卸载示例仅预览，核实范围后去掉 `--dry-run` 执行。撤销项目引导和移除项目资源是两次独立操作。个人完整退出可用 `evospec uninstall`。个人资源清理受阻时优先保留管理程序。公共目录、有其他用途或人工改过的配置会保留。Windows 上若正在运行的程序无法移除，退出后用经验证的同版便携文件执行 `uninstall cli`。
+按需选一条执行（项目完整卸载示例仅预览，核实后去掉 `--dry-run`）。撤销项目引导和移除项目资源是两次独立操作；个人完整退出用 `evospec uninstall`，清理受阻时优先保留 CLI。公共目录、其他用途或手改配置会保留。Windows 上若运行中的程序无法自我移除，退出后用同版便携文件运行 `uninstall cli`。
 
-**共享入口按实际路径保护。** 例如只选 `--host codex`，移除共享的 `AGENTS.md` 索引也会影响 Claude Code 和 Cursor，因此先保留。确认停用整个项目时用 `evospec disable --project ./demo`。最后一个入口停用时一并移除可核实的受管正文，项目知识保留。相同原则适用于卸载共享 Skill。没有宿主登记，即使只用过一个宿主也可能需要明确范围。省略宿主表示按操作处理选定范围内全部相关入口。
+**共享入口按实际路径保护。** 例如只传 `--host codex` 时，移除共享的 `AGENTS.md` 会影响 Claude Code 和 Cursor，因此会被保留；确认停用整个项目请用 `evospec disable --project ./demo`，最后一个入口撤下时会一并移除可核实的受管正文。卸载共享 Skill 同理，省略宿主表示处理该范围内全部相关入口。
 
-停用后旧会话仍可能带有之前的引导。请明确告诉 AI 已停用，或另开会话。所有管理操作都保留 `evospec/` 内的项目资料。
+停用后旧会话可能仍保留原指引，请另开会话或明确告知 AI 已停用。所有管理操作都会保留 `evospec/` 内的项目知识。重新启用、换宿主或压缩上下文后，先从对应 `evospec/changes/<变更>/change.md` 核实当前阶段、有效授权与下一步。
 
-重新启用、换宿主或压缩上下文后，先从 `evospec/changes/<编号>-<英文短名>/change.md` 核实当前阶段、已授权的范围和待决事项。项目引导依然可见时，最早的讨论也可能已离开上下文。
+---
 
 ## 可选工具
 
-**从 0.4.0 起内嵌可选工具（0.5.4 内嵌影响分析、检验判断、想法翻译、界面体检和变更复核五项）。** 可以随 `install` 或 `enable` 附加 `--tool impact`、`--tool challenge`、`--tool sharpen`、`--tool design-check` 或 `--tool review`，也可单独安装。0.3.0 及更早版本可用[独立包或免安装方式](../resources/tools/README.md)。
+`0.5.4` 内嵌工具包 `1.3.0` 的五项严格只读工具：`impact`（影响分析）、`challenge`（检验判断）、`sharpen`（想法翻译）、`design-check`（界面体检）和 `review`（变更复核）。默认不装，离线选装，装好后仅在明确点名时触发：
 
-- 安装预览直接确认仍只装六项核心。按 `t` 可选影响分析、检验判断、想法翻译、界面体检、变更复核或多项组合。回车保留选择，`0` 撤销本次新增选择，`q` 取消。仅启用引导或仅安装 CLI 时没有选装步骤。
-- 选「8 可选工具」可查看、补装、更新或移除。只装工具不会添加核心、引导、个人 CLI 或 PATH 配置。复用核心且需要新增工具时，明确工具放在个人目录还是项目里。
-- 五项随附工具在 0.5.4 中来自独立包 1.3.0，离线安装，不执行脚本。新开会话后可明确点名，例如「用 evospec-review 对当前改动做一次只读红队复核」。`impact`/`challenge` 增强用法需 Python 3，`design-check` 实测脚本零 npm 依赖、需 Node.js 22+ 与本机 Chrome/Chromium/Edge（缺环境自动降级为静态核查），`sharpen` 与 `review` 为纯文本工具无需脚本，见[工具说明](../resources/tools/README.md)。
-
-在临时 Git 项目中任选相应命令，核实预览后去掉 `--dry-run` 执行。安装和移除单项需要名称，可重复指定。检查和更新可省略名称。未安装或已移除的工具不会被更新补回。
+- 交互菜单中按 `t` 选装，或选「8 可选工具」单独管理；命令行可在 `install` / `enable` 后附加一个或多个 `--tool <name>`，或用 `install tools` 单独安装。
+- `sharpen` 与 `review` 为纯文本零依赖；`impact` / `challenge` 的增强脚本需 Python 3；`design-check` 多视口实测零 npm 依赖，需 Node.js 22+ 与本机 Chrome/Chromium/Edge（缺环境自动降级静态核查）。
 
 ```sh
 evospec enable --scope project --host codex --tool impact --dry-run
@@ -190,40 +232,87 @@ evospec update tools --scope project --tool impact --dry-run
 evospec uninstall tools --scope project --tool review --dry-run
 ```
 
-**从 0.3.0 或更早版本升级前先核对卸载脚本。** 0.4.0 起，`uninstall --scope project` 会同时移除项目核心和受管工具。只卸核心请改为 `uninstall skills --scope project`。两者保留项目引导、项目知识、手动工具和个人安装。个人完整卸载 `uninstall` 最后才移除自安装 CLI，有受阻的受管工具时保留 CLI。显式限定宿主不移除个人 CLI。共享目录须覆盖所有相关宿主，例如 `--host codex --host cursor`。单独 `disable`、`uninstall cli` 均保留工具。
+**注意两件事**：
+- **卸载范围**：从 `0.4.0` 起，`uninstall --scope project` 会同时移除项目核心和受管工具；只想卸核心请用 `uninstall skills --scope project`。两者均保留项目引导、项目知识、手动副本和个人安装。
+- **团队提交**：项目级选装需一并提交工具目录与配套记录（例如 Codex 项目的 `.agents/skills/evospec-impact/` 与 `.agents/evospec-impact.json`），以维持受管关系。手动放置的目录由用户自维护，CLI 不会接管或删除。
 
-**团队提交要保留两处文件。** 以 Codex 项目为例，提交完整的 `.agents/skills/evospec-impact/`（含 `evospec.json`）与 `.agents/evospec-impact.json`。完整复制会延续管理关系。只想手动分发时用独立 ZIP 中的原件。遇到单侧缺失、内容变动或较新版本，先核对版本库、安装来源和工具版本。不要手动伪造记录或删除副本来消除提示。
+JSON 输出沿用 schema 1，工具行使用 `object=tools`，包含 `tool`、`scope`、`host`、`path`、`record_path`、`version`、`bundled_version` 与 `ownership`（`cli` / `manual` / `none` / `unknown`）。
 
-JSON 仍为 schema 1。工具行使用 `object=tools`，按 `tool`、`scope`、`host` 和 `path` 定位。`record_path` 是配套记录位置。`version` 表示可读到的版本，`bundled_version` 表示程序随附版本。`ownership` 分为 `cli`、`manual`、`none`、`unknown`。检查成功不保证文件完整或宿主已加载。缺少工具名或安装范围时查看 `TOOL_REQUIRED` 或 `TOOL_SCOPE_REQUIRED`。若手动目录占位，`TOOL_UNMANAGED` 提示保留原件。出现 `partial` 时按各行 `outcome` 和 `issues` 核对独立完成项。
+---
 
-## 给宿主 AI 与脚本
+## 只读巡检与 Hook 提醒
 
-按用户的明确意图选择最小操作。`--json`、`--non-interactive`、没有交互终端及 `--dry-run` 都不会读取回答。JSON 模式只向标准输出写一份文档。预览和检查始终 `changed=false`。在有补装等相关影响时，用完全相同的目标先预览并向用户说明。
+以下三个直接命令均为纯只读确定性本地运行，**不调用模型、不修改 `evospec/` 或任何宿主配置**：
+
+### 知识库只读体检（`check knowledge`）
+
+扫描 `evospec/` 内的相对链接与 GFM 锚点可达性、全局 AC 与 `D-xxxx` 编号撞号（兼容分卷目录 `evospec/devlog/` 与 `evospec/decisions/`）、归档时间线覆盖以及软链/FIFO 安全：
 
 ```sh
-evospec update --scope project --project ./demo --dry-run --diff --json
+evospec check knowledge --project .
+evospec check knowledge --project . --json
 ```
 
-查看 `results` 的实际对象、路径及结果，`issues` 的问题与选择，`warnings` 的提示，`observations` 的证据边界。`--diff` 可能包含受管区块里的人工内容，只在需要时显示。若用户已明确同意具体差异，才把对应 `issues[].approval` 的原值用 `--approve` 传给同一请求，并去掉 `--dry-run`。多项分别传入。出现 `APPROVAL_STALE` 重新核对变化部分。摘要无法代替用户同意。
+### 在途变更态势总览（`check changes`）
 
-| 退出码 | `status` | 下一步 |
-| --- | --- | --- |
-| 0 | `success` | 请求完成。检查成功仍须看实际部署结论 |
-| 1 | `failed` | 核实参数、写入或复核失败原因和残留 |
-| 2 | `action_required` | 缺少选择、授权或可安全操作的条件 |
-| 3 | `partial` | 区分已满足和未完成的独立项，只重试需要处理的部分 |
+确定性读取 `evospec/changes/*/change.md` 的阶段与执行状态，一屏汇总全部在途变更（自由手写非标准首行诚实标为 `unparsed`）：
 
-写入失败后，`outcome=restored` 表示该组文件已恢复，操作仍未完成。`outcome=unverified` 表示可能有残留或未核实的变化，请先看问题中的具体位置。
+```sh
+evospec check changes --project .
+evospec check changes --project . --json
+```
 
-程序只改写可确认归属的目标。不要通过重装、删除用户文件或修改全局设置来规避冲突。
+### 轻量 Hook 自助提醒（`hook reminder`）
 
-### 轻量 Hook 自助提醒（0.5.0+）
-
-若希望在宿主启动会话或上下文压缩后由外部 Hook 自动提醒读取项目引导，可按宿主自身配置自行挂载纯只读命令（CLI 不自动修改任何宿主 Hook 配置文件）：
+如需在宿主开启新会话或压缩上下文后自动提醒读取项目引导，可按宿主自身机制挂载下面命令（CLI 不自动改写任何宿主 Hook 配置）：
 
 ```sh
 evospec hook reminder
 evospec hook reminder --project ./demo --json
 ```
 
-未启用 EvoSpec 或未传 `--project` 且不在独立项目根内时，纯文本模式标准输出与标准错误均为 0 字节且退出 `0`；已有效启用时仅输出 1 行含版本、`evospec/guidance.md` 路径与最多 5 个非搁置在途变更目录名的精简提醒；引导损坏或异常时输出固定核实提示且退出 `0`（不阻断宿主启动）。
+未启用 EvoSpec 或不在有效项目根内时，纯文本模式标准输出与错误均为 0 字节且退出 `0`；已启用时输出 1 行包含版本、`evospec/guidance.md` 路径与最多 5 个非搁置在途变更名的精简提醒；引导异常时输出固定核实提示并退出 `0`（不阻断宿主启动）。
+
+---
+
+## 给宿主 AI 与脚本
+
+按明确意图选择最小操作。`--json`、`--non-interactive`、无交互终端和 `--dry-run` 均不读取用户输入；JSON 模式仅向 stdout 输出一份文档，预览与检查始终 `changed=false`：
+
+```sh
+evospec update --scope project --project ./demo --dry-run --diff --json
+```
+
+核对 `results`（对象、路径与结果）、`issues`（问题与可选项）、`warnings`（非阻塞提示）和 `observations`（证据边界）。仅在用户明确同意具体差异后，将对应 `issues[].approval` 原值通过 `--approve` 传回同一请求并去掉 `--dry-run`；出现 `APPROVAL_STALE` 须重新核对。
+
+| 退出码 | `status` | 下一步 |
+| --- | --- | --- |
+| 0 | `success` | 请求完成；检查成功仍须核对实际部署结论 |
+| 1 | `failed` | 核实参数、写入或复核失败原因与残留 |
+| 2 | `action_required` | 缺少选择、授权或安全操作前提 |
+| 3 | `partial` | 区分已完成与未完成项，只重试剩余部分 |
+
+写入失败后，`outcome=restored` 表示该组已回滚但操作未完成，`outcome=unverified` 表示可能存在残留或未核实变化。程序只改写可确认归属的目标，绝不通过强删用户文件来规避冲突。
+
+### 根据结果处理问题
+
+| 情况 | 建议 |
+| --- | --- |
+| `CONTENT_UNKNOWN`、`VERSION_CONFLICT`、`VERSION_NEWER` | 保留原件，用已验证的原程序检查，核对发布来源和版本；不要手改版本、清单或标记绕过检查 |
+| `SKILLS_INCOMPLETE` | 查看缺失项：若是主动移除可保留；其余完整时，确认缺项后可将整组统一到目标版本 |
+| `DEPENDENCY_BLOCKED` | 核对关联的引导、Skill 或管理入口，按实际范围重新预览配套更新；确需仅换 CLI 且保留可信便携程序时可单独预览 `update cli --dry-run` |
+| `GUIDANCE_BUDGET` 或 `GUIDANCE_SHADOWED` | 核实实际入口、配置、工作目录和预算，由用户决定精简原文或调整宿主配置，不另建覆盖文件 |
+| `GUIDANCE_MODIFIED` | 用相同操作加 `--dry-run --diff` 核实受管区块，可保留定制或由用户选择替换/移除；长期约定建议放区块外 |
+| `GUIDANCE_AMBIGUOUS`、`OWNERSHIP_UNKNOWN`、`FORMAT_UNSUPPORTED` | 核对原件、清单、配置或可信发行物；边界损坏、软链、来源不明或额外文件不可强制覆盖 |
+| `SHARED_ENTRY` | 只移除部分宿主会影响另一宿主；保留原件，或在决定一起处理后列出全部共享方 |
+| `GUIDANCE_DUPLICATE` 或 `GUIDANCE_IMPORT_RISK` | 现有导入可能重复或失效，核实工作目录与规则来源后再决定沿用哪个入口 |
+| `WRITE_FAILED`、`VERIFY_FAILED` | 核对具体位置与恢复信息，解除权限、占用或并发冲突后先检查再重试，不把有残留当成完成 |
+
+---
+
+## 相关文档
+
+- [产品总览与快速上手](../README.md)
+- [AI 安装执行手册](../INSTALL.md)
+- [选装只读工具详细手册](../resources/tools/README.md)
+- [实际架构](../evospec/architecture/overview.md)
