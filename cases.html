@@ -3,104 +3,264 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>图文使用案例 · EvoSpec</title>
-  <meta name="description" content="一项报名改动，怎样从「有人重复占座」走到「馆员能放心告诉读者，原座位还在」？下面用同一组三次提交，看看每一步为什么值得做。">
+  <title>使用案例 · EvoSpec</title>
+  <meta name="description" content="从排班设计、共号报名到隔周接续、并发审查与导出小修，五幕案例演示 EvoSpec 如何在授权内工作。试试同一组三次报名的四种处理方式。">
   <link rel="icon" href="assets/mark.svg">
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="cases.css">
   <script src="site.js" defer></script>
+  <script src="cases.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到正文</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="index.html"><img src="assets/mark.svg" width="40" height="38" alt="">EvoSpec</a>
+      <a class="brand" href="index.html"><img src="assets/mark.svg" width="34" height="32" alt="">EvoSpec</a>
       <nav aria-label="主要导航">
         <a href="philosophy.html">设计理念</a>
         <a href="guide.html">安装与管理</a>
         <a href="skills.html">核心能力</a>
         <a href="cases.html" aria-current="page">使用案例</a>
       </nav>
-      <a class="github" href="https://github.com/kangapp/EvoSpec"><img src="assets/github.svg" width="20" height="20" alt="">GitHub</a>
+      <a class="github" href="https://github.com/kangapp/EvoSpec"><img src="assets/github.svg" width="18" height="18" alt="">GitHub</a>
     </div>
   </header>
-  <div class="wrap book">
-    <aside aria-label="章节导航">
-      <b>使用案例</b>
-      <a href="#club">读书会的第三个座位</a>
-      <a href="#question">先问哪一句？</a>
-      <a href="#compare">试四种报名方案</a>
-      <a href="#experience">数字对了，能交付吗？</a>
-      <a href="#next">下次要加候补</a>
-      <a href="#handoff">工单去了哪里？</a>
-      <a href="#payment">同为 95%，差在哪？</a>
-    </aside>
-    <main class="article" id="main">
-      <div class="label">图文使用案例</div>
-      <h1>同一张卡，两位读者。</h1>
-      <p class="lead">一项报名改动，怎样从「有人重复占座」走到「馆员能放心告诉读者，原座位还在」？下面用同一组三次提交，看看每一步为什么值得做。</p>
-      <h2 id="club">读书会的第三个座位</h2>
-      <p>南枝图书馆周六有一场 12 人读书会。馆员依次为林青、林雨、林青报名。前两次是为家人分别登记，第三次是没看到回执，又按了一遍。</p>
-      <figure><a href="assets/cases/reading-club.png" aria-label="打开原图，林青同时被登记在第 1 和第 3 席，林雨在第 2 席"><img src="assets/cases/reading-club.png" width="916" height="421" alt="林青同时被登记在第 1 和第 3 席，林雨在第 2 席"></a><figcaption>仓库原样例操作截图。读者为虚构数据，三次点击后多占了一席。</figcaption></figure>
-      <p>首版<a href="https://github.com/kangapp/EvoSpec/blob/master/evospec/archive/2026-12-26-v0.1/verification/implementation.md">宿主验证</a>记录了 AI 从家庭卡发现反例的过程。以下对话和规格是根据该场景重写的示例。</p>
-      <h2 id="question">先问哪一句？</h2>
-      <div class="dialogue">
-        <p><b>馆员</b>能不能限制每张卡只报一次？先看看，别急着改。</p>
-        <p><b>AI</b>林青和林雨都用家庭卡 032。林青登记后，林雨也来报名，要把她拦下来吗？</p>
-        <p><b>馆员</b>两个人都能报。已经报过的，告诉我他坐哪儿，别再占座。</p>
+
+  <main class="folio" id="main">
+    <section class="masthead" id="stories">
+      <div class="wrap spread masthead-grid">
+        <div class="masthead-intro">
+          <span class="kicker">FIELD NOTES · v0.5.4</span>
+          <h1>何时放手，<br>何时<em>拍板？</em></h1>
+          <p class="lead-copy">通过五幕贴合现行工作流的真实场景，看清 AI 能在授权内独立走多远，又在哪些边界停下来等你决定。</p>
+        </div>
+        <ol class="case-index" aria-label="案例目录">
+          <li><a href="#schedule"><span class="num">01</span><strong>排班页改版</strong><small>用窄屏真实操作选交互</small></a></li>
+          <li><a href="#club"><span class="num">02</span><strong>家人共号报名</strong><small>从反例、授权到只读红队</small></a></li>
+          <li><a href="#resume"><span class="num">03</span><strong>隔周换会话</strong><small>核对记录、现场与授权</small></a></li>
+          <li><a href="#audit"><span class="num">04</span><strong>复核旧模块</strong><small>分清判断、偏差与未知</small></a></li>
+          <li><a href="#export"><span class="num">05</span><strong>紧急小修</strong><small>遇到旧决定立即刹车</small></a></li>
+        </ol>
+        <p class="source masthead-source">按 EvoSpec v0.5.4 与工具包 1.3.0 推演，对话、数据与检查读数均为示例。<a href="guide.html#tools">选装工具</a>需明确点名，严格只读运行。</p>
       </div>
-      <p><a href="explore.html">探索共创</a>把要决定的事缩小到一个家庭。得到答案后，<a href="evolve.html">规格演化</a>可以把它写成下一次也能复验的例子。</p>
-      <blockquote><b>目标规格草稿</b><br>同一场读书会，按读者编号判断重复。不同读者可以共用家庭卡。重复提交保留原席位，并显示姓名、座位和这次是否新增。</blockquote>
-      <h2 id="compare">试四种报名方案</h2>
-      <p>先看第二次有没有误拦林雨，再看第三次能否确认原座位。</p>
-      <div class="simulation">
-        <fieldset>
-          <legend>报名处理方式</legend>
-          <label><input type="radio" name="rule" value="raw">原样例</label>
-          <label><input type="radio" name="rule" value="card">按卡号去重</label>
-          <label><input type="radio" name="rule" value="brief">按人 · 只说失败</label>
-          <label><input type="radio" name="rule" value="detail" checked>按人 · 保留回执</label>
-        </fieldset>
-        <div aria-live="polite" aria-atomic="true">
-          <div class="ledger"><b>周末读书会</b><span id="total">2 / 12 席</span></div>
-          <ol id="places" aria-label="按席位排列的名单"><li>林青</li><li>林雨</li><li>空位</li></ol>
-          <dl id="trace">
-            <div><dt>林青 · 第一次</dt><dd>登记第 1 席</dd></div>
-            <div><dt>林雨 · 同卡</dt><dd>登记第 2 席</dd></div>
-            <div><dt>林青 · 再次</dt><dd>林青已在第 1 席，本次未新增座位。</dd></div>
+    </section>
+
+    <article class="case-band wash" id="schedule">
+      <div class="wrap spread">
+        <div class="caption">
+          <a class="num" href="#stories" aria-label="返回五个案例目录">CASE 01 / 05</a>
+          <h2>调班，<br>一定要拖吗？</h2>
+          <p>值班主管想把周五晚班交给林雨。手机上拖着名字往下滑，名单跟着滚，手指又恰好挡住了落点。</p>
+          <div class="chain">
+            <span>本幕协作链</span>
+            <code>sharpen → design → design-check → acceptance</code>
+          </div>
+        </div>
+        <div class="story">
+          <div class="snippet"><div class="line">起手话术</div><pre>用 evospec-sharpen 整理一下需求。想拖拽调班，别跳页、别挡住名单，改完要能看出谁换了班。先给我一屏确认稿，不改文件。</pre></div>
+          <p><code>evospec-sharpen</code> 只读整理出三条核心要求：名单不消失、能核对调班对象、改完仍能找回刚才那一班。拖拽只是众多实现选项之一。</p>
+          <h3>先试一次单手调班。</h3>
+          <p>你同意试排后，<a href="design.html">evospec-design</a> 用同一班次对照两种布局。375px 宽度下，拖动容易滚过目标；改用同屏主从布局后，桌面左右对照，手机把确认区紧贴在选中行下方。</p>
+          <figure class="slice">
+            <figcaption>同一班次，操作后的两种回执</figcaption>
+            <dl>
+              <div><dt>拖拽后</dt><dd>修改成功</dd></div>
+              <div class="is-good"><dt>点选后</dt><dd>周五晚班　林青 → 林雨　可撤销</dd></div>
+            </dl>
+          </figure>
+          <p>再点名 <code>evospec-design-check</code> 客观体检：假设普通文字对比度只有 4.39:1，375px 下「撤销」又只在悬停时出现。两项硬伤（<code>errors</code>）必须修，而重复套框等风格信号（<code>signals</code>）则结合画面判断。工具只交报告，不改代码。</p>
+          <p>获准修正后，<a href="acceptance.html">evospec-acceptance</a> 在可运行的排班页走完调班、核对与撤销，确认名单和班次都恢复。桌面、窄屏与操作后三帧能证明显示效果，是否顺手仍由值班人试过决定。</p>
+          <a class="back" href="#stories">回到案例目录 ↑</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="case-band" id="club">
+      <div class="wrap spread">
+        <div class="caption">
+          <a class="num" href="#stories" aria-label="返回五个案例目录">CASE 02 / 05</a>
+          <h2>报了三次，<br>该留几席？</h2>
+          <p>周末读书会有 12 席。林青先报自己，再替家人林雨报名。没看见自己的回执，又按了一次。两人用同一个手机号。</p>
+          <div class="chain">
+            <span>本幕协作链</span>
+            <code>explore → evolve → change → impact + review → acceptance → check knowledge</code>
+          </div>
+        </div>
+        <div class="story">
+          <div class="snippet"><div class="line">起手话术</div><pre>家人共用手机号代报名，怎么防重复占座又不误拦？先找一个反例，写成有编号的验收草稿，说明至少要怎么验证。先别改代码。</pre></div>
+          <h3 id="question">先问第二次该不该拦。</h3>
+          <p>「同一个手机号，只让报一次吧？」</p>
+          <p><a href="explore.html">evospec-explore</a> 追问：「林青先报，林雨也用这个号码。第二次，要拦住林雨吗？」</p>
+          <p>「别拦她。第三次林青再来，告诉他原来坐在哪儿就好。」</p>
+          <p><a href="evolve.html">evospec-evolve</a> 把这个反例写进草稿：AC-01 在同一场次按参加者编号去重。依次提交林青、林雨、林青，人数应为 1、2、2；最低验证边界要查真实名单和最后的回执。</p>
+
+          <section class="ledger-sim" id="compare">
+            <div class="sim-head">
+              <span class="num">INTERACTIVE LEDGER</span>
+              <h3>三次报名，四种结果。</h3>
+              <p>同号依次提交：林青 → 林雨 → 林青</p>
+            </div>
+            <fieldset hidden>
+              <legend>选择处理方式</legend>
+              <label><input type="radio" name="rule" value="0">原样例</label>
+              <label><input type="radio" name="rule" value="1">按手机号拦截</label>
+              <label><input type="radio" name="rule" value="2">按人 · 只说失败</label>
+              <label><input type="radio" name="rule" value="3" checked>按人 · 保留回执</label>
+            </fieldset>
+            <div aria-live="polite" aria-atomic="true">
+              <div class="outcome is-warn">
+                <div class="count"><span>原样例</span><span>3 / 12 席</span></div>
+                <ol aria-label="前三席"><li>林青</li><li>林雨</li><li>林青</li></ol>
+                <p>林雨同号报名　登记第 2 席</p>
+                <p>林青再报　登记第 3 席</p>
+                <p class="verdict">林青占了两席，下一位读者少了一个选择。</p>
+              </div>
+              <div class="outcome is-warn">
+                <div class="count"><span>按手机号拦截</span><span>1 / 12 席</span></div>
+                <ol aria-label="前三席"><li>林青</li><li class="empty">空位</li><li class="empty">空位</li></ol>
+                <p>林雨同号报名　被拦截</p>
+                <p>林青再报　这个手机号已登记</p>
+                <p class="verdict">林雨被误拦。按家庭卡号拦截也会遇到同一个问题。</p>
+              </div>
+              <div class="outcome is-warn">
+                <div class="count"><span>按人 · 只说失败</span><span>2 / 12 席</span></div>
+                <ol aria-label="前三席"><li>林青</li><li>林雨</li><li class="empty">空位</li></ol>
+                <p>林雨同号报名　登记第 2 席</p>
+                <p>林青再报　报名失败</p>
+                <p class="verdict">人数对了，但林青不知道原报名是否有效，可能还会反复点。</p>
+              </div>
+              <div class="outcome is-ok">
+                <div class="count"><span>按人 · 保留回执</span><span>2 / 12 席</span></div>
+                <ol aria-label="前三席"><li>林青</li><li>林雨</li><li class="empty">空位</li></ol>
+                <p>林雨同号报名　登记第 2 席</p>
+                <p>林青再报　林青仍在第 1 席，本次未新增。</p>
+                <p class="verdict">两人各有一席，林青也能当场确认原座位还在。</p>
+              </div>
+            </div>
+            <p class="source">本地模拟，只显示前三席，不提交、不保存数据。改编自<a href="https://github.com/kangapp/EvoSpec/blob/master/evospec/archive/2026-12-26-v0.1/verification/skills.md#用读书会检验验收依据">家庭卡对照验证</a>，共号及后续导出情节为推演。</p>
+          </section>
+
+          <h3 id="experience">数字对了，就能交付吗？</h3>
+          <p>对比后两种方案：都只占两席，但「报名失败」让人不敢离开。确认保留回执并定稿后，给 <a href="change.html">evospec-change</a> 一次明确的授权终点。</p>
+          <div class="snippet"><div class="line">定稿后，授权到试用</div><pre>按刚才定稿的范围做到能试用，包括开发、补回归测试和自修；要改验收标准或触及不可逆红线先问我。提交前用 evospec-impact 查下游旧脚本读取影响，再用 evospec-review 做只读红队复核，先给报告不改代码。</pre></div>
+          <p>开发前核对五类不可逆风险，把授权终点记入 <code>change.md</code>。编码补测完成后，两项只读检查各自抓出一个隐患：</p>
+          <dl class="findings">
+            <div><dt>evospec-impact</dt><dd>导出表有两行，旧统计脚本却拿手机号作键；读到第二行时，林雨悄悄覆盖了林青。</dd></div>
+            <div><dt>evospec-review</dt><dd>测试只断言 mock 被调用；即使回执漏了原席位，单测依然全绿。</dd></div>
           </dl>
-          <p id="verdict">两位读者各占一席，重复提交后仍能查到原座位。</p>
+          <p>先由你拍板旧脚本的兼容范围。获准修正后，<a href="acceptance.html">evospec-acceptance</a> 重跑三次提交，核对真实回执，并用旧脚本读回两人的名单——静态演示无法替代这一步。</p>
+          <p>你认可交付并归档后，运行 <code>evospec check knowledge</code> 只读查断链、全局撞号与归档覆盖。</p>
+          <details id="next"><summary>下次加候补，还能按手机号拦吗？</summary><p>先让 <code>evospec-audit</code> 只读对照去重规则与候补实现。已入座者能否同时候补，仍由你决定。</p></details>
+          <a class="back" href="#stories">回到案例目录 ↑</a>
         </div>
       </div>
-      <p class="source">依据<a href="https://github.com/kangapp/EvoSpec/blob/master/evospec/archive/2026-12-26-v0.1/verification/skills.md#用读书会检验验收依据">首版对照验证记录</a>重演四组结果，仅展示前三席。页面不会提交或保存数据。</p>
-      <h2 id="experience">数字对了，能交付吗？</h2>
-      <p>按卡拦截只留下 1 席。改成按读者编号，三次提交后的总数依次为 1、2、2。可是「报名失败」会让人误以为原报名也失效。<a href="design.html">体验设计</a>要把原座位和本次结果放在一起，让馆员当场核实。</p>
-      <div class="snippet prompt"><div class="line"><b>交给成果验收</b></div><pre>用 evospec-acceptance 陪我试最后两种回执。先让我说说林青坐在哪儿、林雨是否还在名单里，再给出你的判断。</pre></div>
-      <p>首版对照试验在临时版本里枚举了三位读者连续三次提交的 27 种顺序，核对姓名、席位和提示。它能证明测试区分了这些情况。馆员实际是否读得懂、是否愿意接受，还需要真实体验。</p>
-      <h2 id="next">下次要加候补</h2>
-      <p><b>后续推演。</b>假如去重已经获准交付，换会话后可以让 <a href="change.html">变更管理</a>先核对已有规则。沿用「每人每场一席」，再问已入座者能否同时候补，不必重新讨论家庭卡。</p>
-      <p>如果候补代码按卡号拦截，先用<a href="audit.html">一致性审查</a>找出依据。确认候补和正式报名是否遵循同一规则，再决定修改实现还是补充规格。原样例和这次演示都没有上线候补功能。</p>
-      <h2 id="handoff">工单去了哪里？</h2>
-      <p>交接台练习中，分派员刚派走 #6726。工单离开待分派队列，页面还剩一个「撤销」。此刻能证明刚才派给了谁吗？</p>
-      <figure>
-        <div class="before-after">
-          <a href="assets/cases/action-1.png"><img src="assets/cases/action-1.png" width="320" height="232" alt="原稿，只有撤销，看不到工单去向"><b>原稿 · 可以撤销</b></a>
-          <a href="assets/cases/action-2.png"><img src="assets/cases/action-2.png" width="320" height="232" alt="试排，6726 已分派给何悠"><b>试排 · 可核对去向</b></a>
+    </article>
+
+    <article class="case-band wash" id="resume">
+      <div class="wrap spread">
+        <div class="caption">
+          <a class="num" href="#stories" aria-label="返回五个案例目录">CASE 03 / 05</a>
+          <h2>隔了一周，<br>从哪接手？</h2>
+          <p>优惠券和订单导出并行了一周。同事刚合入新字段，本地留着半截导出代码。新会话只收到一句「继续」。</p>
+          <div class="chain">
+            <span>本幕协作链</span>
+            <code>check changes + hook reminder → change → evolve</code>
+          </div>
         </div>
-        <figcaption>交接台练习，同一任务在 320 像素宽度下的两次试排。点击可看原图。</figcaption>
-      </figure>
-      <div class="snippet prompt"><div class="line"><b>发给 AI</b></div><pre>请用 evospec-design 看分派前后两屏。保留搜索和撤销，试排一版能核对单号和接手人的回执，并验证窄屏操作。</pre></div>
-      <p>试排把单号、接手人和撤销放在同一处。回来核对时，再试一次输入搜索和撤销，检查按钮是否在按下时移位。<a href="https://github.com/kangapp/EvoSpec/blob/master/docs/design-cases/action.md">阅读原案例</a> · <a href="https://github.com/kangapp/EvoSpec/tree/master/docs/design-cases">翻阅十个设计案例</a></p>
-      <h2 id="payment">同为 95%，差在哪？</h2>
-      <p>在这个合成案例里，周报成功率从 96% 跌到 89%。先让 AI 查证结算名单。每期一万笔，本期只有看板记成功的有 100 笔，只有结算记成功的有 700 笔。</p>
-      <div class="snippet prompt"><div class="line"><b>发给 AI</b></div><pre>用 evospec-explore 看看支付成功率为什么下降。先比较两边成功订单的名单，区分已经找到的原因和仍要核实的推测。</pre></div>
-      <figure><a href="assets/cases/payment-trial.png" aria-label="打开原图，补回 600 笔后，总数一致仍有 200 笔不同"><img src="assets/cases/payment-trial.png" width="691" height="832" alt="补回 600 笔后，总数一致仍有 200 笔不同"></a><figcaption>补记推演实拍。两边各有 9,500 笔成功，各有 100 笔只在自己一侧。</figcaption></figure>
-      <p>试着把补记数从 500 调到 600，再切换回执来源。生产记录只能解释其中 500 笔延迟，改变模拟数字不会改变证据。此时再决定，周报该如何说明差异。</p>
-      <div class="actions"><a class="btn primary" href="investigation.html#start">从周报开始</a><a class="btn" href="investigation.html#trial">直接试算</a></div>
-    </main>
-  </div>
+        <div class="story">
+          <div class="snippet"><div class="line">起手话术</div><pre>优惠券和订单导出都没做完。请用 evospec-change 对照项目记录、Git 改动和有效授权，列出未提交代码的去留选项。只读核对。</pre></div>
+          <p>先看全局态势：<code>evospec check changes</code> 列出每项在途变更的阶段和状态；自配宿主 Hook 后，<code>evospec hook reminder</code> 在启用项目给出轻量提醒。两条命令都只读，不会替你接管工作区。</p>
+          <h3>先把三份依据摊在同一张桌上。</h3>
+          <dl class="findings">
+            <div><dt>change.md</dt><dd>优惠券待验收；导出正在开发，草稿里只有金额一列。</dd></div>
+            <div><dt>Git 现场</dt><dd>同事已合入「优惠金额」新字段；本地未提交的导出仍在用旧表头。</dd></div>
+            <div><dt>有效授权</dt><dd>上次只授权把导出做到可试用，未授权丢弃改动、归档或提交。</dd></div>
+          </dl>
+          <p><a href="change.html">evospec-change</a> 只读列出选项：保留半成品补齐新列，或另存现场先验优惠券。你选定前者并确认新字段范围后，AI 才继续动手。</p>
+          <p>交付获认可后，<a href="evolve.html">evospec-evolve</a> 对照起点规格、当前主线与本次已验结果，执行语义三方合入：保留同事新字段、清理过时单列描述、未验证的批量导出留在草稿里。</p>
+          <a class="back" href="#stories">回到案例目录 ↑</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="case-band" id="audit">
+      <div class="wrap spread">
+        <div class="caption">
+          <a class="num" href="#stories" aria-label="返回五个案例目录">CASE 04 / 05</a>
+          <h2>单测全绿，<br>还会写错吗？</h2>
+          <p>「加了并发锁，单测全过，旧数据再也盖不掉新数据了。」先别急着信，一个最小反例时序就能照出缺口。</p>
+          <div class="chain">
+            <span>本幕协作链</span>
+            <code>challenge（单点打假） · audit（系统体检）</code>
+          </div>
+        </div>
+        <div class="story">
+          <div class="snippet"><div class="line">起手话术</div><pre>用 evospec-challenge 检验「加锁已解决并发覆盖」。找一个单测全过但旧数据仍能覆盖新数据的最小反例，标明成立条件，先别改文件。</pre></div>
+          <h3>锁过期之后，谁最后写入？</h3>
+          <figure class="slice">
+            <figcaption>反例推演 · 假设写入前不再核验锁的归属</figcaption>
+            <dl>
+              <div><dt>00 秒</dt><dd>A 拿到锁，读完旧值后暂停。</dd></div>
+              <div><dt>05 秒</dt><dd>锁超时释放。B 取得新锁并写入新值。</dd></div>
+              <div class="is-risk"><dt>06 秒</dt><dd>A 恢复执行，把旧结果写回，覆盖了 B。</dd></div>
+            </dl>
+          </figure>
+          <p><code>evospec-challenge</code> 只读给出最小反例：指出当前测试漏了锁超时后的写入；真实代码是否允许旧持有者写回，仍要核查写入校验与复现记录。</p>
+          <h3>换成整套老计费模块呢？</h3>
+          <div class="snippet"><div class="line">另一个起点</div><pre>用 evospec-audit 只读核对老计费模块的规格、代码和测试。分清实现偏差、文档过时和证据不足，标出依据和影响，先交报告。</pre></div>
+          <p><a href="audit.html">evospec-audit</a> 逐项对照已确认的规则：应按月汇总却按天取整，归为<strong>实现偏差</strong>；已确认改为月结而手册仍写周结，归为<strong>文档过时</strong>；跨月退款缺乏依据，如实列为<strong>未知</strong>。</p>
+          <p>如果你只批准修正取整逻辑，AI 就只动这一处，并用同一笔账单复核，手册与退款代码保持原样。</p>
+          <a class="back" href="#stories">回到案例目录 ↑</a>
+        </div>
+      </div>
+    </article>
+
+    <article class="case-band wash" id="export">
+      <div class="wrap spread">
+        <div class="caption">
+          <a class="num" href="#stories" aria-label="返回五个案例目录">CASE 05 / 05</a>
+          <h2>防止连点，<br>能全锁吗？</h2>
+          <p>用户连点两次导出，收到两份相同文件。先复现，再看相同条件的两次点击能否只发一个请求。</p>
+          <div class="chain">
+            <span>本幕协作链</span>
+            <code>guidance.md 轻量修改 → 遇 decision.md 红线刹车</code>
+          </div>
+        </div>
+        <div class="story">
+          <div class="snippet"><div class="line">起手话术</div><pre>修一下连点导出发两次请求的问题，补回归测试，在 evospec/devlog.md 简记一行。若与旧决定或规格冲突，先停下，说清原由和后果。</pre></div>
+          <p>目标明确且无冲突时，直接按轻量修改推进——无需走正式变更或启动额外 Skill，修完补测并在 <code>evospec/devlog.md</code> 记一行即可。</p>
+          <h3>但财务正同时导出两个月。</h3>
+          <p>如果 <code>decision.md</code> 早已写明「不同筛选条件允许并行导出」，图省事把按钮全局置灰就会误伤并行核对的合法用法。AI 应立刻停手，摆出旧理由与直接修改的后果。</p>
+          <figure class="slice">
+            <figcaption>保留并行时，回归测试要看清两组点击</figcaption>
+            <dl>
+              <div><dt>一月 → 一月</dt><dd>首个请求仍在处理，合并去重只发一次。</dd></div>
+              <div class="is-good"><dt>一月 → 二月</dt><dd>筛选条件不同，互不阻塞、各发一次。</dd></div>
+            </dl>
+          </figure>
+          <p>由你拍板：沿用旧约，就只按同筛选条件去重并验证两组行为；若确实要取消并行，先升级为正式变更，重新确认规则、影响与验收标准。</p>
+          <a class="back" href="#stories">回到案例目录 ↑</a>
+        </div>
+      </div>
+    </article>
+
+    <section class="more-band">
+      <div class="wrap">
+        <span class="kicker">FURTHER READING</span>
+        <h2>延伸阅读与专项案例。</h2>
+        <div class="more-links">
+          <a id="payment" href="investigation.html#start">支付周报 · 同为 95%，差在哪？ →</a>
+          <a id="handoff" href="https://github.com/kangapp/EvoSpec/blob/master/docs/design-cases/action.md">交接台 · 工单去了哪里？ ↗</a>
+          <a href="https://github.com/kangapp/EvoSpec/tree/master/docs/design-cases">全部设计案例 ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
   <footer class="wrap bar">
-    <a class="brand" href="#top"><img src="assets/mark.svg" width="32" height="30" alt="">EvoSpec</a>
+    <a class="brand" href="#top"><img src="assets/mark.svg" width="30" height="28" alt="">EvoSpec</a>
     <div class="links">
+      <a href="https://github.com/kangapp/EvoSpec/blob/master/README.en.md">English</a>
       <a href="https://github.com/kangapp/EvoSpec/blob/master/LICENSE">Apache 2.0</a>
       <a href="https://github.com/kangapp/EvoSpec/blob/master/TRADEMARKS.md">品牌规范</a>
       <a href="https://github.com/kangapp/EvoSpec/issues">反馈建议</a>

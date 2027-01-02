@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>和 AI 一起做产品 · EvoSpec</title>
-  <meta name="description" content="EvoSpec 是一套开源的规格驱动开发工具。和 AI 一起明确目标，验证成果，把每次确认的决定留在项目里。适用于 Codex、Claude Code 和 Cursor。">
+  <meta name="description" content="EvoSpec 是一套开源的规格驱动开发工具。先按任务轻重走最短有效路径，推进、只读安检与机械保底三层权限分明，把每次确认的规则留在项目里。适用于 Codex、Claude Code 和 Cursor。">
   <link rel="icon" href="assets/mark.svg">
   <script>
     // 兼容原支付调查的两种分享链接。
@@ -16,242 +16,473 @@
   </script>
   <link rel="stylesheet" href="site.css">
   <link rel="stylesheet" href="home.css">
+  <script src="site.js" defer></script>
   <script src="home.js" defer></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">跳到正文</a>
   <header>
     <div class="wrap bar">
-      <a class="brand" href="index.html"><img src="assets/mark.svg" width="40" height="38" alt="">EvoSpec</a>
+      <a class="brand" href="index.html"><img src="assets/mark.svg" width="34" height="32" alt="">EvoSpec</a>
       <nav aria-label="主要导航">
         <a href="philosophy.html">设计理念</a>
         <a href="guide.html">安装与管理</a>
         <a href="skills.html">核心能力</a>
         <a href="cases.html">使用案例</a>
       </nav>
-      <a class="github" href="https://github.com/kangapp/EvoSpec"><img src="assets/github.svg" width="20" height="20" alt="">GitHub</a>
+      <a class="github" href="https://github.com/kangapp/EvoSpec"><img src="assets/github.svg" width="18" height="18" alt="">GitHub</a>
     </div>
   </header>
-  <main id="main" class="home">
-    <div class="home-hero-band">
-      <div class="wrap home-hero">
-        <div class="home-intro">
-          <a class="release" href="https://github.com/kangapp/EvoSpec/releases/tag/v0.5.4"><b>v0.5.4</b> 开源规格驱动开发工具（SDD）</a>
-          <div class="home-title">
-            <h1>这次说定的，<br>下次<em>接着做</em>。</h1>
-            <img class="birds" src="assets/handoff.svg" width="600" height="400" alt="两只飞鸟衔着同一根线">
-          </div>
-          <p>AI 负责查证、设计、开发和自测，方向、取舍和交付由你决定。确认过的规则留在项目里，换人或换会话也能接上。</p>
-        </div>
-        <section id="install" class="home-install">
-          <h2>把这段话发给 AI</h2>
-          <blockquote data-copy-label="安装 EvoSpec">请按官方指南安装 EvoSpec，先核验来源和 SHA-256。
+
+  <main class="folio" id="main">
+    <section class="opening">
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <a class="kicker" href="https://github.com/kangapp/EvoSpec/releases/tag/v0.5.4">EvoSpec v0.5.4 · 工具包 1.3.0</a>
+            <h1>这次说定的，<br>下次<em>接着做。</em></h1>
+            <p class="hero-lead">AI 负责查证、设计、开发与自测，方向、取舍和交付由你决定。确认过的规则留在项目里，换人或换会话也能接上。</p>
+            <div id="install" class="install-box">
+              <div class="snippet">
+                <div class="line">
+                  <span><b>发给 AI 安装</b> · Codex、Claude Code 或 Cursor</span>
+                </div>
+                <pre>请按官方指南安装 EvoSpec，先核验来源和 SHA-256。
 <span>https://github.com/kangapp/<wbr>EvoSpec/<wbr>blob/master/<wbr>INSTALL.md</span>
 问我选个人级还是项目级，是否在当前项目启用。
-预览后等我确认再写入。完成后复查，说明如何在新会话中验证。</blockquote>
-          <p class="home-hosts">在目标项目中打开 Codex 桌面/CLI、Claude Code CLI 或 Cursor Agent。</p>
-          <details>
-            <summary>如何选择安装范围与可选工具？</summary>
-            <p>个人级便于跨项目复用。项目级用便携程序把 Skill 放进仓库，便于团队共享，保留个人配置。默认装六项核心（日常已够用），预览时可按需另选装五项只读独立工具。</p>
-            <p>可以只安装，暂不启用。启用后默认在当前项目的 <code>AGENTS.md</code> 追加索引，完整指引写入 <code>evospec/guidance.md</code>。请在项目根目录新开会话，到<a href="#manage">环境管理</a>做「只读检查」，或查看<a href="guide.html#manual">手动安装与核验</a>。</p>
+预览后等我确认再写入。完成后复查，说明如何在新会话中验证。</pre>
+              </div>
+              <details>
+                <summary>安装范围、宿主要求与可选工具</summary>
+                <p>在目标项目中打开 Codex 桌面或 CLI、Claude Code CLI 或 Cursor Agent，也支持 <code>--host agents</code> 预设。<a href="https://github.com/kangapp/EvoSpec/releases/tag/v0.5.4">EvoSpec v0.5.4</a> 是开源的规格驱动开发工具。</p>
+                <p>个人级便于跨项目复用；项目级用便携程序把 Skill 放进仓库，便于团队共享，保留个人配置。默认只装 6 项核心 Skill（日常已够用），预览时可按需另选装工具包 1.3.0 的 5 项严格只读独立工具。</p>
+                <p>可以只安装、暂不启用。启用后默认在当前项目的 <code>AGENTS.md</code> 追加轻量索引，完整指引写入 <code>evospec/guidance.md</code>（唯一启用标志，未启用项目自动隔离零打扰）。请在项目根目录新开会话，到<a href="#manage">环境管理</a>做「只读检查」，或查看<a href="guide.html#manual">手动安装与核验</a>。</p>
+              </details>
+            </div>
+          </div>
+          <figure class="hero-art">
+            <img src="assets/handoff.svg" alt="两只飞鸟衔着同一根线" width="600" height="400">
+            <figcaption>青鸟推进查证与实现，赤鸟守住拍板与红线——一根共识之线，把多次会话连在一起。</figcaption>
+          </figure>
+        </div>
+
+        <nav class="jump-bar" aria-label="本页目录">
+          <a href="#workflow"><span class="num">01</span><span>分流与三层边界</span></a>
+          <a href="#talk"><span class="num">02</span><span>五个实战场景</span></a>
+          <a href="#manage"><span class="num">03</span><span>环境管理</span></a>
+          <a href="#knowledge"><span class="num">04</span><span>evospec/ 目录</span></a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="band wash" id="workflow">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="kicker">WORKFLOW &amp; BOUNDARIES</span>
+            <h2>先按轻重分流，再看谁能动文件。</h2>
+          </div>
+          <p>不是每件事都要走全流程。先选最短有效路径，进入正式变更后再把推进、只读安检与机械校验彻底分开。</p>
+        </div>
+
+        <div class="paths-grid" id="paths" aria-label="四条最短有效路径">
+          <article class="path-card">
+            <div class="path-meta"><span class="num">01</span><span class="perm">只读 · 零落盘</span></div>
+            <h3>咨询</h3>
+            <p>「导出里为什么少了一行？」对照现有实现和约定查清楚，直接答完就停。</p>
+          </article>
+          <article class="path-card">
+            <div class="path-meta"><span class="num">02</span><span class="perm">默认只聊</span></div>
+            <h3>纯探索</h3>
+            <p>「同一个手机号只能报一次吗？」先拿反例检验假设，经你同意才记入 <code>backlog.md</code>。</p>
+          </article>
+          <article class="path-card">
+            <div class="path-meta"><span class="num">03</span><span class="perm">简记 devlog</span></div>
+            <h3>轻量修改</h3>
+            <p>明确小缺陷直接修、补测、记一行。若撞上 <code>decision.md</code> 旧决定，立刻停下报后果。</p>
+            <a class="more-link" href="cases.html#export">看导出连点案例 →</a>
+          </article>
+          <article class="path-card is-formal">
+            <div class="path-meta"><span class="num">04</span><span class="perm perm-teal">五环节 · 定终点</span></div>
+            <h3>正式变更</h3>
+            <p>跨会话、改规则或高风险改动建档推进。阶段内自主执行，跨阶段停下等你拍板。</p>
+          </article>
+        </div>
+
+        <div class="stage-board" aria-label="正式变更五个环节">
+          <div class="stage-board-head">
+            <h3>正式变更 · 五个交接环节</h3>
+            <p>也可以一句话提前授权到指定终点（如「做到可试用为止」）。</p>
+          </div>
+          <div class="stages-track" data-stage-tabs="正式变更五个环节">
+            <article data-stage="共创定稿" data-start>
+              <h4>01 · 共创定稿</h4>
+              <div class="stage-cols">
+                <div>
+                  <span class="col-tag">AI 做什么</span>
+                  <p>按缺口组合 <code>explore</code>、<code>design</code> 与 <code>evolve</code>，理清反例与原型，把目标和编号验收草稿（AC）写进 <code>changes/</code>。</p>
+                </div>
+                <div>
+                  <span class="col-tag col-thread">读写边界</span>
+                  <p>只写当前变更草稿，绝不动长期 <code>specs/</code>。定稿只确认规则，写代码另需授权。</p>
+                </div>
+                <div>
+                  <span class="col-tag">你来拍板</span>
+                  <p>沿完整旅程预览范围、取舍与限制，确认后原地定稿，并决定是否省去独立技术设计。</p>
+                </div>
+              </div>
+            </article>
+            <article data-stage="技术方案 · 可选">
+              <h4>02 · 技术方案设计（可选）</h4>
+              <div class="stage-cols">
+                <div>
+                  <span class="col-tag">AI 做什么</span>
+                  <p>路径未明时出方案、做最小试验验证并说明局限；路径清晰经同意可直接跳过。</p>
+                </div>
+                <div>
+                  <span class="col-tag col-thread">五类红线必查</span>
+                  <p>跳过前仍须核对：不可逆数据迁移、契约破坏、新增外部服务或费用、隐私安全与控制权变化、维护或回退成本骤增。</p>
+                </div>
+                <div>
+                  <span class="col-tag">你来拍板</span>
+                  <p>拍板重大技术取舍（记入 <code>decision.md</code>），确认进入开发实施的授权终点。</p>
+                </div>
+              </div>
+            </article>
+            <article data-stage="开发实施">
+              <h4>03 · 开发实施</h4>
+              <div class="stage-cols">
+                <div>
+                  <span class="col-tag">AI 做什么</span>
+                  <p>在授权内自主编码、补齐回归测试、自检修复并刷新 <code>change.md</code>；安全独立部分可提前邀请体验（不转阶段）。</p>
+                </div>
+                <div>
+                  <span class="col-tag col-thread">读写边界</span>
+                  <p>遇到必须改变承诺、验收标准或范围的情况先停下问你；合并前可点名 <code>impact</code> / <code>review</code> 做只读体检。</p>
+                </div>
+                <div>
+                  <span class="col-tag">你来拍板</span>
+                  <p>对超范围调整或红线冲突做决定，确认功能就绪后转入成果验收。</p>
+                </div>
+              </div>
+            </article>
+            <article data-stage="成果验收">
+              <h4>04 · 成果验收</h4>
+              <div class="stage-cols">
+                <div>
+                  <span class="col-tag">AI 做什么</span>
+                  <p>由 <code>evospec-acceptance</code> 亲跑真实端到端旅程与出错恢复，核对覆盖范围与证据有效性。</p>
+                </div>
+                <div>
+                  <span class="col-tag col-thread">读写边界</span>
+                  <p>只读评价，不借验收擅改代码。清晰分开 AI 实测、替代模拟、用户感受与交付决定。</p>
+                </div>
+                <div>
+                  <span class="col-tag">你来拍板</span>
+                  <p>亲身体验或按证据判断交付；安全与核心路径缺口未补齐前不交付。</p>
+                </div>
+              </div>
+            </article>
+            <article data-stage="归档">
+              <h4>05 · 归档入库</h4>
+              <div class="stage-cols">
+                <div>
+                  <span class="col-tag">AI 做什么</span>
+                  <p>由 <code>evospec-evolve</code> 做语义三方合入 <code>specs/</code>（保并行、剔未验、清旧腐），同步 <code>architecture/</code> 并运行 <code>evospec check knowledge</code>。</p>
+                </div>
+                <div>
+                  <span class="col-tag col-thread">读写边界</span>
+                  <p>只合入已验证且获你认可的部分，归档迁入 <code>archive/</code> 并记 <code>devlog.md</code>；未经授权不执行 <code>git commit</code>。</p>
+                </div>
+                <div>
+                  <span class="col-tag">你来拍板</span>
+                  <p>明确认可交付与归档范围，后续是否提交或发布仍由你决定。</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div class="layers-grid" id="capabilities" aria-label="三层能力与权限边界">
+          <section class="layer-col layer-teal">
+            <div class="layer-head">
+              <span class="num">LAYER 01</span>
+              <span class="layer-perm">按授权读写</span>
+            </div>
+            <h3>6 项核心 Skill</h3>
+            <p class="layer-desc">默认安装，按任务需要组合调用。调用本身不改变阶段，也不扩大授权。</p>
+            <dl>
+              <div><dt><a href="explore.html">evospec-explore</a></dt><dd>找反例、验假设，独立探索只聊不落盘。</dd></div>
+              <div><dt><a href="design.html">evospec-design</a></dt><dd>先验预设再局部试排，含 8 篇工艺专题。</dd></div>
+              <div><dt><a href="evolve.html">evospec-evolve</a></dt><dd>写编号 AC 与最低验证边界，交付时三方合入。</dd></div>
+              <div><dt><a href="change.html">evospec-change</a></dt><dd>核对 change.md、Git 与授权终点，问进展时只读。</dd></div>
+              <div><dt><a href="acceptance.html">evospec-acceptance</a></dt><dd>亲跑端到端与反例，只读评价协助判断交付。</dd></div>
+              <div><dt><a href="audit.html">evospec-audit</a></dt><dd>默认只读报告偏差，获批后只修选定项并复核。</dd></div>
+            </dl>
+            <details>
+              <summary>幕后共用的 6 份规范</summary>
+              <p>核心 Skill 按需自动查阅 <code>references/shared/</code>：<code>authority</code> 判授权，<code>knowledge</code> 定归属，<code>criteria</code> 写标准，<code>evidence</code> 核证据，<code>decisions</code> 记取舍，<code>consistency</code> 处冲突。</p>
+            </details>
+          </section>
+
+          <section class="layer-col layer-thread">
+            <div class="layer-head">
+              <span class="num">LAYER 02</span>
+              <span class="layer-perm">严格只读 · 点名运行</span>
+            </div>
+            <h3>5 项独立工具</h3>
+            <p class="layer-desc"><a href="guide.html#tools">工具包 1.3.0</a> 选装，仅明确点名才运行。绝不改源码、不写知识库、不推进阶段。</p>
+            <dl>
+              <div><dt>evospec-sharpen</dt><dd>把口语想法翻成一屏意图确认稿。纯文本，零依赖。</dd></div>
+              <div><dt>evospec-impact</dt><dd>追查改动对下游和下次读取的影响。增强脚本需 Python 3。</dd></div>
+              <div><dt>evospec-challenge</dt><dd>找出测试全过但目标失败的最小反例。增强脚本需 Python 3。</dd></div>
+              <div><dt>evospec-design-check</dt><dd>多视口查 DOM 与 CSS，分清硬伤 errors 与可保留 signals。需 Node 22+ 与 Chrome/Edge，缺环境回退静态核查。</dd></div>
+              <div><dt>evospec-review</dt><dd>对照决策、AC 与 git diff，查红线、假绿灯和高危边界。纯文本。</dd></div>
+            </dl>
+          </section>
+
+          <section class="layer-col layer-ink">
+            <div class="layer-head">
+              <span class="num">LAYER 03</span>
+              <span class="layer-perm">只读确定 · 不调模型</span>
+            </div>
+            <h3>3 个 CLI 保底命令</h3>
+            <p class="layer-desc">把机械检查交给程序，结果可重复、零幻觉，也不改动任何项目知识。</p>
+            <dl>
+              <div><dt>evospec check knowledge</dt><dd>查断链、AC 与 D-xxxx 全局撞号、归档覆盖与软链安全。</dd></div>
+              <div><dt>evospec check changes</dt><dd>确定性汇总全部在途变更的阶段与状态。</dd></div>
+              <div><dt>evospec hook reminder</dt><dd>供自配宿主 Hook：已启用时轻量提醒，未启用静默退出 0。</dd></div>
+            </dl>
+            <details>
+              <summary>第 0 层：项目如何启用与隔离？</summary>
+              <p><code>AGENTS.md</code> 里的轻量索引指向唯一启用标志 <code>evospec/guidance.md</code>。未启用项目不会自动介入，已安装的 Skill 仍可在明确点名时按单次委托使用。</p>
+            </details>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="talk">
+      <div class="wrap">
+        <div class="talk-head">
+          <div>
+            <span class="kicker">START WITH ONE SENTENCE</span>
+            <h2>从手头的一句话开始。</h2>
+          </div>
+          <div class="mode-switch" data-mode-tabs="选择话术视图" aria-label="话术视图">
+            <section data-title="五个实战场景" id="scenarios">
+              <h3>五个实战场景</h3>
+              <div class="scene-desk" data-scene-tabs="选择实战场景">
+                <article data-title="排班页改版" data-sub="调班一定要拖拽吗？">
+                  <div class="scene-top">
+                    <span class="num">SCENE 01</span>
+                    <h3>调班一定要拖拽吗？</h3>
+                    <p>想法还模糊的前端改版：先厘清真实操作目标，再用窄屏试排与客观 DOM 体检收口。</p>
+                  </div>
+                  <div class="snippet"><div class="line">发给 AI</div><pre>用 evospec-sharpen 整理一下需求。想拖拽调班，别跳页、别挡住名单，改完要能看出谁换了班。先给我一屏确认稿，不改文件。</pre></div>
+                  <dl class="scene-ledger">
+                    <div><dt>能力接力</dt><dd><code>sharpen</code> → <code>design</code> → <code>design-check</code> → <code>acceptance</code></dd></div>
+                    <div><dt>避开的坑</dt><dd>避免盲从「拖拽」导致 375px 手机屏手指遮挡落点，也查出低对比度与悬停死角。</dd></div>
+                  </dl>
+                  <a class="more-link" href="cases.html#schedule">阅读完整排班案例 →</a>
+                </article>
+
+                <article data-title="家人共号报名" data-sub="两个人报了三次，该留几席？">
+                  <div class="scene-top">
+                    <span class="num">SCENE 02</span>
+                    <h3>两个人报了三次，该留几席？</h3>
+                    <p>改核心业务规则：用反例写清编号标准，一句提前授权推进开发，合并前双只读红队兜底。</p>
+                  </div>
+                  <div class="snippet"><div class="line">发给 AI</div><pre>家人共用手机号代报名，怎么防重复占座又不误拦？先找一个反例，写成有编号的验收草稿，说明至少要怎么验证。先别改代码。</pre></div>
+                  <dl class="scene-ledger">
+                    <div><dt>能力接力</dt><dd><code>explore</code> → <code>evolve</code> → <code>change</code> → <code>impact</code> + <code>review</code> → <code>acceptance</code></dd></div>
+                    <div><dt>避开的坑</dt><dd>上线前提前揪出「旧统计脚本按手机号静默覆盖家人记录」和「只测 mock 的假绿灯测试」。</dd></div>
+                  </dl>
+                  <a class="more-link" href="cases.html#club">体验共号报名四方案模拟器 →</a>
+                </article>
+
+                <article data-title="隔周换会话" data-sub="上次的代码，还能接着写吗？">
+                  <div class="scene-top">
+                    <span class="num">SCENE 03</span>
+                    <h3>上次的代码，还能接着写吗？</h3>
+                    <p>多变更并行又中断一周：先做纸面记录、Git 脏现场与有效授权三方核对，再决定怎么接手。</p>
+                  </div>
+                  <div class="snippet"><div class="line">发给 AI</div><pre>优惠券和订单导出都没做完。请用 evospec-change 对照项目记录、Git 改动和有效授权，列出未提交代码的去留选项。只读核对。</pre></div>
+                  <dl class="scene-ledger">
+                    <div><dt>能力接力</dt><dd><code>check changes</code> → <code>change</code>（三方只读核对）→ <code>evolve</code>（语义三方合入）</dd></div>
+                    <div><dt>避开的坑</dt><dd>绝不擅自丢弃半成品试写代码，也不让旧草稿覆盖同事刚合入主线的新字段。</dd></div>
+                  </dl>
+                  <a class="more-link" href="cases.html#resume">阅读隔周接续案例 →</a>
+                </article>
+
+                <article data-title="复核旧模块" data-sub="单测全绿，还会写错吗？">
+                  <div class="scene-top">
+                    <span class="num">SCENE 04</span>
+                    <h3>单测全绿，还会写错吗？</h3>
+                    <p>单点打假一个听起来太美好的结论，或接手历史模块前先做一次零副作用系统审查。</p>
+                  </div>
+                  <div class="snippet"><div class="line">发给 AI</div><pre>用 evospec-challenge 检验「加锁已解决并发覆盖」。找一个单测全过但旧数据仍能覆盖新数据的最小反例，标明成立条件，先别改文件。</pre></div>
+                  <dl class="scene-ledger">
+                    <div><dt>能力接力</dt><dd><code>challenge</code>（单点反例）或 <code>audit</code>（只读审查 → 批准范围修正）</dd></div>
+                    <div><dt>避开的坑</dt><dd>精准拆出「锁超时后旧请求反写覆盖」，并严格区分代码偏差、文档过时与未知盲区。</dd></div>
+                  </dl>
+                  <a class="more-link" href="cases.html#audit">阅读并发与旧模块审查案例 →</a>
+                </article>
+
+                <article data-title="紧急修导出" data-sub="连点两次，为什么不能全锁？">
+                  <div class="scene-top">
+                    <span class="num">SCENE 05</span>
+                    <h3>连点两次，为什么不能全锁？</h3>
+                    <p>常规小修零仪式感起步；一旦撞上 <code>decision.md</code> 里的旧承诺，自动刹车报后果。</p>
+                  </div>
+                  <div class="snippet"><div class="line">发给 AI</div><pre>修一下连点导出发两次请求的问题，补回归测试，在 evospec/devlog.md 简记一行。若与旧决定或规格冲突，先停下，说清原由和后果。</pre></div>
+                  <dl class="scene-ledger">
+                    <div><dt>能力接力</dt><dd>常驻 <code>guidance.md</code> 轻量修改（零 Skill 开销）→ 遇红线即时停手</dd></div>
+                    <div><dt>避开的坑</dt><dd>不让图省事的按钮全局置灰，悄悄破坏财务同时并行导出两个月报表的历史承诺。</dd></div>
+                  </dl>
+                  <a class="more-link" href="cases.html#export">阅读紧急小修刹车案例 →</a>
+                </article>
+              </div>
+            </section>
+
+            <section data-title="单点快查（11 项）" id="single">
+              <h3>单点快查</h3>
+              <div class="lookup">
+                <article data-category="核心 Skill · 默认安装">
+                  <h3>理清想法</h3>
+                  <p class="lookup-meta"><code>evospec-explore</code> · 独立探索只聊不落盘</p>
+                  <div class="snippet"><div class="line">发给 AI</div><pre>我还说不清这个想法能帮到谁。先和我聊聊，找出一个最可能让它行不通的条件，告诉我怎么验证。先别改文件。</pre></div>
+                </article>
+                <article data-category="核心 Skill · 默认安装">
+                  <h3>整理规则</h3>
+                  <p class="lookup-meta"><code>evospec-evolve</code> · 草稿留 changes/，认可后合入</p>
+                  <div class="snippet"><div class="line">发给 AI</div><pre>把刚才说定的事写成验收草稿。每条都写清起点、动作和能看到的结果，再挑一个容易误判的例外。没定的单列，先给我看。</pre></div>
+                </article>
+                <article data-category="核心 Skill · 默认安装">
+                  <h3>接着上次做</h3>
+                  <p class="lookup-meta"><code>evospec-change</code> · 只问进展时严格只读</p>
+                  <div class="snippet"><div class="line">发给 AI</div><pre>请从项目记录里找出上次停在哪儿，对照这期间的改动。哪些决定还能沿用，哪些地方得重新谈？先别动文件。</pre></div>
+                </article>
+                <article data-category="核心 Skill · 默认安装">
+                  <h3>对比界面</h3>
+                  <p class="lookup-meta"><code>evospec-design</code> · 获准后试排，单独评议只读</p>
+                  <div class="snippet"><div class="line">发给 AI</div><pre>用眼前这页的内容，试一版方便快速浏览的布局，再试一版方便逐项核对的。用同一个任务比较，等我选。</pre></div>
+                </article>
+                <article data-category="核心 Skill · 默认安装">
+                  <h3>走一遍验收</h3>
+                  <p class="lookup-meta"><code>evospec-acceptance</code> · 只读评价不改文件</p>
+                  <div class="snippet"><div class="line">发给 AI</div><pre>按这轮的验收约定，从用户第一次进入开始，带我走到看见结果。中途试一次出错再继续。实测、模拟和还没试到的分开说，等我决定是否接受。</pre></div>
+                </article>
+                <article data-category="核心 Skill · 默认安装">
+                  <h3>只读查差异</h3>
+                  <p class="lookup-meta"><code>evospec-audit</code> · 默认严格只读</p>
+                  <div class="snippet"><div class="line">发给 AI</div><pre>只读核对这轮涉及的规格、测试和实际行为。哪里对不上？请标出依据和影响，分清实现偏差、记录过时和证据不足，先别修。</pre></div>
+                </article>
+                <article data-category="只读工具 · 1.3.0 选装点名">
+                  <h3>翻译想法</h3>
+                  <p class="lookup-meta"><code>evospec-sharpen</code> · 严格只读</p>
+                  <div class="snippet"><div class="line">发给 AI</div><pre>用 evospec-sharpen 帮我翻译和补全一下想法：列表里点一项想直接看和改详情，不想跳走也不想弹窗挡死列表，改完关掉还要能一眼看出刚动过哪条。</pre></div>
+                </article>
+                <article data-category="只读工具 · 1.3.0 选装点名">
+                  <h3>分析影响</h3>
+                  <p class="lookup-meta"><code>evospec-impact</code> · 严格只读</p>
+                  <div class="snippet"><div class="line">发给 AI</div><pre>用 evospec-impact 看看这轮改动会影响哪些现有用法。对照改前改后，尤其看下一次打开时会有什么不同，先别改项目。</pre></div>
+                </article>
+                <article data-category="只读工具 · 1.3.0 选装点名">
+                  <h3>挑战判断</h3>
+                  <p class="lookup-meta"><code>evospec-challenge</code> · 严格只读</p>
+                  <div class="snippet"><div class="line">发给 AI</div><pre>用 evospec-challenge 检验刚才的结论。找一个能推翻它的反例，对照原始证据，告诉我在哪些条件下还能相信这个判断。</pre></div>
+                </article>
+                <article data-category="只读工具 · 1.3.0 选装点名">
+                  <h3>体检界面</h3>
+                  <p class="lookup-meta"><code>evospec-design-check</code> · 严格只读</p>
+                  <div class="snippet"><div class="line">发给 AI</div><pre>用 evospec-design-check 体检一下 dist/index.html，核对桌面和窄屏的对比度、溢出、触屏死角与常见 AI 模板味信号，先只给报告别改代码。</pre></div>
+                </article>
+                <article data-category="只读工具 · 1.3.0 选装点名">
+                  <h3>红队复核</h3>
+                  <p class="lookup-meta"><code>evospec-review</code> · 严格只读</p>
+                  <div class="snippet"><div class="line">发给 AI</div><pre>用 evospec-review 对当前未提交改动做一次只读变更红队复核，对照 decision.md 和验收标准检查有无破约、假绿灯测试或高危隐患，先别改代码。</pre></div>
+                </article>
+              </div>
+            </section>
+          </div>
+          <p class="tools-note">5 项独立工具需<a href="guide.html#tools">另行选装</a>，仅在明确点名时严格只读运行。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="band wash" id="manage">
+      <div class="wrap split-grid">
+        <div class="split-side">
+          <span class="kicker">LIFECYCLE &amp; SAFETY</span>
+          <h2>管理已有环境。</h2>
+          <p>在项目根目录，把对应的话发给 AI。所有变更先预览范围与共享影响，再由你确认执行。</p>
+          <a class="more-link" href="guide.html">阅读安装与管理手册 →</a>
+        </div>
+        <div class="split-main">
+          <details name="management">
+            <summary>只读检查</summary>
+            <div class="snippet"><div class="line">发给 AI</div><pre>请只读检查当前 AI 工具和当前项目的 EvoSpec，不安装、不修复。
+<span>https://github.com/kangapp/<wbr>EvoSpec/<wbr>blob/master/<wbr>docs/management.md</span>
+先保留补读前的加载证据，再核对个人与项目的 CLI、引导、Skill 位置、版本和警告。分别说明文件是否齐全、当前会话能否使用、新会话是否有自动加载证据。未知就标明。</pre></div>
+            <p>从项目根新开会话，额外读取前看宿主提供的完整指引和实际选用的 Skill。文件存在、手动补读或 AI 自述都不能证明自动加载。Claude Code 要支持 <code>AGENTS.md</code>，注意已有 <code>CLAUDE.md</code> 可能遮蔽入口。</p>
           </details>
-        </section>
-      </div>
-    </div>
-    <section class="home-section" id="talk">
-      <div class="wrap">
-        <div class="home-heading">
-          <h2>从手头的事开始</h2>
-          <p>启用后直接说目标，<a href="skills.html">六个核心 Skill</a> 按需组合。</p>
+          <details name="management">
+            <summary>离线更新</summary>
+            <div class="snippet"><div class="line">发给 AI</div><pre>请先识别个人环境与当前项目的 EvoSpec 版本和安装范围，按管理指南离线更新。
+<span>https://github.com/kangapp/<wbr>EvoSpec/<wbr>blob/master/<wbr>docs/management.md</span>
+正式 0.1.2～0.5.3 均可一步直升 0.5.4，更早版本（0.1.0、0.1.1）按文档分步。逐步核实官方来源和 SHA-256，用旧安装目录外的新版程序完整路径检查、预览和更新，配套处理引导与关联 Skill。列出共享影响，保留手改并展示差异，等我确认范围再执行。每步复查版本和警告，说明未完成项，提醒我另开会话。不要动其他项目或手动副本。</pre></div>
+            <p>CLI 不在线自更新。个人 Skill 可能由多个项目共用，其他项目的引导需分别核对。从受支持的旧版升级时，已选装的受管工具升至 1.3.0；若跨版引入新可选工具，预览会给出非阻塞提示与补装命令，默认不自动安装。请核实引导和六项核心的版本，别只看 CLI。</p>
+          </details>
+          <details name="management">
+            <summary>仅停用本项目</summary>
+            <div class="snippet"><div class="line">发给 AI</div><pre>请只停用当前项目的 EvoSpec 自动引导，保留 Skill、工具、个人配置和项目知识。
+<span>https://github.com/kangapp/<wbr>EvoSpec/<wbr>blob/master/<wbr>docs/management.md</span>
+预览将撤下的受管引导和共享入口涉及的宿主，等我确认再操作。完成后只读复查，说明保留了什么，提醒我新开会话。</pre></div>
+            <p>旧会话可能仍有原指引。新会话里确认该项目不再自动采用，已安装的 Skill 仍可按需点名。</p>
+          </details>
+          <details name="management">
+            <summary>卸载指定资源</summary>
+            <div class="snippet"><div class="line">发给 AI</div><pre>请按管理指南帮我卸载 EvoSpec。先区分个人级和当前项目级，列出共享影响。
+<span>https://github.com/kangapp/<wbr>EvoSpec/<wbr>blob/master/<wbr>docs/management.md</span>
+项目完整卸载包含受管工具，只卸核心要保留工具。分开预览，等我选定并确认。仅移除确认范围内的受管资源，保留项目引导、项目知识、手改和手动副本。不改其他项目。完成后只读复查移除项和保留项，提醒我新开会话。</pre></div>
+            <p>卸载后项目引导仍在。要撤下引导，另选「仅停用本项目」。个人资源可能供多个项目使用，个人完整卸载最后才移除自安装 CLI，可用同版便携程序复查。</p>
+          </details>
         </div>
-        <div class="picker">
-          <div class="choices" aria-label="选择要做的事"></div>
-          <div class="pages">
-            <article>
-              <h3>理清想法</h3>
-              <blockquote data-copy-label="理清想法">我还说不清这个想法能帮到谁。先和我聊聊，找出一个最可能让它行不通的条件，告诉我怎么验证。先别改文件。</blockquote>
-              <dl>
-                <div><dt>AI 做</dt><dd>查项目现状，区分事实与猜测，找出最值得验证的假设。</dd></div>
-                <div><dt>你定</dt><dd>先验证哪一点，或就聊到这里。</dd></div>
-                <div><dt>留下</dt><dd>一个可行的验证办法。只讨论时默认不建档。</dd></div>
-              </dl>
-              <p class="skill">按需使用 · <a href="explore.html">探索共创</a></p>
-            </article>
-            <article>
-              <h3>整理规则</h3>
-              <blockquote data-copy-label="整理规则">把刚才说定的事写成验收草稿。每条都写清起点、动作和能看到的结果，再挑一个容易误判的例外。没定的单列，先给我看。</blockquote>
-              <dl>
-                <div><dt>AI 做</dt><dd>把结论写成可复验的例子，单列例外和未定事项。</dd></div>
-                <div><dt>你定</dt><dd>哪些规则成立，边界在哪里。</dd></div>
-                <div><dt>留下</dt><dd>一份验收草稿。验证通过且你同意交付后，再合入长期规格。</dd></div>
-              </dl>
-              <p class="skill">按需使用 · <a href="evolve.html">规格演化</a></p>
-            </article>
-            <article>
-              <h3>接着上次做</h3>
-              <blockquote data-copy-label="接着上次做">请从项目记录里找出上次停在哪儿，对照这期间的改动。哪些决定还能沿用，哪些地方得重新谈？先别动文件。</blockquote>
-              <dl>
-                <div><dt>AI 做</dt><dd>核对上次进展、授权范围和这期间的改动。</dd></div>
-                <div><dt>你定</dt><dd>哪些决定仍适用，这次继续到哪里。</dd></div>
-                <div><dt>留下</dt><dd>一份进度核对结果和可以接着做的下一步。</dd></div>
-              </dl>
-              <p class="skill">按需使用 · <a href="change.html">变更管理</a></p>
-            </article>
-            <article>
-              <h3>对比界面</h3>
-              <blockquote data-copy-label="对比界面 · 试两版布局">用眼前这页的内容，试一版方便快速浏览的布局，再试一版方便逐项核对的。用同一个任务比较，等我选。</blockquote>
-              <dl>
-                <div><dt>AI 做</dt><dd>用同一份内容试两种布局，演示同一项操作。</dd></div>
-                <div><dt>你定</dt><dd>选哪一版，哪里还要改。</dd></div>
-                <div><dt>留下</dt><dd>可对照的试稿和复验依据。</dd></div>
-              </dl>
-              <p class="followup">选好一版后，接着说</p>
-              <blockquote data-copy-label="对比界面 · 按反馈调整">保留刚选的布局。操作完我总得回到页首找结果，想在原地看清刚改了什么。请按这个方向调整，再在手机宽度连续操作两次，给我看前后差别。</blockquote>
-              <p class="skill">按需使用 · <a href="design.html">体验设计</a></p>
-            </article>
-            <article>
-              <h3>走一遍验收</h3>
-              <blockquote data-copy-label="走一遍验收">按这轮的验收约定，从用户第一次进入开始，带我走到看见结果。中途试一次出错再继续。实测、模拟和还没试到的分开说，等我决定是否接受。</blockquote>
-              <dl>
-                <div><dt>AI 做</dt><dd>按约定走完主要路径，再试一次出错后的恢复。</dd></div>
-                <div><dt>你定</dt><dd>哪些问题必须先修，是否接受交付。</dd></div>
-                <div><dt>留下</dt><dd>实测结果、尚未覆盖的情形和待复验的问题。</dd></div>
-              </dl>
-              <p class="skill">按需使用 · <a href="acceptance.html">成果验收</a></p>
-            </article>
-            <article>
-              <h3>只读查差异</h3>
-              <blockquote data-copy-label="只读查差异">只读核对这轮涉及的规格、测试和实际行为。哪里对不上？请标出依据和影响，分清实现偏差、记录过时和证据不足，先别修。</blockquote>
-              <dl>
-                <div><dt>AI 做</dt><dd>对照规格、实现和测试，标出差异、影响与证据。</dd></div>
-                <div><dt>你定</dt><dd>先修哪一处，或只看结论。</dd></div>
-                <div><dt>留下</dt><dd>可追查的差异清单。未经授权不改文件。</dd></div>
-              </dl>
-              <p class="skill">按需使用 · <a href="audit.html">一致性审查</a></p>
-            </article>
-            <article>
-              <h3>分析影响</h3>
-              <blockquote data-copy-label="分析影响">用 evospec-impact 看看这轮改动会影响哪些现有用法。对照改前改后，尤其看下一次打开时会有什么不同，先别改项目。</blockquote>
-              <dl>
-                <div><dt>AI 做</dt><dd>对照改动前后的用法，检查后续读取和使用的地方。</dd></div>
-                <div><dt>你定</dt><dd>是否缩小范围，哪些路径值得补测。</dd></div>
-                <div><dt>留下</dt><dd>受影响的用法和核实依据。</dd></div>
-              </dl>
-              <p class="skill">工具包 1.3.0 需另行选装并点名使用 · <a href="guide.html#tools">影响分析</a></p>
-            </article>
-            <article>
-              <h3>挑战判断</h3>
-              <blockquote data-copy-label="挑战判断">用 evospec-challenge 检验刚才的结论。找一个能推翻它的反例，对照原始证据，告诉我在哪些条件下还能相信这个判断。</blockquote>
-              <dl>
-                <div><dt>AI 做</dt><dd>寻找反例，检查原始证据能支持多强的结论。</dd></div>
-                <div><dt>你定</dt><dd>保留、修改还是暂缓这个判断。</dd></div>
-                <div><dt>留下</dt><dd>结论成立的条件和仍需核实的证据。</dd></div>
-              </dl>
-              <p class="skill">工具包 1.3.0 需另行选装并点名使用 · <a href="guide.html#tools">检验判断</a></p>
-            </article>
-            <article>
-              <h3>翻译想法</h3>
-              <blockquote data-copy-label="翻译想法">用 evospec-sharpen 帮我翻译和补全一下想法：列表里点一项想直接看和改详情，不想跳走也不想弹窗挡死列表，改完关掉还要能一眼看出刚动过哪条。</blockquote>
-              <dl>
-                <div><dt>AI 做</dt><dd>结合当前项目代码和决策，给出准确说法、换框对比和关键边界。</dd></div>
-                <div><dt>你定</dt><dd>是否符合本意，关键 1～3 处歧义怎么选。</dd></div>
-                <div><dt>留下</dt><dd>一份一屏可读的意图确认稿，只读不改文件，确认后再往下推进。</dd></div>
-              </dl>
-              <p class="skill">工具包 1.3.0 需另行选装并点名使用 · <a href="guide.html#tools">想法翻译</a></p>
-            </article>
-            <article>
-              <h3>体检界面</h3>
-              <blockquote data-copy-label="体检界面">用 evospec-design-check 体检一下 dist/index.html，核对桌面和窄屏的对比度、溢出、触屏死角与常见 AI 模板味信号，先只给报告别改代码。</blockquote>
-              <dl>
-                <div><dt>AI 做</dt><dd>运行零 npm 依赖多视口脚本取证，把可用性硬底线与可保留模板味信号分开研判。</dd></div>
-                <div><dt>你定</dt><dd>哪些硬伤立刻修、哪些风格信号按题材保留。</dd></div>
-                <div><dt>留下</dt><dd>三帧截图与可核对体检报告，全程严格只读；缺环境时诚实降级静态核查。</dd></div>
-              </dl>
-              <p class="skill">工具包 1.3.0 需另行选装并点名使用 · <a href="guide.html#tools">界面体检</a></p>
-            </article>
-            <article>
-              <h3>红队复核</h3>
-              <blockquote data-copy-label="红队复核">用 evospec-review 对当前未提交改动做一次只读变更红队复核，对照 decision.md 和验收标准检查有无破约、假绿灯测试或高危隐患，先别改代码。</blockquote>
-              <dl>
-                <div><dt>AI 做</dt><dd>沿历史红线与违约扩围、测试真实性（反假绿灯）与工程高危边界三维核查。</dd></div>
-                <div><dt>你定</dt><dd>先修哪些阻断项，以及超出范围或需改旧决定的取舍。</dd></div>
-                <div><dt>留下</dt><dd>附文件行号的分级红队报告，零改源码、零残留副产物。</dd></div>
-              </dl>
-              <p class="skill">工具包 1.3.0 需另行选装并点名使用 · <a href="guide.html#tools">变更复核</a></p>
-            </article>
-          </div>
-        </div>
+        <p class="home-note">本版（v0.5.4 / 工具包 1.3.0）没有正式发布者签名。SHA-256 只能帮助检查文件是否变化，遇到系统拦截请停止。当前 macOS ARM64 已实测三大宿主；Windows AMD64 已通过 GitHub Actions <code>windows-latest</code> 全量单测与离线 CLI 生命周期验证，个人桌面下载信誉与宿主加载待验。<a href="guide.html#manual">核验与手动命令</a> · <a href="guide.html#issues">警告与恢复</a> · <a href="https://github.com/kangapp/EvoSpec/blob/master/docs/management.md">完整参考 ↗</a></p>
       </div>
     </section>
-    <section class="home-section home-wash" id="manage">
-      <div class="wrap">
-        <div class="home-heading">
-          <h2>管理已有环境</h2>
-          <p>在目标项目根目录，把下面的话发给 AI。EvoSpec CLI 只管理环境，偏好终端可看<a href="guide.html">安装与管理手册</a>。</p>
+
+    <section class="band" id="knowledge">
+      <div class="wrap split-grid">
+        <div class="split-side">
+          <span class="kicker">PROJECT MEMORY</span>
+          <h2>下次从这里继续。</h2>
+          <p>项目知识保存在根目录 <code>evospec/</code> 下。纯 Markdown 随代码入库，停用或卸载后依然完整保留。</p>
+          <a class="more-link" href="philosophy.html">了解设计理念 →</a>
         </div>
-        <div class="picker">
-          <div class="choices" aria-label="选择环境操作"></div>
-          <div class="pages">
-            <article>
-              <h3>只读检查</h3>
-              <blockquote data-copy-label="只读检查">请只读检查当前 AI 工具和当前项目的 EvoSpec，不安装、不修复。
-<span>https://github.com/kangapp/<wbr>EvoSpec/<wbr>blob/master/<wbr>docs/management.md</span>
-先保留补读前的加载证据，再核对个人与项目的 CLI、引导、Skill 位置、版本和警告。分别说明文件是否齐全、当前会话能否使用、新会话是否有自动加载证据。未知就标明。</blockquote>
-              <p class="manage-desc">从项目根新开会话，额外读取前看宿主提供的完整指引和实际选用的 Skill。文件存在、手动补读或 AI 自述都不能证明自动加载。Claude Code 要支持 <code>AGENTS.md</code>，注意已有 <code>CLAUDE.md</code> 可能遮蔽入口。</p>
-            </article>
-            <article>
-              <h3>离线更新</h3>
-              <blockquote data-copy-label="离线更新">请先识别个人环境与当前项目的 EvoSpec 版本和安装范围，按管理指南离线更新。
-<span>https://github.com/kangapp/<wbr>EvoSpec/<wbr>blob/master/<wbr>docs/management.md</span>
-正式 0.1.2～0.5.3 均可一步直升 0.5.4，更早版本（0.1.0、0.1.1）按文档分步。逐步核实官方来源和 SHA-256，用旧安装目录外的新版程序完整路径检查、预览和更新，配套处理引导与关联 Skill。列出共享影响，保留手改并展示差异，等我确认范围再执行。每步复查版本和警告，说明未完成项，提醒我另开会话。不要动其他项目或手动副本。</blockquote>
-              <p class="manage-desc">CLI 不在线自更新。个人 Skill 可能由多个项目共用，其他项目的引导需分别核对。从受支持的旧版升级时，已选装的受管工具升至 1.3.0；若跨版引入新可选工具，预览会给出非阻塞提示与补装命令，默认不自动安装。请核实引导和六项核心的版本，别只看 CLI。</p>
-            </article>
-            <article>
-              <h3>仅停用本项目</h3>
-              <blockquote data-copy-label="仅停用本项目">请只停用当前项目的 EvoSpec 自动引导，保留 Skill、工具、个人配置和项目知识。
-<span>https://github.com/kangapp/<wbr>EvoSpec/<wbr>blob/master/<wbr>docs/management.md</span>
-预览将撤下的受管引导和共享入口涉及的宿主，等我确认再操作。完成后只读复查，说明保留了什么，提醒我新开会话。</blockquote>
-              <p class="manage-desc">旧会话可能仍有原指引。新会话里确认该项目不再自动采用，已安装的 Skill 仍可按需点名。</p>
-            </article>
-            <article>
-              <h3>卸载指定资源</h3>
-              <blockquote data-copy-label="卸载指定资源">请按管理指南帮我卸载 EvoSpec。先区分个人级和当前项目级，列出共享影响。
-<span>https://github.com/kangapp/<wbr>EvoSpec/<wbr>blob/master/<wbr>docs/management.md</span>
-项目完整卸载包含受管工具，只卸核心要保留工具。分开预览，等我选定并确认。仅移除确认范围内的受管资源，保留项目引导、项目知识、手改和手动副本。不改其他项目。完成后只读复查移除项和保留项，提醒我新开会话。</blockquote>
-              <p class="manage-desc">卸载后项目引导仍在。要撤下引导，另选「仅停用本项目」。个人资源可能供多个项目使用，个人完整卸载最后才移除自安装 CLI，可用同版便携程序复查。</p>
-            </article>
+        <div class="ledger-book">
+          <div class="ledger-book-head">
+            <span>evospec/</span>
+            <span>项目知识目录</span>
           </div>
-        </div>
-        <p class="home-note">本版没有正式发布者签名。SHA-256 只能帮助检查文件是否变化，遇到系统拦截请停止。Windows AMD64 已通过 GitHub <code>windows-latest</code> 全量单测与离线生命周期验证，个人桌面下载信誉与宿主加载待验。<a href="guide.html#manual">核验与手动命令</a> · <a href="guide.html#issues">警告与恢复</a> · <a href="https://github.com/kangapp/EvoSpec/blob/master/docs/management.md">完整参考 ↗</a></p>
-      </div>
-    </section>
-    <section class="home-section" id="knowledge">
-      <div class="wrap home-knowledge">
-        <div>
-          <h2>为什么这样协作</h2>
-          <ul class="home-principles">
-            <li><strong>给 AI 探索的空间。</strong>不把需求拆成固定问卷；AI 先查现场、找反例，在授权内自主设计、开发与自测。</li>
-            <li><strong>人只定关键取舍。</strong>方向、边界和是否接受交付由你拍板。小修直接完成并简记；正式变更跨阶段前确认，也可提前授权到明确终点（例如「按说定的范围做到能试用，要改变验收标准就先问我」）。</li>
-            <li><strong>共识随项目演化。</strong>验收以真实路径为准，确认交付后的规则才沉淀进项目，下次迭代直接从变化谈起。</li>
-          </ul>
-          <p class="home-links"><a href="philosophy.html">完整设计理念 →</a>　<a href="cases.html">图文案例 →</a></p>
-        </div>
-        <div>
-          <h2>下次从哪里继续</h2>
-          <p class="home-lead">换人、换会话或换工具，从项目根的 <strong>evospec/</strong> 读起。用 Markdown 与代码一起做版本管理，停用和卸载均会保留。</p>
-          <dl class="home-tree">
-            <div><dt>changes/</dt><dd>读对应 <code>change.md</code>，核对进展、授权和下一步。</dd></div>
-            <div><dt><a href="https://github.com/kangapp/EvoSpec/blob/master/evospec/specs/product.md">specs/</a></dt><dd>只合入已验证且你认可交付的规则和验收标准。</dd></div>
+          <dl>
+            <div><dt>guidance.md</dt><dd>启用时写入协作指引和版本。停用时撤下受管指引。</dd></div>
+            <div><dt>changes/</dt><dd>读对应 <code>change.md</code>，核对进展、授权终点和下一步。</dd></div>
+            <div><dt><a href="https://github.com/kangapp/EvoSpec/blob/master/evospec/specs/product.md">specs/</a></dt><dd>只合入已验证且你认可交付的长期规则与验收标准。</dd></div>
             <div><dt><a href="https://github.com/kangapp/EvoSpec/blob/master/evospec/architecture/overview.md">architecture/</a></dt><dd>随实现更新的系统结构与部署差异。</dd></div>
-            <div><dt><a href="https://github.com/kangapp/EvoSpec/blob/master/evospec/decision.md">decision.md</a></dt><dd>回看重大取舍和理由，判断今天还适不适用。</dd></div>
-            <div><dt>archive/ · devlog.md</dt><dd>已完成或终止的变更历史与开发时间线。</dd></div>
+            <div><dt><a href="https://github.com/kangapp/EvoSpec/blob/master/evospec/decision.md">decision.md</a></dt><dd>回看 <code>D-xxxx</code> 重大取舍和理由，判断今天还适不适用。</dd></div>
+            <div><dt>archive/</dt><dd>已完成或终止的变更记录。</dd></div>
+            <div><dt>devlog.md</dt><dd>轻量开发记录与归档摘要。</dd></div>
+            <div><dt>backlog.md</dt><dd>经同意留存的探索想法。</dd></div>
           </dl>
         </div>
       </div>
     </section>
   </main>
+
   <footer class="wrap bar">
-    <a class="brand" href="#top"><img src="assets/mark.svg" width="32" height="30" alt="">EvoSpec</a>
+    <a class="brand" href="#top"><img src="assets/mark.svg" width="30" height="28" alt="">EvoSpec</a>
     <div class="links">
       <a href="https://github.com/kangapp/EvoSpec/blob/master/README.en.md">English</a>
       <a href="https://github.com/kangapp/EvoSpec/blob/master/LICENSE">Apache 2.0</a>

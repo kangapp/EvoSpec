@@ -1,95 +1,198 @@
-// 先保留完整静态正文，再增强为标签页与选句复制区。
-let currentCopy
-const copyIcon = '<svg class="ico-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 5V3H3v13h2"/></svg>'
-const okIcon = '<svg class="ico-ok" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
+// 正式变更 5 环节水平交互轨（禁用 JS 时自然按序展开全部五环）
+for (const track of document.querySelectorAll('[data-stage-tabs]')) {
+  const panels = [...track.children]
+  const list = document.createElement('div')
+  list.setAttribute('role', 'tablist')
+  list.setAttribute('aria-label', track.dataset.stageTabs)
 
-for (const picker of document.querySelectorAll('.picker')) {
-  const prefix = picker.closest('section[id]')?.id || 'picker'
-  const choices = picker.querySelector('.choices')
-  const articles = [...picker.querySelectorAll('article')]
-  choices.setAttribute('role', 'tablist')
+  const footer = document.createElement('div')
+  footer.className = 'stage-footer'
+  const nextBtn = document.createElement('button')
+  nextBtn.type = 'button'
+  nextBtn.className = 'stage-next'
+  footer.append(nextBtn)
 
-  const buttons = articles.map((article, i) => {
-    const title = article.querySelector('h3').textContent
-    const tabId = prefix + '-tab-' + i
-    const panelId = prefix + '-panel-' + i
+  let current = 0
+  function choose(index) {
+    current = index
+    panels.forEach((panel, i) => {
+      panel.hidden = i !== index
+      tabs[i].tabIndex = i === index ? 0 : -1
+      tabs[i].setAttribute('aria-selected', String(i === index))
+    })
+    const nextIndex = (index + 1) % panels.length
+    nextBtn.textContent = index < panels.length - 1
+      ? '下一环节：' + panels[nextIndex].dataset.stage + ' →'
+      : '回到首环节：' + panels[0].dataset.stage + ' ↺'
+  }
+
+  nextBtn.onclick = () => {
+    const nextIndex = (current + 1) % panels.length
+    choose(nextIndex)
+    tabs[nextIndex].focus()
+  }
+
+  const tabs = panels.map((panel, i) => {
     const button = document.createElement('button')
     button.type = 'button'
-    button.id = tabId
+    panel.id ||= 'stage-' + (i + 1)
+    button.id = panel.id + '-tab'
+    button.textContent = panel.dataset.stage
     button.setAttribute('role', 'tab')
-    button.setAttribute('aria-controls', panelId)
-    button.textContent = title
-    article.id = panelId
-    article.setAttribute('role', 'tabpanel')
-    article.setAttribute('aria-labelledby', tabId)
-    button.addEventListener('click', () => show(i))
-    button.addEventListener('keydown', e => {
-      let next = -1
-      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (i + 1) % articles.length
-      else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (i - 1 + articles.length) % articles.length
-      else if (e.key === 'Home') next = 0
-      else if (e.key === 'End') next = articles.length - 1
-      if (next < 0) return
-      e.preventDefault()
-      show(next)
-      buttons[next].focus()
-    })
-    choices.append(button)
+    button.setAttribute('aria-controls', panel.id)
+    panel.setAttribute('role', 'tabpanel')
+    panel.setAttribute('aria-labelledby', button.id)
+    button.onclick = () => choose(i)
+    button.onkeydown = event => {
+      const map = {
+        ArrowRight: (i + 1) % panels.length,
+        ArrowLeft: (i + panels.length - 1) % panels.length,
+        Home: 0,
+        End: panels.length - 1,
+      }
+      if (map[event.key] === undefined) return
+      event.preventDefault()
+      choose(map[event.key])
+      tabs[map[event.key]].focus()
+    }
+    list.append(button)
     return button
   })
 
-  function show(index) {
-    articles.forEach((article, i) => {
-      const selected = i === index
-      article.hidden = !selected
-      buttons[i].setAttribute('aria-selected', String(selected))
-      buttons[i].tabIndex = selected ? 0 : -1
+  track.prepend(list)
+  track.append(footer)
+  const start = panels.findIndex(p => p.hasAttribute('data-start'))
+  choose(start >= 0 ? start : 0)
+}
+
+// 话术视图切换（五个实战场景 / 单点快查）
+for (const group of document.querySelectorAll('[data-mode-tabs]')) {
+  const panels = [...group.children]
+  const list = document.createElement('div')
+  list.setAttribute('role', 'tablist')
+  list.setAttribute('aria-label', group.dataset.modeTabs)
+
+  function choose(index) {
+    panels.forEach((panel, i) => {
+      panel.hidden = i !== index
+      tabs[i].tabIndex = i === index ? 0 : -1
+      tabs[i].setAttribute('aria-selected', String(i === index))
     })
-    resetCopy()
   }
 
-  show(0)
-  picker.classList.add('ready')
-}
-
-function resetCopy() {
-  if (!currentCopy) return
-  const selection = window.getSelection()
-  if (selection && selection.anchorNode && currentCopy.previousElementSibling.contains(selection.anchorNode)) {
-    selection.removeAllRanges()
-  }
-  delete currentCopy.dataset.state
-  currentCopy.querySelector('.copy-label').textContent = '复制原文'
-  currentCopy = null
-}
-
-for (const quote of document.querySelectorAll('blockquote')) {
-  const label = quote.dataset.copyLabel || quote.closest('article')?.querySelector('h3')?.textContent || '提示词'
-  const button = document.createElement('button')
-  button.type = 'button'
-  button.className = 'copy'
-  button.setAttribute('aria-label', '复制「' + label + '」提示词')
-  button.innerHTML = copyIcon + okIcon + '<span class="copy-label" aria-live="polite">复制原文</span>'
-  const status = button.querySelector('.copy-label')
-  quote.after(button)
-  button.addEventListener('click', async () => {
-    resetCopy()
-    currentCopy = button
-    try {
-      await navigator.clipboard.writeText(quote.textContent)
-      if (currentCopy === button) {
-        button.dataset.state = 'copied'
-        status.textContent = '已复制'
+  const tabs = panels.map((panel, i) => {
+    const button = document.createElement('button')
+    button.type = 'button'
+    panel.id ||= 'mode-' + i
+    button.id = panel.id + '-tab'
+    button.textContent = panel.dataset.title
+    button.setAttribute('role', 'tab')
+    button.setAttribute('aria-controls', panel.id)
+    panel.setAttribute('role', 'tabpanel')
+    panel.setAttribute('aria-labelledby', button.id)
+    button.onclick = () => choose(i)
+    button.onkeydown = event => {
+      const map = {
+        ArrowRight: (i + 1) % panels.length,
+        ArrowLeft: (i + panels.length - 1) % panels.length,
+        Home: 0,
+        End: panels.length - 1,
       }
-    } catch {
-      if (currentCopy !== button) return
-      const range = document.createRange()
-      range.selectNodeContents(quote)
-      const selection = window.getSelection()
-      selection.removeAllRanges()
-      selection.addRange(range)
-      button.dataset.state = 'manual'
-      status.textContent = '请手动复制'
+      if (map[event.key] === undefined) return
+      event.preventDefault()
+      choose(map[event.key])
+      tabs[map[event.key]].focus()
+    }
+    list.append(button)
+    return button
+  })
+
+  group.prepend(list)
+  const initial = panels.findIndex(panel => '#' + panel.id === location.hash)
+  choose(initial >= 0 ? initial : 0)
+}
+
+// 五个实战场景工作台
+for (const desk of document.querySelectorAll('[data-scene-tabs]')) {
+  const panels = [...desk.children]
+  const list = document.createElement('div')
+  list.setAttribute('role', 'tablist')
+  list.setAttribute('aria-label', desk.dataset.sceneTabs)
+  list.setAttribute('aria-orientation', 'vertical')
+
+  function choose(index) {
+    panels.forEach((panel, i) => {
+      panel.hidden = i !== index
+      tabs[i].tabIndex = i === index ? 0 : -1
+      tabs[i].setAttribute('aria-selected', String(i === index))
+    })
+  }
+
+  const tabs = panels.map((panel, i) => {
+    const button = document.createElement('button')
+    button.type = 'button'
+    panel.id ||= 'scene-panel-' + (i + 1)
+    button.id = panel.id + '-tab'
+    const strong = document.createElement('strong')
+    strong.textContent = panel.dataset.title
+    const small = document.createElement('small')
+    small.textContent = panel.dataset.sub || ''
+    button.append(strong, small)
+    button.setAttribute('role', 'tab')
+    button.setAttribute('aria-controls', panel.id)
+    panel.setAttribute('role', 'tabpanel')
+    panel.setAttribute('aria-labelledby', button.id)
+    button.onclick = () => choose(i)
+    button.onkeydown = event => {
+      const map = {
+        ArrowDown: (i + 1) % panels.length,
+        ArrowRight: (i + 1) % panels.length,
+        ArrowUp: (i + panels.length - 1) % panels.length,
+        ArrowLeft: (i + panels.length - 1) % panels.length,
+        Home: 0,
+        End: panels.length - 1,
+      }
+      if (map[event.key] === undefined) return
+      event.preventDefault()
+      choose(map[event.key])
+      tabs[map[event.key]].focus()
+    }
+    list.append(button)
+    return button
+  })
+
+  desk.prepend(list)
+  choose(0)
+}
+
+// 单点快查下拉选择器（保留无 JS 时完整展开）
+const lookup = document.querySelector('.lookup')
+if (lookup) {
+  const entries = [...lookup.children]
+  const select = document.createElement('select')
+  select.setAttribute('aria-label', '按核心能力或只读工具查话术')
+  for (const [i, entry] of entries.entries()) {
+    const category = entry.dataset.category
+    if (select.lastElementChild?.label !== category) {
+      const group = document.createElement('optgroup')
+      group.label = category
+      select.append(group)
+    }
+    select.lastElementChild.append(new Option(entry.querySelector('h3').textContent, i))
+  }
+  select.onchange = () => entries.forEach((entry, i) => entry.hidden = i !== select.selectedIndex)
+  lookup.prepend(select)
+  select.onchange()
+}
+
+// 同组手风琴展开时，确保标题不被粘性顶栏遮挡
+for (const item of document.querySelectorAll('details[name]')) {
+  item.addEventListener('toggle', () => {
+    if (!item.open) return
+    const { top, bottom } = item.getBoundingClientRect()
+    const headerHeight = document.querySelector('header')?.offsetHeight || 72
+    if (top < headerHeight || bottom > innerHeight) {
+      item.scrollIntoView({ block: 'start' })
     }
   })
 }
