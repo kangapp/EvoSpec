@@ -17,6 +17,7 @@ func TestToolRelease(t *testing.T) {
 		{"challenge", 7, "scripts/check.py", "scripts/check.py"},
 		{"sharpen", 2, "", "SKILL.md"},
 		{"design-check", 3, "scripts/design-lint.mjs", "scripts/design-lint.mjs"},
+		{"review", 2, "", "SKILL.md"},
 	}
 	for _, tc := range cases {
 		files, receipt, err := BuildTool(tc.key, "project", "")
@@ -60,11 +61,14 @@ func TestToolRelease(t *testing.T) {
 }
 
 func TestNewToolsSince(t *testing.T) {
-	if got := NewToolsSinceTool("1.0.3"); len(got) != 2 || got[0] != "sharpen" || got[1] != "design-check" {
-		t.Fatalf("NewToolsSinceTool(1.0.3) = %v, want [sharpen design-check]", got)
+	if got := NewToolsSinceTool("1.0.3"); len(got) != 3 || got[0] != "sharpen" || got[1] != "design-check" || got[2] != "review" {
+		t.Fatalf("NewToolsSinceTool(1.0.3) = %v, want [sharpen design-check review]", got)
 	}
-	if got := NewToolsSinceTool("1.1.0"); len(got) != 1 || got[0] != "design-check" {
-		t.Fatalf("NewToolsSinceTool(1.1.0) = %v, want [design-check]", got)
+	if got := NewToolsSinceTool("1.1.0"); len(got) != 2 || got[0] != "design-check" || got[1] != "review" {
+		t.Fatalf("NewToolsSinceTool(1.1.0) = %v, want [design-check review]", got)
+	}
+	if got := NewToolsSinceTool("1.2.0"); len(got) != 1 || got[0] != "review" {
+		t.Fatalf("NewToolsSinceTool(1.2.0) = %v, want [review]", got)
 	}
 	if got := NewToolsSinceTool(ToolVersion()); len(got) != 0 {
 		t.Fatalf("NewToolsSinceTool(current) = %v, want empty", got)

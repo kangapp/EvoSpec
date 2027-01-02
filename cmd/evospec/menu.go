@@ -405,6 +405,7 @@ var toolLabel = map[string]string{
 	"challenge":    resources.ToolLabel("challenge"),
 	"sharpen":      resources.ToolLabel("sharpen"),
 	"design-check": resources.ToolLabel("design-check"),
+	"review":       resources.ToolLabel("review"),
 }
 
 func (c *console) toolScope() string {
@@ -432,6 +433,7 @@ func (c *console) selectTools(o *manage.Options, choices []string, optional bool
 			"challenge":    "显示已保存，重新打开后还有最后一笔吗？",
 			"sharpen":      "口语化想法说不全，先结合项目翻译并确认再动手",
 			"design-check": "多视口只读体检页面对比度、溢出与 AI 模板味信号",
+			"review":       "对照决策与验收标准做只读红队复核与测试真实性审计",
 		}[key]
 		mark := ""
 		if slices.Contains(o.Tools, key) {

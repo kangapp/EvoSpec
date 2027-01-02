@@ -151,3 +151,30 @@ func TestShardFIFODoesNotBlock(t *testing.T) {
 		})
 	}
 }
+
+func TestCheckChangesFIFODoesNotBlock(t *testing.T) {
+	root := t.TempDir()
+	fifo := filepath.Join(root, "evospec", "changes", "0001-pipe", "change.md")
+	if err := os.MkdirAll(filepath.Dir(fifo), 0755); err != nil {
+		t.Fatal(err)
+	}
+	if err := syscall.Mkfifo(fifo, 0644); err != nil {
+		t.Fatal(err)
+	}
+	done := make(chan ChangesReport, 1)
+	go func() {
+		r, err := CheckChanges(root)
+		if err != nil {
+			t.Errorf("%v", err)
+		}
+		done <- r
+	}()
+	select {
+	case r := <-done:
+		if len(r.Entries) != 1 || r.Entries[0].State != StateUnsafe {
+			t.Fatalf("changes fifo should be unsafe: %+v", r.Entries)
+		}
+	case <-time.After(2 * time.Second):
+		t.Fatal("CheckChanges blocked on FIFO")
+	}
+}

@@ -1,0 +1,7 @@
+interface:
+  display_name: "EvoSpec 变更复核"
+  short_description: "对照项目决策、规格与验收标准对本次改动做严格只读的红队复核与测试真实性审计"
+  default_prompt: "使用 $evospec-review 对当前改动执行只读红队复核与测试真实性审计，不修改原文件。"
+
+policy:
+  allow_implicit_invocation: false

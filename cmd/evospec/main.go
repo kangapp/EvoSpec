@@ -30,13 +30,13 @@ const usage = `EvoSpec  ·  本地安装与项目接入
 用法   evospec <操作> [对象] [选项]
   install    [skills|tools|cli]           默认安装六项核心，可选装工具，cli 仅安装程序
   enable     [guidance]                   启用项目，可仅接入引导
-  check      [skills|tools|guidance|cli|knowledge]  只读检查
+  check      [skills|tools|guidance|cli|knowledge|changes]  只读检查
   hook       reminder [--project <目录>] [--json]  只读提醒，未启用时静默
   update     [skills|tools|guidance|cli]  用当前程序更新已有安装，默认只更新个人环境
   disable    [guidance]                   停用项目，保留资源和项目知识
   uninstall  [skills|tools|cli]           完整卸载包括同范围 CLI 管理的工具
 
-选装   --tool impact|challenge|sharpen|design-check   影响分析、检验判断、想法翻译或界面体检，可重复。安装后仅明确点名使用
+选装   --tool impact|challenge|sharpen|design-check|review   影响分析、检验判断、想法翻译、界面体检或变更复核，可重复。安装后仅明确点名使用
        install 和 enable 可附加 --tool。单装或移除用 install/uninstall tools 并指定名称
        check tools 查看全部可选工具。update tools 只更新已安装的受管工具
 迁移   uninstall --scope project 也移除受管工具。仅卸核心用 uninstall skills --scope project
@@ -142,6 +142,9 @@ func run(args []string, in io.Reader, out io.Writer, terminal bool) int {
 	if o.Operation == "check" && o.Object == "knowledge" {
 		return ui.finish(o, runKnowledgeCheck(o))
 	}
+	if o.Operation == "check" && o.Object == "changes" {
+		return ui.finish(o, runChangesCheck(o))
+	}
 	if o.Operation == "hook" {
 		return ui.hook(o, args)
 	}
@@ -187,7 +190,7 @@ var scopeLabel = map[string]string{"user": "个人", "project": "项目"}
 func (c *console) print(r manage.Report, final bool) {
 	println := func(s string) { fmt.Fprintln(c.out, s) }
 	states := map[string]string{"planned": "拟执行", "blocked": "待决定", "unchanged": "无变化", "created": "已新增", "updated": "已更新", "removed": "已移除", "preserved": "已保留", "restored": "已恢复原件", "unverified": "待核实", "failed": "未完成"}
-	labels := map[string]string{"skills": "Skill", "guidance": "引导", "cli": "CLI", "project": "项目", "host": "宿主", "knowledge": "知识"}
+	labels := map[string]string{"skills": "Skill", "guidance": "引导", "cli": "CLI", "project": "项目", "host": "宿主", "knowledge": "知识", "changes": "变更"}
 	if r.Mode == "preview" {
 		println("操作预览 · 尚未写入")
 	}

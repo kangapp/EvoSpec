@@ -59,7 +59,7 @@ func TestToolsOnlyAndOwnership(t *testing.T) {
 		}
 	}
 	r := request(t, 0, "check", "tools", "--host", "codex", "--scope", "project")
-	if len(r.Results) != 4 || r.Results[0].Version != resources.ToolVersion() || r.Results[1].State != "missing" || r.Results[2].State != "missing" || r.Results[3].State != "missing" {
+	if len(r.Results) != 5 || r.Results[0].Version != resources.ToolVersion() || r.Results[1].State != "missing" || r.Results[2].State != "missing" || r.Results[3].State != "missing" || r.Results[4].State != "missing" {
 		t.Fatal(r)
 	}
 	request(t, 2, "uninstall", "tools", "--scope", "project", "--host", "codex", "--tool", "impact")
@@ -191,5 +191,32 @@ func TestDesignCheckToolLifecycle(t *testing.T) {
 	request(t, 0, "uninstall", "tools", "--scope", "project", "--host", "codex", "--host", "cursor", "--tool", "design-check")
 	if hosts.Exists(".agents/skills/evospec-design-check") || hosts.Exists(".agents/evospec-design-check.json") {
 		t.Fatal("design-check leftovers")
+	}
+}
+
+func TestReviewToolLifecycle(t *testing.T) {
+	home, _ := env(t)
+	request(t, 0, "install", "tools", "--scope", "project", "--host", "codex", "--tool", "review")
+	if !hosts.Exists(".agents/skills/evospec-review/SKILL.md") ||
+		!hosts.Exists(".agents/skills/evospec-review/agents/openai.yaml") ||
+		!hosts.Exists(".agents/skills/evospec-review/evospec.json") ||
+		!hosts.Exists(".agents/evospec-review.json") ||
+		hosts.Exists(".agents/skills/evospec-review/scripts") ||
+		hosts.Exists(".agents/skills/evospec-impact") ||
+		hosts.Exists("AGENTS.md") ||
+		hosts.Exists(filepath.Join(home, ".agents")) {
+		t.Fatal("unexpected review installation layout")
+	}
+	if r := request(t, 0, "install", "tools", "--scope", "project", "--host", "codex", "--tool", "review"); r.Changed {
+		t.Fatal("repeat review install should be idempotent")
+	}
+	r := request(t, 0, "check", "tools", "--scope", "project", "--host", "codex", "--tool", "review")
+	if len(r.Results) != 1 || r.Results[0].Tool != "review" || r.Results[0].State != "complete" || r.Results[0].Version != resources.ToolVersion() {
+		t.Fatal(r)
+	}
+	request(t, 2, "uninstall", "tools", "--scope", "project", "--host", "codex", "--tool", "review")
+	request(t, 0, "uninstall", "tools", "--scope", "project", "--host", "codex", "--host", "cursor", "--tool", "review")
+	if hosts.Exists(".agents/skills/evospec-review") || hosts.Exists(".agents/evospec-review.json") {
+		t.Fatal("review leftovers")
 	}
 }

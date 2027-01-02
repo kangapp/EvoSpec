@@ -13,6 +13,7 @@ IMPACT = TOOLS / "evospec-impact"
 CHALLENGE = TOOLS / "evospec-challenge"
 SHARPEN = TOOLS / "evospec-sharpen"
 DESIGN_CHECK = TOOLS / "evospec-design-check"
+REVIEW = TOOLS / "evospec-review"
 
 
 class Behavior(unittest.TestCase):
@@ -27,6 +28,16 @@ class Behavior(unittest.TestCase):
         self.assertIn("开始前先确认用户是否明确点名本工具", skill)
         self.assertIn("allow_implicit_invocation: false", yaml)
         self.assertFalse((SHARPEN / "scripts").exists())
+
+    def test_review_layout_and_guard(self):
+        skill = (REVIEW / "SKILL.md").read_text(encoding="utf-8")
+        yaml = (REVIEW / "agents/openai.yaml").read_text(encoding="utf-8")
+        self.assertIn("name: evospec-review", skill)
+        self.assertIn("开始前先确认用户是否明确点名本工具", skill)
+        self.assertIn("严格只读", skill)
+        self.assertIn("allow_implicit_invocation: false", yaml)
+        self.assertFalse((REVIEW / "scripts").exists())
+        self.assertFalse((REVIEW / "references").exists())
 
     def test_design_check_layout_guard_and_script(self):
         skill = (DESIGN_CHECK / "SKILL.md").read_text(encoding="utf-8")

@@ -1,5 +1,5 @@
 {
-  "current": "1.2.0",
+  "current": "1.3.0",
   "releases": {
     "1.0.0": {
       "evospec-impact": "ae0c8aee9de0a2af13db474e9c19cd7119ccac58b56ae72e6a717339a8e63fab",
@@ -27,6 +27,13 @@
       "evospec-challenge": "f17da7b804e0e230c992a7814d5862c7543a6aaf5fe975121402f358411f8508",
       "evospec-sharpen": "ba0a34714b39799fd3ca98315a4c76ea262d6f0a3efac59664c725beb851d6ed",
       "evospec-design-check": "ff13c39fc477f3660630952334aca89bd26a23669597cd1e04fe353ab71e28c2"
+    },
+    "1.3.0": {
+      "evospec-impact": "f54adde85cc44de5290e71900c6fb8f4909059e8d44e48304aaf7b3c7f6e3b29",
+      "evospec-challenge": "3330d9c7c5148ae178caaa4fa0f422fc0f5dbdf1d93d24b81cc5cc17565ff5a9",
+      "evospec-sharpen": "545c581c5f09f6f6e564f68f7aea45c2169cd41ae7570b56740de4c301a465d1",
+      "evospec-design-check": "881e825687fca1ae7beafd991e708897822e89a8903d8e70f1f5499eeb556007",
+      "evospec-review": "97b4925659950ca617bc98642ebe9c7df6f9ba4c05dbc042771c8b2c1bf683be"
     }
   }
 }

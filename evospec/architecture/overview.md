@@ -18,7 +18,7 @@
             └─ 按需维护该项目的 evospec/ 知识与变更记录
 ```
 
-管理程序没有常驻进程、调用模型、在线获取版本或解释自然语言冲突的环节。它不创建或修改用户项目的规格与变更，也不从项目知识推断启用；仅在用户显式执行 `check knowledge` 时，由独立的 `internal/knowledge` 包对 `evospec/` 做只读的确定性核对（链接与 GFM 锚点、编号唯一性、归档时间线引用与软链/文本安全）。阶段、授权和验收依靠宿主 AI 执行共创约定，不由 CLI 状态机控制。
+管理程序没有常驻进程、调用模型、在线获取版本或解释自然语言冲突的环节。它不创建或修改用户项目的规格与变更，也不从项目知识推断启用；仅在用户显式执行 `check knowledge` 或 `check changes` 时，由独立的 `internal/knowledge` 包对 `evospec/` 做只读的确定性核对（链接与 GFM 锚点、编号唯一性、归档时间线引用、软链/文本安全，以及 `changes/*/change.md` 约定首行的只读态势总览）。阶段、授权和验收依靠宿主 AI 执行共创约定，不由 CLI 状态机控制。
 
 ## 内容如何到达宿主
 
@@ -34,9 +34,9 @@
 
 ## 独立工具包
 
-[工具包 v1.2.0](../../resources/tools/README.md)（开发态在 `resources/tools/` 单独维护，随 CLI 内嵌）包含四项按需点名工具：`evospec-impact`、`evospec-challenge`、纯文本的 `evospec-sharpen` 与只读多视口界面体检工具 `evospec-design-check`。用户可指定入口文件或自行放入宿主的 Skill 目录。前两项各自携带说明、参考资料和 Python 3 标准库脚本，`evospec-sharpen` 仅含 `SKILL.md` 与 `agents/openai.yaml`，`evospec-design-check` 含 `SKILL.md`、`agents/openai.yaml` 与零 npm 依赖的 `scripts/design-lint.mjs`（需 Node.js 22+ 与本机 Chrome/Chromium/Edge，本地临时静态服务仅绑定 `127.0.0.1` 并做 `realpathSync` 防越界，缺环境时返回 `status="unavailable"` 优雅降级）。四项的 Codex `agents/openai.yaml` 均关闭隐式调用；其他宿主的自动发现与调用开关未验证，公共守门依靠 `SKILL.md` 正文开头条件。
+[工具包 v1.3.0](../../resources/tools/README.md)（开发态在 `resources/tools/` 单独维护，随 CLI 内嵌）包含五项按需点名工具：`evospec-impact`、`evospec-challenge`、纯文本的 `evospec-sharpen`、只读多视口界面体检工具 `evospec-design-check` 与纯文本只读变更红队复核工具 `evospec-review`。用户可指定入口文件或自行放入宿主的 Skill 目录。前两项各自携带说明、参考资料和 Python 3 标准库脚本，`evospec-sharpen` 与 `evospec-review` 仅含 `SKILL.md` 与 `agents/openai.yaml`，`evospec-design-check` 含 `SKILL.md`、`agents/openai.yaml` 与零 npm 依赖的 `scripts/design-lint.mjs`（需 Node.js 22+ 与本机 Chrome/Chromium/Edge，本地临时静态服务仅绑定 `127.0.0.1` 并做 `realpathSync` 防越界，缺环境时返回 `status="unavailable"` 优雅降级）。五项的 Codex `agents/openai.yaml` 均关闭隐式调用；其他宿主的自动发现与调用开关未验证，公共守门依靠 `SKILL.md` 正文开头条件。
 
-程序从同一份源码嵌入四项工具的入口、YAML、专题和脚本，排除包说明、自测和缓存。[组装与检查](../../resources/tools.go)分别验证[独立发行摘要](../../resources/tool-releases.json)（保留 `1.0.0`～`1.1.0` 历史摘要并新增 `1.2.0`）、目录内清单和目录外的范围记录。随机安装标识关联两处，更新时沿用。团队克隆可以保留管理关系，单独复制目录或手放同版原件不自动接管。记录不证明外部项目可信。
+程序从同一份源码嵌入五项工具的入口、YAML、专题和脚本，排除包说明、自测和缓存。[组装与检查](../../resources/tools.go)分别验证[独立发行摘要](../../resources/tool-releases.json)（保留 `1.0.0`～`1.2.0` 历史摘要并新增 `1.3.0`）、目录内清单和目录外的范围记录。随机安装标识关联两处，更新时沿用。团队克隆可以保留管理关系，单独复制目录或手放同版原件不自动接管。记录不证明外部项目可信。
 
 [工具计划](../../internal/manage/tools.go)按工具和实际位置处理，先规划原生路径，再合并 Cursor 可复用的目标。每项的目录和记录同组执行、复核和恢复，独立于六项核心及引导的配套更新。单独管理工具跳过核心组装。完整卸载在个人 CLI 之前处理受管工具，个人 CLI 更新也复查尚不能核实的工具。
 
@@ -48,7 +48,7 @@
 
 [发行基线](../../resources/baseline.go)从内嵌资源生成，维护自 `0.1.2` 起所有经正式发布核实的历代资源摘要表 [baselines.json](../../resources/baselines.json)（覆盖 `0.1.2` 至 `0.5.2`，含五项到六项核心扩展），支持离线一步配套升级；所有早于当前版本的旧资源均须精确命中对应历史基线，未收录旧稿与同号异稿均拒绝放行。更早版本（`0.1.0`、`0.1.1`）仍按顺序分步迁移，详见[分步升级](../../docs/management.md#更早版本)。[更新计划](../../internal/manage/update.go)区分共同使用与继续管理，按跨版路径累计兼容性判断并协调须配套的引导与 Skill；索引指向的 `evospec/guidance.md` 缺失、损坏或未知时阻止单侧 Skill 更新；跨版引入旧版未携带的新可选工具且目标范围尚未安装时通过非阻塞 `warnings` 预告与给出补装命令（不自动安装）。缺少关联范围的授权时保留整组，独立的个人 CLI 仍可能完成更新并返回 `partial`。已有安装缺整份目录时先确认恢复影响。默认更新保留仍需管理未知旧内容的个人程序。
 
-[知识库只读体检](../../internal/knowledge)在 [main.go](../../cmd/evospec/main.go) 中于 `manage.Prepare` 之前独立分流 `check knowledge`，不导入 `internal/manage`。底层以 Go `os.OpenRoot` 和逐段 POSIX 软链解析防越界与 FIFO 阻塞，复用 `walk()` 安全文件集合按逻辑路径核对相对链接与 GFM 锚点，按物理文件在 `evospec/specs/**/acceptance.md` 集合内去重查撞号，并原生支持 `evospec/devlog/*.md` 归档链接精确覆盖与 `evospec/decisions/*.md` 跨分卷全局 `D-xxxx` 撞号检测（单文件项目完全向后兼容）；输出沿用 JSON Schema 1 与 `IN-029`（检查完成统一返回 `success`，客观缺陷记入 `results[]`）。同层另独立分流纯只读的 [hook reminder](../../cmd/evospec/hook.go)（复用于 [internal/manage/hook.go](../../internal/manage/hook.go)），使用专属 Schema 1 包装不改动 `manage.Result`，未启用静默退出 `0`，异常与 FIFO 返回 `review_required` 且不伪造版本。
+[知识库只读体检](../../internal/knowledge)在 [main.go](../../cmd/evospec/main.go) 中于 `manage.Prepare` 之前独立分流 `check knowledge` 与 `check changes`，不导入 `internal/manage`。底层以 Go `os.OpenRoot` 和逐段 POSIX 软链解析防越界与 FIFO 阻塞，复用 `walk()` 安全文件集合按逻辑路径核对相对链接与 GFM 锚点，按物理文件在 `evospec/specs/**/acceptance.md` 集合内去重查撞号，原生支持 `evospec/devlog/*.md` 归档链接精确覆盖与 `evospec/decisions/*.md` 跨分卷全局 `D-xxxx` 撞号检测（单文件项目完全向后兼容），并由 `CheckChanges` 只读扫描 `evospec/changes/*/change.md` 确定性解析现代“阶段 · 状态”与首版“开发阶段：X ｜ 执行状态：Y”首行（非标准诚实标 `unparsed`）；输出沿用 JSON Schema 1 与 `IN-029`（检查完成统一返回 `success`，客观发现或解析条目记入 `results[]`）。同层另独立分流纯只读的 [hook reminder](../../cmd/evospec/hook.go)（复用于 [internal/manage/hook.go](../../internal/manage/hook.go)），使用专属 Schema 1 包装不改动 `manage.Result`，未启用静默退出 `0`，异常与 FIFO 返回 `review_required` 且不伪造版本。
 
 [文件操作](../../internal/platform)按组暂存，核实旧件后在同卷换入，回读目标及原件。六个 Skill 作为一组，项目引导可以独立使用。跨组部分成功会单独返回。发生冲突时只恢复可确认的现场，遇到并发编辑保留双方和恢复位置。文件系统能力决定能否交换或需要分步移动，未提供跨卷事务或后台恢复服务。
 

@@ -31,6 +31,8 @@
 | [D-0019 · 国际化分期推进，先落英文门面、待 Eval 护航后再评估双语资源包](#d-0019--国际化分期推进先落英文门面待-eval-护航后再评估双语资源包) | 生效（0.5.0 候选） | 依托 0020 Eval |
 | [D-0020 · 新增纯文本独立工具 evospec-sharpen（想法翻译）](#d-0020--新增纯文本独立工具-evospec-sharpen想法翻译) | 生效（0.5.2 / 工具包 1.1.0） | 续 D-0009 / D-0010 |
 | [D-0021 · 新增零依赖只读独立工具 evospec-design-check（界面体检）](#d-0021--新增零依赖只读独立工具-evospec-design-check界面体检) | 生效（开发态，工具包 1.2.0） | 续 D-0008 / D-0010 / D-0020 |
+| [D-0022 · CLI 扩展纯只读在途变更态势总览 evospec check changes](#d-0022--cli-扩展纯只读在途变更态势总览-evospec-check-changes) | 生效（开发态） | 续 D-0014 |
+| [D-0023 · 新增纯文本独立只读工具 evospec-review（变更复核）](#d-0023--新增纯文本独立只读工具-evospec-review变更复核) | 生效（开发态，工具包 1.3.0） | 续 D-0010 / D-0020 / D-0021 |
 
 ## 首版设计
 
@@ -231,3 +233,15 @@ CLI 仍不创建、修改、修复或删除任何项目知识，不解释自然�
 2027-01-02 · 已确认并完成交付（[0025 归档](archive/2027-01-02-0025-design-check-tool/change.md)，工具包自 `1.2.0` 起生效）。延续 [D-0008](#d-0008--完整设计委托默认包含制作与精修)（不锁死单一审美）、[D-0010](#d-0010--内嵌工具供离线选装) 与核心六项零运行环境依赖承诺：[0024 对照实证](archive/2027-01-02-0024-design-ux-and-lint/change.md)表明，即便纯文本升级后的 `evospec-design` 已大幅降低模板味，模型仅靠肉眼看图在局部改造时仍稳定漏检隐蔽对比度跌破 `4.5:1`（如去白底后 `4.76:1 → 4.39:1`）及窄屏表单 `14px` 缩放隐患；而若将 Node + Chrome 脚本塞入核心 `evospec-design`，又会破坏 `bundle.go` 的纯 `.md` 校验与默认零运行时承诺。
 
 选择将其作为第 4 项**显式点名、严格只读**的独立可选工具（`resources/tools/evospec-design-check/`，`--tool design-check`），采用极简 3 文件形态（`SKILL.md` + `agents/openai.yaml` + 零 npm 依赖的 Node 22+ CDP 脚本 `scripts/design-lint.mjs`）：严格区分硬底线（`errors`）与可结合题材附理由保留的模板味信号（`signals`），本地临时静态服务仅绑定 `127.0.0.1` 并防软链穿越，缺 Node 22+ 或本机浏览器时返回 `status: "unavailable"` 优雅降级为静态核查。放弃放宽 `bundle.go` 将脚本纳入核心 `evospec-design` 或引入录屏/生图/npm 依赖；接受用户须自行具备本机 Node 22+ 与浏览器方能跑通实测以及工具包升至 `1.2.0` 的维护成本，旧版（`1.0.0`～`1.1.0`）升级绝不自动补装未选的 `design-check`。
+
+### D-0022 · CLI 扩展纯只读在途变更态势总览 `evospec check changes`
+
+2027-01-02 · 已确认并完成交付（[0027 归档](archive/2027-01-02-0027-cli-check-changes/change.md)）。延续 [D-0014](#d-0014--cli-提供项目知识库的确定性只读体检) 的只读确定性边界：多变更并行与跨会话接续时，逐目录打开 `change.md` 才能看清全局在途态势存在明显认知成本。
+
+选择在 `check` 命令族下新增纯只读直接命令 `evospec check changes`（复用 `internal/knowledge/` 的 `os.OpenRoot` 与 POSIX 软链/FIFO 防护），仅确定性解析现代“阶段 · 状态”首行与首版“开发阶段：X ｜ 执行状态：Y”历史首行，非标准格式诚实标 `unparsed`；延续 JSON Schema 1 与 `IN-029` 退出码语义，裸 `evospec check` 行为不变。放弃新增顶级 `status` 动词、引入任务状态机或强制要求 `change.md` 添加 YAML frontmatter；接受自由文本手写入口显示为 `unparsed` 需人工查阅的边界。
+
+### D-0023 · 新增纯文本独立只读工具 `evospec-review`（变更复核）
+
+2027-01-02 · 已确认并完成交付（[0028 归档](archive/2027-01-02-0028-review-tool/change.md)，工具包自 `1.3.0` 起生效）。延续 [D-0010](#d-0010--内嵌工具供离线选装)、[D-0020](#d-0020--新增纯文本独立工具-evospec-sharpen想法翻译) 与 [D-0021](#d-0021--新增零依赖只读独立工具-evospec-design-check界面体检)：[0028 多 Agent 对照实证](archive/2027-01-02-0028-review-tool/change.md)表明，在验收或合并前加载专职的变更红队复核指导，能稳定比常规审查额外拆出「需人确认取舍（扩围/替代旧决定）」层、主动用基线测试回打当前代码并捕捉软链逃逸等隐蔽风险，且守门反例 2/2 零误触发。
+
+选择将其作为第 5 项**显式点名、严格只读**的独立可选工具（`resources/tools/evospec-review/`，`--tool review`），采用纯文本 2 文件形态（`SKILL.md` + `agents/openai.yaml` 关闭隐式调用），聚焦“历史红线与违约扩围 / 测试真实性反假绿灯 / 工程高危边界”三维核查，不与宿主通用代码风格 `/review` 重复，也不增第 7 项核心 Skill；同期“只读根因定位（`evospec-debug`）”暂缓观察。接受工具包升至 `1.3.0` 的轻度维护成本，旧版（`1.0.0`～`1.2.0`）升级绝不自动补装未选的 `review`，仅通过非阻塞警告预告补装命令。

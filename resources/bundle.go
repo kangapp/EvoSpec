@@ -31,6 +31,7 @@ var Guide = LF(rawGuide)
 //go:embed tools/evospec-challenge/SKILL.md tools/evospec-challenge/agents/openai.yaml tools/evospec-challenge/references/*.md tools/evospec-challenge/scripts/*.py
 //go:embed tools/evospec-sharpen/SKILL.md tools/evospec-sharpen/agents/openai.yaml
 //go:embed tools/evospec-design-check/SKILL.md tools/evospec-design-check/agents/openai.yaml tools/evospec-design-check/scripts/design-lint.mjs
+//go:embed tools/evospec-review/SKILL.md tools/evospec-review/agents/openai.yaml
 var content embed.FS
 
 var Version = strings.TrimSpace(release)

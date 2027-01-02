@@ -210,3 +210,71 @@ func TestBareCheckUnchanged(t *testing.T) {
 		t.Fatal(r)
 	}
 }
+
+func TestCheckChangesOverviewAndSafety(t *testing.T) {
+	_, root := env(t)
+	r := request(t, 0, "check", "changes")
+	if r.Status != "success" || r.Changed || len(r.Results) != 1 || r.Results[0].Object != "changes" || r.Results[0].State != "empty" {
+		t.Fatalf("empty project: %+v", r)
+	}
+
+	writeProjectFile(t, root, "evospec/guidance.md", "# 引导\n")
+	writeProjectFile(t, root, "evospec/changes/0001-alpha/change.md", "# 0001 · Alpha\n\n开发实施 · 进行中 · 2027-01-02\n")
+	writeProjectFile(t, root, "evospec/changes/legacy/change.md", "# 旧格式\n\n**开发阶段：共创　｜　执行状态：暂时搁置　｜　整理于 2026-12-20**\n")
+	writeProjectFile(t, root, "evospec/changes/0002-note/change.md", "# 0002 · 笔记\n\n自由文本未写状态\n")
+
+	r = request(t, 0, "check", "changes")
+	if r.Status != "success" || r.Changed || r.Mode != "check" || len(r.Results) != 3 {
+		t.Fatalf("overview: %+v", r)
+	}
+	got := map[string]string{}
+	for _, item := range r.Results {
+		if item.Object != "changes" || item.Scope != "project" || item.Outcome != "unchanged" || item.Changed {
+			t.Fatal(item)
+		}
+		got[item.Path] = item.State
+	}
+	if got["evospec/changes/0001-alpha/change.md"] != "parsed" ||
+		got["evospec/changes/legacy/change.md"] != "parsed" ||
+		got["evospec/changes/0002-note/change.md"] != "unparsed" {
+		t.Fatalf("states=%+v results=%+v", got, r.Results)
+	}
+	if len(r.Warnings) == 0 || !strings.Contains(r.Warnings[0], "3 项在途变更") {
+		t.Fatalf("warnings=%v", r.Warnings)
+	}
+
+	// Bare check must not include changes
+	bare := request(t, 0, "check")
+	for _, item := range bare.Results {
+		if item.Object == "changes" {
+			t.Fatal("bare check must not include changes")
+		}
+	}
+}
+
+func TestCheckChangesRejectsArgsAndNeedsProject(t *testing.T) {
+	home, _ := env(t)
+	for _, args := range [][]string{
+		{"check", "changes", "--host", "codex"},
+		{"check", "changes", "--scope", "user"},
+		{"check", "changes", "--tool", "impact"},
+		{"check", "changes", "--approve", "x=y"},
+		{"check", "changes", "--target-version", "0.5.3"},
+		{"check", "changes", "--dir", "tmp"},
+		{"check", "changes", "--path", "skip"},
+	} {
+		r := request(t, 1, args...)
+		if r.Status != "failed" || len(r.Issues) == 0 || r.Issues[0].Code != "INVALID_ARGUMENT" {
+			t.Fatalf("%v: %+v", args, r)
+		}
+	}
+	lonely := filepath.Join(filepath.Dir(home), "无项目变更")
+	if err := os.MkdirAll(lonely, 0755); err != nil {
+		t.Fatal(err)
+	}
+	t.Chdir(lonely)
+	r := request(t, 2, "check", "changes")
+	if r.Status != "action_required" || len(r.Issues) == 0 || r.Issues[0].Code != "TARGET_REQUIRED" {
+		t.Fatal(r)
+	}
+}

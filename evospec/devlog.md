@@ -341,3 +341,31 @@ Orca 调度 Codex、Cursor、Kimi 共 27 个会话。第四轮中 Codex、Cursor
 - **工具包 1.2.0 与 CLI 离线选装**：同步 `resources/bundle.go`、`resources/tools.go`、`resources/tool-releases.json`（保留 `1.0.0`～`1.1.0` 并新增 `1.2.0` 四项摘要）、`cmd/evospec/{main,menu}.go`、`internal/manage/plan.go` 与 `resources/tools/README.md`；默认安装仍保持六项核心，旧版受管 `1.0.3`/`1.1.0` 升级至 `1.2.0` 仅更新已装项、绝不自动补装未选的 `design-check` 并通过非阻塞 `warnings` 预告补装命令。
 - **验证证据**：补修 `aiStatusSlop` 伪按钮排除并更新 `1.2.0` 终稿摘要（`ff13c39f...`）后，复跑 `go mod verify`、`go vet ./...`、`go test -count=1 ./...`（6 包全绿）、Python 工具自测 31/31（含校准规则与 `unavailable` 降级实跑）与 Eval 单测 13/13 全通过；`darwin/arm64` 隔离候选二进制端到端生命周期（8/8）全通过；Orca 编排 Codex（`gpt-6.3-astra`）与 Claude（`MiniMax-M4`）完成 3 场景 6 组隔离实测（仅提名称守门 / 显式只读体检 / 无浏览器优雅降级），6/6 `page.html` SHA-256 零篡改；归档后 `evospec check knowledge --project . --json` 现行零断链零撞号。
 - **限制**：候选二进制仅在 `darwin/arm64` 实跑，Windows/Linux 路径与 CLI 生命周期待推送后由双平台 CI 验证；未在真实宿主新会话实测 Codex `openai.yaml` 拦截；未发布 Release、未提交 Git、未升级本仓库 `.agents/` 安装副本（遵循 [D-0006](decision.md#d-0006--使用已交付的-evospec-开发后续版本)）。
+
+
+## 2027-01-02 · 0026 工作流三处核心交接缝纯文本补缝交付完成
+
+用户审阅三阶段完整验收报告后确认交付并归档 [0026 强化工作流三处核心交接缝](archive/2027-01-02-0026-workflow-seam-hardening/change.md)。已同步[协作流程规格](specs/workflow/spec.md)与[协作流程验收标准](specs/workflow/acceptance.md)（新增 `AC-WF-025`）。
+
+- **核心纯文本修订（保持 6 项核心 Skill、6 份共享规范与 `bundle.go` 纯 `.md` 规则不变）**：修订 [resources/guidance/project.md](../resources/guidance/project.md)（`6,810 → 6,888` 字节，仅增 `+78` 字节）、`resources/skills/evospec-{evolve,change,acceptance}/SKILL.md` 与 `resources/references/{criteria,authority,evidence}.md`——引入“最低可信验证边界（按需标注）”打通 AC 到真实自动化测试约束、透传实施前五类不可逆红线与最小垂直切片并明确排障防改预期、在收口与归档摘要中显式区分仓库归档与外部发布上线边界。
+- **验证证据**：`go mod verify`、`go vet ./...`、`go test -count=1 ./...`（6/6 全绿）与 Eval 单测 13/13 全通过；Orca 编排 6 组隔离 Worker（Codex `gpt-6.3-astra` ×4 + Claude `MiniMax-M4` ×2）实证原子导出零 mock 真实落盘与不可逆覆写拦截全部通过。
+- **限制**：每格单次独立会话，未覆盖多轮上下文压缩场景；未发布 Release、未推送远程、未升级本仓库 `.agents/` 安装副本（遵循 [D-0006](decision.md#d-0006--使用已交付的-evospec-开发后续版本)）。
+
+
+## 2027-01-02 · 0027 CLI 只读在途变更态势总览 `evospec check changes` 交付完成
+
+用户审阅三阶段完整验收报告后确认交付并归档 [0027 CLI 只读全局变更态势](archive/2027-01-02-0027-cli-check-changes/change.md)。已同步[产品规格](specs/product.md)、[CLI 规格](specs/installation/cli.md)、[安装验收标准](specs/installation/acceptance.md)（新增 `AC-IN-045`）、[实际架构](architecture/overview.md)与 [D-0022](decision.md#d-0022--cli-扩展纯只读在途变更态势总览-evospec-check-changes)。
+
+- **安全只读实现**：新增 [internal/knowledge/changes.go](../internal/knowledge/changes.go) 与 [changes_test.go](../internal/knowledge/changes_test.go)，在 [fifo_unix_test.go](../internal/knowledge/fifo_unix_test.go) 补齐 FIFO 防阻塞单测，在 `cmd/evospec/{knowledge,main}.go` 接入 `evospec check changes`。复用 `os.OpenRoot` 与逐段 POSIX 软链解析，确定性识别现代“阶段 · 状态”与首版“开发阶段：X ｜ 执行状态：Y”首行，非标准格式诚实标 `unparsed`，延续 JSON Schema 1 与 `IN-029` 退出码语义，裸 `evospec check` 不变。
+- **验证证据**：Go 6 包全绿，`darwin/arm64` 隔离候选二进制端到端实测空项目、混合格式、越界/禁参及本仓库实跑全部通过。
+- **限制**：候选二进制仅在 `darwin/arm64` 实跑，Windows/Linux 待推送后由双平台 CI 验证；未发布 Release、未推送远程、未升级本仓库 `.agents/` 安装副本（遵循 [D-0006](decision.md#d-0006--使用已交付的-evospec-开发后续版本)）。
+
+
+## 2027-01-02 · 0028 独立只读工具 `evospec-review` 与工具包 1.3.0 交付完成
+
+用户审阅三阶段完整验收报告后确认交付并归档 [0028 新增按需只读工具 evospec-review](archive/2027-01-02-0028-review-tool/change.md)。已同步[产品规格](specs/product.md)、[工具规格](specs/tools/spec.md)、[工具验收标准](specs/tools/acceptance.md)（新增 `AC-TOOL-022`、`AC-TOOL-023`）、[CLI 规格](specs/installation/cli.md#选装与单独管理工具)、[实际架构](architecture/overview.md#独立工具包)与 [D-0023](decision.md#d-0023--新增纯文本独立只读工具-evospec-review变更复核)。
+
+- **新增第 5 项显式点名、严格只读独立工具**：在 `resources/tools/evospec-review/` 落地纯文本 2 文件形态（`SKILL.md`、`agents/openai.yaml` 关闭隐式调用），聚焦历史红线与违约扩围、测试真实性反假绿灯与工程高危边界三维红队复核，分级输出「阻断交付 / 需人确认取舍 / 可保留说明」；`evospec-debug` 保持暂缓观察。
+- **工具包 1.3.0 与 CLI 离线选装**：同步 `resources/bundle.go`、`resources/tools.go`、`resources/tool-releases.json`（保留 `1.0.0`～`1.2.0` 并新增 `1.3.0` 五项摘要，`evospec-review` 摘要 `97b49256...`）、`cmd/evospec/{main,menu}.go`、`internal/manage/plan.go` 与 `resources/tools/README.md`；默认安装仍保持六项核心，旧版受管 `1.0.0`～`1.2.0` 升级至 `1.3.0` 绝不自动补装未选的 `review` 并通过非阻塞 `warnings` 预告补装命令。
+- **验证证据**：Go 6 包全绿（含 `TestUpgradeFromV120DoesNotInstallUnselectedReview` 与 `TestReviewToolLifecycle`）、Python 工具自测 32/32、Eval 单测 13/13 全部通过；`darwin/arm64` 隔离候选二进制端到端生命周期全通过；Orca 编排 Codex（`gpt-6.3-astra`）与 Claude（`MiniMax-M4`）完成 6 组隔离实测（主对照 4 组 + 守门反例 2 组），6/6 原件 SHA-256 零篡改且零副产物，`evospec-review` 稳定额外拆出「需人确认取舍」层、以基线测试回打现代码并捕捉软链逃逸风险；归档后 `evospec check knowledge --project . --json` 现行零断链零撞号。
+- **限制**：候选二进制仅在 `darwin/arm64` 实跑，Windows/Linux 待推送后由双平台 CI 验证；未在真实宿主新会话实测 Codex `openai.yaml` 拦截；对外门面文档留待发版时同步；未发布 Release、未推送远程、未升级本仓库 `.agents/` 安装副本（遵循 [D-0006](decision.md#d-0006--使用已交付的-evospec-开发后续版本)）。
