@@ -1,14 +1,14 @@
 {
   "format": 1,
   "name": "evospec-change",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "files": {
-    "SKILL.md": "7ae56765e7e3e2c9be161bc829012da5bebd5d709b6259a5de737760b611349c",
-    "references/shared/authority.md": "e1561950716055cf3d72145f0973ec16ac5a1cc4f2a9fb8b3606e9686b097800",
+    "SKILL.md": "15622a4a37dbe59dc49586d586ae04fe46de7cd89bc84512bdf6c787d73f479c",
+    "references/shared/authority.md": "a39791a27d1917d2da38fff036f6030130746012f7e9cafbeaf9056a0d67b200",
     "references/shared/consistency.md": "cd6a35f2ec4271bf1b0871bd7ff53da7b96caba564ab9b36fec61c0dc4b02726",
-    "references/shared/criteria.md": "366299a9e0c12e2822e812a986c1c1fc4fbbcc3504ada6b0066c8960a91550d3",
+    "references/shared/criteria.md": "6d72501d96e5606d5c7a1ca7681d87043f20f120da6ef9574705269e8c77fa78",
     "references/shared/decisions.md": "5f52c608bfb1353de3de9e5a5e9548b1393685f7d8921ce91a805922ab4d7b1f",
-    "references/shared/evidence.md": "a4f6f5087099fa4e39119cb825a92b2fd66796e1ce3803bc34e89d3ddef30309",
+    "references/shared/evidence.md": "721702478918790e1b455fba49b911c873bb1e9df8449b279ef051ada5b9950e",
     "references/shared/knowledge.md": "0955a952b6f393201588a10864ac36bddb8f596cea9515b2cbd1cb1406b4067d"
   }
 }

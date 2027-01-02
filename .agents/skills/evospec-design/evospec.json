@@ -1,22 +1,22 @@
 {
   "format": 1,
   "name": "evospec-design",
-  "version": "0.5.3",
+  "version": "0.5.4",
   "files": {
-    "SKILL.md": "5f7ec65bf9e8ca1e4ee3bf28d4e1630dfaf8922337ff1093c50de00755e04b41",
+    "SKILL.md": "db8782a475a54f3371ea0817ea1d271ba01fd141e4b327f0577cacf640a50521",
     "references/concept.md": "cb86c52624e161643c6a74f7529b0f294cdadd75a4c2a54de6022274f2f58390",
-    "references/critique.md": "92991223b9442c775d1a64f775c64f0230ab5777f50abacd7ba84223e4628688",
-    "references/interaction.md": "b4bc9cde2bd14ec19cc144576a797ba012732a971df51cd7b2bd779b65005866",
+    "references/critique.md": "c04d184214220fa926a602fc07668e3358b6293dccb75b91313f52741aee766a",
+    "references/interaction.md": "b942a5e352d8d42d117624a2503f6521b6c03180aa2e058593fbaf2a70cfc430",
     "references/layout.md": "3b6398be76f63df4385d5964a64f7da900a0d56ecb10ceb391b84f62b742d178",
-    "references/refine.md": "f8799d47c9c32795244c42986ddc6ec11473f63c46456609317c69beb335d0bd",
+    "references/refine.md": "400e859fdbf265049ac75041a4bd2741f6370cc2dd69a22889ddf6a50c2d356d",
     "references/research.md": "aa01a96854822d1f799a7f93baf58a3f469803fafc26e050dce1bba4716971cd",
-    "references/shared/authority.md": "e1561950716055cf3d72145f0973ec16ac5a1cc4f2a9fb8b3606e9686b097800",
+    "references/shared/authority.md": "a39791a27d1917d2da38fff036f6030130746012f7e9cafbeaf9056a0d67b200",
     "references/shared/consistency.md": "cd6a35f2ec4271bf1b0871bd7ff53da7b96caba564ab9b36fec61c0dc4b02726",
-    "references/shared/criteria.md": "366299a9e0c12e2822e812a986c1c1fc4fbbcc3504ada6b0066c8960a91550d3",
+    "references/shared/criteria.md": "6d72501d96e5606d5c7a1ca7681d87043f20f120da6ef9574705269e8c77fa78",
     "references/shared/decisions.md": "5f52c608bfb1353de3de9e5a5e9548b1393685f7d8921ce91a805922ab4d7b1f",
-    "references/shared/evidence.md": "a4f6f5087099fa4e39119cb825a92b2fd66796e1ce3803bc34e89d3ddef30309",
+    "references/shared/evidence.md": "721702478918790e1b455fba49b911c873bb1e9df8449b279ef051ada5b9950e",
     "references/shared/knowledge.md": "0955a952b6f393201588a10864ac36bddb8f596cea9515b2cbd1cb1406b4067d",
     "references/surface.md": "0518c052e312105876fd509cf3cd43cdcc36b7132467868914be0235a8c607a2",
-    "references/system.md": "cc98975aecf66f34c4376bc95338f877be0ca55bd034acd9addf012b74d18d2d"
+    "references/system.md": "ac313ab218f2bbf8803b257651701cb71811320ddb819bc489564ec6e18846c2"
   }
 }
