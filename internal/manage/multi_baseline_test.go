@@ -77,6 +77,7 @@ func TestDirectReleaseUpgrades(t *testing.T) {
 		"0.5.0": "e275b58b96e5911d2f3ee6d26fb089199c557356",
 		"0.5.1": "4597205c549bc75b95c4abd23c09056d9cbf142b",
 		"0.5.2": "cc6a455798176220793445287350d295902072d9",
+		"0.5.3": "fec8c38b842066fc117b0f688ac40d97cf256924",
 	} {
 		t.Run(version, func(t *testing.T) {
 			if err := exec.Command("git", "rev-parse", "--verify", revision+"^{commit}").Run(); err != nil {
@@ -106,19 +107,20 @@ func TestDirectReleaseUpgrades(t *testing.T) {
 			r := expect(t, p.Preview(), "success", false)
 			if version == "0.3.0" {
 				w := strings.Join(r.Warnings, " ")
-				if !strings.Contains(w, "impact（影响分析）") || !strings.Contains(w, "challenge（检验判断）") || !strings.Contains(w, "sharpen（想法翻译）") {
-					t.Fatalf("0.3.0 upgrade preview should announce all 3 tools, got %v", r.Warnings)
+				if !strings.Contains(w, "impact（影响分析）") || !strings.Contains(w, "challenge（检验判断）") || !strings.Contains(w, "sharpen（想法翻译）") || !strings.Contains(w, "design-check（界面体检）") || !strings.Contains(w, "review（变更复核）") {
+					t.Fatalf("0.3.0 upgrade preview should announce all 5 tools, got %v", r.Warnings)
 				}
 			}
 			if version == "0.5.1" {
 				w := strings.Join(r.Warnings, " ")
-				if !strings.Contains(w, "新增可选工具：sharpen（想法翻译）") || strings.Contains(w, "impact（影响分析）") {
-					t.Fatalf("0.5.1 upgrade preview should announce only sharpen, got %v", r.Warnings)
+				if !strings.Contains(w, "sharpen（想法翻译）") || !strings.Contains(w, "design-check（界面体检）") || !strings.Contains(w, "review（变更复核）") || strings.Contains(w, "impact（影响分析）") {
+					t.Fatalf("0.5.1 upgrade preview should announce sharpen, design-check, and review, got %v", r.Warnings)
 				}
 			}
-			if version == "0.5.2" {
-				if strings.Contains(strings.Join(r.Warnings, " "), "新增可选工具") {
-					t.Fatalf("0.5.2 upgrade preview should not announce already-bundled tools, got %v", r.Warnings)
+			if version == "0.5.2" || version == "0.5.3" {
+				w := strings.Join(r.Warnings, " ")
+				if !strings.Contains(w, "design-check（界面体检）") || !strings.Contains(w, "review（变更复核）") || strings.Contains(w, "sharpen（想法翻译）") {
+					t.Fatalf("%s upgrade preview should announce only design-check and review, got %v", version, r.Warnings)
 				}
 			}
 			if version == "0.1.2" {

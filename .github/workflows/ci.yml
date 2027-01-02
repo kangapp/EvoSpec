@@ -37,6 +37,7 @@ jobs:
         run: |
           sh -n scripts/install.sh
           go run -mod=readonly ./cmd/evospec check knowledge --json
+          go run -mod=readonly ./cmd/evospec check changes --json
 
   windows:
     runs-on: windows-latest
@@ -98,6 +99,7 @@ jobs:
           Invoke-EvoSpec enable --project . --scope project --host agents --tool impact
           Invoke-EvoSpec check --project . --host agents
           Invoke-EvoSpec check knowledge --project . --json
+          Invoke-EvoSpec check changes --project . --json
           $rem = & $bin hook reminder --project .
           if ($LASTEXITCODE -ne 0 -or !$rem) { throw "Expected non-empty hook reminder" }
           Invoke-EvoSpec update --project . --scope project --host agents

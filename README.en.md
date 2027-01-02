@@ -11,7 +11,7 @@
 ## Language & Platform Scope
 
 - **Language:** The CLI output and the 6 core skill instructions are currently written in Chinese. Your host AI still communicates and maintains `evospec/` in your project's own language.
-- **Release & Signing:** [EvoSpec 0.5.3](https://github.com/kangapp/EvoSpec/releases/tag/v0.5.3) binaries have **no official publisher signature**. Verify `SHA256SUMS` to check file integrity only, and stop if your OS blocks execution.
+- **Release & Signing:** [EvoSpec 0.5.4](https://github.com/kangapp/EvoSpec/releases/tag/v0.5.4) binaries have **no official publisher signature**. Verify `SHA256SUMS` to check file integrity only, and stop if your OS blocks execution.
 - **macOS (Apple Silicon):** Verified CLI lifecycle and real host integration with **Codex CLI**, **Claude Code CLI**, and **Cursor Agent** (the Intel macOS build was tested under translation only; official signing and notarization are not yet in place).
 - **Linux (x86_64 & ARM64):** Verified CLI installation, upgrade, and uninstall in container environments and GitHub Actions `ubuntu-latest`; native desktop/CLI host loading on real Linux environments is not yet verified.
 - **Windows (x86_64):** Verified full Go & Python test suites, `install.ps1` syntax, and offline CLI lifecycle on GitHub Actions `windows-latest`; personal desktop download trust and native host loading remain unverified. See the full verification matrix in [docs/management.md](docs/management.md#获取和核对) (Chinese).
@@ -47,13 +47,13 @@ Afterwards run a read-only check and explain how to verify auto-loading in a fre
 <details>
 <summary>Manual binary download, install script, or building from source</summary>
 
-Download the platform binary and `SHA256SUMS` from the [v0.5.3 Release](https://github.com/kangapp/EvoSpec/releases/tag/v0.5.3) (or run [scripts/install.sh](scripts/install.sh) / [scripts/install.ps1](scripts/install.ps1) with `--version v0.5.3`), verify the checksum, and preview with:
+Download the platform binary and `SHA256SUMS` from the [v0.5.4 Release](https://github.com/kangapp/EvoSpec/releases/tag/v0.5.4) (or run [scripts/install.sh](scripts/install.sh) / [scripts/install.ps1](scripts/install.ps1) with `--version v0.5.4`), verify the checksum, and preview with:
 
 ```sh
 evospec enable --host codex --scope project --dry-run
 ```
 
-Offline direct upgrades are supported in one step from any verified `0.1.2`–`0.5.2` release (plus optional `evospec check knowledge`, read-only `evospec hook reminder`, and non-blocking notices when an upgrade introduces new optional tools). Building from source requires Git and Go 1.26+. Full commands, offline upgrades, disabling, and uninstalling are documented in [INSTALL.md](INSTALL.md) (Chinese) and [docs/management.md](docs/management.md) (Chinese).
+Offline direct upgrades are supported in one step from any verified `0.1.2`–`0.5.3` release (plus read-only `evospec check knowledge`, `evospec check changes`, `evospec hook reminder`, and non-blocking notices when an upgrade introduces new optional tools). Building from source requires Git and Go 1.26+. Full commands, offline upgrades, disabling, and uninstalling are documented in [INSTALL.md](INSTALL.md) (Chinese) and [docs/management.md](docs/management.md) (Chinese).
 
 </details>
 
@@ -74,7 +74,7 @@ Project knowledge stays in plain Markdown under `evospec/` and is preserved when
 - [`evospec/decision.md`](evospec/decision.md) — Major trade-offs and rationales to judge whether past choices still hold.
 - [`evospec/archive/`](evospec/archive/) · [`evospec/devlog.md`](evospec/devlog.md) · `evospec/backlog.md` — Completed or stopped history, lightweight change timeline, and opted-in follow-ups.
 
-## 6 Core Skills & 3 Optional Tools
+## 6 Core Skills & 5 Optional Tools
 
 After enabling EvoSpec, describe your goal naturally; the AI combines the 6 default core skills on demand:
 
@@ -83,15 +83,17 @@ After enabling EvoSpec, describe your goal naturally; the AI combines the 6 defa
 | [`evospec-explore`](resources/skills/evospec-explore/SKILL.md) | Clarify fuzzy problems, test risky assumptions, and compare costly directions |
 | [`evospec-evolve`](resources/skills/evospec-evolve/SKILL.md) | Draft, revise, backfill, or merge verifiable specs and acceptance criteria |
 | [`evospec-change`](resources/skills/evospec-change/SKILL.md) | Coordinate formal changes, authorization, cross-session handoff, and archiving |
-| [`evospec-design`](resources/skills/evospec-design/SKILL.md) | Product experience, layout alternatives, art direction, and visual refinement |
+| [`evospec-design`](resources/skills/evospec-design/SKILL.md) | Product experience, UX interaction selection, anti-AI-slop guardrails, and visual refinement |
 | [`evospec-acceptance`](resources/skills/evospec-acceptance/SKILL.md) | End-to-end verification, user walkthroughs, feedback loops, and delivery judgment |
 | [`evospec-audit`](resources/skills/evospec-audit/SKILL.md) | Read-only consistency review across specs, architecture, tests, and real behavior |
 
-Three optional tools ship with the CLI in [Tool Pack 1.1.0](resources/tools/README.md) (Chinese) and are **not installed by default**; even when installed, they run only when explicitly invoked by name:
+Five strictly read-only optional tools ship with the CLI in [Tool Pack 1.3.0](resources/tools/README.md) (Chinese) and are **not installed by default**; even when installed, they run only when explicitly invoked by name:
 
+- **`evospec-sharpen`** — Translate rough or incomplete ideas against the real repo into a concise intent brief for confirmation before work starts.
 - **`evospec-impact`** — Analyze how a proposed change affects existing users and subsequent runs.
 - **`evospec-challenge`** — Pressure-test a contested claim with counterexamples and primary evidence.
-- **`evospec-sharpen`** — Translate rough or incomplete front-end/back-end ideas against the real repo into a concise intent brief for confirmation before work starts.
+- **`evospec-design-check`** — Run zero-npm multi-viewport DOM/contrast/anti-AI-slop inspection via local Chrome/Chromium/Edge CDP (gracefully degrades to static review when unavailable).
+- **`evospec-review`** — Perform a read-only red-team diff review and anti-fake-green test audit against project decisions and acceptance criteria.
 
 ## Documentation & License
 
