@@ -4,7 +4,7 @@
   <img src="docs/assets/handoff.svg" alt="EvoSpec · Two birds carrying one thread">
 </picture>
 
-**Agree once, continue next time.** EvoSpec is an open-source specification-driven development (SDD) toolkit for human-AI collaboration: clarify goals together, verify against real outcomes, and keep confirmed rules in your repository across sessions and contributors.
+**Agree once, continue next time.** EvoSpec (`v0.5.4`, Tool Pack `1.3.0`) is an open-source specification-driven development (SDD) toolkit for human-AI collaboration. Tasks route along the **shortest effective path** across clear permission boundaries—active skills advance work within authorization, optional tools inspect strictly read-only, and deterministic CLI checks guard repo health—keeping confirmed rules in `evospec/` across sessions and contributors.
 
 [中文](README.md) · English ｜ [Website & Handbook (Chinese)](https://kangapp.github.io/EvoSpec/)
 
@@ -12,21 +12,26 @@
 
 - **Language:** The CLI output and the 6 core skill instructions are currently written in Chinese. Your host AI still communicates and maintains `evospec/` in your project's own language.
 - **Release & Signing:** [EvoSpec 0.5.4](https://github.com/kangapp/EvoSpec/releases/tag/v0.5.4) binaries have **no official publisher signature**. Verify `SHA256SUMS` to check file integrity only, and stop if your OS blocks execution.
-- **macOS (Apple Silicon):** Verified CLI lifecycle and real host integration with **Codex CLI**, **Claude Code CLI**, and **Cursor Agent** (the Intel macOS build was tested under translation only; official signing and notarization are not yet in place).
+- **macOS (Apple Silicon):** Verified CLI lifecycle and real host integration with **Codex CLI**, **Claude Code CLI**, and **Cursor Agent** (plus the `--host agents` preset; the Intel macOS build was tested under translation only; official signing and notarization are not yet in place).
 - **Linux (x86_64 & ARM64):** Verified CLI installation, upgrade, and uninstall in container environments and GitHub Actions `ubuntu-latest`; native desktop/CLI host loading on real Linux environments is not yet verified.
 - **Windows (x86_64):** Verified full Go & Python test suites, `install.ps1` syntax, and offline CLI lifecycle on GitHub Actions `windows-latest`; personal desktop download trust and native host loading remain unverified. See the full verification matrix in [docs/management.md](docs/management.md#获取和核对) (Chinese).
 
-## Three Principles
+## Four-Layer Workflow & Shortest Effective Path
 
-Most AI collaborations drift not because code is hard to write, but because requirements stay ambiguous or boundaries disappear in the next session. EvoSpec keeps three rules simple:
+Most AI collaborations drift not because code is hard to write, but because requirements stay ambiguous, small fixes get buried in heavy ceremony, or boundaries disappear in the next session.
+
+```text
+Layer 0 · Adoption Base   AGENTS.md pointer ──▶ evospec/guidance.md (sole opt-in signal; zero intrusion elsewhere)
+Layer 1 · Shortest Path   Q&A (no writes) │ Exploration (chat-only) │ Light Fix (code + devlog) │ Formal Change (5 stages)
+                          Formal stages: Co-create ─▶ Design (optional, 5 red lines) ─▶ Build ─▶ Accept ─▶ Archive
+Layer 2 · Active Layer    6 default core skills combined on demand (no stage lock) + 6 shared reference specs
+Layer 3 · Read-Only Tools 5 optional tools (Tool Pack 1.3.0, explicit invocation only, strictly zero side effects)
+Layer 4 · CLI Guardrails  evospec check knowledge │ check changes │ hook reminder (deterministic, no LLM, read-only)
+```
 
 - **Give AI room to explore.** No rigid questionnaires; the AI inspects the codebase, looks for counterexamples, and designs, implements, and self-tests within your authorization.
-- **Keep key trade-offs human.** You decide direction, major trade-offs, and final delivery. Small fixes finish and log briefly; formal changes confirm before crossing phases or follow an explicit upfront boundary.
-- **Let consensus evolve with the repo.** Acceptance runs against real user paths, only confirmed rules graduate into project specs, and the next iteration starts from what changed.
-
-| AI does | You decide | Kept in repo |
-| --- | --- | --- |
-| Research, design, build, and verify within authorization | Direction, major trade-offs, and whether to accept delivery | Confirmed specs, decision rationales, and acceptance criteria |
+- **Keep key trade-offs human.** You decide direction, major trade-offs, irreversible red lines, and final delivery. Small fixes finish and log briefly; formal changes confirm before crossing phases or follow an explicit upfront boundary.
+- **Let consensus evolve with the repo.** Acceptance runs against real user paths, only confirmed rules graduate via three-way semantic merge into `evospec/specs/`, and the next iteration starts from what changed.
 
 ## Quick Start
 
@@ -57,47 +62,61 @@ Offline direct upgrades are supported in one step from any verified `0.1.2`–`0
 
 </details>
 
-### Managing an Existing Setup
+## Three Permission Layers: Skills, Tools & CLI Checks
 
-- **Read-only check:** Ask your host AI to inspect both user-level and project-level CLI, guidance, and skill versions without modifying files, and confirm auto-loading in a fresh session.
-- **Offline updates only:** The CLI never self-updates online; verify the release checksum and run the new binary with `--dry-run` before updating.
-- **Safe exit:** Disabling removes managed guidance for the current project while keeping skills and `evospec/` intact. Uninstalling removes managed resources only and never deletes your project knowledge.
+### Active Layer — 6 Core Skills (Installed by Default)
 
-## What Lives in `evospec/`
+Combined dynamically on demand; invoking a skill never silently changes stage or authorization:
 
-Project knowledge stays in plain Markdown under `evospec/` and is preserved when you disable or uninstall EvoSpec:
+| Core Skill | Role & Effect | Read/Write Boundary |
+| --- | --- | --- |
+| [`evospec-explore`](resources/skills/evospec-explore/SKILL.md) | Challenge assumptions, surface real counterexamples, compare mutually exclusive trade-offs | Chat-only by default; writes drafts only under explicit consent |
+| [`evospec-design`](resources/skills/evospec-design/SKILL.md) | UX interaction selection, localized prototypes, three-frame verification, and anti-AI-slop refinement (8 topical guides) | Read-only for critique; writes prototypes/UI only within authorization |
+| [`evospec-evolve`](resources/skills/evospec-evolve/SKILL.md) | Write verifiable rules & numbered ACs, backfill existing specs, run semantic three-way merges | Drafts stay in `changes/`; only verified, accepted rules enter `specs/` |
+| [`evospec-change`](resources/skills/evospec-change/SKILL.md) | Three-way handoff check (`change.md` × Git state × active authorization), parallel work, and archiving | Strictly read-only for status queries; never runs `git commit` unapproved |
+| [`evospec-acceptance`](resources/skills/evospec-acceptance/SKILL.md) | End-to-end verification, user walkthroughs, counterexample checks, and delivery gate | Read-only evaluation; separates real tests, simulations, feel, and sign-off |
+| [`evospec-audit`](resources/skills/evospec-audit/SKILL.md) | Systematic consistency review across specs, architecture, tests, and actual behavior | Strictly read-only report first; edits only user-selected scope |
 
-- `evospec/guidance.md` — Project collaboration guidance and adopted version.
-- `evospec/changes/` — In-progress and paused changes, active goals, authorization, and draft criteria.
-- [`evospec/specs/`](evospec/specs/product.md) — Delivered product rules and acceptance criteria only.
-- [`evospec/architecture/`](evospec/architecture/overview.md) — Current system structure and deployment differences.
-- [`evospec/decision.md`](evospec/decision.md) — Major trade-offs and rationales to judge whether past choices still hold.
-- [`evospec/archive/`](evospec/archive/) · [`evospec/devlog.md`](evospec/devlog.md) · `evospec/backlog.md` — Completed or stopped history, lightweight change timeline, and opted-in follow-ups.
+Backed automatically by 6 shared reference specs under `references/shared/` (`authority`, `knowledge`, `criteria`, `evidence`, `decisions`, `consistency`).
 
-## 6 Core Skills & 5 Optional Tools
+### Read-Only Inspection Layer — 5 Optional Tools (Tool Pack 1.3.0)
 
-After enabling EvoSpec, describe your goal naturally; the AI combines the 6 default core skills on demand:
+Bundled offline in [Tool Pack 1.3.0](resources/tools/README.md) (Chinese) and **not installed by default**; even when installed, they run **only when explicitly invoked by name** and never modify code, `evospec/`, stage, or authorization:
 
-| Core Skill | When it helps |
-| --- | --- |
-| [`evospec-explore`](resources/skills/evospec-explore/SKILL.md) | Clarify fuzzy problems, test risky assumptions, and compare costly directions |
-| [`evospec-evolve`](resources/skills/evospec-evolve/SKILL.md) | Draft, revise, backfill, or merge verifiable specs and acceptance criteria |
-| [`evospec-change`](resources/skills/evospec-change/SKILL.md) | Coordinate formal changes, authorization, cross-session handoff, and archiving |
-| [`evospec-design`](resources/skills/evospec-design/SKILL.md) | Product experience, UX interaction selection, anti-AI-slop guardrails, and visual refinement |
-| [`evospec-acceptance`](resources/skills/evospec-acceptance/SKILL.md) | End-to-end verification, user walkthroughs, feedback loops, and delivery judgment |
-| [`evospec-audit`](resources/skills/evospec-audit/SKILL.md) | Read-only consistency review across specs, architecture, tests, and real behavior |
+- **`evospec-sharpen`** (pure text) — Translates rough ideas against the real repo into a one-screen intent brief with reframing and key boundaries.
+- **`evospec-impact`** (enhanced scripts use Python 3) — Traces how a change affects existing users, legacy data, and subsequent runs.
+- **`evospec-challenge`** (enhanced scripts use Python 3) — Finds minimal counterexamples where existing checks pass yet the user goal still fails.
+- **`evospec-design-check`** (zero npm deps; live check uses Node 22+ & local Chrome/Chromium/Edge, degrades gracefully to static review) — Multi-viewport DOM/contrast/overflow/anti-AI-slop audit separating hard `errors` from contextual `signals`.
+- **`evospec-review`** (pure text) — Read-only red-team diff review and anti-fake-green test audit against `decision.md`, `specs/`, and `change.md`.
 
-Five strictly read-only optional tools ship with the CLI in [Tool Pack 1.3.0](resources/tools/README.md) (Chinese) and are **not installed by default**; even when installed, they run only when explicitly invoked by name:
+### Deterministic CLI Layer — 3 Read-Only Commands
 
-- **`evospec-sharpen`** — Translate rough or incomplete ideas against the real repo into a concise intent brief for confirmation before work starts.
-- **`evospec-impact`** — Analyze how a proposed change affects existing users and subsequent runs.
-- **`evospec-challenge`** — Pressure-test a contested claim with counterexamples and primary evidence.
-- **`evospec-design-check`** — Run zero-npm multi-viewport DOM/contrast/anti-AI-slop inspection via local Chrome/Chromium/Edge CDP (gracefully degrades to static review when unavailable).
-- **`evospec-review`** — Perform a read-only red-team diff review and anti-fake-green test audit against project decisions and acceptance criteria.
+No LLM calls and zero writes to `evospec/`:
+
+- **`evospec check knowledge`** — Verifies relative links, GFM anchors, global AC / `D-xxxx` ID uniqueness (including sharded logs/decisions), archive timeline links, and symlink/FIFO safety.
+- **`evospec check changes`** — Prints a deterministic overview of all in-progress `evospec/changes/*/change.md` stages and states.
+- **`evospec hook reminder`** — Emits a one-line recovery reminder for enabled repos (silent exit `0` otherwise) for user-configured host hooks.
+
+## Common Workflows
+
+- **Fuzzy UI redesign:** `evospec-sharpen` → `evospec-design` → `evospec-design-check` → `evospec-acceptance`
+- **Core business rule change:** `evospec-explore` → `evospec-evolve` → `evospec-change` (upfront authorization) → `evospec-impact` + `evospec-review` → `evospec-acceptance` → `evospec check knowledge`
+- **Cross-session / parallel handoff:** `evospec check changes` + `evospec hook reminder` → `evospec-change` (read-only three-way check) → `evospec-evolve` (semantic three-way merge)
+- **Claim check or legacy module audit:** `evospec-challenge` (single claim) or `evospec-audit` (read-only system report)
+- **Quick fix with automatic guardrail:** Lightweight fix + `devlog.md` note; stops automatically to ask if a change conflicts with `decision.md`
+
+## Managing an Existing Setup & What Lives in `evospec/`
+
+- **Read-only check:** Ask your host AI to inspect user- and project-level CLI, guidance, and skill versions without modifying files, and verify auto-loading in a fresh session.
+- **Offline updates only:** The CLI never self-updates online; verify checksums and preview with `--dry-run`.
+- **Safe exit:** Disabling removes managed guidance while keeping skills and `evospec/` intact; uninstalling removes managed resources only and never deletes project knowledge.
+
+Project knowledge stays in plain Markdown under `evospec/`:
+`guidance.md` (opt-in guidance) · `changes/` (active drafts & authorization) · [`specs/`](evospec/specs/product.md) (delivered rules & ACs) · [`architecture/`](evospec/architecture/overview.md) (live architecture) · [`decision.md`](evospec/decision.md) (`D-xxxx` rationales) · [`archive/`](evospec/archive/) · [`devlog.md`](evospec/devlog.md) · `backlog.md`.
 
 ## Documentation & License
 
-- [README.md](README.md) (Chinese) — Full overview, prompt examples, read-only check, offline update, disable, and uninstall workflows.
+- [README.md](README.md) (Chinese) — Full workflow guide, 5 scenario playbooks, prompt examples, and environment management workflows.
 - [INSTALL.md](INSTALL.md) (Chinese) — Official installation and checksum verification guide.
 - [docs/management.md](docs/management.md) (Chinese) — Host entrypoints, manual CLI commands, upgrades, and recovery.
 - [Philosophy (Chinese)](https://kangapp.github.io/EvoSpec/philosophy.html) · [Case Studies (Chinese)](https://kangapp.github.io/EvoSpec/cases.html) · [Issues](https://github.com/kangapp/EvoSpec/issues)

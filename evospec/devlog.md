@@ -380,3 +380,11 @@ Orca 调度 Codex、Cursor、Kimi 共 27 个会话。第四轮中 Codex、Cursor
 - **按 [D-0006](decision.md#d-0006--使用已交付的-evospec-开发后续版本) 自举升级本仓库与个人环境**：脱离 `CODEX_HOME` 后用回下载核验后的正式 `evospec-0.5.4-darwin-arm64` 预览并联合升级，本仓库受管安装副本单独提交 `78462f1`：个人 CLI（`/Users/liufukang/.local/bin/evospec`）、项目引导 `evospec/guidance.md` 与四套六项核心 Skill 均升至 `0.5.4`，个人与项目已装受管工具（`impact`/`challenge`/`sharpen`）均平滑升至 `1.3.0`（预告未选的 `design-check` 与 `review` 且未自动安装），`check` 通过、重复 `update` 幂等（`changed=false`）、`hook reminder` 返回 `0.5.4`、`check knowledge` 116 份文件现行零断链零撞号、`check changes` 正常，并已从磁盘完整重读更新后的 `evospec/guidance.md`。
 
 **限制**：所有平台产物仍无正式发布者签名或 macOS 公证；个人 Windows 桌面下载信誉、用户 `PATH` 交互、Linux 桌面端与真实宿主新会话加载仍待实测；官网未另跑浏览器多视口截图复验（沿用既有稳定样式与卡片结构）。
+
+## 2027-01-02 · 重构 README 与官网首页、五幕实战案例页（纸本图志风格）
+
+按用户确认，结合 EvoSpec v0.5.4 与独立工具包 1.3.0 的现行工作流与三层权限边界，重构主仓 [README.md](../README.md)（同步更新 [README.en.md](../README.en.md)）与 `gh-pages` [官网首页](https://kangapp.github.io/EvoSpec/)、[使用案例页](https://kangapp.github.io/EvoSpec/cases.html)及共用样式 `site.css`。
+
+- **文档与信息架构**：[README.md](../README.md) 梳理四层协作全景、四条最短有效路径与正式变更 5 环节分工、推进/只读安检/机械保底三层边界，以及 5 个高频真实场景与口诀表；官网首页同步呈现双鸟衔线首屏与直出安装台账、四路径标尺、5 环节水平人机交接轨、三层权限台账、五幕实战手稿工作台、单点 11 项快查、环境管理与 `evospec/` 装订目录。
+- **新版使用案例页与视觉定调**：放弃冷灰硬件发布风，从双鸟版画 `handoff.svg` 提炼温润宣纸底、深松墨、青碧（AI 推进）与赭红（人的拍板与红线）的纸本图志语言；以排班页改版、家人共号报名（含四方案实时账本模拟器）、隔周换会话、并发与旧模块复核、紧急修导出 5 幕场景替换旧版案例，完整保留既有 7 处兼容锚点与 `#start`/`#trial` 跳转。
+- **验证与限制**：使用 `resources/tools/evospec-design-check/scripts/design-lint.mjs` 对 `index.html`、`cases.html`、`guide.html`、`skills.html`、`philosophy.html` 全站 5 页及关键交互态跑通 `1280×800`、`375×812`、`320×568` 体检，全部 `0 errors / 0 signals` 且 0 溢出，81 条本地链接与锚点全部核验通过，并目测核对实拍截图；未在真机触屏、Safari/Firefox 与读屏器上实测。
